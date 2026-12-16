@@ -7,15 +7,19 @@
   "main": "src/index.js",
   "scripts": {
     "test": "vitest run",
+    "fetch-model": "node scripts/fetch-model.mjs",
+    "evidence": "node scripts/evidence.mjs",
     "build:ui": "cd static/headcount-ui && vite build",
     "check": "bash scripts/check-repo.sh"
   },
   "dependencies": {
     "@forge/api": "^7.0.0",
     "@forge/events": "^2.0.0",
-    "@forge/resolver": "^1.6.0"
+    "@forge/resolver": "^1.6.0",
+    "onnxruntime-web": "1.22.0"
   },
   "devDependencies": {
+    "@huggingface/transformers": "^3.7.0",
     "vitest": "^3.2.0"
   }
 }

@@ -1,0 +1,80 @@
+{
+  "params": {
+    "keywordWeight": 0.2,
+    "floor": 0.683,
+    "likelyMargin": 0.041,
+    "veryLikelyMargin": 0.099
+  },
+  "tuning": {
+    "how": "Each request in each set falls in the tuning half or the held-out half by the first byte of sha256(\"<set>/<request id>\"): below 128 is tuning. Only tuning requests were used here.",
+    "tuningRequests": 139,
+    "keywordWeightGrid": [
+      {
+        "keywordWeight": 0,
+        "firstPick": 58.88,
+        "top3": 70.67
+      },
+      {
+        "keywordWeight": 0.05,
+        "firstPick": 58.88,
+        "top3": 71.45
+      },
+      {
+        "keywordWeight": 0.1,
+        "firstPick": 58.88,
+        "top3": 71.45
+      },
+      {
+        "keywordWeight": 0.15,
+        "firstPick": 58.88,
+        "top3": 71.45
+      },
+      {
+        "keywordWeight": 0.2,
+        "firstPick": 58.95,
+        "top3": 71.45
+      },
+      {
+        "keywordWeight": 0.25,
+        "firstPick": 59.7,
+        "top3": 69.88
+      },
+      {
+        "keywordWeight": 0.3,
+        "firstPick": 58.22,
+        "top3": 69.88
+      },
+      {
+        "keywordWeight": 0.4,
+        "firstPick": 59.08,
+        "top3": 70.72
+      },
+      {
+        "keywordWeight": 0.5,
+        "firstPick": 59.1,
+        "top3": 70.72
+      },
+      {
+        "keywordWeight": 0.6,
+        "firstPick": 58.33,
+        "top3": 69.97
+      },
+      {
+        "keywordWeight": 0.8,
+        "firstPick": 56.75,
+        "top3": 70.03
+      },
+      {
+        "keywordWeight": 1,
+        "firstPick": 56.6,
+        "top3": 68.42
+      }
+    ],
+    "rules": {
+      "keywordWeight": "highest sum of first pick and top 3 on the tuning half, averaged over the four sets",
+      "floor": "top score that refuses the most requests with no idea per correct pick it also refuses",
+      "veryLikelyMargin": "lowest gap between first and second idea where everything at or above it is at least 95% right over at least 15 requests",
+      "likelyMargin": "same at 80% over at least 25 requests"
+    }
+  }
+}
