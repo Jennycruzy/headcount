@@ -5,7 +5,7 @@
 //   `jira` serves resolvers (25 s: short waits on 429); `jobJira` serves queue jobs (300 s: longer waits, with a deadline).
 const { HeadcountError, toFailure } = require('./codes');
 const { chunks } = require('./pool');
-const { planSample, phaseChunks, totalItems, chooseTypes, loadChunk, PHASES, SAMPLE_LABEL } = require('./sampleload');
+const { planSample, phaseChunks, chunkGraph, chunkId, reconcile, totalItems, chooseTypes, loadChunk, PHASES, SAMPLE_LABEL } = require('./sampleload');
 const { recover } = require('./recover');
 const { getIndex, indexIdeas } = require('./matching');
 const { buildQueue, listQueue, approve, undo, reject, newIdea } = require('./morning');
@@ -63,6 +63,10 @@ function createEngine(deps) {
   }
 
   // ---- sample backlog ----
+  let graphCache = null;
+  const graph = () => (graphCache = graphCache || chunkGraph(plan()));
+  const chunkBody = (run, p, by, c) => ({ body: { kind: 'sample-chunk', run, project: p, phase: c.phase, index: c.index, stage: c.stage, by } });
+
   async function startSample(payload, ctx) {
     return guard(async () => {
       const p = project(ctx);
@@ -72,46 +76,47 @@ function createEngine(deps) {
       const by = accountId(ctx);
       const total = totalItems(plan());
       await store.set('settings', `project:${p}`, { mode: 'sample', project: p });
+      await reconcile({ jira, store, project: p });
       await store.set('settings', `load:${p}`, { run, project: p, state: 'running', total, types, by, startedAt: now() });
-      const first = nextPhase(null);
-      await pushPhase(run, p, first, by);
+      // Every chunk creates its issues at once; the links of a chunk start when the chunks it links to are created.
+      const g = graph();
+      await queue.push(g.nodes.filter((c) => g.deps.get(c.id).size === 0).map((c) => chunkBody(run, p, by, c)));
       return { ok: true, run, total };
     });
   }
-  const nextPhase = (after) => {
-    const start = after ? PHASES.indexOf(after) + 1 : 0;
-    for (let i = start; i < PHASES.length; i++) if (plan()[PHASES[i]].length) return PHASES[i];
-    return null;
-  };
-  async function pushPhase(run, p, phase, by) {
-    const n = phaseChunks(plan(), phase).length;
-    await queue.push(Array.from({ length: n }, (_, index) => ({ body: { kind: 'sample-chunk', run, project: p, phase, index, by } })));
-  }
   async function sampleChunk(payload, jira) {
     const { run, project: p, phase, index, by } = payload;
+    const stage = payload.stage || 'create';
     const state = await store.get('settings', `load:${p}`);
     if (!state || state.run !== run) return;
-    const key = `load:${run}:${phase}:${index}`;
+    const id = chunkId(phase, index, stage);
+    // A second start of the same step means an earlier attempt may have written part of it.
+    const recovering = !(await store.claim('claim', `${run}:started:${id}`, now())) || (payload.attempt || 0) > 0;
+    const orientation = (await store.get('settings', `orient:${p}`)) || { known: false, flipped: false };
+    const learned = orientation.known;
     let stats;
     try {
-      stats = await loadChunk({ jira, store, project: p, types: state.types, plan: plan(), phase, index, approval: { by, at: now(), via: 'load sample backlog' }, now });
+      stats = await loadChunk({ jira, store, project: p, types: state.types, plan: plan(), phase, index, stage, approval: { by, at: now(), via: 'load sample backlog' }, now, recovering, orientation });
     } catch (e) {
       stats = { created: 0, closed: 0, linked: 0, skipped: 0, errors: [{ source: `${phase}/${index}`, message: String(e.message || e).slice(0, 200), retry: !!(e && e.retryable) }] };
     }
-    // Jira said "slow down" and the wait would not fit in this job: queue the same chunk again a little later.
+    if (orientation.known && !learned) await store.set('settings', `orient:${p}`, orientation);
+    // Jira said "slow down" and the wait would not fit in this job: queue the same step again a little later.
     // Everything it already wrote is skipped the next time, so nothing is created twice.
     const attempt = payload.attempt || 0;
     if (stats.errors.some((e) => e.retry) && attempt < MAX_CHUNK_ATTEMPTS) {
       await queue.push({ body: { ...payload, attempt: attempt + 1 } }, { delayInSeconds: RETRY_DELAY_SECONDS });
       return;
     }
-    await store.set('job', key, { ...stats, phase, index, at: now() });
-    const done = await store.list('job', `load:${run}:${phase}:`);
-    if (done.length < phaseChunks(plan(), phase).length) return;
-    if (!(await store.claim('claim', `${run}:${phase}`, now()))) return;
-    const next = nextPhase(phase);
-    if (next) { await pushPhase(run, p, next, by); return; }
-    await store.set('settings', `load:${p}`, { ...state, state: 'done', finishedAt: now() });
+    await store.set('job', `load:${run}:${phase}:${index}:${stage}`, { ...stats, phase, index, stage, at: now() });
+    const g = graph();
+    const finished = new Set((await store.list('job', `load:${run}:`)).map((r) => chunkId(r.value.phase, r.value.index, r.value.stage)));
+    const ready = [];
+    for (const d of g.dependents.get(id) || []) {
+      if ([...g.deps.get(d)].every((x) => finished.has(x)) && (await store.claim('claim', `${run}:queued:${d}`, now()))) ready.push(g.nodes.find((c) => c.id === d));
+    }
+    if (ready.length) await queue.push(ready.map((c) => chunkBody(run, p, by, c)));
+    if (finished.size >= g.nodes.length && (await store.claim('claim', `${run}:finish`, now()))) await store.set('settings', `load:${p}`, { ...state, state: 'done', finishedAt: now() });
   }
   async function loadStatus(payload, ctx) {
     return guard(async () => {
@@ -121,7 +126,7 @@ function createEngine(deps) {
       const rows = (await store.list('job', `load:${state.run}:`)).map((r) => r.value);
       const sum = (k) => rows.reduce((a, r) => a + (r[k] || 0), 0);
       const errors = rows.flatMap((r) => r.errors || []);
-      const phases = Object.fromEntries(PHASES.map((ph) => [ph, { chunks: phaseChunks(plan(), ph).length, done: rows.filter((r) => r.phase === ph).length }]));
+      const phases = Object.fromEntries(PHASES.map((ph) => [ph, { chunks: phaseChunks(plan(), ph).length, done: rows.filter((r) => r.phase === ph && r.stage === 'create').length }]));
       const created = sum('created') + sum('skipped');
       return { ok: true, state: state.state, run: state.run, total: state.total, created, closed: sum('closed'), linked: sum('linked'), errors: errors.slice(0, 20), errorCount: errors.length, phases, startedAt: state.startedAt, finishedAt: state.finishedAt || null };
     });
@@ -275,7 +280,7 @@ function createEngine(deps) {
     }
   }
 
-  return { resolvers, consume, sample: { total: totalItems(plan()) } };
+  return { resolvers, consume, sample: { total: totalItems(plan()), steps: graph().nodes.length, snapshot } };
 }
 
 module.exports = { createEngine, SAMPLE_LABEL };

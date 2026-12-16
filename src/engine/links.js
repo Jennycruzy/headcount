@@ -12,25 +12,37 @@ function assertApproval(approval) {
 
 /**
  * Links `requestKey` to `ideaKey` so the request reads "duplicates idea" and the idea reads "is duplicated by request".
- * The write is read back; if this site reads the link the other way round, it is flipped once and read back again.
- * @returns {{ id: string, type: string }}
+ * The first write on a site is read back; if this site reads the link the other way round, it is flipped once and read back
+ * again. With an `orientation` object ({ known, flipped }) shared by the writes of one job, later writes use what the first
+ * one learned and skip the read-back. `recheck: false` also skips the look for a link that is already there (a first
+ * attempt, where none can exist).
+ * @returns {{ id: string|null, type: string }}
  */
-async function writeLink({ jira, requestKey, ideaKey, approval, typeName }) {
+async function writeLink({ jira, requestKey, ideaKey, approval, typeName, orientation = null, recheck = true }) {
   assertApproval(approval);
   const type = typeName || (await jira.duplicateLinkType()).name;
   const find = async () => (await jira.linksOf(requestKey)).filter((l) => l.type === type && l.key === ideaKey);
-  const already = (await find()).find((l) => l.direction === 'outward');
-  if (already) return { id: already.id, type };
+  if (recheck) {
+    const already = (await find()).find((l) => l.direction === 'outward');
+    if (already) return { id: already.id, type };
+  }
+  if (orientation && orientation.known) {
+    if (orientation.flipped) await jira.addLink(type, requestKey, ideaKey); else await jira.addLink(type, ideaKey, requestKey);
+    return { id: null, type };
+  }
   await jira.addLink(type, ideaKey, requestKey);
   let found = await find();
   let good = found.find((l) => l.direction === 'outward');
+  let flipped = false;
   if (!good && found.length) {
     for (const l of found) await jira.removeLink(l.id);
     await jira.addLink(type, requestKey, ideaKey);
     found = await find();
     good = found.find((l) => l.direction === 'outward');
+    flipped = true;
   }
   if (!good) throw new Error(`The link from ${requestKey} to ${ideaKey} was not saved.`);
+  if (orientation) { orientation.known = true; orientation.flipped = flipped; }
   return { id: good.id, type };
 }
 
