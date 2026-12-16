@@ -1,7 +1,8 @@
 'use strict';
 // The engine: everything a resolver or a queue job does, with its dependencies passed in so it runs the same
 // in Forge and in tests.
-//   deps: { jira, userJira, userCreateJira, store, queue, embedder, snapshot, vectors, now, newId }
+//   deps: { jira, jobJira, userJira, store, queue, embedder, snapshot, vectors, now, newId }
+//   `jira` serves resolvers (25 s: short waits on 429); `jobJira` serves queue jobs (300 s: longer waits, with a deadline).
 const { HeadcountError, toFailure } = require('./codes');
 const { chunks } = require('./pool');
 const { planSample, phaseChunks, totalItems, chooseTypes, loadChunk, PHASES, SAMPLE_LABEL } = require('./sampleload');
@@ -27,6 +28,10 @@ function createEngine(deps) {
   };
   const accountId = (ctx) => (ctx && ctx.accountId) || 'unknown';
   const guard = async (fn) => { try { return await fn(); } catch (e) { return toFailure(e); } };
+
+  const MAX_CHUNK_ATTEMPTS = 6;
+  const RETRY_DELAY_SECONDS = 20;
+  const JOB_SECONDS = 270; // queue jobs may run 300 s; stop waiting on Jira well before that
 
   // ---- jobs ----
   async function startJob(kind, extra) {
@@ -82,7 +87,7 @@ function createEngine(deps) {
     const n = phaseChunks(plan(), phase).length;
     await queue.push(Array.from({ length: n }, (_, index) => ({ body: { kind: 'sample-chunk', run, project: p, phase, index, by } })));
   }
-  async function sampleChunk(payload) {
+  async function sampleChunk(payload, jira) {
     const { run, project: p, phase, index, by } = payload;
     const state = await store.get('settings', `load:${p}`);
     if (!state || state.run !== run) return;
@@ -91,7 +96,14 @@ function createEngine(deps) {
     try {
       stats = await loadChunk({ jira, store, project: p, types: state.types, plan: plan(), phase, index, approval: { by, at: now(), via: 'load sample backlog' }, now });
     } catch (e) {
-      stats = { created: 0, closed: 0, linked: 0, skipped: 0, errors: [{ source: `${phase}/${index}`, message: String(e.message || e).slice(0, 200) }] };
+      stats = { created: 0, closed: 0, linked: 0, skipped: 0, errors: [{ source: `${phase}/${index}`, message: String(e.message || e).slice(0, 200), retry: !!(e && e.retryable) }] };
+    }
+    // Jira said "slow down" and the wait would not fit in this job: queue the same chunk again a little later.
+    // Everything it already wrote is skipped the next time, so nothing is created twice.
+    const attempt = payload.attempt || 0;
+    if (stats.errors.some((e) => e.retry) && attempt < MAX_CHUNK_ATTEMPTS) {
+      await queue.push({ body: { ...payload, attempt: attempt + 1 } }, { delayInSeconds: RETRY_DELAY_SECONDS });
+      return;
     }
     await store.set('job', key, { ...stats, phase, index, at: now() });
     const done = await store.list('job', `load:${run}:${phase}:`);
@@ -121,7 +133,7 @@ function createEngine(deps) {
   async function startRecover(payload, ctx) {
     return guard(async () => ({ ok: true, job: await startJob('recover', { project: project(ctx) }) }));
   }
-  async function recoverJob(payload) {
+  async function recoverJob(payload, jira) {
     await runJob(payload, async () => {
       const projects = await projectsOf(payload.project);
       const run = await recover({ jira, store, projects, now, runId: payload.jobId, onProgress: (progress) => updateJob(payload.jobId, { progress }) });
@@ -138,7 +150,7 @@ function createEngine(deps) {
       return { ok: true, job: await startJob('index', { project: p }) };
     });
   }
-  async function indexJob(payload) {
+  async function indexJob(payload, jira) {
     await runJob(payload, async () => {
       const projects = await projectsOf(payload.project);
       let indexed = 0;
@@ -150,7 +162,7 @@ function createEngine(deps) {
   async function startQueue(payload, ctx) {
     return guard(async () => ({ ok: true, job: await startJob('queue', { project: project(ctx) }) }));
   }
-  async function queueJob(payload) {
+  async function queueJob(payload, jira) {
     await runJob(payload, async () => {
       const p = payload.project;
       const index = await getIndex({ store, snapshot, vectors, project: p });
@@ -182,7 +194,7 @@ function createEngine(deps) {
   async function startSelfTest(payload, ctx) {
     return guard(async () => ({ ok: true, job: await startJob('selftest', { project: project(ctx) }) }));
   }
-  async function selfTestJob(payload) {
+  async function selfTestJob(payload, jira) {
     await runJob(payload, async () => {
       const p = payload.project;
       const index = await getIndex({ store, snapshot, vectors, project: p });
@@ -250,17 +262,20 @@ function createEngine(deps) {
   /** The queue consumer: one entry point for every job. */
   async function consume(event) {
     const payload = (event && (event.body || event.payload)) || event || {};
+    const base = deps.jobJira || jira;
+    // Every Jira call in a job retries on 429 and 503, and stops waiting before the job's own time runs out.
+    const limited = base.withDeadline ? base.withDeadline(Date.now() + JOB_SECONDS * 1000) : base;
     switch (payload.kind) {
-      case 'sample-chunk': return sampleChunk(payload);
-      case 'recover': return recoverJob(payload);
-      case 'index': return indexJob(payload);
-      case 'queue': return queueJob(payload);
-      case 'selftest': return selfTestJob(payload);
+      case 'sample-chunk': return sampleChunk(payload, limited);
+      case 'recover': return recoverJob(payload, limited);
+      case 'index': return indexJob(payload, limited);
+      case 'queue': return queueJob(payload, limited);
+      case 'selftest': return selfTestJob(payload, limited);
       default: return undefined;
     }
   }
 
-  return { resolvers, consume };
+  return { resolvers, consume, sample: { total: totalItems(plan()) } };
 }
 
 module.exports = { createEngine, SAMPLE_LABEL };

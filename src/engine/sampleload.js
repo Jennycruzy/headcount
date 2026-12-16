@@ -108,7 +108,7 @@ async function loadChunk({ jira, store, project, types, plan, phase, index, appr
         await step(item, `link:${parent}`, async (e) => { await writeLink({ jira, requestKey: e.jira, ideaKey: p.jira, approval }); stats.linked += 1; });
       }
     } catch (error) {
-      stats.errors.push({ source: item.source, message: String(error.message || error).slice(0, 200) });
+      stats.errors.push({ source: item.source, message: String(error.message || error).slice(0, 200), retry: !!error.retryable });
     }
   });
   return stats;

@@ -30,8 +30,10 @@ function sampleIndex() {
 }
 
 const engine = createEngine({
-  jira: createJira((r, init) => api.asApp().requestJira(r, init), route),
-  userJira: createJira((r, init) => api.asUser().requestJira(r, init), route),
+  // Resolvers have 25 s, so they wait at most 8 s in total on a 429 or 503; queue jobs have 300 s.
+  jira: createJira((r, init) => api.asApp().requestJira(r, init), route, { maxWaitMs: 8000 }),
+  jobJira: createJira((r, init) => api.asApp().requestJira(r, init), route),
+  userJira: createJira((r, init) => api.asUser().requestJira(r, init), route, { maxWaitMs: 8000 }),
   store: createStore(kvs, WhereConditions),
   queue: new Queue({ key: 'headcount-index' }),
   embedder,

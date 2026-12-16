@@ -8,22 +8,68 @@ const JSON_HEADERS = { 'Content-Type': 'application/json', Accept: 'application/
 const adf = (text) => ({ type: 'doc', version: 1, content: [{ type: 'paragraph', content: [{ type: 'text', text }] }] });
 
 class JiraError extends Error {
-  constructor(message, status, body) { super(message); this.status = status; this.body = body; }
+  constructor(message, status, body) { super(message); this.status = status; this.body = body; this.retryable = RETRYABLE.includes(status); }
 }
 
-/** @param {(route: any, init?: any) => Promise<Response>} request @param {Function} route the Forge route template tag */
-function createJira(request, route) {
+const RETRYABLE = [429, 503];
+const MAX_TRIES = 7;
+const MAX_ONE_WAIT_MS = 30000;
+const realSleep = (ms) => new Promise((res) => setTimeout(res, ms));
+
+/** How long Jira asked us to wait: Retry-After in seconds or as a date; null when it did not say. */
+function retryAfterMs(res) {
+  const h = res.headers && typeof res.headers.get === 'function' ? res.headers.get('retry-after') : null;
+  if (h === null || h === undefined || h === '') return null;
+  const secs = Number(h);
+  if (Number.isFinite(secs)) return Math.max(0, secs * 1000);
+  const at = Date.parse(h);
+  return Number.isFinite(at) ? Math.max(0, at - Date.now()) : null;
+}
+
+/**
+ * @param {(route: any, init?: any) => Promise<Response>} request @param {Function} route the Forge route template tag
+ * @param {{ sleep?: (ms: number) => Promise<void>, deadline?: number|null, maxWaitMs?: number, now?: () => number, onWait?: (ms: number, status: number) => void }} [options]
+ *   Every call that gets a 429 or 503 waits (Retry-After when given, else 1 s, 2 s, 4 s ... with a little jitter) and tries again.
+ *   `deadline` (epoch ms) and `maxWaitMs` (total wait for one call) keep a queue job inside its time; when the next wait would
+ *   pass either, the 429 or 503 is returned to the caller as an error marked `retryable`, so the job can be queued again.
+ */
+function createJira(request, route, options = {}) {
+  const sleep = options.sleep || realSleep;
+  const clock = options.now || Date.now;
+  const deadline = options.deadline || null;
+  const maxWaitMs = options.maxWaitMs === undefined ? 60000 : options.maxWaitMs;
+
+  /** Sends one request; retries a 429 or 503 with backoff. Returns the last response when it gives up. */
+  async function send(r, init) {
+    let waited = 0;
+    for (let attempt = 0; ; attempt++) {
+      const res = await request(r, init);
+      if (!RETRYABLE.includes(res.status)) return res;
+      const asked = retryAfterMs(res);
+      const own = Math.min(MAX_ONE_WAIT_MS, 1000 * 2 ** attempt) + Math.floor(Math.random() * 250);
+      const wait = Math.min(MAX_ONE_WAIT_MS, asked === null ? own : Math.max(asked, 0) + Math.floor(Math.random() * 250));
+      if (attempt + 1 >= MAX_TRIES || waited + wait > maxWaitMs || (deadline && clock() + wait > deadline)) return res;
+      if (options.onWait) options.onWait(wait, res.status);
+      waited += wait;
+      await sleep(wait);
+    }
+  }
+
   async function call(r, init, { allow = [] } = {}) {
-    const res = await request(r, init);
+    const res = await send(r, init);
     if (res.ok || allow.includes(res.status)) return res;
     let body = null;
     try { body = await res.json(); } catch (e) { /* no body */ }
     throw new JiraError(`Jira answered ${res.status}`, res.status, body);
   }
   const post = (r, body) => call(r, { method: 'POST', headers: JSON_HEADERS, body: JSON.stringify(body) });
+  let linkTypeCache = null;
   const readJson = async (res) => { const t = await res.text(); return t ? JSON.parse(t) : null; };
 
   return {
+    /** The same Jira with a time limit: calls stop retrying a 429 or 503 when waiting would pass `deadline` (epoch ms). */
+    withDeadline: (until) => createJira(request, route, { ...options, deadline: until }),
+
     /** Reads a project; a refusal is the "can't read this project" code. */
     async project(key) {
       try { return await readJson(await call(route`/rest/api/3/project/${key}`)); } catch (e) {
@@ -75,19 +121,32 @@ function createJira(request, route) {
       return (await readJson(res)).value;
     },
 
-    /** Moves an issue to a status in the "done" category. Returns the transition used, or null when already done. */
-    async moveToDone(issue, { resolution = 'Duplicate', hint = null } = {}) {
-      const tryTransition = async (t) => {
+    /**
+     * Moves an issue to a status in the "done" category. Returns the transition used, or null when already done.
+     * `cache` (an object the caller keeps for one project and issue type) remembers the transition that worked, so the
+     * next issue is closed with one call instead of two.
+     */
+    async moveToDone(issue, { resolution = 'Duplicate', hint = null, cache = null } = {}) {
+      const post = async (t, withResolution) => {
         const body = { transition: { id: t.id } };
-        const wantsResolution = t.fields && t.fields.resolution;
-        if (wantsResolution) body.fields = { resolution: { name: resolution } };
-        let res = await request(route`/rest/api/3/issue/${issue}/transitions`, { method: 'POST', headers: JSON_HEADERS, body: JSON.stringify(body) });
-        if (!res.ok && body.fields) {
-          // The screen may not accept that resolution; close with the default one.
-          res = await request(route`/rest/api/3/issue/${issue}/transitions`, { method: 'POST', headers: JSON_HEADERS, body: JSON.stringify({ transition: { id: t.id } }) });
-        }
+        if (withResolution) body.fields = { resolution: { name: resolution } };
+        const res = await send(route`/rest/api/3/issue/${issue}/transitions`, { method: 'POST', headers: JSON_HEADERS, body: JSON.stringify(body) });
+        if (RETRYABLE.includes(res.status)) throw new JiraError(`Jira answered ${res.status}`, res.status, null);
         return res.ok;
       };
+      const tryTransition = async (t) => {
+        const wantsResolution = !!(t.fields && t.fields.resolution);
+        if (wantsResolution && (await post(t, true))) return { resolution: true };
+        // The screen may not accept that resolution; close with the default one.
+        if (await post(t, false)) return { resolution: false };
+        return null;
+      };
+      if (cache && cache.transition) {
+        const t = cache.transition;
+        const done = (t.resolution && (await post(t, true))) || (await post(t, false));
+        if (done) return { id: t.id, name: t.name, hint };
+        cache.transition = null; // the workflow differs for this issue: look it up
+      }
       const res = await readJson(await call(route`/rest/api/3/issue/${issue}/transitions?expand=transitions.fields`));
       const options = (res.transitions || []).filter((t) => t.to && t.to.statusCategory && t.to.statusCategory.key === 'done');
       if (!options.length) {
@@ -97,15 +156,23 @@ function createJira(request, route) {
       }
       const rank = (t) => (/duplicate/i.test(t.name) ? 0 : /^(done|closed|resolved|close issue)$/i.test(t.name) ? 1 : 2);
       options.sort((a, b) => rank(a) - rank(b));
-      for (const t of options) if (await tryTransition(t)) return { id: t.id, name: t.name, hint };
+      for (const t of options) {
+        const used = await tryTransition(t);
+        if (used) {
+          if (cache) cache.transition = { id: t.id, name: t.name, resolution: used.resolution };
+          return { id: t.id, name: t.name, hint };
+        }
+      }
       throw new JiraError('Every transition to done was refused', 409, null);
     },
 
-    /** The Duplicate link type, whatever it is called on this site. */
+    /** The Duplicate link type, whatever it is called on this site. Read once and remembered for ten minutes. */
     async duplicateLinkType() {
+      if (linkTypeCache && clock() - linkTypeCache.at < 600000) return linkTypeCache.type;
       const res = await readJson(await call(route`/rest/api/3/issueLinkType`));
       const t = (res.issueLinkTypes || []).find((x) => x.name === 'Duplicate') || (res.issueLinkTypes || []).find((x) => /duplicate/i.test(x.name));
       if (!t) throw new JiraError('This site has no Duplicate link type', 404, null);
+      linkTypeCache = { type: t, at: clock() };
       return t;
     },
 
@@ -140,4 +207,4 @@ const mapLink = (l) => ({
   key: (l.outwardIssue || l.inwardIssue).key,
 });
 
-module.exports = { createJira, JiraError, adf, mapLink };
+module.exports = { createJira, JiraError, adf, mapLink, retryAfterMs, RETRYABLE };

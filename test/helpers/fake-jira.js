@@ -4,9 +4,10 @@
 /** Stands in for the Forge route tag: encodes the interpolated values. */
 const route = (strings, ...vals) => strings.reduce((a, s, i) => a + s + (i < vals.length ? encodeURIComponent(vals[i]) : ''), '');
 
-const response = (status, body) => ({
+const response = (status, body, headers = {}) => ({
   ok: status >= 200 && status < 300,
   status,
+  headers: { get: (name) => { const k = Object.keys(headers).find((h) => h.toLowerCase() === String(name).toLowerCase()); return k ? String(headers[k]) : null; } },
   json: async () => body,
   text: async () => (body === undefined || body === null ? '' : JSON.stringify(body)),
 });
@@ -88,7 +89,7 @@ function createFakeJira(options = {}) {
     const body = init.body ? JSON.parse(init.body) : null;
     calls.push({ method, path, body });
     const idx = failures.findIndex((f) => f.test(method, path));
-    if (idx >= 0) { const f = failures[idx]; if (!f.keep) failures.splice(idx, 1); return response(f.status, { errorMessages: ['injected failure'] }); }
+    if (idx >= 0) { const f = failures[idx]; if (!f.keep) failures.splice(idx, 1); return response(f.status, { errorMessages: ['injected failure'] }, f.headers); }
     let m;
     if ((m = /^\/rest\/api\/3\/project\/([^/?]+)$/.exec(path)) && method === 'GET') {
       const key = decodeURIComponent(m[1]);
@@ -169,7 +170,8 @@ function createFakeJira(options = {}) {
 
   return {
     request, route, calls, issues, links, users,
-    failNext: (test, status = 500, keep = false) => failures.push({ test, status, keep }),
+    failNext: (test, status = 500, keep = false, headers = {}) => failures.push({ test, status, keep, headers }),
+    clearFailures: () => { failures.length = 0; },
     writes: () => calls.filter((c) => c.method !== 'GET' && c.path !== '/rest/api/3/search/jql'),
     clearCalls: () => { calls.length = 0; },
     addIssue: (project, fields, extra) => addIssue(project, fields, extra),
