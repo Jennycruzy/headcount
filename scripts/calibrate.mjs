@@ -29,7 +29,7 @@ console.log('tuning grid (tuning half only):', JSON.stringify(grid));
 console.log('chosen keyword weight', best.keywordWeight);
 
 const pooled = sets.flatMap(({ set, prep }) => rankSet(set, prep, { ...NEUTRAL, keywordWeight: best.keywordWeight }).filter((r) => r.dev))
-  .map((r) => ({ score: r.topScore, margin: r.margin, standout: r.standout, ok: r.top[0] === r.answer, none: r.answer === 'NONE' }));
+  .map((r) => ({ score: r.topScore, margin: r.margin, standout: r.standout, closeness: r.closeness, ok: r.top[0] === r.answer, none: r.answer === 'NONE' }));
 const rightPicks = pooled.filter((r) => !r.none && r.ok).length;
 const nones = pooled.filter((r) => r.none).length;
 const q = (x, d = 3) => Math.round(x * 10 ** d) / 10 ** d;
@@ -80,6 +80,31 @@ for (const vm of MARGINS) {
 }
 if (!words) throw new Error('no pair of rules reaches the targets');
 const { very, likely } = words;
+
+// 3. Close sister ideas. When the first two ideas are alike on their own (title against title), the first is easy to mix
+//    up with the second, so "very likely" may need a wider gap there. Tuning half only. The close line is the one where
+//    the requests above it are least often right compared with those below it (at least 15 on each side), among requests
+//    that nearly reach "very likely" (top score 0.8, gap 0.04). The extra gap is the smallest one at which those close
+//    requests are all right on the tuning half (at least 8 of them).
+const nearly = kept.filter((r) => r.score >= 0.8 && r.margin >= 0.04);
+const precisionOf = (g) => (g.length ? g.filter((r) => r.ok).length / g.length : 1);
+let closeLine = null;
+for (const t of frange(0.6, 0.8, 0.02)) {
+  const above = nearly.filter((r) => r.closeness >= t);
+  const below = nearly.filter((r) => r.closeness < t);
+  if (above.length < 15 || below.length < 15) continue;
+  const drop = precisionOf(below) - precisionOf(above);
+  if (!closeLine || drop > closeLine.drop + 1e-9) closeLine = { line: t, drop, above: above.length, aboveRight: above.filter((r) => r.ok).length, below: below.length, belowRight: below.filter((r) => r.ok).length };
+}
+let closeMargin = null;
+if (closeLine) {
+  const close = nearly.filter((r) => r.closeness >= closeLine.line);
+  for (const m of frange(0.04, 0.2, 0.01)) {
+    const g = close.filter((r) => r.margin >= m);
+    if (g.length >= 8 && g.every((r) => r.ok)) { closeMargin = { margin: Math.max(m, very.margin), n: g.length }; break; }
+  }
+}
+
 const params = {
   keywordWeight: best.keywordWeight,
   floor: refusal.floor,
@@ -88,6 +113,8 @@ const params = {
   likelyScore: likely.score,
   veryLikelyMargin: very.margin,
   veryLikelyScore: very.score,
+  closeIdeas: closeLine && closeMargin ? closeLine.line : 2,
+  veryLikelyCloseMargin: closeLine && closeMargin ? closeMargin.margin : very.margin,
 };
 const out = {
   params,
@@ -102,11 +129,13 @@ const out = {
       rightFirstPicksRefused: refusal.loss,
       veryLikely: { requests: very.n, right: very.right },
       likelyOnly: { requests: likely.n, right: likely.right },
+      closeIdeas: closeLine && closeMargin ? { line: closeLine.line, aboveRequests: closeLine.above, aboveRight: closeLine.aboveRight, belowRequests: closeLine.below, belowRight: closeLine.belowRight, extraGapAt: closeMargin.margin, closeRequestsAtThatGap: closeMargin.n } : null,
     },
     rules: {
       keywordWeight: 'highest sum of first pick and top 3 on the tuning half, averaged over the four sets',
       noMatch: 'top score under the floor, or standout (first idea minus the mean of ideas 2 to 5) under the standout floor; chosen to refuse the most requests with no idea while losing at most 10% of the right first picks',
       veryLikely: 'gap and top score both at or above their lines; at least 97% right on the tuning half over at least 15 requests',
+      closeIdeas: 'when the first two ideas are alike (title against title, at or above the close line), very likely needs the wider gap; the line and the gap come from the tuning half only, from requests that nearly reach very likely',
       likely: 'same, among the requests that are not very likely: at least 87% right over at least 10 requests; the pair of rules that labels the most requests wins',
     },
   },

@@ -30,16 +30,16 @@
  },
  "byWord": {
   "very likely": {
-   "n": 29,
-   "right": 29
+   "n": 26,
+   "right": 26
   },
   "likely": {
-   "n": 13,
-   "right": 10
+   "n": 14,
+   "right": 11
   },
   "check": {
-   "n": 48,
-   "right": 22
+   "n": 50,
+   "right": 24
   },
   "no match": {
    "n": 10,
@@ -48,16 +48,16 @@
  },
  "byWordCold": {
   "very likely": {
-   "n": 30,
-   "right": 28
+   "n": 25,
+   "right": 24
   },
   "likely": {
-   "n": 9,
-   "right": 6
+   "n": 11,
+   "right": 8
   },
   "check": {
-   "n": 47,
-   "right": 17
+   "n": 50,
+   "right": 19
   },
   "no match": {
    "n": 14,
@@ -894,13 +894,13 @@
    "filed": "2012-11-01T14:50:17.000+0000",
    "replay": true,
    "replayTop3": true,
-   "word": "very likely",
+   "word": "check",
    "margin": 0.072,
    "score": 0.892,
    "keyword": true,
    "cold": true,
    "coldTop3": true,
-   "coldWord": "very likely"
+   "coldWord": "likely"
   },
   {
    "request": "JRACLOUD-30370",
@@ -1119,13 +1119,13 @@
    "filed": "2014-01-14T02:39:41.000+0000",
    "replay": true,
    "replayTop3": true,
-   "word": "very likely",
+   "word": "check",
    "margin": 0.065,
    "score": 0.902,
    "keyword": false,
    "cold": true,
    "coldTop3": true,
-   "coldWord": "very likely"
+   "coldWord": "check"
   },
   {
    "request": "JSWCLOUD-10568",
@@ -1410,7 +1410,7 @@
    "keyword": true,
    "cold": true,
    "coldTop3": true,
-   "coldWord": "very likely"
+   "coldWord": "check"
   },
   {
    "request": "JRACLOUD-60916",
@@ -1425,7 +1425,7 @@
    "keyword": true,
    "cold": true,
    "coldTop3": true,
-   "coldWord": "very likely"
+   "coldWord": "likely"
   },
   {
    "request": "JRACLOUD-62344",
@@ -1524,7 +1524,7 @@
    "filed": "2017-05-23T10:12:53.000+0000",
    "replay": true,
    "replayTop3": true,
-   "word": "very likely",
+   "word": "likely",
    "margin": 0.094,
    "score": 0.891,
    "keyword": true,
@@ -1950,7 +1950,7 @@
    "keyword": false,
    "cold": false,
    "coldTop3": true,
-   "coldWord": "very likely"
+   "coldWord": "check"
   },
   {
    "request": "JRACLOUD-78265",

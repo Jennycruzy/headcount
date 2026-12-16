@@ -116,7 +116,7 @@ describe.skipIf(!hasModel)('resolvers with the real model', () => {
   it('is sure about a request that repeats an idea word for word', async () => {
     const { handler } = require('../src/index.js');
     const call = (functionKey, payload) => handler({ call: { functionKey, payload }, context: {} });
-    const r = await call('match', { title: 'Search and filter issues in a team-managed project' });
+    const r = await call('match', { title: 'Ability to search / filter issues in a team-managed project depending on whether they are on board or backlog' });
     expect(r.matches[0].key).toBe('JRACLOUD-87269');
     expect(r.confidence).toBe('very likely');
   });

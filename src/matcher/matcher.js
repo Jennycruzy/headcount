@@ -69,13 +69,16 @@ function semanticScore(doc, q) {
  * The word comes from three numbers of the ranked list:
  *  - the top score (how close the first idea is in absolute terms),
  *  - the gap between the first and second idea,
- *  - the standout: how far the first idea sits above the next four.
+ *  - the standout: how far the first idea sits above the next four,
+ *  - how alike the first two ideas are (closeness), which raises the gap "very likely" needs.
  * "no match" needs a low top score or no standout, so a request with no idea in the list is refused even when it
  * resembles a few ideas. "very likely" and "likely" each need a wide enough gap AND a high enough top score.
  */
-function confidenceWord(score, margin, standout, params = DEFAULTS) {
+function confidenceWord(score, margin, standout, params = DEFAULTS, closeness = 0) {
   if (score < params.floor || standout < params.standoutFloor) return 'no match';
-  if (margin >= params.veryLikelyMargin && score >= params.veryLikelyScore) return 'very likely';
+  // When the first two ideas are alike on their own, "very likely" needs a wider gap: close sister ideas are easy to mix up.
+  const veryGap = closeness >= params.closeIdeas ? Math.max(params.veryLikelyMargin, params.veryLikelyCloseMargin) : params.veryLikelyMargin;
+  if (margin >= veryGap && score >= params.veryLikelyScore) return 'very likely';
   if (margin >= params.likelyMargin && score >= params.likelyScore) return 'likely';
   return 'check';
 }
@@ -106,8 +109,10 @@ function matchRequest(index, request, qVec, options = {}) {
   const margin = all.length > 1 ? top - all[1].score : top;
   const next = all.slice(1, 5).map((x) => x.score);
   const standout = next.length ? top - next.reduce((a, b) => a + b, 0) / next.length : top;
-  const confidence = all.length ? confidenceWord(top, margin, standout, params) : 'no match';
-  return { matches, confidence, noMatch: confidence === 'no match', margin, standout };
+  // How alike the first two ideas are on their own (title against title). Close sister ideas are easy to mix up.
+  const closeness = all.length > 1 ? dot(index.docs[all[0].i].titleVec, index.docs[all[1].i].titleVec) : 0;
+  const confidence = all.length ? confidenceWord(top, margin, standout, params, closeness) : 'no match';
+  return { matches, confidence, noMatch: confidence === 'no match', margin, standout, closeness };
 }
 
 /** Keyword-only ranking over idea titles (the baseline a plain search would give). */

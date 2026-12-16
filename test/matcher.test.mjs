@@ -107,6 +107,21 @@ describe('confidence words', () => {
     expect(confidenceWord(0.95, 0.049, 0.3, p)).toBe('check');
     expect(confidenceWord(0.87, 0.05, 0.3, p)).toBe('check');
   });
+  it('asks for a wider gap before very likely when the first two ideas are alike', () => {
+    const c = { ...p, closeIdeas: 0.7, veryLikelyCloseMargin: 0.1 };
+    expect(confidenceWord(0.92, 0.08, 0.2, c, 0.6)).toBe('very likely');
+    expect(confidenceWord(0.92, 0.08, 0.2, c, 0.7)).toBe('likely');
+    expect(confidenceWord(0.92, 0.1, 0.2, c, 0.9)).toBe('very likely');
+    expect(confidenceWord(0.92, 0.08, 0.2, c)).toBe('very likely');
+  });
+  it('reports how alike the first two ideas are on the result', () => {
+    const index = createIndex([
+      { id: 'A', key: 'A', title: 'a', titleVec: unit(1, 0, 0), titleDescriptionVec: null, linkedVecs: [], words: ['a'] },
+      { id: 'B', key: 'B', title: 'b', titleVec: unit(0.8, 0.6, 0), titleDescriptionVec: null, linkedVecs: [], words: ['b'] },
+    ]);
+    const r = matchRequest(index, { title: 'x' }, unit(1, 0, 0), { top: 2 });
+    expect(r.closeness).toBeCloseTo(0.8, 1);
+  });
   it('sets noMatch on the result when the top score is under the floor', () => {
     const index = createIndex([{ id: 'A', key: 'A', title: 'x', titleVec: unit(1, 0), titleDescriptionVec: null, linkedVecs: [], words: [] }]);
     const r = matchRequest(index, { title: 'y' }, unit(0, 1), { params: { keywordWeight: 0.2, ...p } });

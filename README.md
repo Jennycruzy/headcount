@@ -26,7 +26,7 @@ The matcher runs inside the Forge app with no outside service. It was measured o
 |---|---|---|---|---|---|---|
 | Hard set, 300 ideas | 300 | 60 | 60% | 76.7% | 31.7% | 100% (12 of 12) |
 | Requests filed in 2026, 300 ideas | 300 | 30 | 83.3% | 93.3% | 70% | 100% (6 of 6) |
-| 1,500 ideas | 1,500 | 60 | 63.3% | 73.3% | 26.7% | 100% (16 of 16) |
+| 1,500 ideas | 1,500 | 60 | 63.3% | 73.3% | 26.7% | 100% (14 of 14) |
 | Apache Spark, 1,500 issues | 1,500 | 60 | 48.3% | 58.3% | 40% | 100% (4 of 4) |
 <!-- numbers:end -->
 
@@ -46,7 +46,7 @@ Replayed in the order the 100 requests were filed (2003-05-16 to 2026-07-22). Ea
 | Headcount, cold (every request taken off its idea) | 53% | 73% |
 | Keyword search, cold (idea titles only) | 48% | 66% |
 
-Right when each word is shown, as it would have happened: very likely 29 of 29, likely 10 of 13, check 22 of 48, no match 4 of 10. 35 misses, 20 of them with the right idea in the top 3.
+Right when each word is shown, as it would have happened: very likely 26 of 26, likely 11 of 14, check 24 of 50, no match 4 of 10. 35 misses, 20 of them with the right idea in the top 3.
 <!-- selftest:end -->
 
 ## How it works

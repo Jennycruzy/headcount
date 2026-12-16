@@ -119,7 +119,7 @@ export function rankSet(set, prep, params, top = 3) {
     const kw = matcher.keywordRank(set.ideas.map((x) => x.title), `${r.title} ${r.text.slice(0, 200)}`);
     rows.push({
       id: r.id, answer,
-      top: res.matches.map((m) => m.id), topScore: res.matches[0].score, margin: res.margin, standout: res.standout, confidence: res.confidence,
+      top: res.matches.map((m) => m.id), topScore: res.matches[0].score, margin: res.margin, standout: res.standout, closeness: res.closeness, confidence: res.confidence,
       keywordTop: kw.slice(0, 3).map((x) => set.ideas[x].id),
       dev: isDev(set.name, r.id),
     });

@@ -21,7 +21,7 @@ A request counts as right when the first pick is the true idea, or, for a reques
 |---|---|---|---|---|
 | Hard set, 300 ideas | 12 of 12 (100%) | 5 of 6 (83.3%) | 19 of 34 (55.9%) | 0 of 8 (0%) |
 | Requests filed in 2026, 300 ideas | 6 of 6 (100%) | 15 of 16 (93.8%) | 4 of 6 (66.7%) | 0 of 2 (0%) |
-| 1,500 ideas | 16 of 16 (100%) | 3 of 4 (75%) | 16 of 41 (39%) | 13 of 29 (44.8%) |
+| 1,500 ideas | 14 of 14 (100%) | 5 of 6 (83.3%) | 16 of 41 (39%) | 13 of 29 (44.8%) |
 | Apache Spark, 1,500 issues | 4 of 4 (100%) | 10 of 13 (76.9%) | 9 of 33 (27.3%) | 20 of 40 (50%) |
 
 ## Requests with no idea in the list
@@ -37,7 +37,7 @@ All four sets together. Right means the first pick is the true idea, or "no matc
 
 | Half | Very likely | Likely | Check | No match |
 |---|---|---|---|---|
-| Tuning half | 17 of 17 (100%) | 21 of 24 (87.5%) | 22 of 57 (38.6%) | 16 of 41 (39%) |
+| Tuning half | 15 of 15 (100%) | 23 of 26 (88.5%) | 22 of 57 (38.6%) | 16 of 41 (39%) |
 | Held-out half | 21 of 21 (100%) | 12 of 15 (80%) | 26 of 57 (45.6%) | 17 of 38 (44.7%) |
 
 ## What the "no match" rule costs
@@ -73,4 +73,4 @@ The keyword weight and the confidence lines were chosen on the tuning half only 
 | 1,500 ideas | jira.atlassian.com | `da1a33f0bf754c4e` | 1511 of 1583 |
 | Apache Spark, 1,500 issues | issues.apache.org | `f7916123720b3fff` | 89 of 90 |
 
-Model file sha256 `6c9c6101a956d62d`, matcher settings sha256 `21173608be2485c9`. Full inputs and every prediction are in `results.json`.
+Model file sha256 `6c9c6101a956d62d`, matcher settings sha256 `0fc5912a5b2a0c8a`. Full inputs and every prediction are in `results.json`.
