@@ -5,6 +5,13 @@ modules:
       resource: main
       resolver:
         function: resolver-fn
+  jira:issuePanel:
+    - key: headcount-panel
+      title: Headcount
+      resource: main
+      resolver:
+        function: resolver-fn
+      icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4ca.png
   consumer:
     - key: index-consumer
       queue: headcount-index
@@ -13,7 +20,7 @@ modules:
     - key: resolver-fn
       handler: index.handler
     - key: consumer-fn
-      handler: queue.handler
+      handler: index.consumer
       timeoutSeconds: 300
 resources:
   - key: main

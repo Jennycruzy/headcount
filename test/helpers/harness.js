@@ -1,0 +1,23 @@
+'use strict';
+const { createFakeJira, MemoryQueue } = require('./fake-jira');
+const { createJira } = require('../../src/engine/jira');
+const { createMemoryStore } = require('../../src/engine/store');
+const { createEngine } = require('../../src/engine/engine');
+
+/** An engine over a fake Jira, an in-memory store and a queue that runs jobs in the background. */
+function harness({ snapshot, vectors, embedder, jiraOptions = {}, project = 'HC' }) {
+  const fake = createFakeJira({ projects: [project], issueTypes: ['Task', 'Bug', 'Subtask', 'Suggestion'], ...jiraOptions });
+  const store = createMemoryStore();
+  const jira = createJira(fake.request, fake.route);
+  const userJira = createJira(fake.request, fake.route);
+  let n = 0;
+  const holder = {};
+  const queue = new MemoryQueue((e) => holder.engine.consume(e));
+  const engine = createEngine({ jira, userJira, store, queue, embedder: async () => embedder, snapshot, vectors, newId: () => `id${++n}`, now: () => '2026-12-16T12:00:00.000Z' });
+  holder.engine = engine;
+  const ctx = { accountId: 'user-1', extension: { project: { key: project } } };
+  const call = (name, payload = {}, context = ctx) => engine.resolvers[name](payload, context);
+  return { fake, store, jira, userJira, queue, engine, call, ctx, project };
+}
+
+module.exports = { harness };

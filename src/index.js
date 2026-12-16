@@ -1,12 +1,19 @@
+// The one file every function points at (a second handler file would bundle a second copy of the model).
+const api = require('@forge/api');
+const { kvs, WhereConditions } = require('@forge/kvs');
+const { Queue } = require('@forge/events');
 const Resolver = require('@forge/resolver').default;
 const { createEmbedder } = require('./matcher/embedder');
 const { matchRequest, requestEmbeddingText } = require('./matcher/matcher');
 const { buildSampleIndex } = require('./sample');
+const { createEngine } = require('./engine/engine');
+const { createJira } = require('./engine/jira');
+const { createStore } = require('./engine/store');
 const snapshot = require('../app/sample/snapshot.json');
 const vectors = require('../app/sample/vectors.json');
 
-const resolver = new Resolver();
 const MODEL = 'bge-small-en-v1.5 (8-bit)';
+const { route } = api;
 
 let embedderPromise = null;
 let index = null;
@@ -22,8 +29,21 @@ function sampleIndex() {
   return index;
 }
 
+const engine = createEngine({
+  jira: createJira((r, init) => api.asApp().requestJira(r, init), route),
+  userJira: createJira((r, init) => api.asUser().requestJira(r, init), route),
+  store: createStore(kvs, WhereConditions),
+  queue: new Queue({ key: 'headcount-index' }),
+  embedder,
+  snapshot,
+  vectors,
+});
+
+const resolver = new Resolver();
+
 resolver.define('health', async () => ({ ready: true, ideas: snapshot.ideas.length, model: MODEL }));
 
+/** Try the matcher on any request text against the 302 sample ideas. */
 resolver.define('match', async ({ payload }) => {
   const title = String((payload && payload.title) || '').trim().slice(0, 300);
   const text = String((payload && payload.text) || '').trim().slice(0, 1000);
@@ -34,4 +54,9 @@ resolver.define('match', async ({ payload }) => {
   return { ...result, ideas: sampleIndex().docs.length, tookMs: Date.now() - started };
 });
 
+for (const [name, fn] of Object.entries(engine.resolvers)) {
+  resolver.define(name, async ({ payload, context }) => fn(payload || {}, context));
+}
+
 exports.handler = resolver.getDefinitions();
+exports.consumer = (event) => engine.consume(event);

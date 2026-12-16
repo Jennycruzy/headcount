@@ -84,6 +84,23 @@ for (const idea of candidates) {
 await load(DEAD_ENDS);
 const deadEnds = DEAD_ENDS.map((k) => seen.get(k)).filter(Boolean);
 
+// 3b. Incoming requests: recent open public suggestions that are not among the ideas, titles and counts only.
+//     They stand in for the new requests a team gets every day, so the morning queue has real work on the sample.
+const WANT_INCOMING = 30;
+const ideaKeys = new Set(ideas.map((i) => i.key));
+const incomingJql = `project in (${PROJECTS}) AND type = Suggestion AND resolution = Unresolved ORDER BY created DESC`;
+const incoming = [];
+for (let start = 0; incoming.length < WANT_INCOMING && start < 300; start += 50) {
+  const body = await cachedSearch(BASE, incomingJql, FIELDS, 50, start);
+  for (const issue of body.issues || []) {
+    const row = slim(issue);
+    if (ideaKeys.has(row.key) || row.links.length) continue;
+    incoming.push(row);
+    if (incoming.length >= WANT_INCOMING) break;
+  }
+  if (!body.issues || body.issues.length < 50) break;
+}
+
 // 4. Summary numbers.
 const people = new Set();
 let closed = 0; let chains = 0; let stranded = 0;
@@ -106,12 +123,14 @@ const snapshot = {
   projects: PROJECTS.split(','),
   ideas,
   closedWithoutOpenIdea: deadEnds,
+  incoming,
 };
 const dest = path.join(ROOT, 'app/sample/snapshot.json');
 fs.mkdirSync(path.dirname(dest), { recursive: true });
 fs.writeFileSync(dest, JSON.stringify(snapshot));
 fs.writeFileSync(path.join(ROOT, 'evidence/sample.sha256'), sha256(fs.readFileSync(dest)) + '\n');
 
+console.log('incoming requests', incoming.length);
 console.log(JSON.stringify({ ideas: ideas.length, closedRequests: closed, chainedRequests: chains, distinctPeople: people.size, votesOnClosedRequests: stranded, bytes: fs.statSync(dest).size }, null, 1));
 for (const k of [...MUST_HAVE]) console.log(k, JSON.stringify(heroes[k] || 'missing'));
 for (const d of deadEnds) console.log('closed, no open idea:', d.key, d.status, d.resolution, 'votes', d.votes, 'links', d.links.map((l) => `${l.type}/${l.direction}/${l.key}`).join(' '));

@@ -1,0 +1,85 @@
+'use strict';
+// Recover: walks every closed request and every chain to its open idea, adds the people, and writes the counts.
+const { pool } = require('./pool');
+const { HeadcountError } = require('./codes');
+const { SOURCE_PROPERTY, toIssue, countIdeas, toRecord, toProperty, rank } = require('./counting');
+
+const FIELDS = ['summary', 'status', 'resolution', 'labels', 'issuelinks', 'issuetype', 'reporter', 'votes', 'comment', 'created'];
+
+/** Reads every issue of the projects the way counting needs them. */
+async function readIssues({ jira, projects }) {
+  const jql = `project in (${projects.map((p) => `"${p}"`).join(',')})`;
+  const { issues, truncated } = await jira.search({ jql, fields: FIELDS, properties: [SOURCE_PROPERTY] });
+  const map = new Map();
+  for (const raw of issues) map.set(raw.key, toIssue(raw));
+  return { issues: map, truncated };
+}
+
+/** Counts every open idea. Pure over the issues. */
+function countProject(issues, now) {
+  const { byIdea, deadEnds, chainsWalked } = countIdeas(issues);
+  const records = [...byIdea.values()].map((c) => toRecord(c, now));
+  return { records, deadEnds, chainsWalked };
+}
+
+/** What changed for the ranking: each idea's rank by people before (the idea's own people) and after. */
+function rankMoves(records) {
+  const before = rank(records.map((r) => ({ ...r, people: new Array(r.ownPeople) })), 'people');
+  const after = rank(records, 'people');
+  const was = new Map(before.map((b) => [b.idea, b.rank]));
+  return after.map((a) => ({ idea: a.idea, from: was.get(a.idea), to: a.rank, people: a.value, change: was.get(a.idea) - a.rank }));
+}
+
+/**
+ * Recover for the chosen projects. Writes idea_count (storage) and the `headcount` property on each idea
+ * (read back; a failed write keeps the count in storage and reports H003 for that idea).
+ */
+async function recover({ jira, store, projects, now = () => new Date().toISOString(), onProgress = async () => {}, runId, writeProperties = true }) {
+  const started = now();
+  const { issues, truncated } = await readIssues({ jira, projects });
+  const { records, deadEnds, chainsWalked } = countProject(issues, started);
+  if (!records.length) throw new HeadcountError('H004', projects.join(','));
+  const previous = new Map((await store.list('idea_count')).map((r) => [r.id, r.value]));
+  let requestsAdded = 0;
+  let peopleAdded = 0;
+  for (const r of records) {
+    const was = previous.get(r.idea);
+    requestsAdded += r.closedRequests + r.linkedRequests - (was ? was.closedRequests + was.linkedRequests : 0);
+    peopleAdded += r.people.length - r.ownPeople;
+  }
+  let written = 0;
+  const propertyFailures = [];
+  await pool(records, 8, async (r) => {
+    await store.set('idea_count', r.idea, r);
+    if (writeProperties) {
+      const value = toProperty(r);
+      try {
+        await jira.setProperty(r.idea, 'headcount', value);
+        const back = await jira.getProperty(r.idea, 'headcount');
+        if (!back || back.people !== value.people) throw new Error('read back differs');
+      } catch (e) { propertyFailures.push(r.idea); }
+    }
+    written += 1;
+    if (written % 25 === 0 || written === records.length) await onProgress({ written, total: records.length });
+  });
+  const run = {
+    id: runId || started,
+    projects,
+    started,
+    finished: now(),
+    ideas: records.length,
+    chainsWalked,
+    requestsAdded,
+    peopleAdded,
+    deadEnds,
+    votesOnClosed: records.reduce((a, r) => a + r.votesOnClosed, 0),
+    truncated,
+    propertyFailures,
+    moves: rankMoves(records).filter((m) => m.change !== 0).sort((a, b) => b.change - a.change).slice(0, 50),
+  };
+  await store.set('recover_run', run.id, run);
+  await store.set('settings', `last_recover:${projects.join(',')}`, run.id);
+  return run;
+}
+
+module.exports = { recover, readIssues, countProject, rankMoves, FIELDS };

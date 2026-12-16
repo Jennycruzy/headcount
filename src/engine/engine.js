@@ -1,0 +1,253 @@
+'use strict';
+// The engine: everything a resolver or a queue job does, with its dependencies passed in so it runs the same
+// in Forge and in tests.
+//   deps: { jira, userJira, userCreateJira, store, queue, embedder, snapshot, vectors, now, newId }
+const { HeadcountError, toFailure } = require('./codes');
+const { chunks } = require('./pool');
+const { planSample, phaseChunks, totalItems, chooseTypes, loadChunk, PHASES, SAMPLE_LABEL } = require('./sampleload');
+const { recover } = require('./recover');
+const { getIndex, indexIdeas } = require('./matching');
+const { buildQueue, listQueue, approve, undo, reject, newIdea } = require('./morning');
+const { selfTest } = require('./selftest');
+const { getEvidence } = require('./evidence');
+const { draftIdeaTitle } = require('./text');
+
+function createEngine(deps) {
+  const { jira, store, queue, snapshot, vectors } = deps;
+  const now = deps.now || (() => new Date().toISOString());
+  const newId = deps.newId || (() => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`);
+  let planCache = null;
+  const plan = () => (planCache = planCache || planSample(snapshot));
+  const project = (ctx) => {
+    const key = ctx && ctx.extension && ctx.extension.project && ctx.extension.project.key;
+    if (!key) throw new Error('This page needs a project.');
+    return key;
+  };
+  const accountId = (ctx) => (ctx && ctx.accountId) || 'unknown';
+  const guard = async (fn) => { try { return await fn(); } catch (e) { return toFailure(e); } };
+
+  // ---- jobs ----
+  async function startJob(kind, extra) {
+    const id = `${kind}-${newId()}`;
+    const job = { id, kind, state: 'queued', progress: null, result: null, error: null, createdAt: now(), ...extra };
+    await store.set('job', id, job);
+    await queue.push({ body: { kind, jobId: id, ...extra } });
+    return job;
+  }
+  async function updateJob(id, patch) {
+    const job = (await store.get('job', id)) || { id };
+    const next = { ...job, ...patch };
+    await store.set('job', id, next);
+    return next;
+  }
+  async function runJob(payload, fn) {
+    const { jobId } = payload;
+    await updateJob(jobId, { state: 'running', startedAt: now() });
+    try {
+      const result = await fn();
+      await updateJob(jobId, { state: result && result.continue ? 'queued' : 'done', result, finishedAt: now() });
+    } catch (e) {
+      const f = toFailureSafe(e);
+      await updateJob(jobId, { state: 'failed', error: f, finishedAt: now() });
+    }
+  }
+  function toFailureSafe(e) {
+    try { return toFailure(e); } catch (x) { return { ok: false, code: null, message: 'Something went wrong. Press Retry.', detail: String(e && e.message).slice(0, 200) }; }
+  }
+
+  // ---- sample backlog ----
+  async function startSample(payload, ctx) {
+    return guard(async () => {
+      const p = project(ctx);
+      const info = await jira.project(p);
+      const types = chooseTypes(info);
+      const run = newId();
+      const by = accountId(ctx);
+      const total = totalItems(plan());
+      await store.set('settings', `project:${p}`, { mode: 'sample', project: p });
+      await store.set('settings', `load:${p}`, { run, project: p, state: 'running', total, types, by, startedAt: now() });
+      const first = nextPhase(null);
+      await pushPhase(run, p, first, by);
+      return { ok: true, run, total };
+    });
+  }
+  const nextPhase = (after) => {
+    const start = after ? PHASES.indexOf(after) + 1 : 0;
+    for (let i = start; i < PHASES.length; i++) if (plan()[PHASES[i]].length) return PHASES[i];
+    return null;
+  };
+  async function pushPhase(run, p, phase, by) {
+    const n = phaseChunks(plan(), phase).length;
+    await queue.push(Array.from({ length: n }, (_, index) => ({ body: { kind: 'sample-chunk', run, project: p, phase, index, by } })));
+  }
+  async function sampleChunk(payload) {
+    const { run, project: p, phase, index, by } = payload;
+    const state = await store.get('settings', `load:${p}`);
+    if (!state || state.run !== run) return;
+    const key = `load:${run}:${phase}:${index}`;
+    let stats;
+    try {
+      stats = await loadChunk({ jira, store, project: p, types: state.types, plan: plan(), phase, index, approval: { by, at: now(), via: 'load sample backlog' }, now });
+    } catch (e) {
+      stats = { created: 0, closed: 0, linked: 0, skipped: 0, errors: [{ source: `${phase}/${index}`, message: String(e.message || e).slice(0, 200) }] };
+    }
+    await store.set('job', key, { ...stats, phase, index, at: now() });
+    const done = await store.list('job', `load:${run}:${phase}:`);
+    if (done.length < phaseChunks(plan(), phase).length) return;
+    if (!(await store.claim('claim', `${run}:${phase}`, now()))) return;
+    const next = nextPhase(phase);
+    if (next) { await pushPhase(run, p, next, by); return; }
+    await store.set('settings', `load:${p}`, { ...state, state: 'done', finishedAt: now() });
+  }
+  async function loadStatus(payload, ctx) {
+    return guard(async () => {
+      const p = project(ctx);
+      const state = await store.get('settings', `load:${p}`);
+      if (!state) return { ok: true, state: 'none', total: totalItems(plan()) };
+      const rows = (await store.list('job', `load:${state.run}:`)).map((r) => r.value);
+      const sum = (k) => rows.reduce((a, r) => a + (r[k] || 0), 0);
+      const errors = rows.flatMap((r) => r.errors || []);
+      const phases = Object.fromEntries(PHASES.map((ph) => [ph, { chunks: phaseChunks(plan(), ph).length, done: rows.filter((r) => r.phase === ph).length }]));
+      const created = sum('created') + sum('skipped');
+      return { ok: true, state: state.state, run: state.run, total: state.total, created, closed: sum('closed'), linked: sum('linked'), errors: errors.slice(0, 20), errorCount: errors.length, phases, startedAt: state.startedAt, finishedAt: state.finishedAt || null };
+    });
+  }
+
+  // ---- recover, queue, self-test, index ----
+  const projectsOf = async (p) => ((await store.get('settings', `project:${p}`)) || {}).projects || [p];
+
+  async function startRecover(payload, ctx) {
+    return guard(async () => ({ ok: true, job: await startJob('recover', { project: project(ctx) }) }));
+  }
+  async function recoverJob(payload) {
+    await runJob(payload, async () => {
+      const projects = await projectsOf(payload.project);
+      const run = await recover({ jira, store, projects, now, runId: payload.jobId, onProgress: (progress) => updateJob(payload.jobId, { progress }) });
+      return { run: run.id, ideas: run.ideas, chainsWalked: run.chainsWalked, requestsAdded: run.requestsAdded, peopleAdded: run.peopleAdded, votesOnClosed: run.votesOnClosed, deadEnds: run.deadEnds.length, propertyFailures: run.propertyFailures, moves: run.moves, truncated: run.truncated, code: run.propertyFailures.length ? 'H003' : null };
+    });
+  }
+
+  async function useMyBacklog(payload, ctx) {
+    return guard(async () => {
+      const p = project(ctx);
+      await jira.project(p);
+      const projects = (payload && payload.projects && payload.projects.length ? payload.projects : [p]).map(String).slice(0, 5);
+      await store.set('settings', `project:${p}`, { mode: 'own', project: p, projects });
+      return { ok: true, job: await startJob('index', { project: p }) };
+    });
+  }
+  async function indexJob(payload) {
+    await runJob(payload, async () => {
+      const projects = await projectsOf(payload.project);
+      let indexed = 0;
+      for (const pr of projects) indexed += (await indexIdeas({ jira, store, embedder: await deps.embedder(), project: pr })).indexed;
+      return { indexed };
+    });
+  }
+
+  async function startQueue(payload, ctx) {
+    return guard(async () => ({ ok: true, job: await startJob('queue', { project: project(ctx) }) }));
+  }
+  async function queueJob(payload) {
+    await runJob(payload, async () => {
+      const p = payload.project;
+      const index = await getIndex({ store, snapshot, vectors, project: p });
+      const r = await buildQueue({ jira, store, embedder: await deps.embedder(), index, project: p, now });
+      return r;
+    });
+  }
+  async function queueList(payload, ctx) {
+    return guard(async () => ({ ok: true, cards: await listQueue({ store, project: project(ctx) }) }));
+  }
+  async function approveCard(payload, ctx) {
+    return guard(() => approve({ jira, userJira: deps.userJira, store, requestKey: payload.request, ideaKey: payload.idea, by: accountId(ctx), now }));
+  }
+  async function undoCard(payload) {
+    return guard(() => undo({ jira, userJira: deps.userJira, store, undoId: payload.undoId, now }));
+  }
+  async function rejectCard(payload, ctx) {
+    return guard(async () => reject({ store, index: await getIndex({ store, snapshot, vectors, project: project(ctx) }), requestKey: payload.request, ideaKey: payload.idea }));
+  }
+  async function draftTitle(payload) { return { ok: true, title: draftIdeaTitle(payload && payload.summary) }; }
+  async function createIdea(payload, ctx) {
+    return guard(async () => {
+      const p = project(ctx);
+      const info = await jira.project(p);
+      return newIdea({ jira, userJira: deps.userJira, store, embedder: await deps.embedder(), requestKey: payload.request, title: String(payload.title || '').slice(0, 200), ideaType: chooseTypes(info).idea, by: accountId(ctx), now });
+    });
+  }
+
+  async function startSelfTest(payload, ctx) {
+    return guard(async () => ({ ok: true, job: await startJob('selftest', { project: project(ctx) }) }));
+  }
+  async function selfTestJob(payload) {
+    await runJob(payload, async () => {
+      const p = payload.project;
+      const index = await getIndex({ store, snapshot, vectors, project: p });
+      const result = await selfTest({ jira, embedder: await deps.embedder(), index, projects: await projectsOf(p), onProgress: (progress) => updateJob(payload.jobId, { progress }) });
+      await store.set('selftest_run', payload.jobId, { id: payload.jobId, at: now(), ...result });
+      await store.set('settings', `last_selftest:${p}`, payload.jobId);
+      return { run: payload.jobId, ...result };
+    });
+  }
+  async function lastSelfTest(payload, ctx) {
+    return guard(async () => {
+      const id = await store.get('settings', `last_selftest:${project(ctx)}`);
+      return { ok: true, result: id ? await store.get('selftest_run', id) : null };
+    });
+  }
+
+  async function jobStatus(payload) {
+    const job = await store.get('job', String(payload.id));
+    return { ok: true, job: job || null };
+  }
+
+  /** Counts for the Map and the ranked list: every idea the engine has counted for this project. */
+  async function counts(payload, ctx) {
+    return guard(async () => {
+      const p = project(ctx);
+      const settings = (await store.get('settings', `project:${p}`)) || {};
+      const keyMap = new Map((await store.list('sample_map')).filter((e) => e.value.project === p).map((e) => [e.value.jira, e.id]));
+      const rows = (await store.list('idea_count')).map((r) => r.value).filter((r) => keyMap.has(r.idea) || settings.mode === 'own');
+      const lastId = await store.get('settings', `last_recover:${(settings.projects || [p]).join(',')}`);
+      const last = lastId ? await store.get('recover_run', lastId) : null;
+      return {
+        ok: true, mode: settings.mode || null,
+        ideas: rows.map((r) => ({ key: r.idea, source: keyMap.get(r.idea) || null, people: r.people.length, own: r.ownPeople, votes: r.votes, votesNotCounted: r.votesOnClosed + r.votesOnLinked, closed: r.closedRequests, linked: r.linkedRequests })),
+        lastRecover: last ? { id: last.id, finished: last.finished, ideas: last.ideas, requestsAdded: last.requestsAdded, peopleAdded: last.peopleAdded, deadEnds: last.deadEnds, propertyFailures: last.propertyFailures } : null,
+      };
+    });
+  }
+  async function workspace(payload, ctx) {
+    return guard(async () => {
+      const p = project(ctx);
+      const settings = (await store.get('settings', `project:${p}`)) || null;
+      return { ok: true, project: p, mode: settings ? settings.mode : null, load: await loadStatus(payload, ctx) };
+    });
+  }
+  async function evidence(payload, ctx) {
+    return guard(async () => {
+      const key = payload.issue || (ctx && ctx.extension && ctx.extension.issue && ctx.extension.issue.key);
+      return getEvidence({ jira: deps.userJira || jira, store, ideaKey: key });
+    });
+  }
+
+  const resolvers = { workspace, startSample, loadStatus, startRecover, useMyBacklog, startQueue, queueList, approve: approveCard, undo: undoCard, reject: rejectCard, draftTitle, createIdea, startSelfTest, lastSelfTest, jobStatus, counts, evidence };
+
+  /** The queue consumer: one entry point for every job. */
+  async function consume(event) {
+    const payload = (event && (event.body || event.payload)) || event || {};
+    switch (payload.kind) {
+      case 'sample-chunk': return sampleChunk(payload);
+      case 'recover': return recoverJob(payload);
+      case 'index': return indexJob(payload);
+      case 'queue': return queueJob(payload);
+      case 'selftest': return selfTestJob(payload);
+      default: return undefined;
+    }
+  }
+
+  return { resolvers, consume };
+}
+
+module.exports = { createEngine, SAMPLE_LABEL };
