@@ -41,6 +41,8 @@ function planSample(snapshot) {
     const parents = (r.links || []).filter((l) => l.type === 'Duplicate' && l.direction === 'outward' && endedKeys.has(l.key)).map((l) => l.key);
     phases.ended.push(row(r, { kind: 'request', closed: true, parents }));
   }
+  // The morning queue's work: real closed requests held back from their idea (created open, unlinked), and real recent suggestions.
+  for (const r of snapshot.heldBack || []) phases.incoming.push(row(r, { kind: 'held', closed: false, parents: [], heldFor: r.answer }));
   for (const r of snapshot.incoming || []) phases.incoming.push(row(r, { kind: 'incoming', closed: false, parents: [] }));
   return phases;
 }

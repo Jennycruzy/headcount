@@ -5,7 +5,7 @@ const { createMemoryStore } = require('../../src/engine/store');
 const { createEngine } = require('../../src/engine/engine');
 
 /** An engine over a fake Jira, an in-memory store and a queue that runs jobs in the background. */
-function harness({ snapshot, vectors, embedder, jiraOptions = {}, project = 'HC', retry = {} }) {
+function harness({ snapshot, vectors, embedder, jiraOptions = {}, project = 'HC', retry = {}, split = { held: 0, recent: Infinity } }) {
   const fake = createFakeJira({ projects: [project], issueTypes: ['Task', 'Bug', 'Subtask', 'Suggestion'], ...jiraOptions });
   const store = createMemoryStore();
   const waits = [];
@@ -18,7 +18,7 @@ function harness({ snapshot, vectors, embedder, jiraOptions = {}, project = 'HC'
   const pushed = [];
   const realPush = queue.push.bind(queue);
   queue.push = (events, options) => { pushed.push({ events: [].concat(events), options }); return realPush(events); };
-  const engine = createEngine({ jira, userJira, store, queue, embedder: async () => embedder, snapshot, vectors, newId: () => `id${++n}`, now: () => '2026-12-16T12:00:00.000Z' });
+  const engine = createEngine({ jira, userJira, store, queue, embedder: async () => embedder, snapshot, vectors, split, newId: () => `id${++n}`, now: () => '2026-12-16T12:00:00.000Z' });
   holder.engine = engine;
   const ctx = { accountId: 'user-1', extension: { project: { key: project } } };
   const call = (name, payload = {}, context = ctx) => engine.resolvers[name](payload, context);

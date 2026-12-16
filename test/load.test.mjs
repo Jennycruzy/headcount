@@ -9,7 +9,7 @@ const read = (p) => JSON.parse(fs.readFileSync(new URL(`../${p}`, import.meta.ur
 const snapshot = read('app/sample/snapshot.json');
 const vectors = read('app/sample/vectors.json');
 const stub = { embed: async (x) => x.map(() => new Float32Array(384)) };
-const make = (extra = {}) => harness({ snapshot, vectors, embedder: stub, jiraOptions: { issueTypes: ['Task', 'Bug', 'Subtask'], ...extra } });
+const make = (extra = {}) => harness({ split: {}, snapshot, vectors, embedder: stub, jiraOptions: { issueTypes: ['Task', 'Bug', 'Subtask'], ...extra } });
 
 describe('the sample load is fast and safe', () => {
   it('starts every chunk that links to nothing at once, and each link step when its parents exist', async () => {

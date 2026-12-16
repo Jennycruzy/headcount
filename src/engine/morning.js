@@ -36,7 +36,7 @@ async function findCandidates({ jira, store, project }) {
  * Matches the requests that have no card yet and stores one card each.
  * A request that takes the matcher too long is left for the next run (H002).
  */
-async function buildQueue({ jira, store, embedder, index, project, now = () => new Date().toISOString(), limit = 200, timeoutMs = MATCH_TIMEOUT_MS }) {
+async function buildQueue({ jira, store, embedder, index, project, now = () => new Date().toISOString(), limit = 200, timeoutMs = MATCH_TIMEOUT_MS, answers = new Map() }) {
   if (!index.docs.length) throw new HeadcountError('H004', project);
   const candidates = (await findCandidates({ jira, store, project })).slice(0, limit);
   const rejected = new Map((await store.list('rejected')).map((r) => [r.id, new Set(r.value)]));
@@ -52,6 +52,7 @@ async function buildQueue({ jira, store, embedder, index, project, now = () => n
         sourceUrl: issue.url || null, created: issue.created, votes: issue.votes, people: issue.people.length,
         proposals: result.matches.map(proposalOf), confidence: result.confidence, noMatch: result.noMatch,
         draft: draftIdeaTitle(issue.summary), qvec: packVector(q), state: 'proposed', at: now(),
+        publicStatus: issue.source ? (answers.has(issue.key) ? 'closed' : 'open') : null, answer: answers.get(issue.key) || null,
       });
       matched += 1;
     } catch (e) {
@@ -65,8 +66,17 @@ async function buildQueue({ jira, store, embedder, index, project, now = () => n
 async function listQueue({ store, project }) {
   const cards = (await store.list('match')).map((m) => m.value).filter((m) => m.state === 'proposed' && m.project === project);
   cards.sort((a, b) => ORDER[a.confidence] - ORDER[b.confidence] || (b.proposals[0] ? b.proposals[0].score : 0) - (a.proposals[0] ? a.proposals[0].score : 0));
-  return cards.map(({ qvec, ...rest }) => rest);
+  return cards.map(({ qvec, answer, ...rest }) => rest);
 }
+
+/** How many decided cards had a public answer, and how many of those a person matched to it. */
+async function queueSummary({ store, project }) {
+  const all = (await store.list('match')).map((m) => m.value).filter((m) => m.project === project && m.state === 'approved' && m.answer);
+  return { decided: all.length, matchedPublic: all.filter((m) => m.idea === m.answer.idea).length };
+}
+
+/** What a person learns after deciding on a card that has a public answer. */
+const answerFor = (card, ideaKey) => (card.answer ? { key: card.answer.idea, source: card.answer.source, title: card.answer.title, url: card.answer.url || null, matched: card.answer.idea === ideaKey } : null);
 
 async function loadRecord(store, jira, ideaKey, now) {
   const stored = await store.get('idea_count', ideaKey);
@@ -92,7 +102,7 @@ async function writeCountProperty(jira, record) {
 async function approve({ jira, userJira, store, requestKey, ideaKey, by, now = () => new Date().toISOString() }) {
   const card = await store.get('match', requestKey);
   if (!card) throw new Error(`No card for ${requestKey}`);
-  if (card.state === 'approved' && card.idea === ideaKey) return { ok: true, already: true, idea: ideaKey, undoId: card.undoId };
+  if (card.state === 'approved' && card.idea === ideaKey) return { ok: true, already: true, idea: ideaKey, undoId: card.undoId, answer: answerFor(card, ideaKey) };
   const at = now();
   const before = await loadRecord(store, jira, ideaKey, at);
   const link = await writeLink({ jira: userJira, requestKey, ideaKey, approval: { by, at, via: 'queue' } });
@@ -105,7 +115,7 @@ async function approve({ jira, userJira, store, requestKey, ideaKey, by, now = (
   await store.set('link_vec', `${card.project}:${requestKey}`, { idea: ideaKey, request: requestKey, title: card.title, vec: card.qvec });
   await store.set('match', requestKey, { ...card, state: 'approved', idea: ideaKey, by, undoId, decidedAt: at });
   const saved = await writeCountProperty(jira, after);
-  const out = { ok: true, idea: ideaKey, peopleBefore: before.people.length, people: after.people.length, votesNotCounted: after.votesOnClosed + after.votesOnLinked, undoId };
+  const out = { ok: true, idea: ideaKey, peopleBefore: before.people.length, people: after.people.length, votesNotCounted: after.votesOnClosed + after.votesOnLinked, undoId, answer: answerFor(card, ideaKey) };
   if (!saved) { out.code = 'H003'; }
   return out;
 }
@@ -163,7 +173,7 @@ async function newIdea({ jira, userJira, store, embedder, requestKey, title, ide
   await store.set('idea_count', ideaKey, record);
   await store.set('match', requestKey, { ...card, state: 'approved', idea: ideaKey, by, decidedAt: at, linkId: link.id });
   await writeCountProperty(jira, record);
-  return { ok: true, idea: ideaKey, people: record.people.length };
+  return { ok: true, idea: ideaKey, people: record.people.length, answer: answerFor(card, ideaKey) };
 }
 
-module.exports = { buildQueue, listQueue, approve, undo, reject, newIdea, findCandidates, ORDER, MATCH_TIMEOUT_MS };
+module.exports = { buildQueue, listQueue, queueSummary, approve, undo, reject, newIdea, findCandidates, ORDER, MATCH_TIMEOUT_MS };

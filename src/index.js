@@ -25,7 +25,7 @@ function embedder() {
 }
 
 function sampleIndex() {
-  if (!index) index = buildSampleIndex(snapshot, vectors);
+  if (!index) index = buildSampleIndex(engine.sample.snapshot, engine.sample.vectors);
   return index;
 }
 
@@ -43,7 +43,7 @@ const engine = createEngine({
 
 const resolver = new Resolver();
 
-resolver.define('health', async () => ({ ready: true, ideas: snapshot.ideas.length, model: MODEL }));
+resolver.define('health', async () => ({ ready: true, ideas: engine.sample.snapshot.ideas.length, model: MODEL }));
 
 /** Try the matcher on any request text against the 302 sample ideas. */
 resolver.define('match', async ({ payload }) => {

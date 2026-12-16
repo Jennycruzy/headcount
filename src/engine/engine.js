@@ -8,7 +8,8 @@ const { chunks } = require('./pool');
 const { planSample, phaseChunks, chunkGraph, chunkId, reconcile, totalItems, chooseTypes, loadChunk, PHASES, SAMPLE_LABEL } = require('./sampleload');
 const { recover } = require('./recover');
 const { getIndex, indexIdeas } = require('./matching');
-const { buildQueue, listQueue, approve, undo, reject, newIdea } = require('./morning');
+const { buildQueue, listQueue, queueSummary, approve, undo, reject, newIdea } = require('./morning');
+const { prepareSample } = require('../sample');
 const { selfTest } = require('./selftest');
 const { getEvidence } = require('./evidence');
 const { draftIdeaTitle } = require('./text');
@@ -16,7 +17,10 @@ const { layoutPoints } = require('./layout');
 const { unpackVector } = require('../matcher/vectors');
 
 function createEngine(deps) {
-  const { jira, store, queue, snapshot, vectors } = deps;
+  const { jira, store, queue } = deps;
+  // The bundled public data, split into the team's backlog and the requests held back for the morning queue.
+  const prepared = prepareSample(deps.snapshot, deps.vectors, deps.split);
+  const { snapshot, vectors } = prepared;
   const now = deps.now || (() => new Date().toISOString());
   const newId = deps.newId || (() => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`);
   let planCache = null;
@@ -171,12 +175,23 @@ function createEngine(deps) {
     await runJob(payload, async () => {
       const p = payload.project;
       const index = await getIndex({ store, snapshot, vectors, project: p });
-      const r = await buildQueue({ jira, store, embedder: await deps.embedder(), index, project: p, now });
+      const r = await buildQueue({ jira, store, embedder: await deps.embedder(), index, project: p, now, answers: await heldAnswers(p) });
       return r;
     });
   }
+  /** For the requests held back from the sample: which idea the public tracker closed each into. Kept out of the cards until a person decides. */
+  async function heldAnswers(p) {
+    const map = new Map((await store.list('sample_map')).filter((e) => e.value.project === p).map((e) => [e.id, e.value]));
+    const out = new Map();
+    for (const [source, v] of map) {
+      if (!v.heldFor) continue;
+      const idea = map.get(v.heldFor);
+      if (idea) out.set(v.jira, { idea: idea.jira, source: v.heldFor, title: idea.title, url: idea.url });
+    }
+    return out;
+  }
   async function queueList(payload, ctx) {
-    return guard(async () => ({ ok: true, cards: await listQueue({ store, project: project(ctx) }) }));
+    return guard(async () => ({ ok: true, cards: await listQueue({ store, project: project(ctx) }), summary: await queueSummary({ store, project: project(ctx) }) }));
   }
   async function approveCard(payload, ctx) {
     return guard(() => approve({ jira, userJira: deps.userJira, store, requestKey: payload.request, ideaKey: payload.idea, by: accountId(ctx), now }));
@@ -280,7 +295,7 @@ function createEngine(deps) {
     }
   }
 
-  return { resolvers, consume, sample: { total: totalItems(plan()), steps: graph().nodes.length, snapshot } };
+  return { resolvers, consume, sample: { total: totalItems(plan()), steps: graph().nodes.length, snapshot, vectors, heldBack: prepared.heldBack } };
 }
 
 module.exports = { createEngine, SAMPLE_LABEL };

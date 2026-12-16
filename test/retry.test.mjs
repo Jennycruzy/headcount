@@ -93,7 +93,7 @@ describe('rate limits: every Jira call retries on 429 and 503', () => {
 
 describe('rate limits during the sample load', () => {
   it('loads every issue once although Jira answers 429 on a spread of writes', async () => {
-    const t = harness({ snapshot, vectors, embedder: stub, jiraOptions: { issueTypes: ['Task', 'Bug', 'Subtask'] } });
+    const t = harness({ split: {}, snapshot, vectors, embedder: stub, jiraOptions: { issueTypes: ['Task', 'Bug', 'Subtask'] } });
     let n = 0;
     t.fake.failNext((m, p) => { if (m === 'GET' || p === '/rest/api/3/search/jql') return false; n += 1; return n % 25 === 0; }, 429, true, { 'Retry-After': '2' });
     await t.call('startSample');
@@ -107,7 +107,7 @@ describe('rate limits during the sample load', () => {
   });
 
   it('queues a chunk again when Jira keeps saying 429 past the budget, then finishes without doubles', async () => {
-    const t = harness({ snapshot, vectors, embedder: stub, jiraOptions: { issueTypes: ['Task', 'Bug', 'Subtask'] }, retry: { maxWaitMs: 1000 } });
+    const t = harness({ split: {}, snapshot, vectors, embedder: stub, jiraOptions: { issueTypes: ['Task', 'Bug', 'Subtask'] }, retry: { maxWaitMs: 1000 } });
     let bursts = 0;
     // The first bulk create of the second phase is refused 429 for long enough to use up the budget.
     t.fake.failNext((m, p) => { if (p === '/rest/api/3/issue/bulk') { bursts += 1; return bursts === 2 || bursts === 3 || bursts === 4; } return false; }, 429, true, { 'Retry-After': '5' });
