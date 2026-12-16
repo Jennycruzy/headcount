@@ -1,0 +1,21 @@
+{
+  "name": "headcount",
+  "version": "1.0.0",
+  "description": "Counts how many people asked for each idea in a Jira backlog.",
+  "private": true,
+  "license": "MIT",
+  "main": "src/index.js",
+  "scripts": {
+    "test": "vitest run",
+    "build:ui": "cd static/headcount-ui && vite build",
+    "check": "bash scripts/check-repo.sh"
+  },
+  "dependencies": {
+    "@forge/api": "^7.0.0",
+    "@forge/events": "^2.0.0",
+    "@forge/resolver": "^1.6.0"
+  },
+  "devDependencies": {
+    "vitest": "^3.2.0"
+  }
+}

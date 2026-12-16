@@ -1,0 +1,16 @@
+node_modules/
+dist/
+build/
+.cache/
+.env*
+*.log
+.forge/
+src/matcher/generated/
+static/headcount-ui/node_modules/
+static/headcount-ui/build/
+static/headcount-ui/dist/
+SPEC*
+HANDOFF*
+*-private*
+keys/
+*.pem

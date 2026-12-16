@@ -1,0 +1,30 @@
+modules:
+  jira:projectPage:
+    - key: headcount-page
+      title: Headcount
+      resource: main
+      resolver:
+        function: resolver-fn
+  consumer:
+    - key: index-consumer
+      queue: headcount-index
+      function: consumer-fn
+  function:
+    - key: resolver-fn
+      handler: index.handler
+    - key: consumer-fn
+      handler: queue.handler
+      timeoutSeconds: 300
+resources:
+  - key: main
+    path: static/headcount-ui/build
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - storage:app
+app:
+  runtime:
+    name: nodejs22.x
+    memoryMB: 1024
+  id: ari:cloud:ecosystem::app/REPLACE-WITH-APP-ID

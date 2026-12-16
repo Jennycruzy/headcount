@@ -1,0 +1,4 @@
+import { defineConfig } from 'vitest/config';
+export default defineConfig({
+  test: { include: ['test/**/*.test.mjs'], testTimeout: 180000, hookTimeout: 180000, pool: 'forks', poolOptions: { forks: { singleFork: true } } },
+});
