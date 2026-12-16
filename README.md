@@ -1,6 +1,21 @@
 # Headcount
 
-Headcount shows how many people asked for each idea in your Jira backlog. It matches new requests to the idea they belong to, counts the people behind each idea, and lets you approve every match in one click.
+Headcount shows how many people asked for each idea in your Jira backlog, including the people who asked in requests that were closed and forgotten.
+
+## The moment
+
+On Atlassian's own public tracker, the idea `JRACLOUD-87269` shows 130 votes. Another 112 votes sit on requests that were closed against it, and 29 distinct people filed or commented on the idea and those requests. Press Recover in the Demand Map and the idea grows to include all of them. Votes and people are kept as separate numbers, because a vote does not say who voted. Every number opens the list of public issues it came from.
+
+The Demand Map is a night map of ideas: each idea is a lamp, sized by the people behind it. Closed requests drift out of the dark and settle on their idea, and the ranked list beside the map re-sorts as they arrive. A time slider replays the backlog from 2002 to today. The list is fully usable from the keyboard, and the motion turns off when your system asks for reduced motion.
+
+## What is in the app
+
+- **Demand Map** with a ranked list, a people/votes switch and the time-lapse.
+- **Morning queue**: each open request arrives with the idea Headcount proposes. Approve with `A`, pick another with `1`, `2`, `3`, mark it not a match with `N`, or start a new idea. Every link can be undone, and the idea's count goes back to what it was.
+- **Evidence** for any idea, in the Map and as a panel on the Jira issue: the people, the requests, and the link to each source.
+- **Self-test**: hides the links your team already made, finds each request's idea again and scores itself next to keyword search. It only reads.
+- **How we know**: the measured tables below, plus a box where you can try your own request.
+- **Sample backlog**: load 302 real public ideas with their closed requests into a project you own, and see all of the above on real data.
 
 ## How well it matches
 
@@ -44,10 +59,16 @@ To put the app on a site you own: `forge register`, then `npm run fetch-model`, 
 
 The repository holds only keys, titles, answer keys and sha256 hashes of the texts. The texts themselves are public, so the script downloads them from jira.atlassian.com and issues.apache.org (two requests a second at most), checks each one against its hash, and caches it in `.cache/`. It then runs the same matcher code the Forge app runs and rewrites `evidence/results.json`, `evidence/RESULTS.md` and the table above. The result is the same on every run.
 
-## What the sample shows
-
-`JRACLOUD-87269` on Atlassian's public tracker shows 130 votes. Another 112 votes sit on requests that were closed against it, and 29 distinct people filed or commented on the idea and those requests. Votes and people are kept as separate numbers, because a vote does not say who voted. The figures come from `app/sample/snapshot.json`; each row links to its public source issue.
-
 ## Sample backlog
 
 `app/sample/snapshot.json` holds public facts from jira.atlassian.com: issue key, title, dates, status, vote count, the links between issues, and a salted hash of each public account id so people can be counted without names. It holds no descriptions and no comment text. Every row links to its public source issue. `evidence/sample.sha256` locks the file. `node scripts/build-sample.mjs` rebuilds it from the public site, and `node scripts/build-sample-vectors.mjs` recomputes the stored vectors for the sample titles.
+
+## Permissions and why
+
+| Scope | Why Headcount needs it |
+|---|---|
+| `read:jira-work` | Read ideas, requests, their votes, comments and links, so people can be counted. |
+| `write:jira-work` | Write the count on each idea, create the sample issues, and add or remove a link only when you approve or undo it. |
+| `storage:app` | Keep the queue, the undo history and the last self-test inside the app's own storage. |
+
+The manifest declares no outside network access and no web trigger. The model runs inside the app, so no request text leaves your site.
