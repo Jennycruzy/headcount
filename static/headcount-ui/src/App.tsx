@@ -6,11 +6,12 @@ import { MapScreen } from './MapScreen';
 import { Panel } from './Panel';
 import { Queue } from './Queue';
 import { SelfTest } from './SelfTest';
+import { Settings } from './Settings';
 import { Cluster, Dataset, SAMPLE } from './model';
 
-type Tab = 'map' | 'queue' | 'selftest' | 'how';
+type Tab = 'map' | 'queue' | 'selftest' | 'how' | 'settings';
 type Context = { extension?: { type?: string; issue?: { key?: string }; project?: { key?: string } } };
-const TABS: [Tab, string][] = [['map', 'Demand Map'], ['queue', 'Morning queue'], ['selftest', 'Self-test'], ['how', 'How we know']];
+const TABS: [Tab, string][] = [['map', 'Demand Map'], ['queue', 'Morning queue'], ['selftest', 'Self-test'], ['how', 'How we know'], ['settings', 'Settings']];
 
 export function App({ context }: { context: Context }) {
   const ext = context.extension;
@@ -131,6 +132,7 @@ function Page({ project, initialTab }: { project: string; initialTab: Tab | null
         {tab === 'queue' && <Queue sample={!!sampleMode} ideaTitle={titleOf} />}
         {tab === 'selftest' && <SelfTest sample={!!sampleMode} />}
         {tab === 'how' && <HowWeKnow />}
+        {tab === 'settings' && <Settings />}
       </div>
     </main>
   );

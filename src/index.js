@@ -10,6 +10,7 @@ const { createEngine } = require('./engine/engine');
 const { createJira } = require('./engine/jira');
 const { createStore } = require('./engine/store');
 const { createGraph } = require('./engine/graph');
+const { createConfluence } = require('./engine/weekly');
 const snapshot = require('../app/sample/snapshot.json');
 const vectors = require('../app/sample/vectors.json');
 
@@ -34,6 +35,7 @@ const teamworkGraph = createGraph({ graph: require('@forge/teamwork-graph').grap
 
 const engine = createEngine({
   graph: teamworkGraph,
+  confluence: createConfluence((r, init) => api.asApp().requestConfluence(r, init), route),
   // Resolvers have 25 s, so they wait at most 8 s in total on a 429 or 503; queue jobs have 300 s.
   jira: createJira((r, init) => api.asApp().requestJira(r, init), route, { maxWaitMs: 8000 }),
   jobJira: createJira((r, init) => api.asApp().requestJira(r, init), route),
@@ -84,3 +86,6 @@ exports.onComment = (event) => teamworkGraph.fromComment(event, async (issueKey,
   const res = await api.asApp().requestJira(route`/rest/api/3/issue/${issueKey}/comment/${commentId}`);
   return res.ok ? (await res.json()).body : null;
 });
+
+// ---- The weekly page: "Demand this week", in the space an admin picks in Settings ----
+exports.weekly = () => engine.runWeekly();

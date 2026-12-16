@@ -16,6 +16,7 @@ const { draftIdeaTitle } = require('./text');
 const { layoutClusters } = require('./layout');
 const { unpackVector } = require('../matcher/vectors');
 const { commentText } = require('./graph');
+const { writeWeekly, NO_SPACE } = require('./weekly');
 const { whichIdea: findIdea, repeatIdeas: findRepeats, demandShift: shiftOf } = require('./demand');
 
 function createEngine(deps) {
@@ -375,7 +376,59 @@ function createEngine(deps) {
     return findRepeats({ index, limit: Math.min(20, Number(payload && payload.limit) || 10) });
   }
 
-  const resolvers = { layout, workspace, startSample, loadStatus, startRecover, useMyBacklog, startQueue, queueList, approve: approveCard, undo: undoCard, reject: rejectCard, draftTitle, createIdea, startSelfTest, lastSelfTest, jobStatus, counts, evidence };
+  // ---- Settings and the weekly page ----
+  const SPACE_KEY = /^[A-Za-z0-9~][A-Za-z0-9._-]{0,254}$/;
+  async function settingsOf(project) {
+    const weekly = (await store.get('settings', `weekly:${project}`)) || {};
+    const pages = (await store.list('weekly_page', `${project}:`)).map((e) => e.value).sort((a, b) => String(b.at).localeCompare(String(a.at)));
+    return { project, weeklySpace: weekly.space || '', lastWeekly: pages[0] ? { week: pages[0].week, state: pages[0].state, title: pages[0].title || null, space: pages[0].space } : null };
+  }
+  async function getSettings(payload, ctx) {
+    return guard(async () => {
+      const p = project(ctx);
+      return { ok: true, ...(await settingsOf(p)), graphConnected: deps.graph ? await deps.graph.connected() : false };
+    });
+  }
+  async function saveSettings(payload, ctx) {
+    return guard(async () => {
+      const p = project(ctx);
+      const space = String((payload && payload.weeklySpace) || '').trim();
+      if (space && !SPACE_KEY.test(space)) return { ok: false, code: 'bad-space', message: 'A Confluence space key is letters and numbers, for example PROD. Check the key in Settings.' };
+      await store.set('settings', `weekly:${p}`, { space });
+      return { ok: true, ...(await settingsOf(p)) };
+    });
+  }
+  async function weeklyFor(p, space) {
+    return writeWeekly({
+      confluence: deps.confluence, store, project: p, space, now,
+      build: async () => {
+        const { index, titleOf } = await titlesOf(p);
+        return { shift: await shiftOf({ store, days: 7, now, titleOf }), repeats: findRepeats({ index, limit: 5 }) };
+      },
+    });
+  }
+  /** The button in Settings: write this week's page now (once per week; pressing it again says it exists). */
+  async function writeWeeklyNow(payload, ctx) {
+    return guard(async () => {
+      const p = project(ctx);
+      const { weeklySpace } = await settingsOf(p);
+      if (!weeklySpace) return NO_SPACE;
+      if (!deps.confluence) return { ok: false, code: 'confluence-unavailable', message: 'Headcount could not write to Confluence. Ask a site admin to install the app in Confluence.' };
+      return weeklyFor(p, weeklySpace);
+    });
+  }
+  /** The scheduled trigger: one page for each project that has a space picked. */
+  async function runWeekly() {
+    const out = [];
+    for (const e of await store.list('settings', 'weekly:')) {
+      if (!e.value || !e.value.space) continue;
+      const p = e.id.replace(/^weekly:/, '');
+      out.push({ project: p, ...(deps.confluence ? await weeklyFor(p, e.value.space).catch((x) => toFailureSafe(x)) : { ok: false, code: 'confluence-unavailable' }) });
+    }
+    return out;
+  }
+
+  const resolvers = { getSettings, saveSettings, writeWeekly: writeWeeklyNow, layout, workspace, startSample, loadStatus, startRecover, useMyBacklog, startQueue, queueList, approve: approveCard, undo: undoCard, reject: rejectCard, draftTitle, createIdea, startSelfTest, lastSelfTest, jobStatus, counts, evidence };
 
   /** The queue consumer: one entry point for every job. */
   async function consume(event) {
@@ -393,7 +446,7 @@ function createEngine(deps) {
     }
   }
 
-  return { resolvers, actions, consume, sample: { total: totalItems(plan()), steps: graph().nodes.length, snapshot, vectors, heldBack: prepared.heldBack } };
+  return { resolvers, actions, runWeekly, consume, sample: { total: totalItems(plan()), steps: graph().nodes.length, snapshot, vectors, heldBack: prepared.heldBack } };
 }
 
 module.exports = { createEngine, SAMPLE_LABEL };

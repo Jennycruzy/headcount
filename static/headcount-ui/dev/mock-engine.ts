@@ -7,6 +7,7 @@ import out from './generated/engine-output.json';
 type Any = any; // eslint-disable-line
 const params = new URLSearchParams(location.search);
 const LOAD_MS = 9000; // the pretend load takes 9 s, so the streaming can be watched
+const weekly: { space: string; last: null | { week: string; state: string; title: string; space: string } } = { space: '', last: null };
 const state = { mode: (params.get('state') === 'first' ? null : 'sample') as null | 'sample', loadStart: params.get('state') === 'running' ? performance.now() : -1, recovered: params.get('recovered') === '1', approved: 0 };
 const summary = { decided: 0, matchedPublic: 0 };
 let cards: Any[] = (out.queue as Any[]).slice();
@@ -79,6 +80,9 @@ const handlers: Record<string, (p: Any) => Any> = {
   createIdea: () => ({ ok: true, idea: 'DEMO-9000', people: 1 }),
   startSelfTest: () => ({ ok: true, job: { id: 'job-self', kind: 'selftest', state: 'done', result: out.selftest } }),
   lastSelfTest: () => ({ ok: true, result: params.get('selftest') === 'none' ? null : out.selftest }),
+  getSettings: () => ({ ok: true, project: 'DEMO', weeklySpace: weekly.space, lastWeekly: weekly.last, graphConnected: params.get('graph') === '1' }),
+  saveSettings: (p) => { weekly.space = String(p.weeklySpace || '').trim(); return { ok: true, project: 'DEMO', weeklySpace: weekly.space, lastWeekly: weekly.last }; },
+  writeWeekly: () => { weekly.last = { week: '2026-W51', state: 'written', title: 'Demand this week in DEMO, week of 2026-12-14', space: weekly.space }; return { ok: true, title: weekly.last.title }; },
   evidence: (p) => evidence(p.issue),
   match: (p) => ((out.demo as Any)[p.title] ?? { matches: [], confidence: 'no match', noMatch: true, ideas: 302, tookMs: 0 }),
 };
