@@ -132,17 +132,26 @@ describe('the real sample backlog through the engine', () => {
   });
 
   it.skipIf(!hasModel)('self-test: 100 closed requests, scored next to keyword search, read only', async () => {
-    t.fake.clearCalls();
-    await t.call('startSelfTest');
-    await t.queue.idle();
-    const { result } = await t.call('lastSelfTest');
-    expect(t.fake.writes()).toHaveLength(0);
+    // A fresh site, so the earlier tests' approvals are not in it.
+    const fresh = harness({ split: {}, snapshot, vectors, embedder, jiraOptions: { issueTypes: ['Task', 'Bug', 'Subtask'] } });
+    await fresh.call('startSample'); await fresh.queue.idle();
+    fresh.fake.clearCalls();
+    await fresh.call('startSelfTest');
+    await fresh.queue.idle();
+    const { result } = await fresh.call('lastSelfTest');
+    expect(fresh.fake.writes()).toHaveLength(0);
     expect(result.n).toBe(100);
     expect(result.cold.firstPick).toBeGreaterThan(result.keywordFirst);
     expect(result.cold.top3).toBeGreaterThan(result.keywordTop3);
     expect(result.cold.firstPick).toBeLessThanOrEqual(result.withLinks.firstPick);
     expect(result.cold.top3).toBeGreaterThanOrEqual(result.cold.firstPick);
     expect(result.misses.length).toBe(100 - result.cold.firstPickCount);
+    // The offline script and the site run the same code on the same data: the committed numbers are what the engine computes now.
+    const saved = read('evidence/selftest.json');
+    expect(result.cold).toEqual(saved.cold);
+    expect(result.keywordFirstCount).toBe(saved.keyword.firstPickCount);
+    expect(result.keywordTop3Count).toBe(saved.keyword.top3Count);
+    expect(result.misses.map((m) => m.publicKey)).toEqual(saved.misses.map((m) => m.request));
     if (process.env.SHOW) console.log(JSON.stringify({ n: result.n, cold: result.cold, kw: result.keywordFirst, kw3: result.keywordTop3, withLinks: result.withLinks, byWord: result.byWord }));
   });
 });

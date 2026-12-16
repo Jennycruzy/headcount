@@ -39,10 +39,10 @@ The self-test runs on the sample's closed requests with every request taken off 
 <!-- selftest:start -->
 | Search | First pick | Top 3 |
 |---|---|---|
-| Headcount | 57% | 76% |
-| Keyword search | 48% | 69% |
+| Headcount | 53% | 73% |
+| Keyword search | 48% | 66% |
 
-43 misses, 19 of them with the right idea in the top 3. With the team's links kept the first pick is 100%; sister requests share titles, so that figure flatters the matcher.
+47 misses, 20 of them with the right idea in the top 3. With the team's other links kept (only the tested request hidden) the first pick is 68%; sister requests share titles, so that figure flatters the matcher.
 <!-- selftest:end -->
 
 ## How it works

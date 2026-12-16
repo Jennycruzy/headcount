@@ -28,3 +28,18 @@ const out = {
 };
 fs.writeFileSync(path.join(ROOT, 'evidence/selftest.json'), JSON.stringify(out, null, 1) + '\n');
 console.log(`self-test n=${out.n} cold first ${out.cold.firstPick}% top3 ${out.cold.top3}% | keyword ${out.keyword.firstPick}% / ${out.keyword.top3}% | with links ${out.withLinks.firstPick}% | misses ${out.misses.length}`);
+
+// README block, written from the same numbers.
+const readme = path.join(ROOT, 'README.md');
+const text = fs.readFileSync(readme, 'utf8');
+const a = '<!-- selftest:start -->'; const b = '<!-- selftest:end -->';
+if (text.includes(a) && text.includes(b)) {
+  const block = [
+    '| Search | First pick | Top 3 |', '|---|---|---|',
+    `| Headcount | ${out.cold.firstPick}% | ${out.cold.top3}% |`,
+    `| Keyword search | ${out.keyword.firstPick}% | ${out.keyword.top3}% |`,
+    '',
+    `${out.misses.length} misses, ${out.misses.filter((m) => m.inTop3).length} of them with the right idea in the top 3. With the team's other links kept (only the tested request hidden) the first pick is ${out.withLinks.firstPick}%; sister requests share titles, so that figure flatters the matcher.`,
+  ].join('\n');
+  fs.writeFileSync(readme, text.slice(0, text.indexOf(a) + a.length) + '\n' + block + '\n' + text.slice(text.indexOf(b)));
+}
