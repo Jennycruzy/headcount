@@ -38,15 +38,17 @@ export function HowWeKnow() {
       </table>
 
       <h3 style={{ marginTop: 24 }}>Self-test on the sample</h3>
-      <p className="muted" style={{ margin: '4px 0 8px' }}>{evidence.selftest.n} closed requests from the sample, each taken off its idea so the idea is known by its title alone. Written by <code>npm run selftest-sample</code> into <code>evidence/selftest.json</code>.</p>
+      <p className="muted" style={{ margin: '4px 0 8px' }}>{evidence.selftest.n} closed requests from the sample picked by a fixed rule and replayed in the order they were filed. Each is matched using only the links that existed before it was filed; keyword search gets the same text. Written by <code>npm run selftest-sample</code> into <code>evidence/selftest.json</code>.</p>
       <table className="data">
         <thead><tr><th>Search</th><th>First pick</th><th>Top 3</th></tr></thead>
         <tbody>
-          <tr><td><b>Headcount</b></td><td><b>{evidence.selftest.cold.firstPick}%</b> ({evidence.selftest.cold.firstPickCount} of {evidence.selftest.n})</td><td>{evidence.selftest.cold.top3}% ({evidence.selftest.cold.top3Count} of {evidence.selftest.n})</td></tr>
-          <tr><td>Keyword search</td><td>{evidence.selftest.keyword.firstPick}% ({evidence.selftest.keyword.firstPickCount} of {evidence.selftest.n})</td><td>{evidence.selftest.keyword.top3}% ({evidence.selftest.keyword.top3Count} of {evidence.selftest.n})</td></tr>
+          <tr><td><b>Headcount, as it would have happened</b></td><td><b>{evidence.selftest.replay.firstPick}%</b> ({evidence.selftest.replay.firstPickCount} of {evidence.selftest.n})</td><td>{evidence.selftest.replay.top3}% ({evidence.selftest.replay.top3Count} of {evidence.selftest.n})</td></tr>
+          <tr><td>Keyword search, same text</td><td>{evidence.selftest.keyword.firstPick}% ({evidence.selftest.keyword.firstPickCount} of {evidence.selftest.n})</td><td>{evidence.selftest.keyword.top3}% ({evidence.selftest.keyword.top3Count} of {evidence.selftest.n})</td></tr>
+          <tr><td>Headcount, cold</td><td>{evidence.selftest.cold.firstPick}% ({evidence.selftest.cold.firstPickCount} of {evidence.selftest.n})</td><td>{evidence.selftest.cold.top3}% ({evidence.selftest.cold.top3Count} of {evidence.selftest.n})</td></tr>
+          <tr><td>Keyword search, cold</td><td>{evidence.selftest.keywordCold.firstPick}% ({evidence.selftest.keywordCold.firstPickCount} of {evidence.selftest.n})</td><td>{evidence.selftest.keywordCold.top3}% ({evidence.selftest.keywordCold.top3Count} of {evidence.selftest.n})</td></tr>
         </tbody>
       </table>
-      <p className="muted" style={{ marginTop: 8 }}>{evidence.selftest.misses} misses, {evidence.selftest.inTop3} of them with the right idea in the top 3; the Self-test tab lists every one. With the team's links kept the first pick is {evidence.selftest.withLinks.firstPick}%; sister requests share titles, so that figure flatters the matcher.</p>
+      <p className="muted" style={{ marginTop: 8 }}>{evidence.selftest.misses} misses, {evidence.selftest.inTop3} of them with the right idea in the top 3; the Self-test tab lists every one. Cold means every request is taken off its idea first, so each idea is known by its title alone; it is the harder line.</p>
 
       <div className="two group">
         <div>

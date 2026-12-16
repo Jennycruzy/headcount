@@ -42,10 +42,10 @@ describe('README', () => {
 
   it('carries the self-test numbers from evidence/selftest.json, and only those', () => {
     const part = readme.split('<!-- selftest:start -->')[1].split('<!-- selftest:end -->')[0];
-    expect(part).toContain(`${selftest.cold.firstPick}%`);
-    expect(part).toContain(`${selftest.cold.top3}%`);
-    expect(part).toContain(`${selftest.keyword.firstPick}%`);
-    expect(part).toContain(`${selftest.keyword.top3}%`);
+    for (const k of ['replay', 'keyword', 'cold', 'keywordCold']) {
+      expect(part).toContain(`${selftest[k].firstPick}%`);
+      expect(part).toContain(`${selftest[k].top3}%`);
+    }
     expect(part).toContain(`${selftest.misses.length} misses`);
     expect(readme).toContain('npm run selftest-sample');
   });

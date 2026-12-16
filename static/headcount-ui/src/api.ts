@@ -34,9 +34,10 @@ export type Evidence = {
   undoable?: { id: string; request: string; by: string; at: string }[];
   undone?: { id: string; request: string; at: string }[];
 };
+type Score = { firstPick: number; top3: number; firstPickCount: number; top3Count: number };
 export type SelfTest = {
-  n: number; keywordFirst: number; keywordTop3: number; keywordFirstCount: number; keywordTop3Count: number;
-  cold: { firstPick: number; top3: number; firstPickCount: number; top3Count: number };
-  withLinks: { firstPick: number; top3: number };
+  n: number; filedFrom: string | null; filedTo: string | null;
+  replay: Score; keyword: Score; cold: Score; keywordCold: Score;
+  byWord: Record<string, { n: number; right: number }>;
   misses: { request: string; title: string; url?: string | null; truth: { key: string; title: string }; picked: { key: string; title: string } | null; inTop3: boolean; confidence: string }[];
 };

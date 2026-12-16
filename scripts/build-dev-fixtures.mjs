@@ -35,4 +35,4 @@ for (const title of ['Dark mode for the Jira mobile app on Android']) {
 const dir = path.join(ROOT, 'static/headcount-ui/dev/generated');
 fs.mkdirSync(dir, { recursive: true });
 fs.writeFileSync(path.join(dir, 'engine-output.json'), JSON.stringify({ demo, queue, selftest, recover: { requestsAdded: run.requestsAdded, peopleAdded: run.peopleAdded, chainsWalked: run.chainsWalked, deadEnds: run.deadEnds.length, moves } }));
-console.log('queue', queue.length, 'selftest n', selftest.n, 'cold', selftest.cold.firstPick, 'keyword', selftest.keywordFirst);
+console.log('queue', queue.length, 'selftest n', selftest.n, 'cold', selftest.cold.firstPick, 'keyword', selftest.keyword.firstPick);

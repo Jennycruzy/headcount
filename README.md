@@ -13,7 +13,7 @@ The Demand Map is a night map of ideas: each idea is a lamp, sized by the people
 - **Demand Map** with a ranked list, a people/votes switch and the time-lapse.
 - **Morning queue**: each open request arrives with the idea Headcount proposes. On the sample, 25 of the cards are real requests the public tracker closed into one of the sample ideas, held back from it so you can match them yourself; after you decide, the card says which idea the public tracker chose, and the queue counts how many of your approvals matched. Approve with `A`, pick another with `1`, `2`, `3`, mark it not a match with `N`, or start a new idea. Every link can be undone, and the idea's count goes back to what it was.
 - **Evidence** for any idea, in the Map and as a panel on the Jira issue: the people who filed or commented on the idea, the people Recover found in its requests, and the link to each source.
-- **Self-test**: takes every request off its idea, finds the idea again from its title and scores itself next to keyword search, listing every miss. It only reads.
+- **Self-test**: replays up to 100 requests in the order they were filed, matches each one with only the links that existed before it, and scores itself next to keyword search, listing every miss. It only reads.
 - **How we know**: the measured tables below, plus a box where you can try your own request.
 - **Sample backlog**: load 302 real public ideas with their closed requests into a project you own, and see all of the above on real data.
 
@@ -34,15 +34,19 @@ Two numbers per test, side by side: the first-pick column is the hard number, th
 
 ## Self-test on the sample
 
-The self-test runs on the sample's closed requests with every request taken off its idea, so each idea is known by its title alone. The numbers are written by `npm run selftest-sample` into `evidence/selftest.json`, offline, with the same engine and matcher the app runs.
+The self-test runs on the sample's closed requests as it would have happened: the requests are replayed in the order they were filed, and each one is matched using only the links that existed before it was filed. The 100 requests are the first 100 by the sha256 of the public key, a fixed rule that does not look at results. The cold lines are the harder run, with every request taken off its idea so each idea is known by its title alone. The numbers are written by `npm run selftest-sample` into `evidence/selftest.json`, offline, with the same engine and matcher the app runs.
 
 <!-- selftest:start -->
+Replayed in the order the 100 requests were filed (2003-05-16 to 2026-07-22). Each request is matched using only the links that existed before it was filed: earlier requests of the same idea count, later ones and the request itself are hidden. Keyword search gets the same text.
+
 | Search | First pick | Top 3 |
 |---|---|---|
-| Headcount | 53% | 73% |
-| Keyword search | 48% | 66% |
+| Headcount, as it would have happened | 65% | 85% |
+| Keyword search, same text | 52% | 66% |
+| Headcount, cold (every request taken off its idea) | 53% | 73% |
+| Keyword search, cold (idea titles only) | 48% | 66% |
 
-47 misses, 20 of them with the right idea in the top 3. With the team's other links kept (only the tested request hidden) the first pick is 68%; sister requests share titles, so that figure flatters the matcher.
+Right when each word is shown, as it would have happened: very likely 29 of 29, likely 10 of 13, check 22 of 48, no match 4 of 10. 35 misses, 20 of them with the right idea in the top 3.
 <!-- selftest:end -->
 
 ## How it works

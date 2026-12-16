@@ -1,26 +1,52 @@
 {
- "note": "Self-test on the bundled sample: 100 closed requests, every request taken off its idea first. Written by npm run selftest-sample.",
+ "note": "Self-test on the bundled sample: 100 closed requests picked by the first 100 of sha256(public key), replayed in the order they were filed. Each is matched with only the links that existed before it was filed. Written by npm run selftest-sample.",
  "sample": "2026-12-16",
  "n": 100,
+ "filedFrom": "2003-05-16",
+ "filedTo": "2026-07-22",
+ "replay": {
+  "firstPick": 65,
+  "top3": 85,
+  "firstPickCount": 65,
+  "top3Count": 85
+ },
+ "keyword": {
+  "firstPick": 52,
+  "top3": 66,
+  "firstPickCount": 52,
+  "top3Count": 66
+ },
  "cold": {
   "firstPick": 53,
   "top3": 73,
   "firstPickCount": 53,
   "top3Count": 73
  },
- "keyword": {
+ "keywordCold": {
   "firstPick": 48,
   "top3": 66,
   "firstPickCount": 48,
   "top3Count": 66
  },
- "withLinks": {
-  "firstPick": 68,
-  "top3": 84,
-  "firstPickCount": 68,
-  "top3Count": 84
- },
  "byWord": {
+  "very likely": {
+   "n": 29,
+   "right": 29
+  },
+  "likely": {
+   "n": 13,
+   "right": 10
+  },
+  "check": {
+   "n": 48,
+   "right": 22
+  },
+  "no match": {
+   "n": 10,
+   "right": 4
+  }
+ },
+ "byWordCold": {
   "very likely": {
    "n": 30,
    "right": 28
@@ -40,186 +66,11 @@
  },
  "misses": [
   {
-   "request": "JRACLOUD-72494",
-   "publicKey": "JRACLOUD-72494",
-   "title": "Customisable linked issues fields view and order.",
-   "url": "https://jira.atlassian.com/browse/JRACLOUD-72494",
-   "truth": {
-    "key": "JRACLOUD-36490",
-    "title": "Add columns / fields to the Linked issues section"
-   },
-   "picked": {
-    "key": "JRACLOUD-16281",
-    "title": "Allow to sort / customise the order of Issue Links"
-   },
-   "inTop3": true,
-   "confidence": "check"
-  },
-  {
-   "request": "JSWCLOUD-11462",
-   "publicKey": "JSWCLOUD-11462",
-   "title": "Sprint workflows",
-   "url": "https://jira.atlassian.com/browse/JSWCLOUD-11462",
-   "truth": {
-    "key": "JRACLOUD-90855",
-    "title": "Add a \"Start Sprint\" notification/event"
-   },
-   "picked": {
-    "key": "JRACLOUD-90857",
-    "title": "Sub-Tasks without main-task in the same or any sprint"
-   },
-   "inTop3": false,
-   "confidence": "check"
-  },
-  {
-   "request": "JRACLOUD-83638",
-   "publicKey": "JRACLOUD-83638",
-   "title": "Disable Market place visible option to end users",
-   "url": "https://jira.atlassian.com/browse/JRACLOUD-83638",
-   "truth": {
-    "key": "JRACLOUD-74471",
-    "title": "Ability to disable app requests for site-admins"
-   },
-   "picked": {
-    "key": "CONFCLOUD-79223",
-    "title": "Option to Disable Atlassian Advertising Notifications on Confluence"
-   },
-   "inTop3": false,
-   "confidence": "check"
-  },
-  {
-   "request": "CLOUD-5777",
-   "publicKey": "CLOUD-5777",
-   "title": "JIRA issues comments order descending",
-   "url": "https://jira.atlassian.com/browse/CLOUD-5777",
-   "truth": {
-    "key": "JRACLOUD-5443",
-    "title": "Store comment sort order in user profile"
-   },
-   "picked": {
-    "key": "JSDCLOUD-8484",
-    "title": "Ability to change comment order in the new portal design"
-   },
-   "inTop3": false,
-   "confidence": "very likely"
-  },
-  {
-   "request": "CONFCLOUD-34020",
-   "publicKey": "CONFCLOUD-34020",
-   "title": "Provide a functionality to send emails to users until a task is done",
-   "url": "https://jira.atlassian.com/browse/CONFCLOUD-34020",
-   "truth": {
-    "key": "CONFCLOUD-34389",
-    "title": "Daily / Weekly Digest Email for Tasks"
-   },
-   "picked": {
-    "key": "JSDCLOUD-14475",
-    "title": "More ways to work with Organization field in Automation - conditions, action to send email to users in an organization, identify organization of request participants"
-   },
-   "inTop3": false,
-   "confidence": "likely"
-  },
-  {
-   "request": "JRACLOUD-62344",
-   "publicKey": "JRACLOUD-62344",
-   "title": "Increase the size of the Status \"label\" displayed",
-   "url": "https://jira.atlassian.com/browse/JRACLOUD-62344",
-   "truth": {
-    "key": "JRACLOUD-63999",
-    "title": "Ability to customize workflow status colors (status category colours)"
-   },
-   "picked": {
-    "key": "CONFCLOUD-6810",
-    "title": "Watch Labels"
-   },
-   "inTop3": false,
-   "confidence": "no match"
-  },
-  {
-   "request": "CONFCLOUD-21982",
-   "publicKey": "CONFCLOUD-21982",
-   "title": "Retrieve additional user properties from LDAP: phone number, department, profile picture",
-   "url": "https://jira.atlassian.com/browse/CONFCLOUD-21982",
-   "truth": {
-    "key": "CONFCLOUD-7426",
-    "title": "Support retrieval of user metadata from LDAP"
-   },
-   "picked": {
-    "key": "CONFCLOUD-13515",
-    "title": "Have the ability to map Profile Picture using ldap/ad jpegPhoto attribute"
-   },
-   "inTop3": true,
-   "confidence": "check"
-  },
-  {
-   "request": "JSWCLOUD-9555",
-   "publicKey": "JSWCLOUD-9555",
-   "title": "All Sprint should be recudeable with the small triangle",
-   "url": "https://jira.atlassian.com/browse/JSWCLOUD-9555",
-   "truth": {
-    "key": "JRACLOUD-90759",
-    "title": "Collapse/Expand All button to collapse or expand all sprints in the Backlog"
-   },
-   "picked": {
-    "key": "JRACLOUD-90857",
-    "title": "Sub-Tasks without main-task in the same or any sprint"
-   },
-   "inTop3": false,
-   "confidence": "no match"
-  },
-  {
-   "request": "CONFCLOUD-29715",
-   "publicKey": "CONFCLOUD-29715",
-   "title": "Allow user to decide the inheritance of Permission from Parent Page to Child Page",
-   "url": "https://jira.atlassian.com/browse/CONFCLOUD-29715",
-   "truth": {
-    "key": "CONFCLOUD-7089",
-    "title": "create the ability to 'add' page permissions for users and groups"
-   },
-   "picked": {
-    "key": "CONFCLOUD-5095",
-    "title": "Page edit permissions should be inherited by pages, like view permissions are"
-   },
-   "inTop3": false,
-   "confidence": "likely"
-  },
-  {
-   "request": "JSWCLOUD-17152",
-   "publicKey": "JSWCLOUD-17152",
-   "title": "As a user, I only want 1 story points field, shared between classic and next-gen",
-   "url": "https://jira.atlassian.com/browse/JSWCLOUD-17152",
-   "truth": {
-    "key": "JRACLOUD-94950",
-    "title": "One story point field across team-managed projects and company-managed projects"
-   },
-   "picked": {
-    "key": "JRACLOUD-62109",
-    "title": "Make it possible to summarize Story Points, and other custom fields, in Two Dimensional Gadget or other statistics view"
-   },
-   "inTop3": false,
-   "confidence": "check"
-  },
-  {
-   "request": "CONFCLOUD-31664",
-   "publicKey": "CONFCLOUD-31664",
-   "title": "Watch tagged pages and optionally summarize notifications during a day",
-   "url": "https://jira.atlassian.com/browse/CONFCLOUD-31664",
-   "truth": {
-    "key": "CONFCLOUD-6810",
-    "title": "Watch Labels"
-   },
-   "picked": {
-    "key": "CONFCLOUD-20118",
-    "title": "Ability to notify a group when a page blog or space is changed (group watches)"
-   },
-   "inTop3": true,
-   "confidence": "check"
-  },
-  {
    "request": "JRACLOUD-1714",
    "publicKey": "JRACLOUD-1714",
    "title": "When saving the change log for description, save a diff",
    "url": "https://jira.atlassian.com/browse/JRACLOUD-1714",
+   "filed": "2003-05-16T17:29:26.000+0000",
    "truth": {
     "key": "JRACLOUD-20112",
     "title": "See side-by-side highlighted diffs of issue text-fields in history as if they were source-code"
@@ -232,122 +83,62 @@
    "confidence": "check"
   },
   {
-   "request": "JRACLOUD-28521",
-   "publicKey": "JRACLOUD-28521",
-   "title": "Create an option to map a workflow scheme to a project automatically on project creation",
-   "url": "https://jira.atlassian.com/browse/JRACLOUD-28521",
+   "request": "CONFCLOUD-21982",
+   "publicKey": "CONFCLOUD-21982",
+   "title": "Retrieve additional user properties from LDAP: phone number, department, profile picture",
+   "url": "https://jira.atlassian.com/browse/CONFCLOUD-21982",
+   "filed": "2006-01-09T05:01:11.000+0000",
    "truth": {
-    "key": "JRACLOUD-9363",
-    "title": "user-defined workflow scheme as default for new projects"
+    "key": "CONFCLOUD-7426",
+    "title": "Support retrieval of user metadata from LDAP"
    },
    "picked": {
-    "key": "JRACLOUD-3156",
-    "title": "Required: Project Group Administrator"
+    "key": "CONFCLOUD-13515",
+    "title": "Have the ability to map Profile Picture using ldap/ad jpegPhoto attribute"
    },
    "inTop3": true,
    "confidence": "check"
   },
   {
-   "request": "JSWCLOUD-11185",
-   "publicKey": "JSWCLOUD-11185",
-   "title": "Configure email notification per sprint",
-   "url": "https://jira.atlassian.com/browse/JSWCLOUD-11185",
+   "request": "CLOUD-5777",
+   "publicKey": "CLOUD-5777",
+   "title": "JIRA issues comments order descending",
+   "url": "https://jira.atlassian.com/browse/CLOUD-5777",
+   "filed": "2012-01-27T07:50:02.000+0000",
    "truth": {
-    "key": "JRACLOUD-90855",
-    "title": "Add a \"Start Sprint\" notification/event"
+    "key": "JRACLOUD-5443",
+    "title": "Store comment sort order in user profile"
    },
    "picked": {
-    "key": "JRACLOUD-161",
-    "title": "Be able to customize outgoing emails per project"
-   },
-   "inTop3": true,
-   "confidence": "check"
-  },
-  {
-   "request": "JRACLOUD-72022",
-   "publicKey": "JRACLOUD-72022",
-   "title": "Add Field Level Security for JIRA Cloud",
-   "url": "https://jira.atlassian.com/browse/JRACLOUD-72022",
-   "truth": {
-    "key": "JRACLOUD-69298",
-    "title": "Allow fields to be hidden/edited when certain group or users views a ticket i.e field-level security"
-   },
-   "picked": {
-    "key": "JSDCLOUD-1703",
-    "title": "Make \"Request participants\" custom field available to security level configuration"
+    "key": "JSDCLOUD-8484",
+    "title": "Ability to change comment order in the new portal design"
    },
    "inTop3": false,
    "confidence": "check"
   },
   {
-   "request": "JSDCLOUD-11501",
-   "publicKey": "JSDCLOUD-11501",
-   "title": "Ability to see changes in Form, when the linked field is edited,  after it has been submitted (Duplicate of JSDCLOUD-10657)",
-   "url": "https://jira.atlassian.com/browse/JSDCLOUD-11501",
+   "request": "CONFCLOUD-26601",
+   "publicKey": "CONFCLOUD-26601",
+   "title": "User Picker Should not Listed All Users",
+   "url": "https://jira.atlassian.com/browse/CONFCLOUD-26601",
+   "filed": "2012-09-12T15:40:23.000+0000",
    "truth": {
-    "key": "JSDCLOUD-10657",
-    "title": "ProForma/Forms: audit history of changes/changelog to forms, including individual fields."
+    "key": "CONFCLOUD-1882",
+    "title": "Restricting access to user names and profiles"
    },
    "picked": {
-    "key": "JRACLOUD-36490",
-    "title": "Add columns / fields to the Linked issues section"
-   },
-   "inTop3": true,
-   "confidence": "no match"
-  },
-  {
-   "request": "JRACLOUD-87529",
-   "publicKey": "JRACLOUD-87529",
-   "title": "Pinned comments",
-   "url": "https://jira.atlassian.com/browse/JRACLOUD-87529",
-   "truth": {
-    "key": "JRACLOUD-74995",
-    "title": "Pin a Comment on an Issue"
-   },
-   "picked": {
-    "key": "JRACLOUD-60438",
-    "title": "Pin multiple/important comments to the very top of issue"
-   },
-   "inTop3": true,
-   "confidence": "very likely"
-  },
-  {
-   "request": "JSWCLOUD-6454",
-   "publicKey": "JSWCLOUD-6454",
-   "title": "As a user I want to run multiple sprints concurrently so that multiple teams can work from a single backlog",
-   "url": "https://jira.atlassian.com/browse/JSWCLOUD-6454",
-   "truth": {
-    "key": "JRACLOUD-90831",
-    "title": "Ability to have one sprint active per Agile board even if they are in the same project"
-   },
-   "picked": {
-    "key": "JRACLOUD-90759",
-    "title": "Collapse/Expand All button to collapse or expand all sprints in the Backlog"
+    "key": "CONFCLOUD-35921",
+    "title": "Administrators should be able to see and delete drafts from all users"
    },
    "inTop3": true,
    "confidence": "check"
-  },
-  {
-   "request": "JRACLOUD-36170",
-   "publicKey": "JRACLOUD-36170",
-   "title": "As a jira-administrator, I would like to specify the Global (non-configured project) Issue Type Scheme.",
-   "url": "https://jira.atlassian.com/browse/JRACLOUD-36170",
-   "truth": {
-    "key": "JRACLOUD-8926",
-    "title": "It should be possible to choose which issue type scheme is used by default"
-   },
-   "picked": {
-    "key": "JRACLOUD-87186",
-    "title": "As a team-managed user, I want to be able to define a default issue type in the project's settings"
-   },
-   "inTop3": true,
-   "confidence": "no match"
   },
   {
    "request": "JSWCLOUD-7034",
    "publicKey": "JSWCLOUD-7034",
    "title": "More dynamic swimlines",
    "url": "https://jira.atlassian.com/browse/JSWCLOUD-7034",
+   "filed": "2013-01-03T04:20:33.000+0000",
    "truth": {
     "key": "JRACLOUD-91263",
     "title": "Add to list of fields that Swimlanes can be based on i.e. Swimlanes categories"
@@ -360,323 +151,20 @@
    "confidence": "check"
   },
   {
-   "request": "CONFCLOUD-30687",
-   "publicKey": "CONFCLOUD-30687",
-   "title": "Add predefined variables in templates",
-   "url": "https://jira.atlassian.com/browse/CONFCLOUD-30687",
+   "request": "CONFCLOUD-28710",
+   "publicKey": "CONFCLOUD-28710",
+   "title": "Save new page from template via API",
+   "url": "https://jira.atlassian.com/browse/CONFCLOUD-28710",
+   "filed": "2013-03-28T00:44:40.000+0000",
    "truth": {
-    "key": "CONFCLOUD-3999",
-    "title": "Global variables "
+    "key": "CONFCLOUD-11393",
+    "title": "Remote API support for templates"
    },
    "picked": {
     "key": "CONFCLOUD-3324",
     "title": "Support replacement of page template variables in wiki links and macro parameters"
    },
    "inTop3": true,
-   "confidence": "likely"
-  },
-  {
-   "request": "JSWCLOUD-17242",
-   "publicKey": "JSWCLOUD-17242",
-   "title": "I would like to have a permission that grants a \"Create company-managed Project Permission\", without having to grant \"Administer Jira (global permission)\"",
-   "url": "https://jira.atlassian.com/browse/JSWCLOUD-17242",
-   "truth": {
-    "key": "JRACLOUD-1431",
-    "title": "Create a separate permission for Create New project."
-   },
-   "picked": {
-    "key": "JRACLOUD-8926",
-    "title": "It should be possible to choose which issue type scheme is used by default"
-   },
-   "inTop3": true,
-   "confidence": "no match"
-  },
-  {
-   "request": "CONFCLOUD-74892",
-   "publicKey": "CONFCLOUD-74892",
-   "title": "Allow customers to disable product recommendations Pop ups",
-   "url": "https://jira.atlassian.com/browse/CONFCLOUD-74892",
-   "truth": {
-    "key": "CONFCLOUD-79223",
-    "title": "Option to Disable Atlassian Advertising Notifications on Confluence"
-   },
-   "picked": {
-    "key": "JRACLOUD-71570",
-    "title": "Allow site-admins to disable purple welcome page on user onboarding"
-   },
-   "inTop3": true,
-   "confidence": "check"
-  },
-  {
-   "request": "JRACLOUD-76103",
-   "publicKey": "JRACLOUD-76103",
-   "title": "Markup support for New Jira Issues",
-   "url": "https://jira.atlassian.com/browse/JRACLOUD-76103",
-   "truth": {
-    "key": "JRACLOUD-72631",
-    "title": "Provide users with a plain text markdown editor"
-   },
-   "picked": {
-    "key": "JSDCLOUD-1506",
-    "title": "Use Jira Wiki Editor in Customer portal "
-   },
-   "inTop3": false,
-   "confidence": "check"
-  },
-  {
-   "request": "JRACLOUD-34643",
-   "publicKey": "JRACLOUD-34643",
-   "title": "Jira Administator Privileges",
-   "url": "https://jira.atlassian.com/browse/JRACLOUD-34643",
-   "truth": {
-    "key": "JRACLOUD-3156",
-    "title": "Required: Project Group Administrator"
-   },
-   "picked": {
-    "key": "JRACLOUD-81318",
-    "title": "Hide or filter out portal only users (JSM Customers) who don't have Jira application access to appear on assignee, reporters, project lead, request participants, user picker and project roles list"
-   },
-   "inTop3": false,
-   "confidence": "no match"
-  },
-  {
-   "request": "CONFCLOUD-25936",
-   "publicKey": "CONFCLOUD-25936",
-   "title": "Ability to Assign Entire Groups to Watch Pages/Blogs",
-   "url": "https://jira.atlassian.com/browse/CONFCLOUD-25936",
-   "truth": {
-    "key": "CONFCLOUD-20118",
-    "title": "Ability to notify a group when a page blog or space is changed (group watches)"
-   },
-   "picked": {
-    "key": "CONFCLOUD-6810",
-    "title": "Watch Labels"
-   },
-   "inTop3": true,
-   "confidence": "check"
-  },
-  {
-   "request": "CONFCLOUD-26601",
-   "publicKey": "CONFCLOUD-26601",
-   "title": "User Picker Should not Listed All Users",
-   "url": "https://jira.atlassian.com/browse/CONFCLOUD-26601",
-   "truth": {
-    "key": "CONFCLOUD-1882",
-    "title": "Restricting access to user names and profiles"
-   },
-   "picked": {
-    "key": "CONFCLOUD-35921",
-    "title": "Administrators should be able to see and delete drafts from all users"
-   },
-   "inTop3": false,
-   "confidence": "no match"
-  },
-  {
-   "request": "JSDCLOUD-10531",
-   "publicKey": "JSDCLOUD-10531",
-   "title": "Allow users to hide Insight fields from Portal",
-   "url": "https://jira.atlassian.com/browse/JSDCLOUD-10531",
-   "truth": {
-    "key": "JSDCLOUD-10317",
-    "title": "Ability to hide Assets object custom field in customer portal"
-   },
-   "picked": {
-    "key": "JRACLOUD-88146",
-    "title": "Extend the support of custom fields in Advanced Roadmaps"
-   },
-   "inTop3": false,
-   "confidence": "check"
-  },
-  {
-   "request": "JSWCLOUD-20518",
-   "publicKey": "JSWCLOUD-20518",
-   "title": "Canceled or Won't Do option for next-gen projects",
-   "url": "https://jira.atlassian.com/browse/JSWCLOUD-20518",
-   "truth": {
-    "key": "JRACLOUD-92747",
-    "title": "Customize Resolution field in team-managed projects"
-   },
-   "picked": {
-    "key": "JRACLOUD-92534",
-    "title": "Link Stories to Epics across team-managed projects"
-   },
-   "inTop3": false,
-   "confidence": "check"
-  },
-  {
-   "request": "JRACLOUD-85667",
-   "publicKey": "JRACLOUD-85667",
-   "title": "Sub-tasks visible under their parent",
-   "url": "https://jira.atlassian.com/browse/JRACLOUD-85667",
-   "truth": {
-    "key": "JRACLOUD-85702",
-    "title": "Ability to view subtasks on the Board in team-managed projects (without using grouping)"
-   },
-   "picked": {
-    "key": "JRACLOUD-7990",
-    "title": "Restrict sub-tasks by issue type"
-   },
-   "inTop3": false,
-   "confidence": "check"
-  },
-  {
-   "request": "JRACLOUD-71403",
-   "publicKey": "JRACLOUD-71403",
-   "title": "Delete User Generated Content (UGC) due to GDPR Policy",
-   "url": "https://jira.atlassian.com/browse/JRACLOUD-71403",
-   "truth": {
-    "key": "JRACLOUD-71685",
-    "title": "Ability to remove specific information from history Tab"
-   },
-   "picked": {
-    "key": "JRACLOUD-75977",
-    "title": "Ability to directly delete archived projects on Cloud"
-   },
-   "inTop3": false,
-   "confidence": "no match"
-  },
-  {
-   "request": "JRACLOUD-82314",
-   "publicKey": "JRACLOUD-82314",
-   "title": "Prevent duplicate/unwanted images (like signatures, logos, etc.) from being inserted as attachments on issues",
-   "url": "https://jira.atlassian.com/browse/JRACLOUD-82314",
-   "truth": {
-    "key": "JRACLOUD-64883",
-    "title": "Attachment issue with emailed comments  - Ignore email icons when auto-importing attachments from email replies"
-   },
-   "picked": {
-    "key": "JRACLOUD-13776",
-    "title": "Duplicate attachments created from images inserted to HTML e-mails when comments added from follow-up messages"
-   },
-   "inTop3": false,
-   "confidence": "check"
-  },
-  {
-   "request": "JRACLOUD-43208",
-   "publicKey": "JRACLOUD-43208",
-   "title": "Configure Relative Date Display Preferences",
-   "url": "https://jira.atlassian.com/browse/JRACLOUD-43208",
-   "truth": {
-    "key": "JRACLOUD-76814",
-    "title": "Allow further customization for date and date/time field (that's not limited to Account preferences)"
-   },
-   "picked": {
-    "key": "JRACLOUD-99714",
-    "title": "Improve relative date logic to prioritize granular timeframes over calendar boundaries (e.g., \"Yesterday\" vs. \"Last month\")"
-   },
-   "inTop3": true,
-   "confidence": "check"
-  },
-  {
-   "request": "JRACLOUD-83197",
-   "publicKey": "JRACLOUD-83197",
-   "title": "Add a JQL function to search for parent issues without any child issues ",
-   "url": "https://jira.atlassian.com/browse/JRACLOUD-83197",
-   "truth": {
-    "key": "JRACLOUD-67108",
-    "title": "JQL to filter issues with/without subtasks / child issues"
-   },
-   "picked": {
-    "key": "JRACLOUD-18839",
-    "title": "Create a JQL functionality to filter the sub-task / child issue for a field value of the parent issue"
-   },
-   "inTop3": true,
-   "confidence": "check"
-  },
-  {
-   "request": "CONFCLOUD-28710",
-   "publicKey": "CONFCLOUD-28710",
-   "title": "Save new page from template via API",
-   "url": "https://jira.atlassian.com/browse/CONFCLOUD-28710",
-   "truth": {
-    "key": "CONFCLOUD-11393",
-    "title": "Remote API support for templates"
-   },
-   "picked": {
-    "key": "CONFCLOUD-34208",
-    "title": "Adding child pages to page blueprints"
-   },
-   "inTop3": false,
-   "confidence": "check"
-  },
-  {
-   "request": "JSWCLOUD-20604",
-   "publicKey": "JSWCLOUD-20604",
-   "title": "Next Gen project - Ability to change card layout in board",
-   "url": "https://jira.atlassian.com/browse/JSWCLOUD-20604",
-   "truth": {
-    "key": "JRACLOUD-85694",
-    "title": "Ability to customize the fields shown on cards in team-managed projects (backlog + board)"
-   },
-   "picked": {
-    "key": "JRACLOUD-85686",
-    "title": "Allow multiple boards in team-managed projects"
-   },
-   "inTop3": true,
-   "confidence": "check"
-  },
-  {
-   "request": "JRACLOUD-46021",
-   "publicKey": "JRACLOUD-46021",
-   "title": "Reduce number of support emails",
-   "url": "https://jira.atlassian.com/browse/JRACLOUD-46021",
-   "truth": {
-    "key": "JRACLOUD-7266",
-    "title": "Provide ability to customise email templates that are used for notifications and subscriptions"
-   },
-   "picked": {
-    "key": "JRACLOUD-30286",
-    "title": "Ability to see WorkBox-like notifications in JIRA"
-   },
-   "inTop3": false,
-   "confidence": "check"
-  },
-  {
-   "request": "JRACLOUD-31978",
-   "publicKey": "JRACLOUD-31978",
-   "title": "Email headers, subject, or from address should be different for mentions, ticket updates, and watches, etc",
-   "url": "https://jira.atlassian.com/browse/JRACLOUD-31978",
-   "truth": {
-    "key": "JRACLOUD-3609",
-    "title": "Customize mail subject line"
-   },
-   "picked": {
-    "key": "JSDCLOUD-1380",
-    "title": "Create a way to disable comments from email vs creating issues from email and vice versa"
-   },
-   "inTop3": true,
-   "confidence": "check"
-  },
-  {
-   "request": "JRACLOUD-30048",
-   "publicKey": "JRACLOUD-30048",
-   "title": "Latest Comment Field",
-   "url": "https://jira.atlassian.com/browse/JRACLOUD-30048",
-   "truth": {
-    "key": "JRACLOUD-2734",
-    "title": "Display last comment in issue navigator column"
-   },
-   "picked": {
-    "key": "JRACLOUD-12244",
-    "title": "Allow control of whether comment field will be shown on Edit and Transition/resolution screens"
-   },
-   "inTop3": false,
-   "confidence": "no match"
-  },
-  {
-   "request": "JRACLOUD-77635",
-   "publicKey": "JRACLOUD-77635",
-   "title": "Report containing Group association with roles and projects",
-   "url": "https://jira.atlassian.com/browse/JRACLOUD-77635",
-   "truth": {
-    "key": "JRACLOUD-36740",
-    "title": "Extend Group administration page to show more use locations"
-   },
-   "picked": {
-    "key": "JRACLOUD-28225",
-    "title": "Mentions of groups"
-   },
-   "inTop3": false,
    "confidence": "check"
   },
   {
@@ -684,6 +172,7 @@
    "publicKey": "JRACLOUD-32695",
    "title": "RBAC for granular control of administration section",
    "url": "https://jira.atlassian.com/browse/JRACLOUD-32695",
+   "filed": "2013-04-20T19:32:54.000+0000",
    "truth": {
     "key": "JRACLOUD-3156",
     "title": "Required: Project Group Administrator"
@@ -696,10 +185,45 @@
    "confidence": "no match"
   },
   {
+   "request": "CONFCLOUD-29715",
+   "publicKey": "CONFCLOUD-29715",
+   "title": "Allow user to decide the inheritance of Permission from Parent Page to Child Page",
+   "url": "https://jira.atlassian.com/browse/CONFCLOUD-29715",
+   "filed": "2013-06-24T13:53:38.000+0000",
+   "truth": {
+    "key": "CONFCLOUD-7089",
+    "title": "create the ability to 'add' page permissions for users and groups"
+   },
+   "picked": {
+    "key": "CONFCLOUD-5095",
+    "title": "Page edit permissions should be inherited by pages, like view permissions are"
+   },
+   "inTop3": true,
+   "confidence": "likely"
+  },
+  {
+   "request": "JSWCLOUD-9555",
+   "publicKey": "JSWCLOUD-9555",
+   "title": "All Sprint should be recudeable with the small triangle",
+   "url": "https://jira.atlassian.com/browse/JSWCLOUD-9555",
+   "filed": "2013-07-22T08:27:32.000+0000",
+   "truth": {
+    "key": "JRACLOUD-90759",
+    "title": "Collapse/Expand All button to collapse or expand all sprints in the Backlog"
+   },
+   "picked": {
+    "key": "JRACLOUD-90831",
+    "title": "Ability to have one sprint active per Agile board even if they are in the same project"
+   },
+   "inTop3": true,
+   "confidence": "no match"
+  },
+  {
    "request": "JSWCLOUD-9686",
    "publicKey": "JSWCLOUD-9686",
    "title": "As an admin, I'd like the ability to limit the number of issues on rows and/or columns in Kanban board",
    "url": "https://jira.atlassian.com/browse/JSWCLOUD-9686",
+   "filed": "2013-08-15T20:39:24.000+0000",
    "truth": {
     "key": "JRACLOUD-86557",
     "title": "Ability to have cell Swimlane min/max constraints"
@@ -712,33 +236,103 @@
    "confidence": "check"
   },
   {
-   "request": "JRACLOUD-75876",
-   "publicKey": "JRACLOUD-75876",
-   "title": "Bulk deletion of attachments",
-   "url": "https://jira.atlassian.com/browse/JRACLOUD-75876",
+   "request": "JRACLOUD-34643",
+   "publicKey": "JRACLOUD-34643",
+   "title": "Jira Administator Privileges",
+   "url": "https://jira.atlassian.com/browse/JRACLOUD-34643",
+   "filed": "2013-09-04T13:44:42.000+0000",
    "truth": {
-    "key": "JRACLOUD-11297",
-    "title": "Multiple Attachment Delete"
+    "key": "JRACLOUD-3156",
+    "title": "Required: Project Group Administrator"
    },
    "picked": {
-    "key": "JRACLOUD-30708",
-    "title": "Bulk deactivate users"
+    "key": "JRACLOUD-81318",
+    "title": "Hide or filter out portal only users (JSM Customers) who don't have Jira application access to appear on assignee, reporters, project lead, request participants, user picker and project roles list"
+   },
+   "inTop3": false,
+   "confidence": "check"
+  },
+  {
+   "request": "CONFCLOUD-30687",
+   "publicKey": "CONFCLOUD-30687",
+   "title": "Add predefined variables in templates",
+   "url": "https://jira.atlassian.com/browse/CONFCLOUD-30687",
+   "filed": "2013-09-08T05:17:14.000+0000",
+   "truth": {
+    "key": "CONFCLOUD-3999",
+    "title": "Global variables "
+   },
+   "picked": {
+    "key": "CONFCLOUD-3324",
+    "title": "Support replacement of page template variables in wiki links and macro parameters"
+   },
+   "inTop3": true,
+   "confidence": "likely"
+  },
+  {
+   "request": "CONFCLOUD-31664",
+   "publicKey": "CONFCLOUD-31664",
+   "title": "Watch tagged pages and optionally summarize notifications during a day",
+   "url": "https://jira.atlassian.com/browse/CONFCLOUD-31664",
+   "filed": "2013-11-17T16:54:05.000+0000",
+   "truth": {
+    "key": "CONFCLOUD-6810",
+    "title": "Watch Labels"
+   },
+   "picked": {
+    "key": "CONFCLOUD-20118",
+    "title": "Ability to notify a group when a page blog or space is changed (group watches)"
    },
    "inTop3": true,
    "confidence": "check"
   },
   {
-   "request": "JSDCLOUD-4701",
-   "publicKey": "JSDCLOUD-4701",
-   "title": "Organization specific fields",
-   "url": "https://jira.atlassian.com/browse/JSDCLOUD-4701",
+   "request": "JRACLOUD-36170",
+   "publicKey": "JRACLOUD-36170",
+   "title": "As a jira-administrator, I would like to specify the Global (non-configured project) Issue Type Scheme.",
+   "url": "https://jira.atlassian.com/browse/JRACLOUD-36170",
+   "filed": "2013-12-11T19:20:38.000+0000",
    "truth": {
-    "key": "JSDCLOUD-5966",
-    "title": "Ability to store information about Organizations"
+    "key": "JRACLOUD-8926",
+    "title": "It should be possible to choose which issue type scheme is used by default"
    },
    "picked": {
-    "key": "JRACLOUD-66848",
-    "title": "Make \"Organizations\" custom field available for Work Management and Software Projects"
+    "key": "JRACLOUD-87186",
+    "title": "As a team-managed user, I want to be able to define a default issue type in the project's settings"
+   },
+   "inTop3": true,
+   "confidence": "check"
+  },
+  {
+   "request": "CONFCLOUD-34020",
+   "publicKey": "CONFCLOUD-34020",
+   "title": "Provide a functionality to send emails to users until a task is done",
+   "url": "https://jira.atlassian.com/browse/CONFCLOUD-34020",
+   "filed": "2014-06-20T13:19:51.000+0000",
+   "truth": {
+    "key": "CONFCLOUD-34389",
+    "title": "Daily / Weekly Digest Email for Tasks"
+   },
+   "picked": {
+    "key": "CONFCLOUD-26786",
+    "title": "Support for assigning a task to multiple users"
+   },
+   "inTop3": true,
+   "confidence": "no match"
+  },
+  {
+   "request": "JSWCLOUD-11462",
+   "publicKey": "JSWCLOUD-11462",
+   "title": "Sprint workflows",
+   "url": "https://jira.atlassian.com/browse/JSWCLOUD-11462",
+   "filed": "2014-11-11T15:52:28.000+0000",
+   "truth": {
+    "key": "JRACLOUD-90855",
+    "title": "Add a \"Start Sprint\" notification/event"
+   },
+   "picked": {
+    "key": "JRACLOUD-90857",
+    "title": "Sub-Tasks without main-task in the same or any sprint"
    },
    "inTop3": false,
    "confidence": "check"
@@ -748,6 +342,7 @@
    "publicKey": "JRACLOUD-42283",
    "title": "Allow default screen in 'Project' to be configurable in new Project Navigation",
    "url": "https://jira.atlassian.com/browse/JRACLOUD-42283",
+   "filed": "2015-03-03T04:21:55.000+0000",
    "truth": {
     "key": "JRACLOUD-36467",
     "title": "Ability to configure/select which overview section is shown by default when a Project is opened i.e. a landing page"
@@ -760,10 +355,181 @@
    "confidence": "check"
   },
   {
+   "request": "JRACLOUD-46021",
+   "publicKey": "JRACLOUD-46021",
+   "title": "Reduce number of support emails",
+   "url": "https://jira.atlassian.com/browse/JRACLOUD-46021",
+   "filed": "2015-10-30T19:23:15.000+0000",
+   "truth": {
+    "key": "JRACLOUD-7266",
+    "title": "Provide ability to customise email templates that are used for notifications and subscriptions"
+   },
+   "picked": {
+    "key": "JRACLOUD-161",
+    "title": "Be able to customize outgoing emails per project"
+   },
+   "inTop3": false,
+   "confidence": "check"
+  },
+  {
+   "request": "JSDCLOUD-4701",
+   "publicKey": "JSDCLOUD-4701",
+   "title": "Organization specific fields",
+   "url": "https://jira.atlassian.com/browse/JSDCLOUD-4701",
+   "filed": "2017-01-26T13:24:52.000+0000",
+   "truth": {
+    "key": "JSDCLOUD-5966",
+    "title": "Ability to store information about Organizations"
+   },
+   "picked": {
+    "key": "JRACLOUD-66848",
+    "title": "Make \"Organizations\" custom field available for Work Management and Software Projects"
+   },
+   "inTop3": false,
+   "confidence": "check"
+  },
+  {
+   "request": "JRACLOUD-72022",
+   "publicKey": "JRACLOUD-72022",
+   "title": "Add Field Level Security for JIRA Cloud",
+   "url": "https://jira.atlassian.com/browse/JRACLOUD-72022",
+   "filed": "2018-02-15T04:13:18.000+0000",
+   "truth": {
+    "key": "JRACLOUD-69298",
+    "title": "Allow fields to be hidden/edited when certain group or users views a ticket i.e field-level security"
+   },
+   "picked": {
+    "key": "JSDCLOUD-1703",
+    "title": "Make \"Request participants\" custom field available to security level configuration"
+   },
+   "inTop3": false,
+   "confidence": "check"
+  },
+  {
+   "request": "JSWCLOUD-17152",
+   "publicKey": "JSWCLOUD-17152",
+   "title": "As a user, I only want 1 story points field, shared between classic and next-gen",
+   "url": "https://jira.atlassian.com/browse/JSWCLOUD-17152",
+   "filed": "2018-09-28T13:00:39.000+0000",
+   "truth": {
+    "key": "JRACLOUD-94950",
+    "title": "One story point field across team-managed projects and company-managed projects"
+   },
+   "picked": {
+    "key": "JRACLOUD-62109",
+    "title": "Make it possible to summarize Story Points, and other custom fields, in Two Dimensional Gadget or other statistics view"
+   },
+   "inTop3": false,
+   "confidence": "check"
+  },
+  {
+   "request": "JRACLOUD-71403",
+   "publicKey": "JRACLOUD-71403",
+   "title": "Delete User Generated Content (UGC) due to GDPR Policy",
+   "url": "https://jira.atlassian.com/browse/JRACLOUD-71403",
+   "filed": "2019-01-22T14:03:51.000+0000",
+   "truth": {
+    "key": "JRACLOUD-71685",
+    "title": "Ability to remove specific information from history Tab"
+   },
+   "picked": {
+    "key": "JRACLOUD-75977",
+    "title": "Ability to directly delete archived projects on Cloud"
+   },
+   "inTop3": false,
+   "confidence": "no match"
+  },
+  {
+   "request": "JRACLOUD-72494",
+   "publicKey": "JRACLOUD-72494",
+   "title": "Customisable linked issues fields view and order.",
+   "url": "https://jira.atlassian.com/browse/JRACLOUD-72494",
+   "filed": "2019-07-15T19:44:00.000+0000",
+   "truth": {
+    "key": "JRACLOUD-36490",
+    "title": "Add columns / fields to the Linked issues section"
+   },
+   "picked": {
+    "key": "JRACLOUD-16281",
+    "title": "Allow to sort / customise the order of Issue Links"
+   },
+   "inTop3": true,
+   "confidence": "check"
+  },
+  {
+   "request": "JSWCLOUD-20518",
+   "publicKey": "JSWCLOUD-20518",
+   "title": "Canceled or Won't Do option for next-gen projects",
+   "url": "https://jira.atlassian.com/browse/JSWCLOUD-20518",
+   "filed": "2020-07-09T21:30:48.000+0000",
+   "truth": {
+    "key": "JRACLOUD-92747",
+    "title": "Customize Resolution field in team-managed projects"
+   },
+   "picked": {
+    "key": "JRACLOUD-92534",
+    "title": "Link Stories to Epics across team-managed projects"
+   },
+   "inTop3": true,
+   "confidence": "check"
+  },
+  {
+   "request": "JSWCLOUD-20604",
+   "publicKey": "JSWCLOUD-20604",
+   "title": "Next Gen project - Ability to change card layout in board",
+   "url": "https://jira.atlassian.com/browse/JSWCLOUD-20604",
+   "filed": "2020-08-04T09:14:20.000+0000",
+   "truth": {
+    "key": "JRACLOUD-85694",
+    "title": "Ability to customize the fields shown on cards in team-managed projects (backlog + board)"
+   },
+   "picked": {
+    "key": "JRACLOUD-85686",
+    "title": "Allow multiple boards in team-managed projects"
+   },
+   "inTop3": true,
+   "confidence": "check"
+  },
+  {
+   "request": "JRACLOUD-85667",
+   "publicKey": "JRACLOUD-85667",
+   "title": "Sub-tasks visible under their parent",
+   "url": "https://jira.atlassian.com/browse/JRACLOUD-85667",
+   "filed": "2020-12-17T13:05:29.000+0000",
+   "truth": {
+    "key": "JRACLOUD-85702",
+    "title": "Ability to view subtasks on the Board in team-managed projects (without using grouping)"
+   },
+   "picked": {
+    "key": "JRACLOUD-7990",
+    "title": "Restrict sub-tasks by issue type"
+   },
+   "inTop3": false,
+   "confidence": "check"
+  },
+  {
+   "request": "JRACLOUD-75876",
+   "publicKey": "JRACLOUD-75876",
+   "title": "Bulk deletion of attachments",
+   "url": "https://jira.atlassian.com/browse/JRACLOUD-75876",
+   "filed": "2021-01-20T10:09:01.000+0000",
+   "truth": {
+    "key": "JRACLOUD-11297",
+    "title": "Multiple Attachment Delete"
+   },
+   "picked": {
+    "key": "JRACLOUD-30708",
+    "title": "Bulk deactivate users"
+   },
+   "inTop3": true,
+   "confidence": "check"
+  },
+  {
    "request": "JSDCLOUD-10299",
    "publicKey": "JSDCLOUD-10299",
    "title": "Setting organization using reporters domain should support domains other than .com",
    "url": "https://jira.atlassian.com/browse/JSDCLOUD-10299",
+   "filed": "2021-04-12T10:21:07.000+0000",
    "truth": {
     "key": "JSDCLOUD-14475",
     "title": "More ways to work with Organization field in Automation - conditions, action to send email to users in an organization, identify organization of request participants"
@@ -772,24 +538,1629 @@
     "key": "JSDCLOUD-513",
     "title": "Make it possible to use service desk in combination with subdomains"
    },
-   "inTop3": false,
+   "inTop3": true,
    "confidence": "no match"
   },
   {
-   "request": "JRACLOUD-78046",
-   "publicKey": "JRACLOUD-78046",
-   "title": "Allow full create issue screen for sub-tasks",
-   "url": "https://jira.atlassian.com/browse/JRACLOUD-78046",
+   "request": "JRACLOUD-77635",
+   "publicKey": "JRACLOUD-77635",
+   "title": "Report containing Group association with roles and projects",
+   "url": "https://jira.atlassian.com/browse/JRACLOUD-77635",
+   "filed": "2021-10-21T15:00:46.000+0000",
    "truth": {
-    "key": "JRACLOUD-72506",
-    "title": "Creating/Adding Child/subtask should allow selecting any project"
+    "key": "JRACLOUD-36740",
+    "title": "Extend Group administration page to show more use locations"
    },
    "picked": {
-    "key": "JRACLOUD-7990",
-    "title": "Restrict sub-tasks by issue type"
+    "key": "JRACLOUD-28225",
+    "title": "Mentions of groups"
    },
    "inTop3": false,
+   "confidence": "check"
+  },
+  {
+   "request": "JSDCLOUD-10531",
+   "publicKey": "JSDCLOUD-10531",
+   "title": "Allow users to hide Insight fields from Portal",
+   "url": "https://jira.atlassian.com/browse/JSDCLOUD-10531",
+   "filed": "2021-10-29T09:15:57.000+0000",
+   "truth": {
+    "key": "JSDCLOUD-10317",
+    "title": "Ability to hide Assets object custom field in customer portal"
+   },
+   "picked": {
+    "key": "JRACLOUD-88146",
+    "title": "Extend the support of custom fields in Advanced Roadmaps"
+   },
+   "inTop3": false,
+   "confidence": "check"
+  },
+  {
+   "request": "JRACLOUD-87529",
+   "publicKey": "JRACLOUD-87529",
+   "title": "Pinned comments",
+   "url": "https://jira.atlassian.com/browse/JRACLOUD-87529",
+   "filed": "2022-01-04T19:49:19.000+0000",
+   "truth": {
+    "key": "JRACLOUD-74995",
+    "title": "Pin a Comment on an Issue"
+   },
+   "picked": {
+    "key": "JRACLOUD-60438",
+    "title": "Pin multiple/important comments to the very top of issue"
+   },
+   "inTop3": true,
+   "confidence": "check"
+  },
+  {
+   "request": "JSDCLOUD-11501",
+   "publicKey": "JSDCLOUD-11501",
+   "title": "Ability to see changes in Form, when the linked field is edited,  after it has been submitted (Duplicate of JSDCLOUD-10657)",
+   "url": "https://jira.atlassian.com/browse/JSDCLOUD-11501",
+   "filed": "2022-06-24T09:37:55.000+0000",
+   "truth": {
+    "key": "JSDCLOUD-10657",
+    "title": "ProForma/Forms: audit history of changes/changelog to forms, including individual fields."
+   },
+   "picked": {
+    "key": "JRACLOUD-36490",
+    "title": "Add columns / fields to the Linked issues section"
+   },
+   "inTop3": true,
    "confidence": "no match"
+  },
+  {
+   "request": "CONFCLOUD-74892",
+   "publicKey": "CONFCLOUD-74892",
+   "title": "Allow customers to disable product recommendations Pop ups",
+   "url": "https://jira.atlassian.com/browse/CONFCLOUD-74892",
+   "filed": "2022-11-16T13:51:17.000+0000",
+   "truth": {
+    "key": "CONFCLOUD-79223",
+    "title": "Option to Disable Atlassian Advertising Notifications on Confluence"
+   },
+   "picked": {
+    "key": "JRACLOUD-71570",
+    "title": "Allow site-admins to disable purple welcome page on user onboarding"
+   },
+   "inTop3": true,
+   "confidence": "likely"
+  },
+  {
+   "request": "JRACLOUD-82314",
+   "publicKey": "JRACLOUD-82314",
+   "title": "Prevent duplicate/unwanted images (like signatures, logos, etc.) from being inserted as attachments on issues",
+   "url": "https://jira.atlassian.com/browse/JRACLOUD-82314",
+   "filed": "2023-11-08T18:41:26.000+0000",
+   "truth": {
+    "key": "JRACLOUD-64883",
+    "title": "Attachment issue with emailed comments  - Ignore email icons when auto-importing attachments from email replies"
+   },
+   "picked": {
+    "key": "JRACLOUD-13776",
+    "title": "Duplicate attachments created from images inserted to HTML e-mails when comments added from follow-up messages"
+   },
+   "inTop3": true,
+   "confidence": "check"
+  },
+  {
+   "request": "JRACLOUD-83638",
+   "publicKey": "JRACLOUD-83638",
+   "title": "Disable Market place visible option to end users",
+   "url": "https://jira.atlassian.com/browse/JRACLOUD-83638",
+   "filed": "2024-04-25T13:21:28.000+0000",
+   "truth": {
+    "key": "JRACLOUD-74471",
+    "title": "Ability to disable app requests for site-admins"
+   },
+   "picked": {
+    "key": "CONFCLOUD-79223",
+    "title": "Option to Disable Atlassian Advertising Notifications on Confluence"
+   },
+   "inTop3": false,
+   "confidence": "check"
+  }
+ ],
+ "rows": [
+  {
+   "request": "JRACLOUD-1714",
+   "idea": "HC-231",
+   "ideas": 1,
+   "filed": "2003-05-16T17:29:26.000+0000",
+   "replay": false,
+   "replayTop3": false,
+   "word": "check",
+   "margin": 0.07,
+   "score": 0.689,
+   "keyword": false,
+   "cold": false,
+   "coldTop3": false,
+   "coldWord": "check"
+  },
+  {
+   "request": "JRACLOUD-7404",
+   "idea": "HC-293",
+   "ideas": 1,
+   "filed": "2005-07-21T21:11:45.000+0000",
+   "replay": true,
+   "replayTop3": true,
+   "word": "very likely",
+   "margin": 0.264,
+   "score": 0.896,
+   "keyword": true,
+   "cold": true,
+   "coldTop3": true,
+   "coldWord": "very likely"
+  },
+  {
+   "request": "CONFCLOUD-21982",
+   "idea": "HC-157",
+   "ideas": 2,
+   "filed": "2006-01-09T05:01:11.000+0000",
+   "replay": false,
+   "replayTop3": true,
+   "word": "check",
+   "margin": 0.001,
+   "score": 0.761,
+   "keyword": true,
+   "cold": false,
+   "coldTop3": true,
+   "coldWord": "check"
+  },
+  {
+   "request": "JRACLOUD-12211",
+   "idea": "HC-116",
+   "ideas": 1,
+   "filed": "2007-02-16T14:29:21.000+0000",
+   "replay": true,
+   "replayTop3": true,
+   "word": "no match",
+   "margin": 0.02,
+   "score": 0.714,
+   "keyword": false,
+   "cold": true,
+   "coldTop3": true,
+   "coldWord": "no match"
+  },
+  {
+   "request": "CONFCLOUD-15930",
+   "idea": "HC-251",
+   "ideas": 1,
+   "filed": "2009-05-27T08:37:10.000+0000",
+   "replay": true,
+   "replayTop3": true,
+   "word": "likely",
+   "margin": 0.086,
+   "score": 0.776,
+   "keyword": true,
+   "cold": true,
+   "coldTop3": true,
+   "coldWord": "likely"
+  },
+  {
+   "request": "JRACLOUD-19811",
+   "idea": "HC-247",
+   "ideas": 1,
+   "filed": "2009-11-24T16:28:29.000+0000",
+   "replay": true,
+   "replayTop3": true,
+   "word": "likely",
+   "margin": 0.181,
+   "score": 0.852,
+   "keyword": true,
+   "cold": true,
+   "coldTop3": true,
+   "coldWord": "check"
+  },
+  {
+   "request": "JSWCLOUD-3690",
+   "idea": "HC-132",
+   "ideas": 1,
+   "filed": "2011-09-15T03:37:10.000+0000",
+   "replay": true,
+   "replayTop3": true,
+   "word": "very likely",
+   "margin": 0.207,
+   "score": 0.918,
+   "keyword": true,
+   "cold": true,
+   "coldTop3": true,
+   "coldWord": "very likely"
+  },
+  {
+   "request": "JRACLOUD-26580",
+   "idea": "HC-205",
+   "ideas": 1,
+   "filed": "2011-12-16T11:11:38.000+0000",
+   "replay": true,
+   "replayTop3": true,
+   "word": "check",
+   "margin": 0.033,
+   "score": 0.729,
+   "keyword": true,
+   "cold": true,
+   "coldTop3": true,
+   "coldWord": "check"
+  },
+  {
+   "request": "CLOUD-5777",
+   "idea": "HC-171",
+   "ideas": 1,
+   "filed": "2012-01-27T07:50:02.000+0000",
+   "replay": false,
+   "replayTop3": false,
+   "word": "check",
+   "margin": 0.027,
+   "score": 0.73,
+   "keyword": false,
+   "cold": false,
+   "coldTop3": false,
+   "coldWord": "very likely"
+  },
+  {
+   "request": "CONFCLOUD-25399",
+   "idea": "HC-291",
+   "ideas": 1,
+   "filed": "2012-05-03T06:42:11.000+0000",
+   "replay": true,
+   "replayTop3": true,
+   "word": "check",
+   "margin": 0.09,
+   "score": 0.752,
+   "keyword": true,
+   "cold": true,
+   "coldTop3": true,
+   "coldWord": "check"
+  },
+  {
+   "request": "JRACLOUD-28521",
+   "idea": "HC-80",
+   "ideas": 1,
+   "filed": "2012-06-08T04:20:18.000+0000",
+   "replay": true,
+   "replayTop3": true,
+   "word": "check",
+   "margin": 0.044,
+   "score": 0.74,
+   "keyword": false,
+   "cold": false,
+   "coldTop3": true,
+   "coldWord": "check"
+  },
+  {
+   "request": "CONFCLOUD-25936",
+   "idea": "HC-86",
+   "ideas": 1,
+   "filed": "2012-07-04T14:22:29.000+0000",
+   "replay": true,
+   "replayTop3": true,
+   "word": "check",
+   "margin": 0.02,
+   "score": 0.75,
+   "keyword": false,
+   "cold": false,
+   "coldTop3": true,
+   "coldWord": "check"
+  },
+  {
+   "request": "CONFCLOUD-26601",
+   "idea": "HC-104",
+   "ideas": 1,
+   "filed": "2012-09-12T15:40:23.000+0000",
+   "replay": false,
+   "replayTop3": true,
+   "word": "check",
+   "margin": 0.031,
+   "score": 0.733,
+   "keyword": false,
+   "cold": false,
+   "coldTop3": false,
+   "coldWord": "no match"
+  },
+  {
+   "request": "JRACLOUD-30048",
+   "idea": "HC-37",
+   "ideas": 1,
+   "filed": "2012-10-10T08:47:59.000+0000",
+   "replay": true,
+   "replayTop3": true,
+   "word": "check",
+   "margin": 0.005,
+   "score": 0.769,
+   "keyword": false,
+   "cold": false,
+   "coldTop3": false,
+   "coldWord": "no match"
+  },
+  {
+   "request": "JSWCLOUD-6454",
+   "idea": "HC-278",
+   "ideas": 1,
+   "filed": "2012-10-30T17:15:25.000+0000",
+   "replay": true,
+   "replayTop3": true,
+   "word": "check",
+   "margin": 0.039,
+   "score": 0.733,
+   "keyword": false,
+   "cold": false,
+   "coldTop3": true,
+   "coldWord": "check"
+  },
+  {
+   "request": "CONFCLOUD-27103",
+   "idea": "HC-230",
+   "ideas": 1,
+   "filed": "2012-11-01T14:50:17.000+0000",
+   "replay": true,
+   "replayTop3": true,
+   "word": "very likely",
+   "margin": 0.072,
+   "score": 0.892,
+   "keyword": true,
+   "cold": true,
+   "coldTop3": true,
+   "coldWord": "very likely"
+  },
+  {
+   "request": "JRACLOUD-30370",
+   "idea": "HC-55",
+   "ideas": 1,
+   "filed": "2012-11-05T16:29:48.000+0000",
+   "replay": true,
+   "replayTop3": true,
+   "word": "very likely",
+   "margin": 0.159,
+   "score": 0.893,
+   "keyword": true,
+   "cold": true,
+   "coldTop3": true,
+   "coldWord": "very likely"
+  },
+  {
+   "request": "JSWCLOUD-7034",
+   "idea": "HC-243",
+   "ideas": 1,
+   "filed": "2013-01-03T04:20:33.000+0000",
+   "replay": false,
+   "replayTop3": true,
+   "word": "check",
+   "margin": 0.017,
+   "score": 0.652,
+   "keyword": false,
+   "cold": false,
+   "coldTop3": true,
+   "coldWord": "check"
+  },
+  {
+   "request": "JRACLOUD-31978",
+   "idea": "HC-75",
+   "ideas": 1,
+   "filed": "2013-03-05T20:34:54.000+0000",
+   "replay": true,
+   "replayTop3": true,
+   "word": "check",
+   "margin": 0.031,
+   "score": 0.691,
+   "keyword": false,
+   "cold": false,
+   "coldTop3": true,
+   "coldWord": "check"
+  },
+  {
+   "request": "CONFCLOUD-28710",
+   "idea": "HC-229",
+   "ideas": 1,
+   "filed": "2013-03-28T00:44:40.000+0000",
+   "replay": false,
+   "replayTop3": true,
+   "word": "check",
+   "margin": 0.018,
+   "score": 0.71,
+   "keyword": false,
+   "cold": false,
+   "coldTop3": false,
+   "coldWord": "check"
+  },
+  {
+   "request": "JRACLOUD-32695",
+   "idea": "HC-6",
+   "ideas": 1,
+   "filed": "2013-04-20T19:32:54.000+0000",
+   "replay": false,
+   "replayTop3": false,
+   "word": "no match",
+   "margin": 0.005,
+   "score": 0.576,
+   "keyword": false,
+   "cold": false,
+   "coldTop3": false,
+   "coldWord": "no match"
+  },
+  {
+   "request": "CONFCLOUD-29715",
+   "idea": "HC-52",
+   "ideas": 1,
+   "filed": "2013-06-24T13:53:38.000+0000",
+   "replay": false,
+   "replayTop3": true,
+   "word": "likely",
+   "margin": 0.097,
+   "score": 0.835,
+   "keyword": false,
+   "cold": false,
+   "coldTop3": false,
+   "coldWord": "likely"
+  },
+  {
+   "request": "JSWCLOUD-9555",
+   "idea": "HC-270",
+   "ideas": 1,
+   "filed": "2013-07-22T08:27:32.000+0000",
+   "replay": false,
+   "replayTop3": true,
+   "word": "no match",
+   "margin": 0.005,
+   "score": 0.65,
+   "keyword": false,
+   "cold": false,
+   "coldTop3": false,
+   "coldWord": "no match"
+  },
+  {
+   "request": "JSWCLOUD-9686",
+   "idea": "HC-199",
+   "ideas": 1,
+   "filed": "2013-08-15T20:39:24.000+0000",
+   "replay": false,
+   "replayTop3": false,
+   "word": "check",
+   "margin": 0.06,
+   "score": 0.803,
+   "keyword": false,
+   "cold": false,
+   "coldTop3": false,
+   "coldWord": "check"
+  },
+  {
+   "request": "JRACLOUD-34643",
+   "idea": "HC-6",
+   "ideas": 1,
+   "filed": "2013-09-04T13:44:42.000+0000",
+   "replay": false,
+   "replayTop3": false,
+   "word": "check",
+   "margin": 0.004,
+   "score": 0.679,
+   "keyword": false,
+   "cold": false,
+   "coldTop3": false,
+   "coldWord": "no match"
+  },
+  {
+   "request": "CONFCLOUD-30687",
+   "idea": "HC-152",
+   "ideas": 1,
+   "filed": "2013-09-08T05:17:14.000+0000",
+   "replay": false,
+   "replayTop3": true,
+   "word": "likely",
+   "margin": 0.11,
+   "score": 0.821,
+   "keyword": false,
+   "cold": false,
+   "coldTop3": true,
+   "coldWord": "likely"
+  },
+  {
+   "request": "CONFCLOUD-30780",
+   "idea": "HC-251",
+   "ideas": 1,
+   "filed": "2013-09-13T10:37:34.000+0000",
+   "replay": true,
+   "replayTop3": true,
+   "word": "very likely",
+   "margin": 0.229,
+   "score": 0.941,
+   "keyword": true,
+   "cold": true,
+   "coldTop3": true,
+   "coldWord": "very likely"
+  },
+  {
+   "request": "JRACLOUD-35002",
+   "idea": "HC-46",
+   "ideas": 1,
+   "filed": "2013-09-25T10:44:21.000+0000",
+   "replay": true,
+   "replayTop3": true,
+   "word": "check",
+   "margin": 0.034,
+   "score": 0.876,
+   "keyword": false,
+   "cold": true,
+   "coldTop3": true,
+   "coldWord": "check"
+  },
+  {
+   "request": "CONFCLOUD-31664",
+   "idea": "HC-242",
+   "ideas": 1,
+   "filed": "2013-11-17T16:54:05.000+0000",
+   "replay": false,
+   "replayTop3": true,
+   "word": "check",
+   "margin": 0.029,
+   "score": 0.724,
+   "keyword": false,
+   "cold": false,
+   "coldTop3": true,
+   "coldWord": "check"
+  },
+  {
+   "request": "JRACLOUD-36170",
+   "idea": "HC-261",
+   "ideas": 1,
+   "filed": "2013-12-11T19:20:38.000+0000",
+   "replay": false,
+   "replayTop3": true,
+   "word": "check",
+   "margin": 0.021,
+   "score": 0.778,
+   "keyword": true,
+   "cold": false,
+   "coldTop3": true,
+   "coldWord": "no match"
+  },
+  {
+   "request": "JRACLOUD-36494",
+   "idea": "HC-63",
+   "ideas": 1,
+   "filed": "2014-01-14T02:39:41.000+0000",
+   "replay": true,
+   "replayTop3": true,
+   "word": "very likely",
+   "margin": 0.065,
+   "score": 0.902,
+   "keyword": false,
+   "cold": true,
+   "coldTop3": true,
+   "coldWord": "very likely"
+  },
+  {
+   "request": "JSWCLOUD-10568",
+   "idea": "HC-164",
+   "ideas": 1,
+   "filed": "2014-04-02T15:34:09.000+0000",
+   "replay": true,
+   "replayTop3": true,
+   "word": "very likely",
+   "margin": 0.166,
+   "score": 1.052,
+   "keyword": true,
+   "cold": true,
+   "coldTop3": true,
+   "coldWord": "very likely"
+  },
+  {
+   "request": "JSDCLOUD-472",
+   "idea": "HC-121",
+   "ideas": 1,
+   "filed": "2014-04-18T13:52:22.000+0000",
+   "replay": true,
+   "replayTop3": true,
+   "word": "very likely",
+   "margin": 0.219,
+   "score": 0.976,
+   "keyword": true,
+   "cold": true,
+   "coldTop3": true,
+   "coldWord": "check"
+  },
+  {
+   "request": "JRACLOUD-38077",
+   "idea": "HC-123",
+   "ideas": 1,
+   "filed": "2014-04-29T09:27:16.000+0000",
+   "replay": true,
+   "replayTop3": true,
+   "word": "very likely",
+   "margin": 0.169,
+   "score": 0.903,
+   "keyword": true,
+   "cold": true,
+   "coldTop3": true,
+   "coldWord": "very likely"
+  },
+  {
+   "request": "CONFCLOUD-33521",
+   "idea": "HC-59",
+   "ideas": 1,
+   "filed": "2014-05-02T14:44:18.000+0000",
+   "replay": true,
+   "replayTop3": true,
+   "word": "very likely",
+   "margin": 0.25,
+   "score": 0.919,
+   "keyword": true,
+   "cold": true,
+   "coldTop3": true,
+   "coldWord": "very likely"
+  },
+  {
+   "request": "CONFCLOUD-34020",
+   "idea": "HC-194",
+   "ideas": 1,
+   "filed": "2014-06-20T13:19:51.000+0000",
+   "replay": false,
+   "replayTop3": true,
+   "word": "no match",
+   "margin": 0.02,
+   "score": 0.66,
+   "keyword": false,
+   "cold": false,
+   "coldTop3": false,
+   "coldWord": "likely"
+  },
+  {
+   "request": "JRACLOUD-39256",
+   "idea": "HC-11",
+   "ideas": 1,
+   "filed": "2014-07-14T11:03:25.000+0000",
+   "replay": true,
+   "replayTop3": true,
+   "word": "check",
+   "margin": 0.034,
+   "score": 0.808,
+   "keyword": true,
+   "cold": true,
+   "coldTop3": true,
+   "coldWord": "check"
+  },
+  {
+   "request": "JSWCLOUD-11185",
+   "idea": "HC-277",
+   "ideas": 1,
+   "filed": "2014-09-12T19:22:58.000+0000",
+   "replay": true,
+   "replayTop3": true,
+   "word": "check",
+   "margin": 0.049,
+   "score": 0.754,
+   "keyword": true,
+   "cold": false,
+   "coldTop3": true,
+   "coldWord": "check"
+  },
+  {
+   "request": "JSWCLOUD-11462",
+   "idea": "HC-277",
+   "ideas": 1,
+   "filed": "2014-11-11T15:52:28.000+0000",
+   "replay": false,
+   "replayTop3": false,
+   "word": "check",
+   "margin": 0.001,
+   "score": 0.764,
+   "keyword": false,
+   "cold": false,
+   "coldTop3": false,
+   "coldWord": "check"
+  },
+  {
+   "request": "CONFCLOUD-35717",
+   "idea": "HC-170",
+   "ideas": 1,
+   "filed": "2014-11-24T08:08:57.000+0000",
+   "replay": true,
+   "replayTop3": true,
+   "word": "likely",
+   "margin": 0.107,
+   "score": 0.852,
+   "keyword": false,
+   "cold": true,
+   "coldTop3": true,
+   "coldWord": "likely"
+  },
+  {
+   "request": "JSWCLOUD-25672",
+   "idea": "HC-91",
+   "ideas": 1,
+   "filed": "2015-01-14T19:07:16.000+0000",
+   "replay": true,
+   "replayTop3": true,
+   "word": "likely",
+   "margin": 0.146,
+   "score": 0.842,
+   "keyword": false,
+   "cold": true,
+   "coldTop3": true,
+   "coldWord": "likely"
+  },
+  {
+   "request": "JRACLOUD-42158",
+   "idea": "HC-302",
+   "ideas": 1,
+   "filed": "2015-02-20T19:11:52.000+0000",
+   "replay": true,
+   "replayTop3": true,
+   "word": "likely",
+   "margin": 0.077,
+   "score": 0.83,
+   "keyword": true,
+   "cold": true,
+   "coldTop3": true,
+   "coldWord": "check"
+  },
+  {
+   "request": "JRACLOUD-42283",
+   "idea": "HC-103",
+   "ideas": 1,
+   "filed": "2015-03-03T04:21:55.000+0000",
+   "replay": false,
+   "replayTop3": true,
+   "word": "check",
+   "margin": 0.024,
+   "score": 0.789,
+   "keyword": false,
+   "cold": false,
+   "coldTop3": true,
+   "coldWord": "check"
+  },
+  {
+   "request": "JSDCLOUD-1807",
+   "idea": "HC-130",
+   "ideas": 1,
+   "filed": "2015-04-24T15:29:57.000+0000",
+   "replay": true,
+   "replayTop3": true,
+   "word": "check",
+   "margin": 0.012,
+   "score": 0.76,
+   "keyword": false,
+   "cold": true,
+   "coldTop3": true,
+   "coldWord": "check"
+  },
+  {
+   "request": "JRACLOUD-43208",
+   "idea": "HC-44",
+   "ideas": 1,
+   "filed": "2015-05-01T18:02:48.000+0000",
+   "replay": true,
+   "replayTop3": true,
+   "word": "likely",
+   "margin": 0.131,
+   "score": 0.864,
+   "keyword": true,
+   "cold": false,
+   "coldTop3": true,
+   "coldWord": "check"
+  },
+  {
+   "request": "JSDCLOUD-2047",
+   "idea": "HC-197",
+   "ideas": 1,
+   "filed": "2015-07-01T18:14:16.000+0000",
+   "replay": true,
+   "replayTop3": true,
+   "word": "very likely",
+   "margin": 0.248,
+   "score": 1.029,
+   "keyword": true,
+   "cold": true,
+   "coldTop3": true,
+   "coldWord": "very likely"
+  },
+  {
+   "request": "JRACLOUD-44295",
+   "idea": "HC-65",
+   "ideas": 1,
+   "filed": "2015-07-15T00:52:46.000+0000",
+   "replay": true,
+   "replayTop3": true,
+   "word": "check",
+   "margin": 0.026,
+   "score": 0.885,
+   "keyword": true,
+   "cold": true,
+   "coldTop3": true,
+   "coldWord": "check"
+  },
+  {
+   "request": "JSWCLOUD-12596",
+   "idea": "HC-107",
+   "ideas": 1,
+   "filed": "2015-10-04T16:11:51.000+0000",
+   "replay": true,
+   "replayTop3": true,
+   "word": "very likely",
+   "margin": 0.298,
+   "score": 0.986,
+   "keyword": true,
+   "cold": true,
+   "coldTop3": true,
+   "coldWord": "very likely"
+  },
+  {
+   "request": "JRACLOUD-46021",
+   "idea": "HC-10",
+   "ideas": 1,
+   "filed": "2015-10-30T19:23:15.000+0000",
+   "replay": false,
+   "replayTop3": false,
+   "word": "check",
+   "margin": 0.064,
+   "score": 0.712,
+   "keyword": false,
+   "cold": false,
+   "coldTop3": false,
+   "coldWord": "check"
+  },
+  {
+   "request": "JRACLOUD-59968",
+   "idea": "HC-192",
+   "ideas": 1,
+   "filed": "2016-02-25T12:15:03.000+0000",
+   "replay": true,
+   "replayTop3": true,
+   "word": "very likely",
+   "margin": 0.126,
+   "score": 0.889,
+   "keyword": true,
+   "cold": true,
+   "coldTop3": true,
+   "coldWord": "very likely"
+  },
+  {
+   "request": "JRACLOUD-60916",
+   "idea": "HC-19",
+   "ideas": 1,
+   "filed": "2016-05-06T12:37:49.000+0000",
+   "replay": true,
+   "replayTop3": true,
+   "word": "very likely",
+   "margin": 0.119,
+   "score": 0.891,
+   "keyword": true,
+   "cold": true,
+   "coldTop3": true,
+   "coldWord": "very likely"
+  },
+  {
+   "request": "JRACLOUD-62344",
+   "idea": "HC-123",
+   "ideas": 1,
+   "filed": "2016-08-25T16:01:00.000+0000",
+   "replay": true,
+   "replayTop3": true,
+   "word": "no match",
+   "margin": 0.016,
+   "score": 0.687,
+   "keyword": false,
+   "cold": false,
+   "coldTop3": false,
+   "coldWord": "no match"
+  },
+  {
+   "request": "JRASERVER-63408",
+   "idea": "HC-222",
+   "ideas": 1,
+   "filed": "2016-11-30T07:19:34.000+0000",
+   "replay": true,
+   "replayTop3": true,
+   "word": "very likely",
+   "margin": 0.416,
+   "score": 1.147,
+   "keyword": true,
+   "cold": true,
+   "coldTop3": true,
+   "coldWord": "very likely"
+  },
+  {
+   "request": "JSDCLOUD-4561",
+   "idea": "HC-146",
+   "ideas": 1,
+   "filed": "2016-12-05T18:26:28.000+0000",
+   "replay": true,
+   "replayTop3": true,
+   "word": "likely",
+   "margin": 0.088,
+   "score": 0.857,
+   "keyword": false,
+   "cold": true,
+   "coldTop3": true,
+   "coldWord": "very likely"
+  },
+  {
+   "request": "JSDCLOUD-4701",
+   "idea": "HC-290",
+   "ideas": 1,
+   "filed": "2017-01-26T13:24:52.000+0000",
+   "replay": false,
+   "replayTop3": false,
+   "word": "check",
+   "margin": 0.015,
+   "score": 0.797,
+   "keyword": false,
+   "cold": false,
+   "coldTop3": false,
+   "coldWord": "check"
+  },
+  {
+   "request": "AUTO-155",
+   "idea": "HC-162",
+   "ideas": 1,
+   "filed": "2017-02-21T15:24:43.000+0000",
+   "replay": true,
+   "replayTop3": true,
+   "word": "very likely",
+   "margin": 0.339,
+   "score": 1.083,
+   "keyword": true,
+   "cold": true,
+   "coldTop3": true,
+   "coldWord": "very likely"
+  },
+  {
+   "request": "JSDCLOUD-4970",
+   "idea": "HC-238",
+   "ideas": 1,
+   "filed": "2017-03-21T08:59:14.000+0000",
+   "replay": true,
+   "replayTop3": true,
+   "word": "very likely",
+   "margin": 0.172,
+   "score": 0.942,
+   "keyword": true,
+   "cold": true,
+   "coldTop3": true,
+   "coldWord": "very likely"
+  },
+  {
+   "request": "CONFCLOUD-55112",
+   "idea": "HC-294",
+   "ideas": 1,
+   "filed": "2017-05-23T10:12:53.000+0000",
+   "replay": true,
+   "replayTop3": true,
+   "word": "very likely",
+   "margin": 0.094,
+   "score": 0.891,
+   "keyword": true,
+   "cold": true,
+   "coldTop3": true,
+   "coldWord": "very likely"
+  },
+  {
+   "request": "JRACLOUD-68500",
+   "idea": "HC-82",
+   "ideas": 1,
+   "filed": "2018-01-11T16:29:21.000+0000",
+   "replay": true,
+   "replayTop3": true,
+   "word": "very likely",
+   "margin": 0.446,
+   "score": 1.125,
+   "keyword": true,
+   "cold": true,
+   "coldTop3": true,
+   "coldWord": "very likely"
+  },
+  {
+   "request": "JRACLOUD-72022",
+   "idea": "HC-69",
+   "ideas": 1,
+   "filed": "2018-02-15T04:13:18.000+0000",
+   "replay": false,
+   "replayTop3": false,
+   "word": "check",
+   "margin": 0.031,
+   "score": 0.766,
+   "keyword": false,
+   "cold": false,
+   "coldTop3": false,
+   "coldWord": "check"
+  },
+  {
+   "request": "JSWCLOUD-17152",
+   "idea": "HC-280",
+   "ideas": 1,
+   "filed": "2018-09-28T13:00:39.000+0000",
+   "replay": false,
+   "replayTop3": false,
+   "word": "check",
+   "margin": 0.012,
+   "score": 0.718,
+   "keyword": false,
+   "cold": false,
+   "coldTop3": false,
+   "coldWord": "check"
+  },
+  {
+   "request": "JSWCLOUD-17242",
+   "idea": "HC-18",
+   "ideas": 1,
+   "filed": "2018-10-26T13:45:16.000+0000",
+   "replay": true,
+   "replayTop3": true,
+   "word": "no match",
+   "margin": 0.003,
+   "score": 0.785,
+   "keyword": true,
+   "cold": false,
+   "coldTop3": true,
+   "coldWord": "no match"
+  },
+  {
+   "request": "JRACLOUD-71403",
+   "idea": "HC-190",
+   "ideas": 1,
+   "filed": "2019-01-22T14:03:51.000+0000",
+   "replay": false,
+   "replayTop3": false,
+   "word": "no match",
+   "margin": 0.007,
+   "score": 0.622,
+   "keyword": false,
+   "cold": false,
+   "coldTop3": false,
+   "coldWord": "no match"
+  },
+  {
+   "request": "JRACLOUD-71423",
+   "idea": "HC-7",
+   "ideas": 1,
+   "filed": "2019-01-24T05:03:05.000+0000",
+   "replay": true,
+   "replayTop3": true,
+   "word": "very likely",
+   "margin": 0.431,
+   "score": 1.14,
+   "keyword": true,
+   "cold": true,
+   "coldTop3": true,
+   "coldWord": "very likely"
+  },
+  {
+   "request": "JRACLOUD-71542",
+   "idea": "HC-102",
+   "ideas": 1,
+   "filed": "2019-02-12T14:08:07.000+0000",
+   "replay": true,
+   "replayTop3": true,
+   "word": "check",
+   "margin": 0.072,
+   "score": 0.873,
+   "keyword": true,
+   "cold": true,
+   "coldTop3": true,
+   "coldWord": "check"
+  },
+  {
+   "request": "JSWCLOUD-17898",
+   "idea": "HC-131",
+   "ideas": 1,
+   "filed": "2019-05-30T19:01:59.000+0000",
+   "replay": true,
+   "replayTop3": true,
+   "word": "check",
+   "margin": 0.025,
+   "score": 0.771,
+   "keyword": true,
+   "cold": true,
+   "coldTop3": true,
+   "coldWord": "check"
+  },
+  {
+   "request": "JRACLOUD-72306",
+   "idea": "HC-159",
+   "ideas": 1,
+   "filed": "2019-06-20T09:16:00.000+0000",
+   "replay": true,
+   "replayTop3": true,
+   "word": "very likely",
+   "margin": 0.276,
+   "score": 0.922,
+   "keyword": true,
+   "cold": true,
+   "coldTop3": true,
+   "coldWord": "very likely"
+  },
+  {
+   "request": "JRACLOUD-72494",
+   "idea": "HC-83",
+   "ideas": 1,
+   "filed": "2019-07-15T19:44:00.000+0000",
+   "replay": false,
+   "replayTop3": true,
+   "word": "check",
+   "margin": 0.051,
+   "score": 0.921,
+   "keyword": false,
+   "cold": false,
+   "coldTop3": true,
+   "coldWord": "check"
+  },
+  {
+   "request": "JRACLOUD-73241",
+   "idea": "HC-224",
+   "ideas": 1,
+   "filed": "2019-10-22T16:56:25.000+0000",
+   "replay": true,
+   "replayTop3": true,
+   "word": "no match",
+   "margin": 0.003,
+   "score": 0.721,
+   "keyword": true,
+   "cold": true,
+   "coldTop3": true,
+   "coldWord": "no match"
+  },
+  {
+   "request": "JSWCLOUD-20518",
+   "idea": "HC-28",
+   "ideas": 1,
+   "filed": "2020-07-09T21:30:48.000+0000",
+   "replay": false,
+   "replayTop3": true,
+   "word": "check",
+   "margin": 0.049,
+   "score": 0.757,
+   "keyword": false,
+   "cold": false,
+   "coldTop3": false,
+   "coldWord": "check"
+  },
+  {
+   "request": "JSWCLOUD-20604",
+   "idea": "HC-2",
+   "ideas": 1,
+   "filed": "2020-08-04T09:14:20.000+0000",
+   "replay": false,
+   "replayTop3": true,
+   "word": "check",
+   "margin": 0.026,
+   "score": 0.806,
+   "keyword": false,
+   "cold": false,
+   "coldTop3": true,
+   "coldWord": "check"
+  },
+  {
+   "request": "JRACLOUD-85667",
+   "idea": "HC-17",
+   "ideas": 1,
+   "filed": "2020-12-17T13:05:29.000+0000",
+   "replay": false,
+   "replayTop3": false,
+   "word": "check",
+   "margin": 0.011,
+   "score": 0.857,
+   "keyword": false,
+   "cold": false,
+   "coldTop3": false,
+   "coldWord": "check"
+  },
+  {
+   "request": "JRACLOUD-75876",
+   "idea": "HC-187",
+   "ideas": 1,
+   "filed": "2021-01-20T10:09:01.000+0000",
+   "replay": false,
+   "replayTop3": true,
+   "word": "check",
+   "margin": 0.006,
+   "score": 0.781,
+   "keyword": false,
+   "cold": false,
+   "coldTop3": true,
+   "coldWord": "check"
+  },
+  {
+   "request": "JRACLOUD-76103",
+   "idea": "HC-5",
+   "ideas": 1,
+   "filed": "2021-02-26T18:34:11.000+0000",
+   "replay": true,
+   "replayTop3": true,
+   "word": "check",
+   "margin": 0.061,
+   "score": 0.828,
+   "keyword": true,
+   "cold": false,
+   "coldTop3": false,
+   "coldWord": "check"
+  },
+  {
+   "request": "CONFCLOUD-71765",
+   "idea": "HC-26",
+   "ideas": 1,
+   "filed": "2021-03-11T13:25:29.000+0000",
+   "replay": true,
+   "replayTop3": true,
+   "word": "check",
+   "margin": 0.032,
+   "score": 0.871,
+   "keyword": true,
+   "cold": true,
+   "coldTop3": true,
+   "coldWord": "check"
+  },
+  {
+   "request": "JRACLOUD-76225",
+   "idea": "HC-33",
+   "ideas": 1,
+   "filed": "2021-03-19T09:32:13.000+0000",
+   "replay": true,
+   "replayTop3": true,
+   "word": "check",
+   "margin": 0.003,
+   "score": 0.814,
+   "keyword": true,
+   "cold": true,
+   "coldTop3": true,
+   "coldWord": "check"
+  },
+  {
+   "request": "JRACLOUD-87231",
+   "idea": "HC-301",
+   "ideas": 1,
+   "filed": "2021-04-06T16:50:22.000+0000",
+   "replay": true,
+   "replayTop3": true,
+   "word": "check",
+   "margin": 0.029,
+   "score": 0.725,
+   "keyword": true,
+   "cold": true,
+   "coldTop3": true,
+   "coldWord": "check"
+  },
+  {
+   "request": "JSDCLOUD-10299",
+   "idea": "HC-162",
+   "ideas": 1,
+   "filed": "2021-04-12T10:21:07.000+0000",
+   "replay": false,
+   "replayTop3": true,
+   "word": "no match",
+   "margin": 0.004,
+   "score": 0.631,
+   "keyword": true,
+   "cold": false,
+   "coldTop3": false,
+   "coldWord": "no match"
+  },
+  {
+   "request": "JRACLOUD-85677",
+   "idea": "HC-2",
+   "ideas": 1,
+   "filed": "2021-05-20T19:19:46.000+0000",
+   "replay": true,
+   "replayTop3": true,
+   "word": "very likely",
+   "margin": 0.125,
+   "score": 0.941,
+   "keyword": true,
+   "cold": true,
+   "coldTop3": true,
+   "coldWord": "very likely"
+  },
+  {
+   "request": "JSDCLOUD-10211",
+   "idea": "HC-204",
+   "ideas": 1,
+   "filed": "2021-07-28T08:49:54.000+0000",
+   "replay": true,
+   "replayTop3": true,
+   "word": "very likely",
+   "margin": 0.239,
+   "score": 0.941,
+   "keyword": true,
+   "cold": true,
+   "coldTop3": true,
+   "coldWord": "very likely"
+  },
+  {
+   "request": "JRACLOUD-77319",
+   "idea": "HC-244",
+   "ideas": 1,
+   "filed": "2021-09-02T17:09:22.000+0000",
+   "replay": true,
+   "replayTop3": true,
+   "word": "very likely",
+   "margin": 0.243,
+   "score": 0.938,
+   "keyword": true,
+   "cold": true,
+   "coldTop3": true,
+   "coldWord": "very likely"
+  },
+  {
+   "request": "JRACLOUD-77635",
+   "idea": "HC-138",
+   "ideas": 1,
+   "filed": "2021-10-21T15:00:46.000+0000",
+   "replay": false,
+   "replayTop3": false,
+   "word": "check",
+   "margin": 0.04,
+   "score": 0.698,
+   "keyword": false,
+   "cold": false,
+   "coldTop3": false,
+   "coldWord": "check"
+  },
+  {
+   "request": "JSDCLOUD-10531",
+   "idea": "HC-88",
+   "ideas": 1,
+   "filed": "2021-10-29T09:15:57.000+0000",
+   "replay": false,
+   "replayTop3": false,
+   "word": "check",
+   "margin": 0.008,
+   "score": 0.804,
+   "keyword": false,
+   "cold": false,
+   "coldTop3": false,
+   "coldWord": "check"
+  },
+  {
+   "request": "JRACLOUD-92382",
+   "idea": "HC-46",
+   "ideas": 1,
+   "filed": "2021-10-29T14:43:47.000+0000",
+   "replay": true,
+   "replayTop3": true,
+   "word": "likely",
+   "margin": 0.095,
+   "score": 0.856,
+   "keyword": false,
+   "cold": true,
+   "coldTop3": true,
+   "coldWord": "likely"
+  },
+  {
+   "request": "JRACLOUD-78046",
+   "idea": "HC-253",
+   "ideas": 1,
+   "filed": "2021-12-20T13:31:56.000+0000",
+   "replay": true,
+   "replayTop3": true,
+   "word": "very likely",
+   "margin": 0.109,
+   "score": 0.913,
+   "keyword": true,
+   "cold": false,
+   "coldTop3": false,
+   "coldWord": "no match"
+  },
+  {
+   "request": "JRACLOUD-87529",
+   "idea": "HC-122",
+   "ideas": 1,
+   "filed": "2022-01-04T19:49:19.000+0000",
+   "replay": false,
+   "replayTop3": true,
+   "word": "check",
+   "margin": 0.046,
+   "score": 0.909,
+   "keyword": false,
+   "cold": false,
+   "coldTop3": true,
+   "coldWord": "very likely"
+  },
+  {
+   "request": "JRACLOUD-78265",
+   "idea": "HC-144",
+   "ideas": 1,
+   "filed": "2022-01-26T10:14:09.000+0000",
+   "replay": true,
+   "replayTop3": true,
+   "word": "very likely",
+   "margin": 0.251,
+   "score": 1.121,
+   "keyword": true,
+   "cold": true,
+   "coldTop3": true,
+   "coldWord": "very likely"
+  },
+  {
+   "request": "JSDCLOUD-11501",
+   "idea": "HC-226",
+   "ideas": 1,
+   "filed": "2022-06-24T09:37:55.000+0000",
+   "replay": false,
+   "replayTop3": true,
+   "word": "no match",
+   "margin": 0.003,
+   "score": 0.694,
+   "keyword": false,
+   "cold": false,
+   "coldTop3": true,
+   "coldWord": "no match"
+  },
+  {
+   "request": "AUTO-279",
+   "idea": "HC-97",
+   "ideas": 1,
+   "filed": "2022-09-01T06:25:14.000+0000",
+   "replay": true,
+   "replayTop3": true,
+   "word": "check",
+   "margin": 0.048,
+   "score": 0.784,
+   "keyword": true,
+   "cold": true,
+   "coldTop3": true,
+   "coldWord": "check"
+  },
+  {
+   "request": "CONFCLOUD-74892",
+   "idea": "HC-287",
+   "ideas": 1,
+   "filed": "2022-11-16T13:51:17.000+0000",
+   "replay": false,
+   "replayTop3": true,
+   "word": "likely",
+   "margin": 0.11,
+   "score": 0.787,
+   "keyword": false,
+   "cold": false,
+   "coldTop3": true,
+   "coldWord": "check"
+  },
+  {
+   "request": "JRACLOUD-92751",
+   "idea": "HC-216",
+   "ideas": 1,
+   "filed": "2023-07-11T13:17:33.000+0000",
+   "replay": true,
+   "replayTop3": true,
+   "word": "check",
+   "margin": 0.002,
+   "score": 0.777,
+   "keyword": true,
+   "cold": true,
+   "coldTop3": true,
+   "coldWord": "check"
+  },
+  {
+   "request": "JSDCLOUD-13190",
+   "idea": "HC-283",
+   "ideas": 1,
+   "filed": "2023-10-19T18:14:40.000+0000",
+   "replay": true,
+   "replayTop3": true,
+   "word": "very likely",
+   "margin": 0.33,
+   "score": 0.947,
+   "keyword": true,
+   "cold": true,
+   "coldTop3": true,
+   "coldWord": "very likely"
+  },
+  {
+   "request": "JRACLOUD-82314",
+   "idea": "HC-156",
+   "ideas": 1,
+   "filed": "2023-11-08T18:41:26.000+0000",
+   "replay": false,
+   "replayTop3": true,
+   "word": "check",
+   "margin": 0.022,
+   "score": 0.813,
+   "keyword": false,
+   "cold": false,
+   "coldTop3": false,
+   "coldWord": "check"
+  },
+  {
+   "request": "CONFCLOUD-78964",
+   "idea": "HC-279",
+   "ideas": 1,
+   "filed": "2023-11-09T11:32:36.000+0000",
+   "replay": true,
+   "replayTop3": true,
+   "word": "very likely",
+   "margin": 0.168,
+   "score": 0.919,
+   "keyword": true,
+   "cold": true,
+   "coldTop3": true,
+   "coldWord": "very likely"
+  },
+  {
+   "request": "JRACLOUD-83147",
+   "idea": "HC-39",
+   "ideas": 1,
+   "filed": "2024-02-28T09:49:19.000+0000",
+   "replay": true,
+   "replayTop3": true,
+   "word": "likely",
+   "margin": 0.123,
+   "score": 0.825,
+   "keyword": true,
+   "cold": true,
+   "coldTop3": true,
+   "coldWord": "likely"
+  },
+  {
+   "request": "JRACLOUD-83197",
+   "idea": "HC-56",
+   "ideas": 1,
+   "filed": "2024-03-05T15:13:13.000+0000",
+   "replay": true,
+   "replayTop3": true,
+   "word": "check",
+   "margin": 0.017,
+   "score": 0.883,
+   "keyword": true,
+   "cold": false,
+   "coldTop3": true,
+   "coldWord": "check"
+  },
+  {
+   "request": "JRACLOUD-83638",
+   "idea": "HC-41",
+   "ideas": 1,
+   "filed": "2024-04-25T13:21:28.000+0000",
+   "replay": false,
+   "replayTop3": false,
+   "word": "check",
+   "margin": 0.038,
+   "score": 0.738,
+   "keyword": false,
+   "cold": false,
+   "coldTop3": false,
+   "coldWord": "check"
+  },
+  {
+   "request": "JRACLOUD-87945",
+   "idea": "HC-236",
+   "ideas": 1,
+   "filed": "2024-11-26T12:42:37.000+0000",
+   "replay": true,
+   "replayTop3": true,
+   "word": "very likely",
+   "margin": 0.31,
+   "score": 1.087,
+   "keyword": true,
+   "cold": true,
+   "coldTop3": true,
+   "coldWord": "very likely"
+  },
+  {
+   "request": "JRACLOUD-98080",
+   "idea": "HC-276",
+   "ideas": 1,
+   "filed": "2026-04-15T14:59:04.000+0000",
+   "replay": true,
+   "replayTop3": true,
+   "word": "likely",
+   "margin": 0.116,
+   "score": 0.79,
+   "keyword": false,
+   "cold": true,
+   "coldTop3": true,
+   "coldWord": "likely"
+  },
+  {
+   "request": "JRACLOUD-98937",
+   "idea": "HC-268",
+   "ideas": 1,
+   "filed": "2026-07-22T07:16:31.000+0000",
+   "replay": true,
+   "replayTop3": true,
+   "word": "check",
+   "margin": 0.06,
+   "score": 0.777,
+   "keyword": false,
+   "cold": true,
+   "coldTop3": true,
+   "coldWord": "check"
   }
  ]
 }

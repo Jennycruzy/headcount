@@ -141,17 +141,18 @@ describe('the real sample backlog through the engine', () => {
     const { result } = await fresh.call('lastSelfTest');
     expect(fresh.fake.writes()).toHaveLength(0);
     expect(result.n).toBe(100);
-    expect(result.cold.firstPick).toBeGreaterThan(result.keywordFirst);
-    expect(result.cold.top3).toBeGreaterThan(result.keywordTop3);
-    expect(result.cold.firstPick).toBeLessThanOrEqual(result.withLinks.firstPick);
+    expect(result.replay.firstPick).toBeGreaterThan(result.keyword.firstPick);
+    expect(result.replay.top3).toBeGreaterThan(result.keyword.top3);
+    expect(result.cold.firstPick).toBeGreaterThan(result.keywordCold.firstPick);
     expect(result.cold.top3).toBeGreaterThanOrEqual(result.cold.firstPick);
-    expect(result.misses.length).toBe(100 - result.cold.firstPickCount);
+    // as it would have happened is never harder than the cold run: it knows the earlier requests of each idea
+    expect(result.replay.firstPick).toBeGreaterThanOrEqual(result.cold.firstPick);
+    expect(result.misses.length).toBe(100 - result.replay.firstPickCount);
     // The offline script and the site run the same code on the same data: the committed numbers are what the engine computes now.
     const saved = read('evidence/selftest.json');
-    expect(result.cold).toEqual(saved.cold);
-    expect(result.keywordFirstCount).toBe(saved.keyword.firstPickCount);
-    expect(result.keywordTop3Count).toBe(saved.keyword.top3Count);
+    for (const k of ['replay', 'keyword', 'cold', 'keywordCold']) expect(result[k], k).toEqual(saved[k]);
+    expect(result.byWord).toEqual(saved.byWord);
     expect(result.misses.map((m) => m.publicKey)).toEqual(saved.misses.map((m) => m.request));
-    if (process.env.SHOW) console.log(JSON.stringify({ n: result.n, cold: result.cold, kw: result.keywordFirst, kw3: result.keywordTop3, withLinks: result.withLinks, byWord: result.byWord }));
+    expect(saved.n).toBe(100);
   });
 });

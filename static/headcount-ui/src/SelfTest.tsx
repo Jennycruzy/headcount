@@ -37,26 +37,27 @@ export function SelfTest({ sample }: { sample: boolean }) {
   return (
     <div>
       <div className="head"><div><h2>Test it on your own backlog</h2>
-        <p>Headcount takes every request off its idea, finds the idea again from the idea's title, and scores itself next to keyword search. It only reads; nothing in Jira changes.</p></div>
+        <p>Headcount replays up to 100 requests in the order they were filed. Each one is matched using only the links that existed before it was filed, and scored next to keyword search. It only reads; nothing in Jira changes.</p></div>
         <button className="btn primary" onClick={run} disabled={state !== 'idle'}>{state === 'running' ? 'Testing…' : res ? 'Run again' : 'Run the test'}</button></div>
       {error && <div className="banner error" role="alert"><div className="grow"><strong>{error}</strong></div></div>}
       {state === 'loading' && <div className="skeleton" style={{ width: '40%' }} />}
-      {!res && state === 'idle' && <div className="card"><h3>No test has run on this project yet.</h3><p className="muted" style={{ margin: '4px 0 12px' }}>The test uses up to 100 requests that already have an idea. Press Run the test; it takes under a minute.</p></div>}
+      {!res && state === 'idle' && <div className="card"><h3>No test has run on this project yet.</h3><p className="muted" style={{ margin: '4px 0 12px' }}>The test uses up to 100 requests that already have an idea, picked by a fixed rule. Press Run the test; it takes under a minute.</p></div>}
       {res && (
         <>
           <div className="card">
             <h3>First pick, {res.n} requests</h3>
-            <p className="muted">Every request is taken off its idea first, so each idea is known by its own title alone. The request has to find it.</p>
+            <p className="muted">As it would have happened{res.filedFrom && res.filedTo ? `, ${res.filedFrom} to ${res.filedTo}` : ''}: requests in the order they were filed, each matched using only the links that existed before it was filed. Keyword search gets the same text.</p>
             <div className="bars">
-              <Bar label="Headcount" value={res.cold.firstPick} note={`${res.cold.firstPickCount} of ${res.n}`} />
-              <Bar label="Keyword search" value={res.keywordFirst} kw note={`${res.keywordFirstCount} of ${res.n}. Titles only, the search a person has today.`} />
+              <Bar label="Headcount" value={res.replay.firstPick} note={`${res.replay.firstPickCount} of ${res.n}`} />
+              <Bar label="Keyword search" value={res.keyword.firstPick} kw note={`${res.keyword.firstPickCount} of ${res.n}`} />
             </div>
             <h3 style={{ marginTop: 16 }}>Right answer in the top 3</h3>
             <div className="bars">
-              <Bar label="Headcount" value={res.cold.top3} note={`${res.cold.top3Count} of ${res.n}`} />
-              <Bar label="Keyword search" value={res.keywordTop3} kw note={`${res.keywordTop3Count} of ${res.n}`} />
+              <Bar label="Headcount" value={res.replay.top3} note={`${res.replay.top3Count} of ${res.n}`} />
+              <Bar label="Keyword search" value={res.keyword.top3} kw note={`${res.keyword.top3Count} of ${res.n}`} />
             </div>
-            <p className="muted">With your existing links kept, {res.withLinks.firstPick}% first pick and {res.withLinks.top3}% top 3. Sister requests share titles, so this flatters it.</p>
+            <p className="muted">The harder cold run, with every request taken off its idea so each idea is known by its title alone: Headcount {res.cold.firstPick}% first pick and {res.cold.top3}% top 3; keyword search on titles {res.keywordCold.firstPick}% and {res.keywordCold.top3}%.</p>
+            <p className="muted">When Headcount says very likely it was right {res.byWord['very likely'].right} of {res.byWord['very likely'].n} times.</p>
             {sample && <p className="sample-tag" style={{ marginTop: 8 }}><span className="lozenge info">Sample</span> Tested on closed requests from jira.atlassian.com that the sample loaded with their links.</p>}
           </div>
           <div className="group" style={{ marginTop: 24 }}>
