@@ -57,6 +57,37 @@ describe('the agent and its actions in the manifest', () => {
   });
 });
 
+describe('the MCP server', () => {
+  const mcp = manifest.modules['rovo:mcp'][0];
+  const actions = manifest.modules.action;
+  it('offers which-idea, who-is-asking and demand-shift, and nothing that writes', () => {
+    expect(mcp).toMatchObject({ key: 'headcount-mcp', name: 'Headcount', tools: ['which-idea', 'who-is-asking', 'demand-shift'] });
+    for (const tool of mcp.tools) {
+      const a = actions.find((x) => x.key === tool);
+      expect(a, tool).toBeTruthy();
+      expect(a.inputs.confirm, tool).toBeUndefined();
+      expect(a.description).not.toMatch(/confirm yes|changes Jira/);
+    }
+  });
+  it('answers an IDE user who pastes a request: the idea, its key, and the people behind it, without opening Jira', async () => {
+    const t = await ready();
+    const found = await t.act('whichIdea', { requestText: 'Please add PDF export of a board' }, { principal: { accountId: 'dev-1' } });
+    expect(found.ok).toBe(true);
+    const asked = await t.act('whoIsAsking', { ideaKey: found.matches[0].key }, { principal: { accountId: 'dev-1' } });
+    expect(asked).toMatchObject({ ok: true, counted: true, people: found.matches[0].people });
+  });
+  it('does not change Jira or storage when the three tools run', async () => {
+    const t = await ready();
+    const before = JSON.stringify(await t.store.list('idea_count'));
+    t.fake.clearCalls();
+    await t.act('whichIdea', { requestText: 'Dark mode' });
+    await t.act('whoIsAsking', { ideaKey: t.bySource('PUB-2').key });
+    await t.act('demandShift', { days: '30' });
+    expect(t.fake.writes()).toHaveLength(0);
+    expect(JSON.stringify(await t.store.list('idea_count'))).toBe(before);
+  });
+});
+
 describe('which-idea', () => {
   it('returns the top 3 with a confidence word and the people counted on each idea', async () => {
     const t = await ready();
