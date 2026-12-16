@@ -27,4 +27,4 @@ app:
   runtime:
     name: nodejs22.x
     memoryMB: 1024
-  id: ari:cloud:ecosystem::app/REPLACE-WITH-APP-ID
+  id: ari:cloud:ecosystem::app/88794f4c-36de-4ef1-866b-cafb8afab54c
