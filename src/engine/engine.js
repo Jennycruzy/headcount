@@ -11,6 +11,8 @@ const { buildQueue, listQueue, approve, undo, reject, newIdea } = require('./mor
 const { selfTest } = require('./selftest');
 const { getEvidence } = require('./evidence');
 const { draftIdeaTitle } = require('./text');
+const { layoutPoints } = require('./layout');
+const { unpackVector } = require('../matcher/vectors');
 
 function createEngine(deps) {
   const { jira, store, queue, snapshot, vectors } = deps;
@@ -232,7 +234,18 @@ function createEngine(deps) {
     });
   }
 
-  const resolvers = { workspace, startSample, loadStatus, startRecover, useMyBacklog, startQueue, queueList, approve: approveCard, undo: undoCard, reject: rejectCard, draftTitle, createIdea, startSelfTest, lastSelfTest, jobStatus, counts, evidence };
+  /** Map positions for the ideas of a real project, from the vectors stored when it was indexed. */
+  async function layout(payload, ctx) {
+    return guard(async () => {
+      const p = project(ctx);
+      const entries = (await store.list('idea_vec', `${p}:`)).map((e) => e.value);
+      if (!entries.length) throw new HeadcountError('H004', p);
+      const pts = layoutPoints(entries.map((e) => unpackVector(e.titleVec)));
+      return { ok: true, points: entries.map((e, i) => ({ key: e.key, title: e.title, ...pts[i] })) };
+    });
+  }
+
+  const resolvers = { layout, workspace, startSample, loadStatus, startRecover, useMyBacklog, startQueue, queueList, approve: approveCard, undo: undoCard, reject: rejectCard, draftTitle, createIdea, startSelfTest, lastSelfTest, jobStatus, counts, evidence };
 
   /** The queue consumer: one entry point for every job. */
   async function consume(event) {

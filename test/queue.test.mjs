@@ -270,3 +270,17 @@ describe('self-test, cold start', () => {
     expect(result.cold.top3).toBeGreaterThanOrEqual(result.cold.firstPick);
   });
 });
+
+describe('map layout for a real project', () => {
+  it('returns one point per indexed idea, and H004 before the project is indexed', async () => {
+    const snapshot = tinySnapshot();
+    const t = harness({ snapshot, vectors: {}, embedder: fakeEmbedder });
+    expect(await t.call('layout')).toMatchObject({ ok: false, code: 'H004' });
+    for (const [title, type] of [['Export boards to PDF', 'Suggestion'], ['Dark mode', 'Suggestion'], ['Offline use', 'Suggestion']]) t.fake.addIssue('HC', { summary: title, issuetype: type });
+    await t.call('useMyBacklog');
+    await t.queue.idle();
+    const r = await t.call('layout');
+    expect(r.points).toHaveLength(3);
+    expect(r.points[0]).toMatchObject({ key: 'HC-1', title: 'Export boards to PDF' });
+  });
+});

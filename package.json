@@ -9,7 +9,8 @@
     "test": "vitest run",
     "fetch-model": "node scripts/fetch-model.mjs",
     "evidence": "node scripts/evidence.mjs",
-    "build:ui": "cd static/headcount-ui && vite build",
+    "build:ui": "node scripts/build-ui-data.mjs && cd static/headcount-ui && npx tsc --noEmit && npx vite build",
+    "dev:ui": "node scripts/build-ui-data.mjs && node scripts/build-dev-fixtures.mjs && cd static/headcount-ui && npx vite --config dev/vite.dev.config.ts",
     "check": "bash scripts/check-repo.sh"
   },
   "dependencies": {

@@ -14,3 +14,5 @@ HANDOFF*
 *-private*
 keys/
 *.pem
+static/headcount-ui/src/generated/
+static/headcount-ui/dev/generated/

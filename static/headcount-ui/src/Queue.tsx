@@ -1,0 +1,179 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { call, Card, Job } from './api';
+import { SOURCE } from './model';
+
+const WORD: Record<Card['confidence'], { label: string; cls: string }> = {
+  'very likely': { label: 'Very likely', cls: 'success' },
+  likely: { label: 'Likely', cls: 'info' },
+  check: { label: 'Check', cls: 'warn' },
+  'no match': { label: 'No match', cls: '' },
+};
+
+type Done = { request: string; idea: string; people: number; before: number; undoId: string };
+
+export function Queue({ sample, ideaTitle }: { sample: boolean; ideaTitle: (key: string) => string }) {
+  const [cards, setCards] = useState<Card[] | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [pick, setPick] = useState(0);
+  const [done, setDone] = useState<Done | null>(null);
+  const [newIdea, setNewIdea] = useState<string | null>(null);
+  const [building, setBuilding] = useState(false);
+  const input = useRef<HTMLInputElement>(null);
+
+  const refresh = useCallback(async () => {
+    const r = await call<{ cards: Card[] }>('queueList');
+    if (!r.ok) { setError(r.message); return null; }
+    setCards(r.cards);
+    return r.cards;
+  }, []);
+
+  const build = useCallback(async () => {
+    setBuilding(true); setError(null);
+    const r = await call<{ job: Job }>('startQueue');
+    if (!r.ok) { setError(r.message); setBuilding(false); return; }
+    let job = r.job;
+    for (let n = 0; n < 120 && job.state !== 'done' && job.state !== 'failed'; n++) {
+      await new Promise((res) => setTimeout(res, 1200));
+      const s = await call<{ job: Job }>('jobStatus', { id: job.id });
+      if (s.ok && s.job) job = s.job;
+    }
+    if (job.state === 'failed') setError(job.error?.message ?? 'The queue could not be built. Press Retry.');
+    await refresh();
+    setBuilding(false);
+  }, [refresh]);
+
+  useEffect(() => { refresh().then((c) => { if (c && !c.length) build(); }); }, []); // eslint-disable-line
+
+  const card = cards && cards[0];
+  useEffect(() => { setPick(0); setNewIdea(null); }, [card?.request]);
+
+  const approve = useCallback(async () => {
+    if (!card || busy) return;
+    const target = card.proposals[pick];
+    if (!target) return;
+    setBusy(true);
+    const r = await call<{ idea: string; people: number; peopleBefore: number; undoId: string; code?: string }>('approve', { request: card.request, idea: target.key });
+    setBusy(false);
+    if (!r.ok) { setError(r.message); return; }
+    setError(null);
+    setDone({ request: card.request, idea: r.idea, people: r.people, before: r.peopleBefore, undoId: r.undoId });
+    setCards((c) => (c ? c.slice(1) : c));
+  }, [card, pick, busy]);
+
+  const notMatch = useCallback(async () => {
+    if (!card || busy) return;
+    const target = card.proposals[pick];
+    setBusy(true);
+    const r = await call<{ card: Card }>('reject', { request: card.request, idea: target.key });
+    setBusy(false);
+    if (!r.ok) { setError(r.message); return; }
+    setCards((c) => (c ? [r.card, ...c.slice(1)] : c));
+    setPick(0);
+  }, [card, pick, busy]);
+
+  const openNewIdea = useCallback(async () => {
+    if (!card) return;
+    const r = await call<{ title: string }>('draftTitle', { summary: card.title });
+    setNewIdea(r.ok ? r.title : card.title);
+    setTimeout(() => input.current?.focus(), 0);
+  }, [card]);
+
+  const createIdea = async () => {
+    if (!card || !newIdea) return;
+    setBusy(true);
+    const r = await call<{ idea: string; people: number }>('createIdea', { request: card.request, title: newIdea });
+    setBusy(false);
+    if (!r.ok) { setError(r.message); return; }
+    setDone({ request: card.request, idea: r.idea, people: r.people, before: 0, undoId: '' });
+    setCards((c) => (c ? c.slice(1) : c));
+  };
+
+  const undo = async () => {
+    if (!done?.undoId) return;
+    const r = await call('undo', { undoId: done.undoId });
+    if (r.ok) { setDone(null); await refresh(); } else setError(r.message);
+  };
+
+  useEffect(() => {
+    const on = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const t = e.target as HTMLElement;
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;
+      const k = e.key.toLowerCase();
+      if (k === 'a') { e.preventDefault(); approve(); }
+      else if (k === 'n') { e.preventDefault(); notMatch(); }
+      else if (k === 'i') { e.preventDefault(); openNewIdea(); }
+      else if (['1', '2', '3'].includes(k) && card && card.proposals[+k - 1]) setPick(+k - 1);
+    };
+    window.addEventListener('keydown', on);
+    return () => window.removeEventListener('keydown', on);
+  }, [approve, notMatch, openNewIdea, card]);
+
+  const counts = (w: Card['confidence']) => (cards ?? []).filter((c) => c.confidence === w).length;
+
+  if (cards === null || (building && !cards.length)) {
+    return <div role="status"><h2>Morning queue</h2><p className="muted" style={{ margin: '8px 0 12px' }}>Matching open requests to your ideas. Nothing is linked until you approve it.</p><div className="skeleton" style={{ width: '70%', marginBottom: 8 }} /><div className="skeleton" style={{ width: '50%' }} /></div>;
+  }
+
+  return (
+    <div className="queue">
+      <div>
+        <h2>Morning queue</h2>
+        <p className="muted" style={{ margin: '4px 0 12px' }}>Each card is a request nobody has linked to an idea. Headcount proposes the idea; nothing is linked until you approve.</p>
+        {error && <div className="banner error" role="alert"><div className="grow"><strong>{error}</strong></div><button className="btn" onClick={() => { setError(null); build(); }}>Retry</button></div>}
+        {done && (
+          <div className="banner success" role="status">
+            <div className="grow"><strong>{done.request} counted toward {done.idea}.</strong>
+              {done.before > 0 ? <>People on this idea: <span className="tick bump num">{done.before} → {done.people}</span>.</> : <>The new idea starts with <span className="tick bump num">{done.people}</span> {done.people === 1 ? 'person' : 'people'}.</>}</div>
+            {done.undoId && <button className="btn" onClick={undo}>Undo</button>}
+          </div>
+        )}
+        {card ? (
+          <div className="card qcard" key={card.request}>
+            <div className="qmeta">
+              <span className={`lozenge ${WORD[card.confidence].cls}`}>{WORD[card.confidence].label}</span>
+              {sample && <span className="lozenge info">Sample</span>}
+              <a href={card.sourceUrl ?? SOURCE + card.request} target="_blank" rel="noreferrer">{card.request}</a>
+              <span>{card.votes} votes</span><span>{card.created.slice(0, 10)}</span>
+            </div>
+            <blockquote>{card.title}</blockquote>
+            {card.noMatch ? (
+              <div className="banner"><div className="grow"><strong>No idea in your list fits this request.</strong>Start a new idea from it, or pick the closest idea below.</div></div>
+            ) : null}
+            <div role="group" aria-label="Proposed ideas" style={{ display: 'grid', gap: 8 }}>
+              {card.proposals.map((p, i) => (
+                <button key={p.key} className="proposal" aria-pressed={pick === i} onClick={() => setPick(i)}>
+                  <span className="n">{i + 1}</span>
+                  <span><a href={SOURCE + p.key} onClick={(e) => e.stopPropagation()} target="_blank" rel="noreferrer">{p.key}</a> {ideaTitle(p.key) || p.title}</span>
+                  <span className="muted num">{p.score.toFixed(2)}</span>
+                </button>
+              ))}
+            </div>
+            {newIdea !== null ? (
+              <div className="field">
+                <label htmlFor="newtitle">Title of the new idea</label>
+                <input id="newtitle" ref={input} value={newIdea} onChange={(e) => setNewIdea(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') createIdea(); if (e.key === 'Escape') setNewIdea(null); }} />
+                <div className="actions"><button className="btn primary" onClick={createIdea} disabled={busy || !newIdea.trim()}>Create idea and link</button><button className="btn" onClick={() => setNewIdea(null)}>Cancel</button></div>
+              </div>
+            ) : (
+              <div className="actions">
+                <button className="btn primary" onClick={approve} disabled={busy || !card.proposals.length}>Approve {card.proposals[pick] ? card.proposals[pick].key : ''}<kbd>A</kbd></button>
+                <button className="btn" onClick={notMatch} disabled={busy}>Not a match<kbd>N</kbd></button>
+                <button className="btn" onClick={openNewIdea} disabled={busy}>New idea<kbd>I</kbd></button>
+                <span className="muted">Pick another idea with <span className="kbd">1</span> <span className="kbd">2</span> <span className="kbd">3</span></span>
+              </div>
+            )}
+          </div>
+        ) : (
+          <div className="card"><h3>The queue is clear.</h3><p className="muted" style={{ margin: '4px 0 12px' }}>Every open request is linked to an idea or marked as not a match. New requests appear here the next time you look for them.</p><button className="btn primary" onClick={build} disabled={building}>{building ? 'Looking…' : 'Look for new requests'}</button></div>
+        )}
+      </div>
+      <aside className="side card" aria-label="Queue summary">
+        <h3>{(cards ?? []).length} waiting</h3>
+        {(['very likely', 'likely', 'check', 'no match'] as const).map((w) => <div className="item" key={w}><span className={`lozenge ${WORD[w].cls}`}>{WORD[w].label}</span><span className="num">{counts(w)}</span></div>)}
+        <p className="muted" style={{ marginTop: 12 }}>Very likely is the best matches first. The words come from measured accuracy; see How we know.</p>
+      </aside>
+    </div>
+  );
+}
