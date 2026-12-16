@@ -9,6 +9,7 @@ const { buildSampleIndex } = require('./sample');
 const { createEngine } = require('./engine/engine');
 const { createJira } = require('./engine/jira');
 const { createStore } = require('./engine/store');
+const { createGraph } = require('./engine/graph');
 const snapshot = require('../app/sample/snapshot.json');
 const vectors = require('../app/sample/vectors.json');
 
@@ -29,7 +30,10 @@ function sampleIndex() {
   return index;
 }
 
+const teamworkGraph = createGraph({ graph: require('@forge/teamwork-graph').graph, kv: kvs });
+
 const engine = createEngine({
+  graph: teamworkGraph,
   // Resolvers have 25 s, so they wait at most 8 s in total on a 429 or 503; queue jobs have 300 s.
   jira: createJira((r, init) => api.asApp().requestJira(r, init), route, { maxWaitMs: 8000 }),
   jobJira: createJira((r, init) => api.asApp().requestJira(r, init), route),
@@ -62,3 +66,12 @@ for (const [name, fn] of Object.entries(engine.resolvers)) {
 
 exports.handler = resolver.getDefinitions();
 exports.consumer = (event) => engine.consume(event);
+
+// ---- Teamwork Graph ----
+exports.onConnectionChange = (request) => teamworkGraph.onConnectionChange(request);
+
+/** A comment was added in Jira: the note Headcount leaves after a Rovo approval is read back and written to the graph. */
+exports.onComment = (event) => teamworkGraph.fromComment(event, async (issueKey, commentId) => {
+  const res = await api.asApp().requestJira(route`/rest/api/3/issue/${issueKey}/comment/${commentId}`);
+  return res.ok ? (await res.json()).body : null;
+});

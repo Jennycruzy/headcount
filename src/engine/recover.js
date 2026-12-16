@@ -34,11 +34,13 @@ function rankMoves(records) {
  * Recover for the chosen projects. Writes idea_count (storage) and the `headcount` property on each idea
  * (read back; a failed write keeps the count in storage and reports H003 for that idea).
  */
-async function recover({ jira, store, projects, now = () => new Date().toISOString(), onProgress = async () => {}, runId, writeProperties = true }) {
+async function recover({ jira, store, projects, now = () => new Date().toISOString(), onProgress = async () => {}, runId, writeProperties = true, afterCount = null }) {
   const started = now();
   const { issues, truncated } = await readIssues({ jira, projects });
   const { records, deadEnds, chainsWalked } = countProject(issues, started);
   if (!records.length) throw new HeadcountError('H004', projects.join(','));
+  // The caller may publish what was counted (the Teamwork Graph) while the issues are still in hand.
+  if (afterCount) await afterCount({ records, issues });
   const previous = new Map((await store.list('idea_count')).map((r) => [r.id, r.value]));
   let requestsAdded = 0;
   let peopleAdded = 0;

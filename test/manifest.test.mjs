@@ -34,8 +34,20 @@ describe('manifest', () => {
     expect(manifest.permissions.external).toBeUndefined();
     expect(text).not.toMatch(/egress|webtrigger|remote:/);
   });
-  it('asks for the three permissions it uses and no more', () => {
-    expect(manifest.permissions.scopes.sort()).toEqual(['read:jira-work', 'storage:app', 'write:jira-work']);
+  it('asks for the permissions it uses and no more', () => {
+    expect([...manifest.permissions.scopes].sort()).toEqual([
+      'delete:object:jira', 'read:graph:conversation:external', 'read:graph:issue:jira', 'read:graph:message:external', 'read:jira-work',
+      'read:object:jira', 'storage:app', 'write:jira-work', 'write:object:jira',
+    ]);
+  });
+  it('declares the Teamwork Graph connector with the object types that worked on a real site', () => {
+    const c = manifest.modules['graph:connector'][0];
+    expect(c).toMatchObject({ key: 'headcount-demand', capabilities: { replicatesPermissions: false, syncFidelity: 'upsert' }, datasource: { onConnectionChange: { function: 'on-connection-change-fn' } } });
+    expect(c.objectTypes).toEqual(['atlassian:message', 'atlassian:conversation']);
+  });
+  it('declares the comment trigger on the one handler file', () => {
+    expect(manifest.modules.trigger).toEqual([{ key: 'headcount-comment', function: 'on-comment-fn', events: ['avi:jira:commented:issue'] }]);
+    expect(manifest.modules.function.find((f) => f.key === 'on-comment-fn').handler).toBe('index.onComment');
   });
   it('gives the app 1024 MB on Node 22', () => {
     expect(manifest.app.runtime).toEqual({ name: 'nodejs22.x', memoryMB: 1024 });

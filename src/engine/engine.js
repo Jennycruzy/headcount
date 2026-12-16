@@ -15,6 +15,7 @@ const { getEvidence } = require('./evidence');
 const { draftIdeaTitle } = require('./text');
 const { layoutClusters } = require('./layout');
 const { unpackVector } = require('../matcher/vectors');
+const { commentText } = require('./graph');
 
 function createEngine(deps) {
   const { jira, store, queue } = deps;
@@ -145,8 +146,16 @@ function createEngine(deps) {
   async function recoverJob(payload, jira) {
     await runJob(payload, async () => {
       const projects = await projectsOf(payload.project);
-      const run = await recover({ jira, store, projects, now, runId: payload.jobId, onProgress: (progress) => updateJob(payload.jobId, { progress }) });
-      return { run: run.id, ideas: run.ideas, chainsWalked: run.chainsWalked, requestsAdded: run.requestsAdded, peopleAdded: run.peopleAdded, votesOnClosed: run.votesOnClosed, deadEnds: run.deadEnds.length, propertyFailures: run.propertyFailures, moves: run.moves, truncated: run.truncated, code: run.propertyFailures.length ? 'H003' : null };
+      let graphResult = null;
+      const afterCount = deps.graph ? async ({ records, issues }) => {
+        const items = records.map((r) => ({
+          idea: r.idea, title: issues.get(r.idea) && issues.get(r.idea).summary, people: r.people.length,
+          requests: r.requests.map((k) => issues.get(k)).filter(Boolean).map((i) => ({ key: i.key, title: i.summary, url: i.url, people: i.people.length })),
+        }));
+        graphResult = await deps.graph.publish(items, { deadline: Date.now() + (JOB_SECONDS - 60) * 1000 });
+      } : null;
+      const run = await recover({ jira, store, projects, now, runId: payload.jobId, afterCount, onProgress: (progress) => updateJob(payload.jobId, { progress }) });
+      return { graph: graphResult && { ok: graphResult.ok, code: graphResult.code || null, written: graphResult.written, total: graphResult.total, partial: !!graphResult.partial }, run: run.id, ideas: run.ideas, chainsWalked: run.chainsWalked, requestsAdded: run.requestsAdded, peopleAdded: run.peopleAdded, votesOnClosed: run.votesOnClosed, deadEnds: run.deadEnds.length, propertyFailures: run.propertyFailures, moves: run.moves, truncated: run.truncated, code: run.propertyFailures.length ? 'H003' : null };
     });
   }
 
@@ -193,8 +202,24 @@ function createEngine(deps) {
   async function queueList(payload, ctx) {
     return guard(async () => ({ ok: true, cards: await listQueue({ store, project: project(ctx) }), summary: await queueSummary({ store, project: project(ctx) }) }));
   }
-  async function approveCard(payload, ctx) {
-    return guard(() => approve({ jira, userJira: deps.userJira, store, requestKey: payload.request, ideaKey: payload.idea, by: accountId(ctx), now }));
+  async function approveCard(payload, ctx, { graphVia = 'direct' } = {}) {
+    return guard(async () => {
+      const out = await approve({ jira, userJira: deps.userJira, store, requestKey: payload.request, ideaKey: payload.idea, by: accountId(ctx), now });
+      if (out.ok && !out.already && deps.graph) out.graph = await tellGraph({ request: payload.request, idea: payload.idea, people: out.people, via: graphVia });
+      return out;
+    });
+  }
+  /** Sends one approved request to the Teamwork Graph: straight away from the UI, or as a comment the Jira trigger picks up from a Rovo action. */
+  async function tellGraph({ request, idea, people, via }) {
+    const card = await store.get('match', request);
+    const project = card && card.project;
+    const doc = project ? (await getIndex({ store, snapshot, vectors, project }).catch(() => null)) : null;
+    const title = doc && doc.docs.find((d) => d.key === idea) ? doc.docs.find((d) => d.key === idea).title : null;
+    if (via === 'comment') {
+      try { await deps.userJira.addComment(request, commentText({ idea, title, people })); return { ok: true, via: 'comment' }; } catch (e) { return { ok: false, via: 'comment', code: 'comment-failed', message: 'The note on the request did not save, so the Teamwork Graph was not updated. The count is kept.' }; }
+    }
+    const r = await deps.graph.publish([{ idea, title, people, requests: [{ key: request, title: card && card.title, url: card && card.sourceUrl, people: card && card.people }] }]);
+    return { ok: r.ok, via: 'direct', code: r.code || null, message: r.message || null };
   }
   async function undoCard(payload) {
     return guard(() => undo({ jira, userJira: deps.userJira, store, undoId: payload.undoId, now }));

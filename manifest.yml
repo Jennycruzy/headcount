@@ -12,6 +12,27 @@ modules:
       resolver:
         function: resolver-fn
       icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4ca.png
+  graph:connector:
+    - key: headcount-demand
+      name: Headcount demand
+      capabilities:
+        replicatesPermissions: false
+        syncFidelity: upsert
+        supportsIncrementalSync: false
+      icons:
+        light: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4ca.png
+        dark: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4ca.png
+      objectTypes:
+        - atlassian:message
+        - atlassian:conversation
+      datasource:
+        onConnectionChange:
+          function: on-connection-change-fn
+  trigger:
+    - key: headcount-comment
+      function: on-comment-fn
+      events:
+        - avi:jira:commented:issue
   consumer:
     - key: index-consumer
       queue: headcount-index
@@ -22,6 +43,10 @@ modules:
     - key: consumer-fn
       handler: index.consumer
       timeoutSeconds: 300
+    - key: on-connection-change-fn
+      handler: index.onConnectionChange
+    - key: on-comment-fn
+      handler: index.onComment
 resources:
   - key: main
     path: static/headcount-ui/build
@@ -30,6 +55,12 @@ permissions:
     - read:jira-work
     - write:jira-work
     - storage:app
+    - read:object:jira
+    - write:object:jira
+    - delete:object:jira
+    - read:graph:message:external
+    - read:graph:conversation:external
+    - read:graph:issue:jira
 app:
   runtime:
     name: nodejs22.x

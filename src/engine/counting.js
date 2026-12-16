@@ -5,6 +5,8 @@
 //  - A chain of closed requests is followed to its open idea; a loop ends the walk (each request counts once).
 //  - Votes on requests are a separate number: a vote does not say who voted, so votes never add to people.
 
+const { parseComment } = require('./graph');
+
 const SOURCE_PROPERTY = 'headcount-source';
 const IDEA_LABEL = 'headcount-idea';
 const IDEA_TYPES = /^(idea|suggestion)$/i;
@@ -15,7 +17,8 @@ function toIssue(raw, { ideaTypes = IDEA_TYPES } = {}) {
   const f = raw.fields || {};
   const source = raw.properties && raw.properties[SOURCE_PROPERTY];
   const labels = f.labels || [];
-  const authors = ((f.comment && f.comment.comments) || []).map((c) => c.author).filter((a) => a && a.accountType !== 'app' && a.accountId).map((a) => a.accountId);
+  // The note Headcount leaves when a person approves a match is not a request from that person.
+  const authors = ((f.comment && f.comment.comments) || []).filter((c) => !parseComment(c.body)).map((c) => c.author).filter((a) => a && a.accountType !== 'app' && a.accountId).map((a) => a.accountId);
   const reporter = f.reporter && f.reporter.accountType !== 'app' ? f.reporter.accountId : null;
   const reporterId = source ? source.reporterHash || null : reporter;
   const commenters = source ? (source.commenterHashes || []).filter(Boolean) : authors.filter((a) => a !== reporter);

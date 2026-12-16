@@ -112,6 +112,12 @@ function createJira(request, route, options = {}) {
       return res.key;
     },
 
+    /** A plain comment on an issue. */
+    async addComment(issue, text) {
+      const res = await readJson(await post(route`/rest/api/3/issue/${issue}/comment`, { body: adf(text) }));
+      return res && res.id;
+    },
+
     async setProperty(issue, name, value) {
       await call(route`/rest/api/3/issue/${issue}/properties/${name}`, { method: 'PUT', headers: JSON_HEADERS, body: JSON.stringify(value) });
     },

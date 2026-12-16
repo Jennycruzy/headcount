@@ -120,6 +120,13 @@ function createFakeJira(options = {}) {
       const created = addIssue(body.fields.project.key, body.fields, { reporter: { accountId: 'user-1', accountType: 'atlassian' } });
       return response(201, { key: created.key });
     }
+    if ((m = /^\/rest\/api\/3\/issue\/([^/]+)\/comment$/.exec(path)) && method === 'POST') {
+      const issue = issues.get(decodeURIComponent(m[1]));
+      if (!issue) return response(404, {});
+      const comment = { id: String(issue.fields.comment.comments.length + 1), body, author: { accountId: 'user-1', accountType: 'atlassian' } };
+      issue.fields.comment.comments.push(comment);
+      return response(201, comment);
+    }
     if ((m = /^\/rest\/api\/3\/issue\/([^/]+)\/properties\/([^/]+)$/.exec(path))) {
       const issue = issues.get(decodeURIComponent(m[1]));
       const name = decodeURIComponent(m[2]);
