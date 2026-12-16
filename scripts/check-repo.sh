@@ -7,7 +7,7 @@ msg_file=""
 [ "${1:-}" = "--message" ] && msg_file="${2:-}"
 
 # Text files that carry words readers see (data files are excluded from the word list).
-added=$(git diff --cached --no-color -U0 --diff-filter=AM -- . ':(exclude)package-lock.json' ':(exclude)scripts/check-repo.sh' ':(exclude).gitignore' | grep -E '^\+[^+]' || true)
+added=$(git diff --cached --no-color -U0 --diff-filter=AM -- . ':(exclude)package-lock.json' ':(exclude)scripts/check-repo.sh' ':(exclude).gitignore' ':(exclude)app/sample/*' ':(exclude)evidence/sets/*' ':(exclude)evidence/results.json' | grep -E '^\+[^+]' || true)
 added_prose=$(git diff --cached --no-color -U0 --diff-filter=AM -- '*.md' '*.tsx' '*.ts' '*.html' 'manifest.yml' ':(exclude)evidence/sets/*' ':(exclude)evidence/results.json' ':(exclude)app/sample/*' | grep -E '^\+[^+]' || true)
 
 check() { # label, pattern, text

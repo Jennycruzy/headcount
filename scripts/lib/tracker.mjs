@@ -9,7 +9,7 @@ export const sha256 = (s) => crypto.createHash('sha256').update(s).digest('hex')
 export const normText = (s) => String(s || '').replace(/\s+/g, ' ').trim().slice(0, 300).trimEnd();
 export const storedText = normText;
 
-const ROOT = path.resolve(new URL('../..', import.meta.url).pathname);
+export const ROOT = path.resolve(new URL('../..', import.meta.url).pathname);
 export const CACHE = path.join(ROOT, '.cache');
 const GAP_MS = 600;
 let last = 0;
