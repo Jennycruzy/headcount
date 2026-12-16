@@ -7,27 +7,31 @@ import { ROOT } from './lib/tracker.mjs';
 
 const require = createRequire(import.meta.url);
 const { unpackVector } = require(path.join(ROOT, 'src/matcher/vectors.js'));
-const { layoutPoints } = require(path.join(ROOT, 'src/engine/layout.js'));
+const { layoutClusters } = require(path.join(ROOT, 'src/engine/layout.js'));
+const { prepareSample, EXAMPLE_IDEA } = require(path.join(ROOT, 'src/sample.js'));
 const read = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
-const snapshot = read('app/sample/snapshot.json');
-const vectors = read('app/sample/vectors.json');
+// The same split the app makes: the backlog the sample loads, and the requests held back for the morning queue.
+const prepared = prepareSample(read('app/sample/snapshot.json'), read('app/sample/vectors.json'));
+const { snapshot, vectors } = prepared;
 const results = read('evidence/results.json');
 const out = path.join(ROOT, 'static/headcount-ui/src/generated');
 fs.mkdirSync(out, { recursive: true });
 
-const pts = layoutPoints(snapshot.ideas.map((i) => unpackVector(vectors[i.key].title)));
+const { points: pts, clusters } = layoutClusters(snapshot.ideas.map((i) => unpackVector(vectors[i.key].title)), snapshot.ideas.map((i) => i.title));
 const ideas = snapshot.ideas.map((i, n) => ({
-  k: i.key, t: i.title, x: pts[n].x, y: pts[n].y, status: i.status, created: i.created.slice(0, 10), votes: i.votes,
+  k: i.key, t: i.title, x: pts[n].x, y: pts[n].y, c: pts[n].c, status: i.status, created: i.created.slice(0, 10), votes: i.votes,
   own: new Set([i.reporter, ...i.commenters].filter(Boolean)).size,
   people: i.summary.distinctPeople, votesNotCounted: i.summary.votesOnClosedRequests, closed: i.summary.closedRequests,
   reqs: i.requests.map((r) => ({ k: r.key, t: r.title, d: r.created.slice(0, 10), v: r.votes, depth: r.depth, parent: r.parent })),
 }));
-const incoming = (snapshot.incoming || []).map((r) => ({ k: r.key, t: r.title, d: r.created.slice(0, 10), v: r.votes }));
-fs.writeFileSync(path.join(out, 'sample-ui.json'), JSON.stringify({ source: snapshot.source, fetched: snapshot.fetched, ideas, incoming, deadEnds: snapshot.closedWithoutOpenIdea.map((r) => ({ k: r.key, t: r.title, v: r.votes })) }));
+// What the queue holds: the held-back closed requests and the recent suggestions (the public answer stays out of the bundle).
+const incoming = [...(snapshot.heldBack || []), ...(snapshot.incoming || [])].map((r) => ({ k: r.key, t: r.title, d: r.created.slice(0, 10), v: r.votes }));
+fs.writeFileSync(path.join(out, 'sample-ui.json'), JSON.stringify({ source: snapshot.source, fetched: snapshot.fetched, example: EXAMPLE_IDEA, clusters, ideas, incoming, deadEnds: snapshot.closedWithoutOpenIdea.map((r) => ({ k: r.key, t: r.title, v: r.votes })) }));
 
 // Public people data for the dev harness only (the Forge app reads people from Jira).
 const people = {};
 for (const i of snapshot.ideas) people[i.key] = { r: i.reporter, m: i.commenters, reqs: i.requests.map((r) => ({ k: r.key, r: r.reporter, m: r.commenters })) };
+for (const h of prepared.heldBack) people[`held:${h.key}`] = { answer: h.answer, r: h.reporter, m: h.commenters, votes: h.votes };
 fs.mkdirSync(path.join(ROOT, 'static/headcount-ui/dev/generated'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'static/headcount-ui/dev/generated/sample-people.json'), JSON.stringify(people));
 

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { call, Evidence } from './api';
-import { DATA, SOURCE, initials, plural } from './model';
+import { DATA, SOURCE, foundLine, initials, plural } from './model';
 
 const COLORS = ['#ffd27a', '#6fb8ff', '#ff8f70', '#9fe0b2', '#c5b3ff', '#f2a8d0'];
 const colorOf = (id: string) => COLORS[[...id].reduce((a, c) => a + c.charCodeAt(0), 0) % COLORS.length];
@@ -10,7 +10,7 @@ function localEvidence(source: string): Evidence | null {
   const idea = DATA.ideas.find((i) => i.k === source);
   if (!idea) return null;
   return {
-    counted: true, idea: source, title: idea.t, people: idea.people, ownPeople: idea.own, votes: idea.votes, votesNotCounted: idea.votesNotCounted, closedRequests: idea.closed, linkedRequests: 0,
+    counted: true, idea: source, title: idea.t, people: idea.people, ownPeople: idea.own, foundPeople: idea.people - idea.own, votes: idea.votes, votesNotCounted: idea.votesNotCounted, votesOnClosed: idea.votesNotCounted, votesOnLinked: 0, closedRequests: idea.closed, linkedRequests: 0,
     requests: idea.reqs.map((r) => ({ key: r.k, title: r.t, url: SOURCE + r.k, closed: true, votes: r.v, created: r.d, people: 0 })), rows: [], undoable: [], undone: [],
   };
 }
@@ -35,19 +35,46 @@ export function useEvidence(key: string | null, source: string | null) {
   return { ev, state, message, retry: () => setTick((t) => t + 1) };
 }
 
+const SHOWN = 40;
+
+function PeopleList({ title, note, rows, all, onAll }: { title: string; note: string; rows: NonNullable<Evidence['rows']>; all: boolean; onAll: () => void }) {
+  if (!rows.length) return null;
+  return (
+    <div className="group">
+      <h3>{title} <span className="muted num">{rows.length}</span></h3>
+      <p className="muted" style={{ marginBottom: 6 }}>{note}</p>
+      {(all ? rows : rows.slice(0, SHOWN)).map((p) => (
+        <div className="person" key={p.id}>
+          <span className="avatar" style={{ ['--c' as string]: colorOf(p.id) }} aria-hidden="true">{p.name ? p.name.slice(0, 2).toUpperCase() : initials(p.id)}</span>
+          <span>{p.name ?? `Person ${p.id.slice(0, 6)}`}
+            <small>{p.via.slice(0, 2).map((v, i) => <span key={i}>{i ? ' · ' : ''}{v.role} {v.url ? <a href={v.url} target="_blank" rel="noreferrer">{v.request}</a> : v.request}</span>)}{p.via.length > 2 ? ` · and ${p.via.length - 2} more` : ''}</small>
+          </span>
+        </div>
+      ))}
+      {rows.length > SHOWN && !all && <button className="btn" style={{ marginTop: 8 }} onClick={onAll}>Show all {rows.length}</button>}
+    </div>
+  );
+}
+
 export function EvidenceBody({ ev, sample, onUndo }: { ev: Evidence; sample: boolean; onUndo?: (id: string) => void }) {
+  const [more, setMore] = useState({ idea: false, found: false });
   if (!ev.counted) {
     return (
       <div className="banner"><div className="grow"><strong>This idea has not been counted yet.</strong>Open the Headcount page from the project sidebar and press Recover. Then its people appear here.</div></div>
     );
   }
   const people = ev.rows ?? [];
+  const onIdea = people.filter((p) => p.onIdea);
+  const found = people.filter((p) => !p.onIdea);
   const url = (r: { key: string; url: string | null }) => r.url ?? undefined;
+  const foundN = ev.foundPeople ?? (ev.people ?? 0) - (ev.ownPeople ?? 0);
+  const line = foundLine(foundN, ev.votesOnClosed ?? ev.votesNotCounted ?? 0, ev.closedRequests ?? 0, ev.linkedRequests ?? 0);
   return (
     <div>
-      <p className="big num">{plural(ev.people ?? 0, 'person', 'people')} asked for this.</p>
-      <p className="muted">
-        {ev.ownPeople} on the idea itself, {(ev.people ?? 0) - (ev.ownPeople ?? 0)} more through {plural((ev.closedRequests ?? 0) + (ev.linkedRequests ?? 0), 'request', 'requests')}.
+      {line ? <p className="big">Recover found {line}</p> : <p className="big">Recover found no one else yet</p>}
+      <p className="num" style={{ fontSize: 16, marginTop: 4 }}>{plural(ev.people ?? 0, 'person', 'people')} in all filed or commented.</p>
+      <p className="muted" style={{ marginTop: 8 }}>
+        {plural(ev.ownPeople ?? 0, 'person', 'people')} filed or commented on the idea itself{foundN ? `, ${plural(foundN, 'more person', 'more people')} in its requests` : ''}.
         {' '}Votes are kept apart: {plural(ev.votes ?? 0, 'vote', 'votes')} on the idea and {plural(ev.votesNotCounted ?? 0, 'vote', 'votes')} on its requests, which do not say who voted.
         {sample && <> <span className="lozenge info">Sample</span> People are shown as short ids; each request links to its public source issue.</>}
       </p>
@@ -59,7 +86,7 @@ export function EvidenceBody({ ev, sample, onUndo }: { ev: Evidence; sample: boo
           <tbody>
             {(ev.requests ?? []).map((r) => (
               <tr key={r.key}>
-                <td>{url(r) ? <a href={url(r)} target="_blank" rel="noreferrer">{r.key}</a> : r.key} {r.closed && <span className="lozenge">Closed</span>}<div className="muted">{r.title}</div></td>
+                <td>{url(r) ? <a href={url(r)} target="_blank" rel="noreferrer">{r.key}</a> : r.key} {r.closed ? <span className="lozenge">Closed</span> : <span className="lozenge info">Approved</span>}<div className="muted">{r.title}</div></td>
                 <td className="num">{r.votes}</td>
                 <td className="num">{r.created.slice(0, 10)}</td>
               </tr>
@@ -68,19 +95,8 @@ export function EvidenceBody({ ev, sample, onUndo }: { ev: Evidence; sample: boo
           </tbody>
         </table>
       </div>
-      {people.length > 0 && (
-        <div className="group">
-          <h3>People</h3>
-          {people.map((p) => (
-            <div className="person" key={p.id}>
-              <span className="avatar" style={{ ['--c' as string]: colorOf(p.id) }} aria-hidden="true">{p.name ? p.name.slice(0, 2).toUpperCase() : initials(p.id)}</span>
-              <span>{p.name ?? `Person ${p.id.slice(0, 6)}`}
-                <small>{p.via.slice(0, 2).map((v, i) => <span key={i}>{i ? ' · ' : ''}{v.role} {v.url ? <a href={v.url} target="_blank" rel="noreferrer">{v.request}</a> : v.request}</span>)}{p.via.length > 2 ? ` · and ${p.via.length - 2} more` : ''}</small>
-              </span>
-            </div>
-          ))}
-        </div>
-      )}
+      <PeopleList title="On the idea" note="Filed the idea or commented on it." rows={onIdea} all={more.idea} onAll={() => setMore({ ...more, idea: true })} />
+      <PeopleList title="Found by Recover" note="Filed or commented on a request that was closed into this idea, or that you approved onto it." rows={found} all={more.found} onAll={() => setMore({ ...more, found: true })} />
       <div className="group">
         <h3>Undo history</h3>
         {(ev.undoable ?? []).map((u) => (
@@ -100,7 +116,9 @@ export function Drawer({ title, onClose, children }: { title: string; onClose: (
   useEffect(() => {
     const on = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
     window.addEventListener('keydown', on);
-    return () => window.removeEventListener('keydown', on);
+    const was = document.body.style.overflow;
+    document.body.style.overflow = 'hidden'; // the page behind the backdrop stays put
+    return () => { window.removeEventListener('keydown', on); document.body.style.overflow = was; };
   }, [onClose]);
   return (
     <>

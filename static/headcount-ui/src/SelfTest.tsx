@@ -16,7 +16,6 @@ export function SelfTest({ sample }: { sample: boolean }) {
   const [res, setRes] = useState<Result | null>(null);
   const [state, setState] = useState<'loading' | 'idle' | 'running'>('loading');
   const [error, setError] = useState<string | null>(null);
-  const [all, setAll] = useState(false);
 
   useEffect(() => { call<{ result: Result | null }>('lastSelfTest').then((r) => { if (r.ok) setRes(r.result); setState('idle'); }); }, []);
 
@@ -38,7 +37,7 @@ export function SelfTest({ sample }: { sample: boolean }) {
   return (
     <div>
       <div className="head"><div><h2>Test it on your own backlog</h2>
-        <p>Headcount hides the links your team already made, finds each request's idea again, and scores itself next to keyword search. It only reads; nothing in Jira changes.</p></div>
+        <p>Headcount takes every request off its idea, finds the idea again from the idea's title, and scores itself next to keyword search. It only reads; nothing in Jira changes.</p></div>
         <button className="btn primary" onClick={run} disabled={state !== 'idle'}>{state === 'running' ? 'Testing…' : res ? 'Run again' : 'Run the test'}</button></div>
       {error && <div className="banner error" role="alert"><div className="grow"><strong>{error}</strong></div></div>}
       {state === 'loading' && <div className="skeleton" style={{ width: '40%' }} />}
@@ -47,26 +46,26 @@ export function SelfTest({ sample }: { sample: boolean }) {
         <>
           <div className="card">
             <h3>First pick, {res.n} requests</h3>
+            <p className="muted">Every request is taken off its idea first, so each idea is known by its own title alone. The request has to find it.</p>
             <div className="bars">
-              <Bar label="Headcount, ideas known by title only" value={res.cold.firstPick} note="Every request taken off its idea. The hard number." />
-              <Bar label="Headcount, with your links" value={res.firstPick} note="Only the tested request hidden; its siblings stay." />
-              <Bar label="Keyword search" value={res.keywordFirst} kw note="Titles only, the search a person has today." />
+              <Bar label="Headcount" value={res.cold.firstPick} note={`${res.cold.firstPickCount} of ${res.n}`} />
+              <Bar label="Keyword search" value={res.keywordFirst} kw note={`${res.keywordFirstCount} of ${res.n}. Titles only, the search a person has today.`} />
             </div>
             <h3 style={{ marginTop: 16 }}>Right answer in the top 3</h3>
             <div className="bars">
-              <Bar label="Headcount, title only" value={res.cold.top3} />
-              <Bar label="Headcount, with your links" value={res.top3} />
-              <Bar label="Keyword search" value={res.keywordTop3} kw />
+              <Bar label="Headcount" value={res.cold.top3} note={`${res.cold.top3Count} of ${res.n}`} />
+              <Bar label="Keyword search" value={res.keywordTop3} kw note={`${res.keywordTop3Count} of ${res.n}`} />
             </div>
-            {sample && <p className="sample-tag"><span className="lozenge info">Sample</span> Tested on closed requests from jira.atlassian.com that the sample loaded with their links.</p>}
+            <p className="muted">With your existing links kept, {res.withLinks.firstPick}% first pick and {res.withLinks.top3}% top 3. Sister requests share titles, so this flatters it.</p>
+            {sample && <p className="sample-tag" style={{ marginTop: 8 }}><span className="lozenge info">Sample</span> Tested on closed requests from jira.atlassian.com that the sample loaded with their links.</p>}
           </div>
           <div className="group" style={{ marginTop: 24 }}>
-            <h3>{res.misses.length === 1 ? "1 miss" : `${res.misses.length} misses`}</h3>
-            <p className="muted">Where the first pick was not the idea the team linked. {res.misses.filter((m) => m.inTop3).length} had the right idea in the top 3.</p>
+            <h3>{res.misses.length === 1 ? '1 miss' : `${res.misses.length} misses`}</h3>
+            <p className="muted">Where the first pick was not the idea the team linked, all of them. {res.misses.filter((m) => m.inTop3).length} had the right idea in the top 3.</p>
             <table className="data">
               <thead><tr><th>Request</th><th>Headcount picked</th><th>The team linked</th></tr></thead>
               <tbody>
-                {(all ? res.misses : res.misses.slice(0, 10)).map((m) => (
+                {res.misses.map((m) => (
                   <tr key={m.request}>
                     <td><a href={m.url ?? SOURCE + m.request} target="_blank" rel="noreferrer">{m.request}</a><div>{m.title}</div></td>
                     <td>{m.picked ? <><a href={SOURCE + m.picked.key} target="_blank" rel="noreferrer">{m.picked.key}</a><div>{m.picked.title}</div></> : <span className="muted">No match</span>} {m.inTop3 && <span className="lozenge success">In top 3</span>}</td>
@@ -75,7 +74,6 @@ export function SelfTest({ sample }: { sample: boolean }) {
                 ))}
               </tbody>
             </table>
-            {res.misses.length > 10 && <button className="btn" style={{ marginTop: 8 }} onClick={() => setAll(!all)}>{all ? 'Show fewer' : `Show all ${res.misses.length}`}</button>}
             {res.misses.length === 0 && <p className="muted">No misses.</p>}
           </div>
         </>

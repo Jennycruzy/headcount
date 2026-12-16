@@ -222,10 +222,14 @@ describe('self-test', () => {
     await t.queue.idle();
     const { result } = await t.call('lastSelfTest');
     expect(result.n).toBe(4);
-    expect(result.firstPick).toBeGreaterThanOrEqual(0);
+    expect(result.cold.firstPick).toBeGreaterThanOrEqual(0);
     expect(result.keywordFirst).toBeGreaterThanOrEqual(0);
-    expect(result.misses.length).toBe(result.n - result.firstPickCount);
-    for (const m of result.misses) expect(m).toMatchObject({ request: expect.any(String), truth: { key: expect.any(String) } });
+    // the misses listed are the cold run's, every one of them
+    expect(result.misses.length).toBe(result.n - result.cold.firstPickCount);
+    expect(result.misses.filter((m) => m.inTop3).length).toBe(result.cold.top3Count - result.cold.firstPickCount);
+    for (const m of result.misses) expect(m).toMatchObject({ request: expect.any(String), truth: { key: expect.any(String) }, inTop3: expect.any(Boolean) });
+    // the run with links kept is never harder than the cold one
+    expect(result.withLinks.firstPick).toBeGreaterThanOrEqual(result.cold.firstPick);
   });
 
   it('never writes to Jira and never changes a count', async () => {

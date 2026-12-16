@@ -138,11 +138,11 @@ describe('the real sample backlog through the engine', () => {
     const { result } = await t.call('lastSelfTest');
     expect(t.fake.writes()).toHaveLength(0);
     expect(result.n).toBe(100);
-    expect(result.firstPick).toBeGreaterThan(result.keywordFirst);
     expect(result.cold.firstPick).toBeGreaterThan(result.keywordFirst);
-    expect(result.cold.firstPick).toBeLessThanOrEqual(result.firstPick);
-    expect(result.top3).toBeGreaterThanOrEqual(result.firstPick);
-    expect(result.misses.length).toBe(100 - result.firstPickCount);
-    if (process.env.SHOW) console.log(JSON.stringify({ n: result.n, first: result.firstPick, top3: result.top3, kw: result.keywordFirst, cold: result.cold, kw3: result.keywordTop3, byWord: result.byWord }));
+    expect(result.cold.top3).toBeGreaterThan(result.keywordTop3);
+    expect(result.cold.firstPick).toBeLessThanOrEqual(result.withLinks.firstPick);
+    expect(result.cold.top3).toBeGreaterThanOrEqual(result.cold.firstPick);
+    expect(result.misses.length).toBe(100 - result.cold.firstPickCount);
+    if (process.env.SHOW) console.log(JSON.stringify({ n: result.n, cold: result.cold, kw: result.keywordFirst, kw3: result.keywordTop3, withLinks: result.withLinks, byWord: result.byWord }));
   });
 });

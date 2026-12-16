@@ -22,17 +22,21 @@ export type Job<R = unknown> = { id: string; kind: string; state: 'queued' | 'ru
 export type Card = {
   request: string; title: string; text: string; project: string; sourceUrl: string | null; created: string; votes: number; people: number;
   proposals: { key: string; title: string; score: number }[]; confidence: 'very likely' | 'likely' | 'check' | 'no match'; noMatch: boolean; draft: string;
+  publicStatus: 'closed' | 'open' | null;
 };
+export type PublicAnswer = { key: string; source: string; title: string; url: string | null; matched: boolean };
+export type QueueSummary = { decided: number; matchedPublic: number };
 export type Evidence = {
-  counted: boolean; idea: string; title?: string; status?: string | null; shipped?: boolean; people?: number; ownPeople?: number; votes?: number; votesNotCounted?: number;
+  counted: boolean; idea: string; title?: string; status?: string | null; shipped?: boolean; people?: number; ownPeople?: number; foundPeople?: number; votes?: number; votesNotCounted?: number; votesOnClosed?: number; votesOnLinked?: number;
   closedRequests?: number; linkedRequests?: number; updated?: string;
   requests?: { key: string; title: string; url: string | null; closed: boolean; votes: number; created: string; people: number }[];
-  rows?: { id: string; name: string | null; hash: boolean; via: { request: string; role: string; url: string | null; date: string }[] }[];
+  rows?: { id: string; name: string | null; hash: boolean; onIdea: boolean; via: { request: string; role: string; url: string | null; date: string }[] }[];
   undoable?: { id: string; request: string; by: string; at: string }[];
   undone?: { id: string; request: string; at: string }[];
 };
 export type SelfTest = {
-  n: number; firstPick: number; top3: number; keywordFirst: number; keywordTop3: number; firstPickCount: number; top3Count: number;
-  cold: { firstPick: number; top3: number };
+  n: number; keywordFirst: number; keywordTop3: number; keywordFirstCount: number; keywordTop3Count: number;
+  cold: { firstPick: number; top3: number; firstPickCount: number; top3Count: number };
+  withLinks: { firstPick: number; top3: number };
   misses: { request: string; title: string; url?: string | null; truth: { key: string; title: string }; picked: { key: string; title: string } | null; inTop3: boolean; confidence: string }[];
 };

@@ -6,7 +6,7 @@ import { MapScreen } from './MapScreen';
 import { Panel } from './Panel';
 import { Queue } from './Queue';
 import { SelfTest } from './SelfTest';
-import { Dataset, SAMPLE } from './model';
+import { Cluster, Dataset, SAMPLE } from './model';
 
 type Tab = 'map' | 'queue' | 'selftest' | 'how';
 type Context = { extension?: { type?: string; issue?: { key?: string }; project?: { key?: string } } };
@@ -54,15 +54,15 @@ function Page({ project, initialTab }: { project: string; initialTab: Tab | null
   }, [running, refresh]);
 
   const buildOwn = useCallback(async () => {
-    const [c, l] = await Promise.all([call<Counts>('counts'), call<{ points: { key: string; title: string; x: number; y: number }[] }>('layout')]);
+    const [c, l] = await Promise.all([call<Counts>('counts'), call<{ points: { key: string; title: string; x: number; y: number; c: number }[]; clusters: Cluster[] }>('layout')]);
     if (!c.ok) { setError(c.message); return; }
     if (!l.ok) { setError(l.message); return; }
     const by = new Map(c.ideas.map((i) => [i.key, i]));
     const today = new Date().toISOString().slice(0, 10);
     setCounts(c);
     setOwn({
-      sample: false, fetched: today, incoming: [],
-      ideas: l.points.filter((p) => by.has(p.key)).map((p) => { const r = by.get(p.key)!; return { k: p.key, t: p.title, x: p.x, y: p.y, status: '', created: today, votes: r.votes, own: r.own, people: r.people, votesNotCounted: r.votesNotCounted, closed: r.closed, reqs: [] }; }),
+      sample: false, fetched: today, incoming: [], clusters: l.clusters, example: null,
+      ideas: l.points.filter((p) => by.has(p.key)).map((p) => { const r = by.get(p.key)!; return { k: p.key, t: p.title, x: p.x, y: p.y, c: p.c, status: '', created: today, votes: r.votes, own: r.own, people: r.people, votesNotCounted: r.votesNotCounted, closed: r.closed, reqs: [] }; }),
     });
   }, []);
   useEffect(() => { if (ws?.mode === 'own' && counts?.lastRecover) buildOwn(); }, [ws?.mode, counts?.lastRecover?.id]); // eslint-disable-line

@@ -32,8 +32,9 @@ function withoutRequests(index, ideaKey) {
 }
 
 /**
- * Two measurements per request: with the links the team made (only this request hidden), and cold (every
- * request hidden from its idea, so the idea is known by its title alone).
+ * The headline is the cold run: every request is taken off its idea, so each idea is known by its title alone, and the
+ * request has to find it. The run with the team's links kept (only the tested request hidden) is reported next to it.
+ * The misses listed are the cold run's, all of them.
  * @param {{ jira: object, embedder: {embed: Function}, index: object, projects: string[] }} args
  * Requests come from the links on the site: every closed or linked request that leads to an open idea.
  */
@@ -51,32 +52,40 @@ async function selfTest({ jira, embedder, index, projects, max = MAX_REQUESTS, o
   const chosen = cases.slice(0, max);
   const ideaTitles = index.docs.map((d) => d.title);
   const keyOf = (i) => index.docs[i].key;
-  let first = 0; let top3 = 0; let kw1 = 0; let kw3 = 0; let coldFirst = 0; let coldTop3 = 0;
+  let withFirst = 0; let withTop3 = 0; let kw1 = 0; let kw3 = 0; let coldFirst = 0; let coldTop3 = 0;
   const misses = [];
-  const words3 = { 'very likely': { n: 0, right: 0 }, likely: { n: 0, right: 0 }, check: { n: 0, right: 0 }, 'no match': { n: 0, right: 0 } };
+  const byWord = { 'very likely': { n: 0, right: 0 }, likely: { n: 0, right: 0 }, check: { n: 0, right: 0 }, 'no match': { n: 0, right: 0 } };
   for (let n = 0; n < chosen.length; n++) {
     const { request, idea } = chosen[n];
     const req = requestText(request.summary, null);
-    const hidden = withoutRequest(index, idea, request.key);
     const [q] = await embedder.embed([requestEmbeddingText(req)]);
-    const r = matchRequest(hidden, req, q, { top: 3 });
-    const ok1 = r.matches[0] && r.matches[0].key === idea;
-    const ok3 = r.matches.some((m) => m.key === idea);
-    first += ok1 ? 1 : 0; top3 += ok3 ? 1 : 0;
-    words3[r.confidence].n += 1; words3[r.confidence].right += ok1 ? 1 : 0;
+    // The hard run: every request taken off its idea, so each idea is known by its own title only.
     const cold = matchRequest(withoutRequests(index, idea), req, q, { top: 3 });
-    coldFirst += cold.matches[0] && cold.matches[0].key === idea ? 1 : 0;
-    coldTop3 += cold.matches.some((m) => m.key === idea) ? 1 : 0;
+    const coldOk1 = !!(cold.matches[0] && cold.matches[0].key === idea);
+    const coldOk3 = cold.matches.some((m) => m.key === idea);
+    coldFirst += coldOk1 ? 1 : 0; coldTop3 += coldOk3 ? 1 : 0;
+    byWord[cold.confidence].n += 1; byWord[cold.confidence].right += coldOk1 ? 1 : 0;
+    // The easy run, kept as one sentence: only this request hidden, its sister requests stay on the idea.
+    const warm = matchRequest(withoutRequest(index, idea, request.key), req, q, { top: 3 });
+    withFirst += warm.matches[0] && warm.matches[0].key === idea ? 1 : 0;
+    withTop3 += warm.matches.some((m) => m.key === idea) ? 1 : 0;
     const kw = keywordRank(ideaTitles, req.title).slice(0, 3).map(keyOf);
     kw1 += kw[0] === idea ? 1 : 0; kw3 += kw.includes(idea) ? 1 : 0;
-    if (!ok1) {
+    if (!coldOk1) {
       const truth = index.docs.find((d) => d.key === idea);
-      misses.push({ request: request.key, title: request.summary, url: request.url, truth: { key: idea, title: truth.title }, picked: r.matches[0] ? { key: r.matches[0].key, title: r.matches[0].title } : null, inTop3: ok3, confidence: r.confidence });
+      misses.push({ request: request.key, title: request.summary, url: request.url, truth: { key: idea, title: truth.title }, picked: cold.matches[0] ? { key: cold.matches[0].key, title: cold.matches[0].title } : null, inTop3: coldOk3, confidence: cold.confidence });
     }
     if ((n + 1) % 10 === 0) await onProgress({ done: n + 1, total: chosen.length });
   }
   const total = chosen.length;
-  return { n: total, firstPick: pct(first, total), top3: pct(top3, total), keywordFirst: pct(kw1, total), keywordTop3: pct(kw3, total), firstPickCount: first, top3Count: top3, keywordFirstCount: kw1, cold: { firstPick: pct(coldFirst, total), top3: pct(coldTop3, total) }, byWord: words3, misses };
+  // The headline is the cold run. `withLinks` is the flattering one: sister requests share titles with the tested request.
+  return {
+    n: total,
+    cold: { firstPick: pct(coldFirst, total), top3: pct(coldTop3, total), firstPickCount: coldFirst, top3Count: coldTop3 },
+    keywordFirst: pct(kw1, total), keywordTop3: pct(kw3, total), keywordFirstCount: kw1, keywordTop3Count: kw3,
+    withLinks: { firstPick: pct(withFirst, total), top3: pct(withTop3, total), firstPickCount: withFirst, top3Count: withTop3 },
+    byWord, misses,
+  };
 }
 
 module.exports = { selfTest, withoutRequest, withoutRequests, MAX_REQUESTS };

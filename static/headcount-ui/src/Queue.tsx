@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { call, Card, Job } from './api';
+import { call, Card, Job, PublicAnswer, QueueSummary } from './api';
 import { SOURCE } from './model';
 
 const WORD: Record<Card['confidence'], { label: string; cls: string }> = {
@@ -9,7 +9,7 @@ const WORD: Record<Card['confidence'], { label: string; cls: string }> = {
   'no match': { label: 'No match', cls: '' },
 };
 
-type Done = { request: string; idea: string; people: number; before: number; undoId: string };
+type Done = { request: string; idea: string; people: number; before: number; undoId: string; answer: PublicAnswer | null; open: boolean };
 
 export function Queue({ sample, ideaTitle }: { sample: boolean; ideaTitle: (key: string) => string }) {
   const [cards, setCards] = useState<Card[] | null>(null);
@@ -17,15 +17,22 @@ export function Queue({ sample, ideaTitle }: { sample: boolean; ideaTitle: (key:
   const [busy, setBusy] = useState(false);
   const [pick, setPick] = useState(0);
   const [done, setDone] = useState<Done | null>(null);
+  const [summary, setSummary] = useState<QueueSummary>({ decided: 0, matchedPublic: 0 });
   const [newIdea, setNewIdea] = useState<string | null>(null);
   const [building, setBuilding] = useState(false);
   const input = useRef<HTMLInputElement>(null);
 
   const refresh = useCallback(async () => {
-    const r = await call<{ cards: Card[] }>('queueList');
+    const r = await call<{ cards: Card[]; summary: QueueSummary }>('queueList');
     if (!r.ok) { setError(r.message); return null; }
     setCards(r.cards);
+    setSummary(r.summary);
     return r.cards;
+  }, []);
+
+  const refreshSummary = useCallback(async () => {
+    const r = await call<{ cards: Card[]; summary: QueueSummary }>('queueList');
+    if (r.ok) setSummary(r.summary);
   }, []);
 
   const build = useCallback(async () => {
@@ -53,12 +60,13 @@ export function Queue({ sample, ideaTitle }: { sample: boolean; ideaTitle: (key:
     const target = card.proposals[pick];
     if (!target) return;
     setBusy(true);
-    const r = await call<{ idea: string; people: number; peopleBefore: number; undoId: string; code?: string }>('approve', { request: card.request, idea: target.key });
+    const r = await call<{ idea: string; people: number; peopleBefore: number; undoId: string; code?: string; answer: PublicAnswer | null }>('approve', { request: card.request, idea: target.key });
     setBusy(false);
     if (!r.ok) { setError(r.message); return; }
     setError(null);
-    setDone({ request: card.request, idea: r.idea, people: r.people, before: r.peopleBefore, undoId: r.undoId });
+    setDone({ request: card.request, idea: r.idea, people: r.people, before: r.peopleBefore, undoId: r.undoId, answer: r.answer, open: card.publicStatus === 'open' });
     setCards((c) => (c ? c.slice(1) : c));
+    void refreshSummary();
   }, [card, pick, busy]);
 
   const notMatch = useCallback(async () => {
@@ -82,11 +90,12 @@ export function Queue({ sample, ideaTitle }: { sample: boolean; ideaTitle: (key:
   const createIdea = async () => {
     if (!card || !newIdea) return;
     setBusy(true);
-    const r = await call<{ idea: string; people: number }>('createIdea', { request: card.request, title: newIdea });
+    const r = await call<{ idea: string; people: number; answer: PublicAnswer | null }>('createIdea', { request: card.request, title: newIdea });
     setBusy(false);
     if (!r.ok) { setError(r.message); return; }
-    setDone({ request: card.request, idea: r.idea, people: r.people, before: 0, undoId: '' });
+    setDone({ request: card.request, idea: r.idea, people: r.people, before: 0, undoId: '', answer: r.answer, open: card.publicStatus === 'open' });
     setCards((c) => (c ? c.slice(1) : c));
+    void refreshSummary();
   };
 
   const undo = async () => {
@@ -120,12 +129,15 @@ export function Queue({ sample, ideaTitle }: { sample: boolean; ideaTitle: (key:
     <div className="queue">
       <div>
         <h2>Morning queue</h2>
-        <p className="muted" style={{ margin: '4px 0 12px' }}>Each card is a request nobody has linked to an idea. Headcount proposes the idea; nothing is linked until you approve.</p>
+        <p className="muted" style={{ margin: '4px 0 8px' }}>Each card is a request nobody has linked to an idea. Headcount proposes the idea; nothing is linked until you approve.</p>
+        {sample && <p className="sample-tag" style={{ marginBottom: 12 }}><span className="lozenge info">Sample</span> Real requests from the public tracker, held back so you can match them yourself.</p>}
         {error && <div className="banner error" role="alert"><div className="grow"><strong>{error}</strong></div><button className="btn" onClick={() => { setError(null); build(); }}>Retry</button></div>}
         {done && (
           <div className="banner success" role="status">
             <div className="grow"><strong>{done.request} counted toward {done.idea}.</strong>
-              {done.before > 0 ? <>People on this idea: <span className="tick bump num">{done.before} → {done.people}</span>.</> : <>The new idea starts with <span className="tick bump num">{done.people}</span> {done.people === 1 ? 'person' : 'people'}.</>}</div>
+              {done.before > 0 ? <>People on this idea: <span className="tick bump num">{done.before} → {done.people}</span>.</> : <>The new idea starts with <span className="tick bump num">{done.people}</span> {done.people === 1 ? 'person' : 'people'}.</>}
+              {done.answer && <div className="answer"><span className={`lozenge ${done.answer.matched ? 'success' : 'warn'}`}>{done.answer.matched ? 'Same idea' : 'Another idea'}</span> On the public tracker this request was closed into <a href={SOURCE + done.answer.source} target="_blank" rel="noreferrer">{done.answer.source}</a> {done.answer.title}. {done.answer.matched ? 'You chose the same one.' : 'You chose a different one.'}</div>}
+              {!done.answer && done.open && <div className="answer muted">This request is still open on the public tracker, so there is no public answer to compare with.</div>}</div>
             {done.undoId && <button className="btn" onClick={undo}>Undo</button>}
           </div>
         )}
@@ -134,6 +146,7 @@ export function Queue({ sample, ideaTitle }: { sample: boolean; ideaTitle: (key:
             <div className="qmeta">
               <span className={`lozenge ${WORD[card.confidence].cls}`}>{WORD[card.confidence].label}</span>
               {sample && <span className="lozenge info">Sample</span>}
+              {sample && card.publicStatus && <span className="lozenge">{card.publicStatus === 'closed' ? 'Closed on the public tracker' : 'Open on the public tracker'}</span>}
               <a href={card.sourceUrl ?? SOURCE + card.request} target="_blank" rel="noreferrer">{card.request}</a>
               <span>{card.votes} votes</span><span>{card.created.slice(0, 10)}</span>
             </div>
@@ -172,6 +185,12 @@ export function Queue({ sample, ideaTitle }: { sample: boolean; ideaTitle: (key:
       <aside className="side card" aria-label="Queue summary">
         <h3>{(cards ?? []).length} waiting</h3>
         {(['very likely', 'likely', 'check', 'no match'] as const).map((w) => <div className="item" key={w}><span className={`lozenge ${WORD[w].cls}`}>{WORD[w].label}</span><span className="num">{counts(w)}</span></div>)}
+        {sample && (
+          <div className="summary" aria-live="polite">
+            <h4>Against the public answer</h4>
+            {summary.decided ? <p><b className="num">{summary.matchedPublic} of {summary.decided}</b> approvals matched the idea the public tracker closed the request into.</p> : <p className="muted">Approve a card to see whether your choice matches the idea the public tracker closed the request into.</p>}
+          </div>
+        )}
         <p className="muted" style={{ marginTop: 12 }}>Very likely is the best matches first. The words come from measured accuracy; see How we know.</p>
       </aside>
     </div>

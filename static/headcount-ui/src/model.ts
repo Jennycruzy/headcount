@@ -1,10 +1,11 @@
 import sample from './generated/sample-ui.json';
 
 export type Idea = (typeof sample.ideas)[number];
-export type Dataset = { sample: boolean; fetched: string; ideas: Idea[]; incoming: { k: string; t: string; d: string; v: number }[] };
+export type Cluster = { id: number; label: string; x: number; y: number; r: number; n: number };
+export type Dataset = { sample: boolean; fetched: string; ideas: Idea[]; incoming: { k: string; t: string; d: string; v: number }[]; clusters: Cluster[]; example: string | null };
 export type Unit = 'people' | 'votes';
 
-export const SAMPLE: Dataset = { sample: true, fetched: sample.fetched, ideas: sample.ideas, incoming: sample.incoming };
+export const SAMPLE: Dataset = { sample: true, fetched: sample.fetched, ideas: sample.ideas, incoming: sample.incoming, clusters: sample.clusters, example: sample.example };
 export const DATA = sample;
 export const SOURCE = 'https://jira.atlassian.com/browse/';
 export const T0 = Date.parse('2002-01-01');
@@ -30,3 +31,15 @@ export function ranking(ideas: Idea[], unit: Unit, recovered: boolean, upTo = 1)
 
 export const plural = (n: number, one: string, many: string) => `${n.toLocaleString('en-US')} ${n === 1 ? one : many}`;
 export const initials = (hash: string) => hash.slice(0, 2).toUpperCase();
+
+/** The ideas that moved up the most places once the closed requests were counted (ranked by people), biggest first. */
+export function biggestClimbs(ideas: Idea[], n = 5) {
+  return ranking(ideas, 'people', true).filter((r) => r.was - r.rank > 0).sort((a, b) => b.was - b.rank - (a.was - a.rank) || a.rank - b.rank).slice(0, n);
+}
+
+/** "17 more people and 112 more votes in 4 closed requests" without the parts that are zero. */
+export function foundLine(found: number, votes: number, closed: number, linked = 0) {
+  const where = [closed ? plural(closed, 'closed request', 'closed requests') : '', linked ? plural(linked, 'approved request', 'approved requests') : ''].filter(Boolean).join(' and ');
+  const what = [found ? `${plural(found, 'more person', 'more people')}` : '', votes ? `${plural(votes, 'more vote', 'more votes')}` : ''].filter(Boolean).join(' and ');
+  return what && where ? `${what} in ${where}` : what;
+}

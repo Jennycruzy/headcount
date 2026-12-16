@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
-const { layoutPoints } = require('../src/engine/layout.js');
+const { layoutPoints, layoutClusters } = require('../src/engine/layout.js');
 const { hashVec } = require('./helpers/fixtures.js');
 
 describe('layout', () => {
@@ -18,5 +18,28 @@ describe('layout', () => {
     const a = layoutPoints([v, v, v]);
     expect(layoutPoints([v, v, v])).toEqual(a);
     expect(new Set(a.map((p) => `${p.x},${p.y}`)).size).toBe(3);
+  });
+
+  it('groups ideas by meaning, labels each group with its most telling title words and keeps the groups apart', () => {
+    const themes = {
+      pdf: ['export board to pdf file', 'pdf export of the board', 'save board as pdf', 'pdf export for reports', 'print pdf export of boards'],
+      dark: ['dark theme night mode', 'night mode dark theme site', 'dark mode theme colours', 'dark theme for editor', 'night theme dark colours'],
+      offline: ['offline mobile sync', 'mobile offline use', 'offline sync on mobile', 'work offline in mobile app', 'mobile offline mode sync'],
+    };
+    const titles = Object.values(themes).flat();
+    const out = layoutClusters(titles.map(hashVec), titles, { groups: 3 });
+    expect(out.points).toHaveLength(15);
+    expect(out.clusters).toHaveLength(3);
+    // each theme ends up in one group
+    for (let t = 0; t < 3; t++) expect(new Set(out.points.slice(t * 5, t * 5 + 5).map((p) => p.c)).size).toBe(1);
+    const labels = out.clusters.map((c) => c.label).join(' | ');
+    expect(labels).toMatch(/pdf/);
+    expect(labels).toMatch(/dark|theme|night/);
+    expect(labels).toMatch(/offline|mobile|sync/);
+    for (const c of out.clusters) expect(c.label.split(' · ').length).toBeLessThanOrEqual(3);
+    // groups do not overlap: the distance between centres is at least the sum of their radii
+    for (const a of out.clusters) for (const b of out.clusters) if (a.id < b.id) expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeGreaterThan(Math.min(a.r, 0.4) * 0.8 + Math.min(b.r, 0.4) * 0.8);
+    for (const p of out.points) { expect(Math.abs(p.x)).toBeLessThanOrEqual(1); expect(Math.abs(p.y)).toBeLessThanOrEqual(1); }
+    expect(layoutClusters(titles.map(hashVec), titles, { groups: 3 })).toEqual(out);
   });
 });

@@ -10,7 +10,7 @@ const { harness } = require(path.join(ROOT, 'test/helpers/harness.js'));
 const { createEmbedder } = require(path.join(ROOT, 'src/matcher/embedder.js'));
 const read = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
 const embedder = await createEmbedder(require(path.join(ROOT, 'src/matcher/generated')));
-const t = harness({ snapshot: read('app/sample/snapshot.json'), vectors: read('app/sample/vectors.json'), embedder });
+const t = harness({ split: {}, snapshot: read('app/sample/snapshot.json'), vectors: read('app/sample/vectors.json'), embedder });
 await t.call('startSample'); await t.queue.idle();
 await t.call('startRecover'); await t.queue.idle();
 await t.call('startQueue'); await t.queue.idle();
@@ -26,7 +26,7 @@ const [run] = (await t.store.list('recover_run')).map((r) => r.value);
 const moves = run.moves.map((m) => ({ ...m, idea: jiraToSource(m.idea) }));
 const { matchRequest, requestEmbeddingText } = require(path.join(ROOT, 'src/matcher/matcher.js'));
 const { buildSampleIndex } = require(path.join(ROOT, 'src/sample.js'));
-const sampleIdx = buildSampleIndex(read('app/sample/snapshot.json'), read('app/sample/vectors.json'));
+const sampleIdx = buildSampleIndex(t.engine.sample.snapshot, t.engine.sample.vectors);
 const demo = {};
 for (const title of ['Dark mode for the Jira mobile app on Android']) {
   const [q] = await embedder.embed([requestEmbeddingText({ title, text: '' })]);
@@ -35,4 +35,4 @@ for (const title of ['Dark mode for the Jira mobile app on Android']) {
 const dir = path.join(ROOT, 'static/headcount-ui/dev/generated');
 fs.mkdirSync(dir, { recursive: true });
 fs.writeFileSync(path.join(dir, 'engine-output.json'), JSON.stringify({ demo, queue, selftest, recover: { requestsAdded: run.requestsAdded, peopleAdded: run.peopleAdded, chainsWalked: run.chainsWalked, deadEnds: run.deadEnds.length, moves } }));
-console.log('queue', queue.length, 'selftest n', selftest.n, 'first', selftest.firstPick, 'cold', selftest.cold.firstPick, 'keyword', selftest.keywordFirst);
+console.log('queue', queue.length, 'selftest n', selftest.n, 'cold', selftest.cold.firstPick, 'keyword', selftest.keywordFirst);

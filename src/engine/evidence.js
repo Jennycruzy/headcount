@@ -32,13 +32,14 @@ async function getEvidence({ jira, store, ideaKey, withNames = true }) {
   }
   const ids = [...people.keys()];
   const names = withNames ? await jira.people(ids.filter((i) => !looksLikeHash(i)).slice(0, 100)) : {};
-  const rows = ids.map((id) => ({ id, name: names[id] || null, hash: looksLikeHash(id), via: people.get(id) }));
+  // A person is "on the idea" when they filed it or commented on it; everyone else was found in a request.
+  const rows = ids.map((id) => ({ id, name: names[id] || null, hash: looksLikeHash(id), onIdea: people.get(id).some((v) => v.request === ideaKey), via: people.get(id) }));
   const undoable = (await store.list('undo')).map((u) => u.value).filter((u) => u.idea === ideaKey).map((u) => ({ id: u.id, request: u.request, by: u.by, at: u.at }));
   const undone = (await store.list('undo_log')).map((u) => u.value).filter((u) => u.idea === ideaKey).map((u) => ({ id: u.id, request: u.request, at: u.at }));
   return {
     ok: true, counted: true, idea: ideaKey, title: idea ? idea.summary : ideaKey, status: idea ? idea.statusName : null,
     shipped: !!(idea && idea.done),
-    people: record.people.length, ownPeople: record.ownPeople, votes: record.votes, votesNotCounted: record.votesOnClosed + record.votesOnLinked,
+    people: record.people.length, ownPeople: record.ownPeople, foundPeople: record.people.length - record.ownPeople, votes: record.votes, votesNotCounted: record.votesOnClosed + record.votesOnLinked, votesOnClosed: record.votesOnClosed, votesOnLinked: record.votesOnLinked,
     closedRequests: record.closedRequests, linkedRequests: record.linkedRequests, updated: record.updated,
     requests, rows, undoable, undone,
   };

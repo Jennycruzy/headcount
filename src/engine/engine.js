@@ -13,7 +13,7 @@ const { prepareSample } = require('../sample');
 const { selfTest } = require('./selftest');
 const { getEvidence } = require('./evidence');
 const { draftIdeaTitle } = require('./text');
-const { layoutPoints } = require('./layout');
+const { layoutClusters } = require('./layout');
 const { unpackVector } = require('../matcher/vectors');
 
 function createEngine(deps) {
@@ -272,8 +272,8 @@ function createEngine(deps) {
       const p = project(ctx);
       const entries = (await store.list('idea_vec', `${p}:`)).map((e) => e.value);
       if (!entries.length) throw new HeadcountError('H004', p);
-      const pts = layoutPoints(entries.map((e) => unpackVector(e.titleVec)));
-      return { ok: true, points: entries.map((e, i) => ({ key: e.key, title: e.title, ...pts[i] })) };
+      const { points, clusters } = layoutClusters(entries.map((e) => unpackVector(e.titleVec)), entries.map((e) => e.title));
+      return { ok: true, points: entries.map((e, i) => ({ key: e.key, title: e.title, ...points[i] })), clusters };
     });
   }
 

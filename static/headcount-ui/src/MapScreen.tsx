@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { call, Counts, Job, LoadStatus } from './api';
-import { DemandMap, MapDot, MapIdea } from './DemandMap';
+import { DemandMap, MapDot, MapIdea, MapMark, Lane } from './DemandMap';
 import { IdeaDrawer, Drawer } from './Evidence';
-import { Dataset, SOURCE, T1, Unit, bornOf, dateAt, plural, ranking, valueOf } from './model';
+import { Dataset, SOURCE, T1, Unit, biggestClimbs, bornOf, dateAt, plural, ranking, valueOf } from './model';
 
 const ROW = 40;
 const RECOVER_MS = 3200;
@@ -42,18 +42,33 @@ export function MapScreen({ data: DATA, load, counts, jiraKey, onOpenQueue, init
   }, [DATA]);
   const dots: MapDot[] = useMemo(() => {
     const out: MapDot[] = [];
-    const idx = new Map(DATA.ideas.map((i, n) => [i.k, n]));
     const total = DATA.ideas.reduce((a, i) => a + i.reqs.length, 0) + DATA.incoming.length;
     let order = 0;
-    DATA.ideas.forEach((i, n) => i.reqs.forEach((r) => { out.push({ idea: n, kind: 0, born: bornOf(r.d), order: order++ / total }); void idx; }));
+    DATA.ideas.forEach((i, n) => i.reqs.forEach((r) => { out.push({ idea: n, kind: r.depth > 1 ? 2 : 0, born: bornOf(r.d), order: order++ / total }); }));
     DATA.incoming.forEach((r, n) => out.push({ idea: -1, kind: 1, born: bornOf(r.d), order: (order + n) / total }));
     return out;
   }, [DATA]);
+  const lanes: Lane[] = useMemo(() => {
+    const direct = DATA.ideas.reduce((a, i) => a + i.reqs.filter((r) => r.depth <= 1).length, 0);
+    const chain = DATA.ideas.reduce((a, i) => a + i.reqs.filter((r) => r.depth > 1).length, 0);
+    const state = recover >= 1 ? 'counted' : 'not counted';
+    return [
+      { kind: 0, label: 'Closed into an idea', count: direct, note: `requests, ${state}` },
+      { kind: 2, label: 'Closed through a chain', count: chain, note: `requests, ${state}` },
+      { kind: 1, label: 'Incoming', count: DATA.incoming.length, note: 'requests, in the queue' },
+    ];
+  }, [DATA, recover >= 1]); // eslint-disable-line
 
   const rows = useMemo(() => ranking(DATA.ideas, unit, recovered, now), [unit, recovered, now]);
   const rankOf = useMemo(() => new Map(rows.map((r) => [r.idea.k, r.rank - 1])), [rows]);
   const topIdx = useMemo(() => rows.slice(0, 3).map((r) => DATA.ideas.findIndex((i) => i.k === r.idea.k)), [rows]);
   const unitName = unit === 'people' ? 'people' : 'votes';
+  const climbs = useMemo(() => biggestClimbs(DATA.ideas, 5), [DATA]);
+  const exampleIdx = useMemo(() => (DATA.example ? DATA.ideas.findIndex((i) => i.k === DATA.example) : -1), [DATA]);
+  const example = exampleIdx >= 0 ? DATA.ideas[exampleIdx] : null;
+  const marks: MapMark[] = useMemo(() => (recovered && example ? [{ idx: exampleIdx, text: `Example: ${example.k}, ${plural(example.people, 'person', 'people')}` }] : []), [recovered, example, exampleIdx]);
+  const [focus, setFocus] = useState<string | null>(null);
+  const rowsEl = useRef<HTMLDivElement>(null);
 
   const loadShare = load && load.state !== 'none' ? Math.min(1, (load.created ?? 0) / Math.max(1, load.total)) : 1;
 
@@ -75,6 +90,15 @@ export function MapScreen({ data: DATA, load, counts, jiraKey, onOpenQueue, init
   }, [reduced]);
 
   useEffect(() => () => cancelAnimationFrame(raf.current), []);
+  // When Recover finishes, show where the biggest climber now sits in the ranked list.
+  useEffect(() => {
+    if (!done || !climbs.length || unit !== 'people') return;
+    const key = climbs[0].idea.k;
+    setFocus(key);
+    const at = rows.findIndex((r) => r.idea.k === key);
+    const el = rowsEl.current;
+    if (el && at >= 0) el.scrollTo({ top: Math.max(0, at * ROW - el.clientHeight / 2 + ROW), behavior: reduced ? 'auto' : 'smooth' });
+  }, [done]); // eslint-disable-line
   useEffect(() => {
     if (!job || job.state === 'done' || job.state === 'failed') return;
     const t = setInterval(async () => {
@@ -117,15 +141,18 @@ export function MapScreen({ data: DATA, load, counts, jiraKey, onOpenQueue, init
           <DemandMap
             ideas={ideas} dots={dots} recover={recover} unit={unit} now={now} load={loadShare} reduced={reduced}
             labelIdx={topIdx} labelText={(i) => `${ideas[i].t.length > 34 ? ideas[i].t.slice(0, 33) + '…' : ideas[i].t}`}
-            onPick={(i) => setOpen(DATA.ideas[i].k)}
+            onPick={(i) => setOpen(DATA.ideas[i].k)} clusters={DATA.clusters} marks={marks} lanes={lanes}
           />
           <div className="mapbar">
-            <button className="dark-btn lamp" onClick={startRecover} disabled={recover > 0 && recover < 1 || done}>{done ? 'Recovered' : recover > 0 ? 'Recovering…' : 'Recover'}</button>
+            {done
+              ? <span className="lozenge success done-tag">Recovered</span>
+              : <button className={`dark-btn lamp${recover > 0 ? ' busy' : ''}`} onClick={startRecover} disabled={recover > 0 && recover < 1} aria-busy={recover > 0}>{recover > 0 ? 'Recovering…' : 'Recover'}</button>}
+            {done && example && <button className="dark-btn" onClick={() => setOpen(example.k)}>See the example</button>}
             <div className="seg" role="group" aria-label="Count by">
               <button aria-pressed={unit === 'people'} onClick={() => setUnit('people')}>People</button>
               <button aria-pressed={unit === 'votes'} onClick={() => setUnit('votes')}>Votes</button>
             </div>
-            <span className="legend" aria-hidden="true"><span style={{ ['--c' as string]: 'var(--hc-lamp)' }}>Idea</span><span style={{ ['--c' as string]: 'var(--hc-dust)' }}>Closed, not counted</span><span style={{ ['--c' as string]: 'var(--hc-closed)' }}>Closed, counted</span><span style={{ ['--c' as string]: 'var(--hc-incoming)' }}>Incoming</span></span>
+            <span className="legend" aria-label="Size shows people"><span className="sizes" aria-hidden="true">{[10, 50, 200].map((n) => <i key={n} style={{ width: Math.min(16, Math.max(4, 3 + Math.sqrt(n) * 0.9)), height: Math.min(16, Math.max(4, 3 + Math.sqrt(n) * 0.9)) }} />)}</span>Size shows {unit === 'people' ? 'people' : 'votes'}: 10, 50, 200</span>
           </div>
           <div className="hud">
             <label className="range">
@@ -139,21 +166,22 @@ export function MapScreen({ data: DATA, load, counts, jiraKey, onOpenQueue, init
         <section className="list" aria-label="Ranked ideas">
           <header>
             <h3>Ranked by {unitName}</h3>
-            <p>{recovered ? `${moved} ideas moved up 10 places or more once closed requests were counted.` : 'Press Recover to add the people on closed requests.'}</p>
+            <p>{recovered ? `${moved} ideas moved up 10 places or more once closed requests were counted. +N found is the people Recover found in closed requests.` : 'Press Recover to add the people on closed requests.'}</p>
           </header>
-          <div className="rows">
+          <div className="rows" ref={rowsEl}>
             <div className="inner" style={{ height: rows.length * ROW }}>
               {rows.map((r) => {
                 const change = r.was - r.rank;
+                const found = r.idea.people - r.idea.own;
                 return (
                   <button
-                    key={r.idea.k} className="row" style={{ transform: `translateY(${(rankOf.get(r.idea.k) ?? 0) * ROW}px)` }}
-                    onClick={() => setOpen(r.idea.k)} aria-label={`${r.rank}. ${r.idea.t}, ${plural(r.value, unit === 'people' ? 'person' : 'vote', unit === 'people' ? 'people' : 'votes')}. Open the evidence.`}
+                    key={r.idea.k} data-k={r.idea.k} className={`row${focus === r.idea.k ? ' focus' : ''}`} style={{ transform: `translateY(${(rankOf.get(r.idea.k) ?? 0) * ROW}px)` }}
+                    onClick={() => { setFocus(null); setOpen(r.idea.k); }} aria-label={`${r.rank}. ${r.idea.t}, ${plural(r.value, unit === 'people' ? 'person' : 'vote', unit === 'people' ? 'people' : 'votes')}${recovered && found > 0 && unit === 'people' ? `, ${found} found by Recover` : ''}. Open the evidence.`}
                   >
-                    <span className="r">{r.rank}</span>
-                    <span className="t">{r.idea.t}<small>{r.idea.k}</small></span>
-                    <span className="v">{r.value.toLocaleString('en-US')}{recovered && change > 0 && <span className="up">+{change}</span>}
-                      <small>{unit === 'people' ? `${r.idea.votes.toLocaleString('en-US')} votes` : `${r.idea.people} people`}</small></span>
+                    <span className="r">{r.rank}{recovered && change > 0 && <small className="up">▲{change}</small>}</span>
+                    <span className="t">{r.idea.t}<small>{r.idea.k}{focus === r.idea.k && ' · biggest climb'}</small></span>
+                    <span className="v">{r.value.toLocaleString('en-US')}<small>{unit === 'people' ? `${r.idea.votes.toLocaleString('en-US')} votes` : `${r.idea.people} people`}</small></span>
+                    <span className="f">{recovered && unit === 'people' && found > 0 ? <>+{found}<small>found</small></> : ''}</span>
                   </button>
                 );
               })}
@@ -163,6 +191,23 @@ export function MapScreen({ data: DATA, load, counts, jiraKey, onOpenQueue, init
         </section>
       </div>
 
+      {done && climbs.length > 0 && (
+        <section className="card climbs" aria-label="Biggest climbs">
+          <div className="climbs-head"><h3>Biggest climbs</h3><span className="muted">Places gained in the ranked list once closed requests were counted.</span>
+            {example && <button className="btn" onClick={() => setOpen(example.k)}>See the example</button>}</div>
+          <ol>
+            {climbs.map((c) => (
+              <li key={c.idea.k}>
+                <button onClick={() => setOpen(c.idea.k)} aria-label={`${c.idea.t}, up ${c.was - c.rank} places, ${c.idea.own} to ${c.idea.people} people. Open the evidence.`}>
+                  <b className="num up">▲{c.was - c.rank}</b>
+                  <span className="ct">{c.idea.t}<small>{c.idea.k}</small></span>
+                  <span className="cv num">{c.idea.own} → {c.idea.people} people<small>from #{c.was} to #{c.rank}</small></span>
+                </button>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
       {done && (
         <>
           <div className="stats" aria-live="polite">

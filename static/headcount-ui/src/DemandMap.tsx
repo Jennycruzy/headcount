@@ -2,7 +2,11 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 
 export type MapIdea = { k: string; t: string; x: number; y: number; born: number; p0: number; p1: number; v0: number; v1: number };
-export type MapDot = { idea: number; kind: 0 | 1; born: number; order: number };
+/** kind 0: closed into an idea, 1: incoming (waiting in the queue), 2: closed through a chain of closed requests */
+export type MapDot = { idea: number; kind: 0 | 1 | 2; born: number; order: number };
+export type MapCluster = { id: number; label: string; x: number; y: number; r: number; n: number };
+export type MapMark = { idx: number; text: string };
+export type Lane = { kind: 0 | 1 | 2; label: string; count: number; note: string };
 export type MapProps = {
   ideas: MapIdea[];
   dots: MapDot[];
@@ -14,11 +18,19 @@ export type MapProps = {
   labelIdx: number[];
   labelText: (i: number) => string;
   onPick: (i: number) => void;
+  clusters: MapCluster[];
+  marks: MapMark[];
+  lanes: Lane[];
 };
 
 const WORLD_W = 1000;
-const LEFT = -380; const SPAN = 820;
-const DUST_X = -462;
+const LEFT = -320; const SPAN = 760;
+// Where each kind of request waits at the left edge, as a share of the map height from the middle (top is +0.5).
+const LANE_Y: [number, number][] = [[0.30, 0.08], [-0.02, -0.12], [-0.22, -0.38]]; // by kind: 0 closed, 2 chain, 1 incoming -> see laneOf
+const laneOf = (kind: number) => (kind === 0 ? LANE_Y[0] : kind === 2 ? LANE_Y[1] : LANE_Y[2]);
+const LANE_X0 = -478; const LANE_W = 86;
+export const LANE_COLORS = ['#6fb8ff', '#ff8f70', '#b9a6ff'];
+export const laneColor = (kind: number) => (kind === 0 ? LANE_COLORS[0] : kind === 1 ? LANE_COLORS[1] : LANE_COLORS[2]);
 const rnd = (n: number) => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
 
 const FS = `varying vec3 vC; varying float vA; void main(){ float d=length(gl_PointCoord-0.5); if(d>0.5||vA<=0.0) discard; gl_FragColor=vec4(vC,(0.5-d)*1.6*vA); }`;
@@ -27,7 +39,7 @@ export function DemandMap(props: MapProps) {
   const host = useRef<HTMLDivElement>(null);
   const propsRef = useRef(props);
   propsRef.current = props;
-  const api = useRef<{ dirty: () => void; toCss: (i: number) => [number, number] } | null>(null);
+  const api = useRef<{ dirty: () => void; toCss: (i: number) => [number, number]; xy: (x: number, y: number) => [number, number]; scale: () => [number, number] } | null>(null);
   const [size, setSize] = useState({ w: 0, h: 0 });
   const [gl, setGl] = useState<'pending' | 'ok' | 'none'>('pending');
   const [tip, setTip] = useState<{ x: number; y: number; i: number } | null>(null);
@@ -71,7 +83,7 @@ export function DemandMap(props: MapProps) {
     const iMat = mat(`attribute vec4 pv; attribute float born; attribute float order; uniform float uR, uUnit, uNow, uLoad, uT, uPx, uReduced; varying vec3 vC; varying float vA;
       void main(){ float s=smoothstep(0.55,1.0,uR); float val=mix(mix(pv.x,pv.y,s),mix(pv.z,pv.w,s),uUnit);
         float vis=step(born,uNow)*step(order,uLoad); vC=vec3(1.0,0.82,0.45); vA=vis;
-        gl_PointSize=min(3.0+sqrt(max(val,0.0))*0.9,16.0)*(1.0+0.06*sin(uT*2.0+position.x*0.05)*(1.0-uReduced))*uPx*vis;
+        gl_PointSize=min(max(4.0,3.0+sqrt(max(val,0.0))*0.9),16.0)*(1.0+0.06*sin(uT*2.0+position.x*0.05)*(1.0-uReduced))*uPx*vis;
         gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`, shared);
     scene.add(new THREE.Points(ig, iMat));
 
@@ -83,12 +95,18 @@ export function DemandMap(props: MapProps) {
     dg.setAttribute('order', new THREE.BufferAttribute(dorder, 1));
     const dMat = mat(`attribute vec3 dst; attribute vec4 meta; attribute float order; uniform float uR, uNow, uLoad, uT, uPx, uReduced; varying vec3 vC; varying float vA;
       void main(){ float kind=meta.x, arrive=meta.y, seed=meta.z, born=meta.w;
-        float f= kind<0.5 ? clamp((uR-arrive*0.55)/0.45,0.0,1.0) : 0.0; float e=f*f*(3.0-2.0*f);
+        bool incoming = kind>0.5 && kind<1.5;
+        // Streaming in while the sample loads: from the left edge into the waiting lane.
+        float fresh = clamp((uLoad-order)/0.07,0.0,1.0); float fe=fresh*fresh*(3.0-2.0*fresh);
+        vec3 start = vec3(-512.0, position.y + (seed-0.5)*30.0, 0.0);
+        vec3 home = mix(start, position, mix(fe, 1.0, uReduced));
+        float f= incoming ? 0.0 : clamp((uR-arrive*0.55)/0.45,0.0,1.0); float e=f*f*(3.0-2.0*f);
         float ang=seed*6.2831+uT*0.25*(1.0-uReduced); vec3 orbit=vec3(cos(ang),sin(ang),0.0)*(5.0+seed*9.0);
-        vec3 p=mix(position,dst+orbit,e); p.y+=sin(f*3.1416)*70.0*(seed-0.5);
-        vC= kind<0.5 ? mix(vec3(0.42,0.45,0.52),vec3(0.44,0.72,1.0),e) : vec3(1.0,0.56,0.44);
-        float vis=step(born,uNow)*step(order,uLoad); vA=vis*(kind<0.5?mix(0.6,1.0,e):0.95);
-        gl_PointSize=(kind<0.5?mix(2.0,2.8,e):2.8)*uPx; gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.0);}`, shared);
+        vec3 p=mix(home,dst+orbit,e); p.y+=sin(f*3.1416)*70.0*(seed-0.5);
+        vec3 chain = vec3(0.72,0.65,1.0); vec3 direct = vec3(0.44,0.72,1.0);
+        vC= incoming ? vec3(1.0,0.56,0.44) : mix(vec3(0.42,0.45,0.52), kind>1.5 ? chain : direct, e);
+        float vis=step(born,uNow)*step(order,uLoad); vA=vis*(incoming?0.95:mix(0.6,1.0,e))*(1.0+(1.0-fresh)*1.4*(1.0-uReduced));
+        gl_PointSize=(incoming?2.8:mix(2.0,2.8,e))*(1.0+(1.0-fresh)*0.8)*uPx; gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.0);}`, shared);
     scene.add(new THREE.Points(dg, dMat));
 
     let cssW = 1; let cssH = 1; let worldH = 600;
@@ -99,8 +117,8 @@ export function DemandMap(props: MapProps) {
         ipos[i * 3] = LEFT + ((idea.x + 1) / 2) * SPAN + 40; ipos[i * 3 + 1] = -idea.y * worldH * 0.4; ipos[i * 3 + 2] = 0;
       });
       dots.forEach((d, i) => {
-        if (d.kind === 0) { dpos[i * 3] = DUST_X + (rnd(i) - 0.5) * 22; dpos[i * 3 + 1] = worldH * (0.38 - rnd(i + 7) * 0.62); }
-        else { dpos[i * 3] = DUST_X + (rnd(i + 3) - 0.5) * 22; dpos[i * 3 + 1] = -worldH * (0.30 + rnd(i + 9) * 0.14); }
+        const [hi, lo] = laneOf(d.kind);
+        dpos[i * 3] = LANE_X0 + 6 + rnd(i) * LANE_W; dpos[i * 3 + 1] = worldH * (hi - rnd(i + 7) * (hi - lo));
         const t = d.idea >= 0 ? d.idea : 0;
         ddst[i * 3] = ipos[t * 3]; ddst[i * 3 + 1] = ipos[t * 3 + 1];
       });
@@ -144,6 +162,8 @@ export function DemandMap(props: MapProps) {
     api.current = {
       dirty: () => { dirty = true; },
       toCss: (i: number) => [(ipos[i * 3] / WORLD_W + 0.5) * cssW, (0.5 - ipos[i * 3 + 1] / worldH) * cssH],
+      xy: (x: number, y: number) => [((LEFT + ((x + 1) / 2) * SPAN + 40) / WORLD_W + 0.5) * cssW, (0.5 + y * 0.4) * cssH],
+      scale: () => [(SPAN / 2 / WORLD_W) * cssW, 0.4 * cssH],
     };
     return () => { cancelAnimationFrame(raf); ro.disconnect(); renderer.dispose(); renderer.domElement.remove(); ig.dispose(); dg.dispose(); iMat.dispose(); dMat.dispose(); api.current = null; };
   }, [sig]);
@@ -174,9 +194,17 @@ export function DemandMap(props: MapProps) {
       <div className="overlay" aria-hidden="true">
         {gl === 'ok' && size.w > 0 && (
           <>
-            <div className="strip" style={{ top: '16%' }}><b>Closed requests</b>{props.recover < 1 ? 'demand nobody counted' : 'now counted'}</div>
-            <div className="strip" style={{ bottom: '5%', left: 12, top: 'auto' }}><b>Incoming</b>waiting in the queue</div>
+            <svg className="themes" width={size.w} height={size.h}>
+              {props.clusters.map((c) => { const [x, y] = api.current ? api.current.xy(c.x, c.y) : [0, 0]; const [sx, sy] = api.current ? api.current.scale() : [0, 0]; return <ellipse key={c.id} cx={x} cy={y} rx={(c.r + 0.045) * sx} ry={(c.r + 0.045) * sy} />; })}
+            </svg>
+            {props.clusters.map((c) => { const [x, y] = api.current ? api.current.xy(c.x, c.y) : [0, 0]; const [, sy] = api.current ? api.current.scale() : [0, 0]; return c.label ? <div key={c.id} className="theme-lbl" style={{ left: x, top: y - (c.r + 0.045) * sy - 2 }}>{c.label}</div> : null; })}
+            {props.lanes.map((l) => { const [hi, lo] = laneOf(l.kind); return (
+              <div key={l.kind} className="lane" style={{ top: `${(0.5 - hi) * 100}%`, height: `${(hi - lo) * 100}%`, ['--c' as string]: laneColor(l.kind) }}>
+                <i className="edge" /><span className="lane-lbl"><b>{l.label}</b>{l.count.toLocaleString('en-US')} {l.note}</span>
+              </div>
+            ); })}
             {props.labelIdx.map((i) => { const [x, y] = pos(i); return props.ideas[i].born <= props.now ? <div key={props.ideas[i].k} className="lbl" style={{ left: x, top: y, transform: x > size.w - 230 ? 'translate(calc(-100% - 10px), -50%)' : undefined }}>{props.labelText(i)}</div> : null; })}
+            {props.marks.map((m) => { const [x, y] = pos(m.idx); return <div key={m.idx} className="mark" style={{ left: x, top: y, transform: x > size.w - 300 ? 'translate(-100%, 0)' : undefined }}><i className="ring" /><span className="mark-lbl" style={x > size.w - 300 ? { right: 22, left: 'auto' } : undefined}>{m.text}</span></div>; })}
           </>
         )}
         {tip && <div className="tip" style={{ left: Math.min(tip.x + 14, Math.max(0, size.w - 290)), top: Math.max(8, tip.y - 40) }}><b>{props.ideas[tip.i].k}</b> {props.ideas[tip.i].t}</div>}
