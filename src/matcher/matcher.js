@@ -66,13 +66,17 @@ function semanticScore(doc, q) {
 }
 
 /**
- * The word comes from two numbers: the top score (below the floor the request has no idea in the list)
- * and the gap between the first and second idea (a wide gap means the first pick stands alone).
+ * The word comes from three numbers of the ranked list:
+ *  - the top score (how close the first idea is in absolute terms),
+ *  - the gap between the first and second idea,
+ *  - the standout: how far the first idea sits above the next four.
+ * "no match" needs a low top score or no standout, so a request with no idea in the list is refused even when it
+ * resembles a few ideas. "very likely" and "likely" each need a wide enough gap AND a high enough top score.
  */
-function confidenceWord(score, margin, params = DEFAULTS) {
-  if (score < params.floor) return 'no match';
-  if (margin >= params.veryLikelyMargin) return 'very likely';
-  if (margin >= params.likelyMargin) return 'likely';
+function confidenceWord(score, margin, standout, params = DEFAULTS) {
+  if (score < params.floor || standout < params.standoutFloor) return 'no match';
+  if (margin >= params.veryLikelyMargin && score >= params.veryLikelyScore) return 'very likely';
+  if (margin >= params.likelyMargin && score >= params.likelyScore) return 'likely';
   return 'check';
 }
 
@@ -80,24 +84,30 @@ function confidenceWord(score, margin, params = DEFAULTS) {
  * Rank every idea for one request.
  * @param {{title:string,text?:string}} request
  * @param {Float32Array} qVec embedding of requestEmbeddingText(request)
- * @returns {{matches: {id:string,key:string,title:string,score:number,semantic:number,keyword:number}[], confidence:string, noMatch:boolean, margin:number}}
+ * @returns {{matches: {id:string,key:string,title:string,score:number,semantic:number,keyword:number}[], confidence:string, noMatch:boolean, margin:number, standout:number}}
  */
 function matchRequest(index, request, qVec, options = {}) {
   const params = { ...DEFAULTS, ...(options.params || {}) };
   const n = options.top || 3;
   const exclude = options.exclude || null;
-  const kw = index.bm25.score(`${request.title} ${String(request.text || '').slice(0, 200)}`);
+  // Keyword score: half from the whole request, half from its title alone (a short title is the clearest ask).
+  const kwFull = index.bm25.score(`${request.title} ${String(request.text || '').slice(0, 200)}`);
+  const kwTitle = index.bm25.score(request.title);
   const all = index.docs.map((doc, i) => {
     const semantic = semanticScore(doc, qVec);
-    const keyword = kw.bound ? kw.scores[i] / kw.bound : 0;
+    const full = kwFull.bound ? kwFull.scores[i] / kwFull.bound : 0;
+    const titleOnly = kwTitle.bound ? kwTitle.scores[i] / kwTitle.bound : 0;
+    const keyword = 0.5 * full + 0.5 * titleOnly;
     return { i, id: doc.id, key: doc.key, title: doc.title, semantic, keyword, score: semantic + params.keywordWeight * keyword };
   }).filter((x) => !exclude || !exclude.has(x.id));
   all.sort((a, b) => b.score - a.score);
   const matches = all.slice(0, n).map(({ i, ...rest }) => rest);
   const top = all.length ? all[0].score : 0;
   const margin = all.length > 1 ? top - all[1].score : top;
-  const confidence = all.length ? confidenceWord(top, margin, params) : 'no match';
-  return { matches, confidence, noMatch: confidence === 'no match', margin };
+  const next = all.slice(1, 5).map((x) => x.score);
+  const standout = next.length ? top - next.reduce((a, b) => a + b, 0) / next.length : top;
+  const confidence = all.length ? confidenceWord(top, margin, standout, params) : 'no match';
+  return { matches, confidence, noMatch: confidence === 'no match', margin, standout };
 }
 
 /** Keyword-only ranking over idea titles (the baseline a plain search would give). */

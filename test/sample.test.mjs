@@ -103,4 +103,21 @@ describe.skipIf(!hasModel)('resolvers with the real model', () => {
     const none = await call('match', { title: '' });
     expect(none.noMatch).toBe(true);
   });
+
+  it('never calls a request with no idea in the sample "likely" or "very likely"', async () => {
+    const { handler } = require('../src/index.js');
+    const call = (functionKey, payload) => handler({ call: { functionKey, payload }, context: {} });
+    for (const title of ['Dark mode for the Jira mobile app on Android', 'Add support for quantum computing integrations', 'Cat pictures as avatars for the cafeteria menu']) {
+      const r = await call('match', { title });
+      expect(['no match', 'check']).toContain(r.confidence);
+    }
+  });
+
+  it('is sure about a request that repeats an idea word for word', async () => {
+    const { handler } = require('../src/index.js');
+    const call = (functionKey, payload) => handler({ call: { functionKey, payload }, context: {} });
+    const r = await call('match', { title: 'Search and filter issues in a team-managed project' });
+    expect(r.matches[0].key).toBe('JRACLOUD-87269');
+    expect(r.confidence).toBe('very likely');
+  });
 });

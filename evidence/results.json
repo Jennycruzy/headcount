@@ -6,13 +6,16 @@
  },
  "matcher": {
   "params": {
-   "keywordWeight": 0.2,
-   "floor": 0.683,
-   "likelyMargin": 0.041,
-   "veryLikelyMargin": 0.099
+   "keywordWeight": 0.3,
+   "floor": 0.6,
+   "standoutFloor": 0.036,
+   "likelyMargin": 0.075,
+   "likelyScore": 0.76,
+   "veryLikelyMargin": 0.055,
+   "veryLikelyScore": 0.88
   },
-  "calibrationSha256": "7b93d41fe02e73b3490bcb6766a944b1bf97daa945e86001d6514f973140ba52",
-  "sourceSha256": "e84d1d332a680b938cd5a6464d60b43887649ea5e2c38f8af4e833cf51cd327b"
+  "calibrationSha256": "21173608be2485c95107a6ffd6c7a11586f26c6469a37d360ba6aed42d53e994",
+  "sourceSha256": "23adb7bf80bdf22dfd58cf2873604a457e5820afdb3ee3d14b153637288fc9a1"
  },
  "sets": {
   "hard-300": {
@@ -33,29 +36,31 @@
     "requests": 60,
     "withIdea": 60,
     "withoutIdea": 0,
-    "firstPick": 58.3,
-    "top3": 78.3,
-    "firstPickCount": 35,
-    "top3Count": 47,
+    "firstPick": 60,
+    "top3": 76.7,
+    "firstPickCount": 36,
+    "top3Count": 46,
     "keywordFirstPick": 31.7,
     "keywordTop3": 45,
     "refusedCorrectly": 0,
     "refusedWrongly": 8,
+    "rightPicks": 36,
+    "rightPicksRefused": 0,
     "byConfidence": {
      "very likely": {
-      "requests": 17,
-      "right": 17,
+      "requests": 12,
+      "right": 12,
       "precision": 100
      },
      "likely": {
-      "requests": 11,
-      "right": 7,
-      "precision": 63.6
+      "requests": 6,
+      "right": 5,
+      "precision": 83.3
      },
      "check": {
-      "requests": 24,
-      "right": 10,
-      "precision": 41.7
+      "requests": 34,
+      "right": 19,
+      "precision": 55.9
      },
      "no match": {
       "requests": 8,
@@ -72,29 +77,31 @@
     "requests": 32,
     "withIdea": 32,
     "withoutIdea": 0,
-    "firstPick": 46.9,
-    "top3": 71.9,
-    "firstPickCount": 15,
-    "top3Count": 23,
+    "firstPick": 50,
+    "top3": 68.8,
+    "firstPickCount": 16,
+    "top3Count": 22,
     "keywordFirstPick": 21.9,
     "keywordTop3": 37.5,
     "refusedCorrectly": 0,
     "refusedWrongly": 6,
+    "rightPicks": 16,
+    "rightPicksRefused": 0,
     "byConfidence": {
      "very likely": {
-      "requests": 8,
-      "right": 8,
+      "requests": 4,
+      "right": 4,
       "precision": 100
      },
      "likely": {
       "requests": 3,
-      "right": 0,
-      "precision": 0
+      "right": 3,
+      "precision": 100
      },
      "check": {
-      "requests": 15,
-      "right": 7,
-      "precision": 46.7
+      "requests": 19,
+      "right": 9,
+      "precision": 47.4
      },
      "no match": {
       "requests": 6,
@@ -115,21 +122,23 @@
     "keywordTop3": 53.6,
     "refusedCorrectly": 0,
     "refusedWrongly": 2,
+    "rightPicks": 20,
+    "rightPicksRefused": 0,
     "byConfidence": {
      "very likely": {
-      "requests": 9,
-      "right": 9,
+      "requests": 8,
+      "right": 8,
       "precision": 100
      },
      "likely": {
-      "requests": 8,
-      "right": 7,
-      "precision": 87.5
+      "requests": 3,
+      "right": 2,
+      "precision": 66.7
      },
      "check": {
-      "requests": 9,
-      "right": 3,
-      "precision": 33.3
+      "requests": 15,
+      "right": 10,
+      "precision": 66.7
      },
      "no match": {
       "requests": 2,
@@ -148,8 +157,8 @@
       "I287"
      ],
      "confidence": "very likely",
-     "score": 0.905,
-     "margin": 0.254,
+     "score": 0.976,
+     "margin": 0.328,
      "keywordTop3": [
       "I114",
       "I144",
@@ -165,8 +174,8 @@
       "I92"
      ],
      "confidence": "very likely",
-     "score": 0.869,
-     "margin": 0.156,
+     "score": 0.927,
+     "margin": 0.198,
      "keywordTop3": [
       "I224",
       "I245",
@@ -181,9 +190,9 @@
       "I6",
       "I220"
      ],
-     "confidence": "likely",
-     "score": 0.812,
-     "margin": 0.068,
+     "confidence": "check",
+     "score": 0.826,
+     "margin": 0.069,
      "keywordTop3": [
       "I7",
       "I6",
@@ -196,11 +205,11 @@
      "top3": [
       "I37",
       "I82",
-      "I181"
+      "I36"
      ],
-     "confidence": "very likely",
-     "score": 0.795,
-     "margin": 0.124,
+     "confidence": "likely",
+     "score": 0.808,
+     "margin": 0.129,
      "keywordTop3": [
       "I82",
       "I60",
@@ -211,13 +220,13 @@
      "ask": "A5",
      "answer": "I286",
      "top3": [
-      "I204",
       "I286",
-      "I95"
+      "I204",
+      "I86"
      ],
      "confidence": "check",
-     "score": 0.698,
-     "margin": 0.014,
+     "score": 0.723,
+     "margin": 0.03,
      "keywordTop3": [
       "I204",
       "I17",
@@ -230,11 +239,11 @@
      "top3": [
       "I75",
       "I108",
-      "I220"
+      "I166"
      ],
      "confidence": "check",
-     "score": 0.793,
-     "margin": 0.037,
+     "score": 0.813,
+     "margin": 0.038,
      "keywordTop3": [
       "I75",
       "I220",
@@ -246,12 +255,12 @@
      "answer": "I34",
      "top3": [
       "I155",
-      "I102",
-      "I204"
+      "I36",
+      "I37"
      ],
-     "confidence": "no match",
-     "score": 0.67,
-     "margin": 0.022,
+     "confidence": "check",
+     "score": 0.712,
+     "margin": 0.04,
      "keywordTop3": [
       "I204",
       "I17",
@@ -263,12 +272,12 @@
      "answer": "I35",
      "top3": [
       "I35",
-      "I17",
-      "I290"
+      "I290",
+      "I17"
      ],
-     "confidence": "very likely",
-     "score": 0.853,
-     "margin": 0.205,
+     "confidence": "likely",
+     "score": 0.873,
+     "margin": 0.208,
      "keywordTop3": [
       "I35",
       "I204",
@@ -279,13 +288,13 @@
      "ask": "A9",
      "answer": "I140",
      "top3": [
-      "I140",
       "I168",
-      "I299"
+      "I140",
+      "I33"
      ],
      "confidence": "check",
-     "score": 0.693,
-     "margin": 0.003,
+     "score": 0.737,
+     "margin": 0.014,
      "keywordTop3": [
       "I251",
       "I56",
@@ -300,9 +309,9 @@
       "I127",
       "I278"
      ],
-     "confidence": "likely",
-     "score": 0.753,
-     "margin": 0.053,
+     "confidence": "check",
+     "score": 0.779,
+     "margin": 0.043,
      "keywordTop3": [
       "I127",
       "I24",
@@ -335,8 +344,8 @@
       "I41"
      ],
      "confidence": "check",
-     "score": 0.742,
-     "margin": 0.029,
+     "score": 0.751,
+     "margin": 0.039,
      "keywordTop3": [
       "I7",
       "I262",
@@ -349,11 +358,11 @@
      "top3": [
       "I132",
       "I259",
-      "I142"
+      "I56"
      ],
      "confidence": "no match",
-     "score": 0.682,
-     "margin": 0.001,
+     "score": 0.698,
+     "margin": 0.008,
      "keywordTop3": [
       "I31",
       "I15",
@@ -366,11 +375,11 @@
      "top3": [
       "I190",
       "I265",
-      "I25"
+      "I125"
      ],
-     "confidence": "very likely",
-     "score": 0.772,
-     "margin": 0.14,
+     "confidence": "likely",
+     "score": 0.803,
+     "margin": 0.153,
      "keywordTop3": [
       "I190",
       "I18",
@@ -381,13 +390,13 @@
      "ask": "A15",
      "answer": "I233",
      "top3": [
-      "I154",
       "I233",
+      "I154",
       "I295"
      ],
-     "confidence": "no match",
-     "score": 0.66,
-     "margin": 0.009,
+     "confidence": "check",
+     "score": 0.67,
+     "margin": 0.013,
      "keywordTop3": [
       "I154",
       "I158",
@@ -399,12 +408,12 @@
      "answer": "I64",
      "top3": [
       "I29",
-      "I278",
-      "I223"
+      "I223",
+      "I252"
      ],
      "confidence": "check",
-     "score": 0.712,
-     "margin": 0.04,
+     "score": 0.734,
+     "margin": 0.058,
      "keywordTop3": [
       "I204",
       "I17",
@@ -417,11 +426,11 @@
      "top3": [
       "I68",
       "I296",
-      "I144"
+      "I120"
      ],
      "confidence": "check",
-     "score": 0.703,
-     "margin": 0.032,
+     "score": 0.753,
+     "margin": 0.053,
      "keywordTop3": [
       "I68",
       "I117",
@@ -433,12 +442,12 @@
      "answer": "I237",
      "top3": [
       "I237",
-      "I184",
-      "I82"
+      "I36",
+      "I184"
      ],
      "confidence": "check",
-     "score": 0.687,
-     "margin": 0.036,
+     "score": 0.718,
+     "margin": 0.062,
      "keywordTop3": [
       "I204",
       "I17",
@@ -451,11 +460,11 @@
      "top3": [
       "I144",
       "I37",
-      "I194"
+      "I120"
      ],
      "confidence": "no match",
-     "score": 0.665,
-     "margin": 0.014,
+     "score": 0.697,
+     "margin": 0.019,
      "keywordTop3": [
       "I204",
       "I251",
@@ -471,8 +480,8 @@
       "I78"
      ],
      "confidence": "very likely",
-     "score": 0.888,
-     "margin": 0.186,
+     "score": 0.91,
+     "margin": 0.189,
      "keywordTop3": [
       "I204",
       "I182",
@@ -488,8 +497,8 @@
       "I235"
      ],
      "confidence": "check",
-     "score": 0.835,
-     "margin": 0.032,
+     "score": 0.849,
+     "margin": 0.01,
      "keywordTop3": [
       "I92",
       "I80",
@@ -505,8 +514,8 @@
       "I17"
      ],
      "confidence": "check",
-     "score": 0.69,
-     "margin": 0.023,
+     "score": 0.684,
+     "margin": 0.017,
      "keywordTop3": [
       "I204",
       "I17",
@@ -521,9 +530,9 @@
       "I159",
       "I17"
      ],
-     "confidence": "likely",
-     "score": 0.743,
-     "margin": 0.066,
+     "confidence": "check",
+     "score": 0.777,
+     "margin": 0.051,
      "keywordTop3": [
       "I204",
       "I17",
@@ -535,12 +544,12 @@
      "answer": "I96",
      "top3": [
       "I96",
-      "I83",
-      "I138"
+      "I138",
+      "I141"
      ],
      "confidence": "very likely",
-     "score": 0.839,
-     "margin": 0.204,
+     "score": 0.904,
+     "margin": 0.221,
      "keywordTop3": [
       "I96",
       "I139",
@@ -551,13 +560,13 @@
      "ask": "A25",
      "answer": "I234",
      "top3": [
-      "I180",
       "I234",
+      "I180",
       "I147"
      ],
-     "confidence": "no match",
-     "score": 0.623,
-     "margin": 0.022,
+     "confidence": "check",
+     "score": 0.635,
+     "margin": 0.012,
      "keywordTop3": [
       "I204",
       "I234",
@@ -573,8 +582,8 @@
       "I191"
      ],
      "confidence": "very likely",
-     "score": 0.85,
-     "margin": 0.138,
+     "score": 0.898,
+     "margin": 0.185,
      "keywordTop3": [
       "I139",
       "I204",
@@ -585,13 +594,13 @@
      "ask": "A27",
      "answer": "I80",
      "top3": [
-      "I129",
       "I245",
+      "I129",
       "I22"
      ],
-     "confidence": "check",
-     "score": 0.699,
-     "margin": 0.011,
+     "confidence": "no match",
+     "score": 0.712,
+     "margin": 0.003,
      "keywordTop3": [
       "I17",
       "I204",
@@ -607,8 +616,8 @@
       "I267"
      ],
      "confidence": "likely",
-     "score": 0.746,
-     "margin": 0.088,
+     "score": 0.764,
+     "margin": 0.106,
      "keywordTop3": [
       "I117",
       "I87",
@@ -624,7 +633,7 @@
       "I228"
      ],
      "confidence": "check",
-     "score": 0.733,
+     "score": 0.741,
      "margin": 0.017,
      "keywordTop3": [
       "I258",
@@ -641,8 +650,8 @@
       "I22"
      ],
      "confidence": "no match",
-     "score": 0.666,
-     "margin": 0.02,
+     "score": 0.696,
+     "margin": 0.018,
      "keywordTop3": [
       "I227",
       "I56",
@@ -654,12 +663,12 @@
      "answer": "I287",
      "top3": [
       "I287",
-      "I292",
-      "I168"
+      "I114",
+      "I291"
      ],
-     "confidence": "no match",
+     "confidence": "check",
      "score": 0.679,
-     "margin": 0.071,
+     "margin": 0.041,
      "keywordTop3": [
       "I176",
       "I169",
@@ -674,9 +683,9 @@
       "I150",
       "I14"
      ],
-     "confidence": "likely",
-     "score": 0.72,
-     "margin": 0.05,
+     "confidence": "check",
+     "score": 0.727,
+     "margin": 0.049,
      "keywordTop3": [
       "I204",
       "I17",
@@ -692,8 +701,8 @@
       "I131"
      ],
      "confidence": "very likely",
-     "score": 0.857,
-     "margin": 0.117,
+     "score": 0.883,
+     "margin": 0.133,
      "keywordTop3": [
       "I153",
       "I171",
@@ -709,8 +718,8 @@
       "I155"
      ],
      "confidence": "very likely",
-     "score": 0.88,
-     "margin": 0.175,
+     "score": 0.958,
+     "margin": 0.254,
      "keywordTop3": [
       "I102",
       "I204",
@@ -722,12 +731,12 @@
      "answer": "I83",
      "top3": [
       "I83",
-      "I154",
-      "I95"
+      "I95",
+      "I154"
      ],
      "confidence": "very likely",
-     "score": 0.867,
-     "margin": 0.207,
+     "score": 0.939,
+     "margin": 0.258,
      "keywordTop3": [
       "I83",
       "I45",
@@ -740,11 +749,11 @@
      "top3": [
       "I34",
       "I155",
-      "I184"
+      "I69"
      ],
      "confidence": "check",
-     "score": 0.745,
-     "margin": 0.003,
+     "score": 0.789,
+     "margin": 0.017,
      "keywordTop3": [
       "I292",
       "I45",
@@ -760,8 +769,8 @@
       "I129"
      ],
      "confidence": "check",
-     "score": 0.775,
-     "margin": 0.015,
+     "score": 0.792,
+     "margin": 0.003,
      "keywordTop3": [
       "I272",
       "I131",
@@ -776,9 +785,9 @@
       "I105",
       "I39"
      ],
-     "confidence": "likely",
-     "score": 0.712,
-     "margin": 0.072,
+     "confidence": "check",
+     "score": 0.731,
+     "margin": 0.091,
      "keywordTop3": [
       "I234",
       "I45",
@@ -790,12 +799,12 @@
      "answer": "I44",
      "top3": [
       "I44",
-      "I188",
-      "I195"
+      "I195",
+      "I188"
      ],
-     "confidence": "likely",
-     "score": 0.753,
-     "margin": 0.056,
+     "confidence": "check",
+     "score": 0.768,
+     "margin": 0.066,
      "keywordTop3": [
       "I44",
       "I175",
@@ -810,9 +819,9 @@
       "I194",
       "I219"
      ],
-     "confidence": "check",
-     "score": 0.699,
-     "margin": 0.024,
+     "confidence": "no match",
+     "score": 0.708,
+     "margin": 0.014,
      "keywordTop3": [
       "I204",
       "I17",
@@ -827,9 +836,9 @@
       "I267",
       "I38"
      ],
-     "confidence": "check",
+     "confidence": "no match",
      "score": 0.685,
-     "margin": 0.011,
+     "margin": 0.003,
      "keywordTop3": [
       "I146",
       "I152",
@@ -845,8 +854,8 @@
       "I218"
      ],
      "confidence": "very likely",
-     "score": 0.874,
-     "margin": 0.201,
+     "score": 0.903,
+     "margin": 0.217,
      "keywordTop3": [
       "I204",
       "I87",
@@ -857,13 +866,13 @@
      "ask": "A43",
      "answer": "I74",
      "top3": [
-      "I74",
       "I297",
-      "I246"
+      "I74",
+      "I129"
      ],
      "confidence": "check",
-     "score": 0.709,
-     "margin": 0.004,
+     "score": 0.788,
+     "margin": 0.008,
      "keywordTop3": [
       "I246",
       "I132",
@@ -879,8 +888,8 @@
       "I33"
      ],
      "confidence": "check",
-     "score": 0.739,
-     "margin": 0.036,
+     "score": 0.761,
+     "margin": 0.039,
      "keywordTop3": [
       "I29",
       "I252",
@@ -896,7 +905,7 @@
       "I233"
      ],
      "confidence": "check",
-     "score": 0.705,
+     "score": 0.714,
      "margin": 0.011,
      "keywordTop3": [
       "I282",
@@ -909,12 +918,12 @@
      "answer": "I290",
      "top3": [
       "I290",
-      "I17",
-      "I58"
+      "I149",
+      "I51"
      ],
-     "confidence": "very likely",
-     "score": 0.712,
-     "margin": 0.099,
+     "confidence": "check",
+     "score": 0.741,
+     "margin": 0.121,
      "keywordTop3": [
       "I290",
       "I35",
@@ -929,8 +938,8 @@
       "I6",
       "I43"
      ],
-     "confidence": "likely",
-     "score": 0.754,
+     "confidence": "check",
+     "score": 0.762,
      "margin": 0.068,
      "keywordTop3": [
       "I43",
@@ -946,9 +955,9 @@
       "I129",
       "I74"
      ],
-     "confidence": "likely",
-     "score": 0.849,
-     "margin": 0.08,
+     "confidence": "very likely",
+     "score": 0.93,
+     "margin": 0.113,
      "keywordTop3": [
       "I17",
       "I204",
@@ -960,12 +969,12 @@
      "answer": "I128",
      "top3": [
       "I96",
-      "I83",
-      "I128"
+      "I128",
+      "I83"
      ],
-     "confidence": "likely",
-     "score": 0.74,
-     "margin": 0.092,
+     "confidence": "check",
+     "score": 0.754,
+     "margin": 0.098,
      "keywordTop3": [
       "I128",
       "I141",
@@ -977,12 +986,12 @@
      "answer": "I11",
      "top3": [
       "I15",
-      "I262",
-      "I11"
+      "I216",
+      "I267"
      ],
-     "confidence": "check",
-     "score": 0.718,
-     "margin": 0.002,
+     "confidence": "no match",
+     "score": 0.75,
+     "margin": 0.019,
      "keywordTop3": [
       "I204",
       "I17",
@@ -997,9 +1006,9 @@
       "I178",
       "I179"
      ],
-     "confidence": "very likely",
-     "score": 0.747,
-     "margin": 0.115,
+     "confidence": "likely",
+     "score": 0.765,
+     "margin": 0.128,
      "keywordTop3": [
       "I265",
       "I50",
@@ -1011,12 +1020,12 @@
      "answer": "I260",
      "top3": [
       "I154",
-      "I58",
-      "I194"
+      "I194",
+      "I58"
      ],
      "confidence": "check",
-     "score": 0.714,
-     "margin": 0.033,
+     "score": 0.728,
+     "margin": 0.019,
      "keywordTop3": [
       "I182",
       "I199",
@@ -1032,8 +1041,8 @@
       "I11"
      ],
      "confidence": "very likely",
-     "score": 0.876,
-     "margin": 0.165,
+     "score": 0.941,
+     "margin": 0.231,
      "keywordTop3": [
       "I216",
       "I170",
@@ -1049,8 +1058,8 @@
       "I176"
      ],
      "confidence": "check",
-     "score": 0.697,
-     "margin": 0.032,
+     "score": 0.705,
+     "margin": 0.027,
      "keywordTop3": [
       "I179",
       "I91",
@@ -1066,8 +1075,8 @@
       "I204"
      ],
      "confidence": "check",
-     "score": 0.698,
-     "margin": 0.022,
+     "score": 0.705,
+     "margin": 0.012,
      "keywordTop3": [
       "I17",
       "I204",
@@ -1082,9 +1091,9 @@
       "I218",
       "I184"
      ],
-     "confidence": "likely",
-     "score": 0.729,
-     "margin": 0.065,
+     "confidence": "check",
+     "score": 0.744,
+     "margin": 0.066,
      "keywordTop3": [
       "I183",
       "I37",
@@ -1096,12 +1105,12 @@
      "answer": "I37",
      "top3": [
       "I37",
-      "I204",
-      "I17"
+      "I183",
+      "I36"
      ],
-     "confidence": "very likely",
-     "score": 0.795,
-     "margin": 0.138,
+     "confidence": "likely",
+     "score": 0.834,
+     "margin": 0.18,
      "keywordTop3": [
       "I45",
       "I37",
@@ -1117,8 +1126,8 @@
       "I7"
      ],
      "confidence": "check",
-     "score": 0.705,
-     "margin": 0.016,
+     "score": 0.744,
+     "margin": 0.031,
      "keywordTop3": [
       "I204",
       "I17",
@@ -1130,12 +1139,12 @@
      "answer": "I33",
      "top3": [
       "I110",
-      "I94",
-      "I120"
+      "I120",
+      "I94"
      ],
      "confidence": "no match",
-     "score": 0.646,
-     "margin": 0.018,
+     "score": 0.644,
+     "margin": 0.011,
      "keywordTop3": [
       "I60",
       "I236",
@@ -1148,11 +1157,11 @@
      "top3": [
       "I67",
       "I199",
-      "I239"
+      "I267"
      ],
      "confidence": "very likely",
-     "score": 0.849,
-     "margin": 0.126,
+     "score": 0.881,
+     "margin": 0.143,
      "keywordTop3": [
       "I69",
       "I204",
@@ -1180,27 +1189,29 @@
     "withIdea": 30,
     "withoutIdea": 0,
     "firstPick": 83.3,
-    "top3": 90,
+    "top3": 93.3,
     "firstPickCount": 25,
-    "top3Count": 27,
+    "top3Count": 28,
     "keywordFirstPick": 70,
     "keywordTop3": 76.7,
     "refusedCorrectly": 0,
     "refusedWrongly": 2,
+    "rightPicks": 25,
+    "rightPicksRefused": 0,
     "byConfidence": {
      "very likely": {
-      "requests": 17,
-      "right": 17,
+      "requests": 6,
+      "right": 6,
       "precision": 100
      },
      "likely": {
-      "requests": 8,
-      "right": 6,
-      "precision": 75
+      "requests": 16,
+      "right": 15,
+      "precision": 93.8
      },
      "check": {
-      "requests": 3,
-      "right": 2,
+      "requests": 6,
+      "right": 4,
       "precision": 66.7
      },
      "no match": {
@@ -1218,34 +1229,36 @@
     "requests": 17,
     "withIdea": 17,
     "withoutIdea": 0,
-    "firstPick": 94.1,
+    "firstPick": 88.2,
     "top3": 100,
-    "firstPickCount": 16,
+    "firstPickCount": 15,
     "top3Count": 17,
     "keywordFirstPick": 82.4,
     "keywordTop3": 88.2,
     "refusedCorrectly": 0,
-    "refusedWrongly": 0,
+    "refusedWrongly": 1,
+    "rightPicks": 15,
+    "rightPicksRefused": 0,
     "byConfidence": {
      "very likely": {
-      "requests": 11,
-      "right": 11,
-      "precision": 100
-     },
-     "likely": {
       "requests": 4,
       "right": 4,
       "precision": 100
      },
+     "likely": {
+      "requests": 11,
+      "right": 11,
+      "precision": 100
+     },
      "check": {
-      "requests": 2,
-      "right": 1,
-      "precision": 50
+      "requests": 1,
+      "right": 0,
+      "precision": 0
      },
      "no match": {
-      "requests": 0,
+      "requests": 1,
       "right": 0,
-      "precision": null
+      "precision": 0
      }
     }
    },
@@ -1253,32 +1266,34 @@
     "requests": 13,
     "withIdea": 13,
     "withoutIdea": 0,
-    "firstPick": 69.2,
-    "top3": 76.9,
-    "firstPickCount": 9,
-    "top3Count": 10,
+    "firstPick": 76.9,
+    "top3": 84.6,
+    "firstPickCount": 10,
+    "top3Count": 11,
     "keywordFirstPick": 53.8,
     "keywordTop3": 61.5,
     "refusedCorrectly": 0,
-    "refusedWrongly": 2,
+    "refusedWrongly": 1,
+    "rightPicks": 10,
+    "rightPicksRefused": 0,
     "byConfidence": {
      "very likely": {
-      "requests": 6,
-      "right": 6,
+      "requests": 2,
+      "right": 2,
       "precision": 100
      },
      "likely": {
-      "requests": 4,
-      "right": 2,
-      "precision": 50
+      "requests": 5,
+      "right": 4,
+      "precision": 80
      },
      "check": {
-      "requests": 1,
-      "right": 1,
-      "precision": 100
+      "requests": 5,
+      "right": 4,
+      "precision": 80
      },
      "no match": {
-      "requests": 2,
+      "requests": 1,
       "right": 0,
       "precision": 0
      }
@@ -1289,13 +1304,13 @@
      "ask": "A1",
      "answer": "I87",
      "top3": [
-      "I65",
       "I87",
+      "I65",
       "I62"
      ],
-     "confidence": "no match",
-     "score": 0.606,
-     "margin": 0.004,
+     "confidence": "check",
+     "score": 0.643,
+     "margin": 0.038,
      "keywordTop3": [
       "I60",
       "I277",
@@ -1308,11 +1323,11 @@
      "top3": [
       "I175",
       "I237",
-      "I190"
+      "I271"
      ],
      "confidence": "likely",
-     "score": 0.773,
-     "margin": 0.089,
+     "score": 0.807,
+     "margin": 0.115,
      "keywordTop3": [
       "I175",
       "I237",
@@ -1324,12 +1339,12 @@
      "answer": "I165",
      "top3": [
       "I135",
-      "I208",
-      "I106"
+      "I106",
+      "I165"
      ],
      "confidence": "likely",
-     "score": 0.746,
-     "margin": 0.098,
+     "score": 0.766,
+     "margin": 0.106,
      "keywordTop3": [
       "I96",
       "I135",
@@ -1345,8 +1360,8 @@
       "I218"
      ],
      "confidence": "very likely",
-     "score": 0.951,
-     "margin": 0.302,
+     "score": 1.012,
+     "margin": 0.342,
      "keywordTop3": [
       "I108",
       "I190",
@@ -1361,9 +1376,9 @@
       "I54",
       "I182"
      ],
-     "confidence": "very likely",
-     "score": 0.821,
-     "margin": 0.18,
+     "confidence": "likely",
+     "score": 0.829,
+     "margin": 0.189,
      "keywordTop3": [
       "I102",
       "I186",
@@ -1375,12 +1390,12 @@
      "answer": "I48",
      "top3": [
       "I48",
-      "I179",
-      "I226"
+      "I226",
+      "I179"
      ],
-     "confidence": "very likely",
-     "score": 0.775,
-     "margin": 0.167,
+     "confidence": "likely",
+     "score": 0.792,
+     "margin": 0.174,
      "keywordTop3": [
       "I209",
       "I65",
@@ -1395,9 +1410,9 @@
       "I258",
       "I161"
      ],
-     "confidence": "very likely",
-     "score": 0.83,
-     "margin": 0.242,
+     "confidence": "likely",
+     "score": 0.864,
+     "margin": 0.252,
      "keywordTop3": [
       "I149",
       "I258",
@@ -1410,11 +1425,11 @@
      "top3": [
       "I218",
       "I52",
-      "I241"
+      "I179"
      ],
-     "confidence": "likely",
-     "score": 0.71,
-     "margin": 0.053,
+     "confidence": "check",
+     "score": 0.712,
+     "margin": 0.055,
      "keywordTop3": [
       "I60",
       "I277",
@@ -1447,8 +1462,8 @@
       "I95"
      ],
      "confidence": "very likely",
-     "score": 0.879,
-     "margin": 0.13,
+     "score": 0.916,
+     "margin": 0.164,
      "keywordTop3": [
       "I89",
       "I117",
@@ -1464,8 +1479,8 @@
       "I78"
      ],
      "confidence": "likely",
-     "score": 0.789,
-     "margin": 0.075,
+     "score": 0.806,
+     "margin": 0.08,
      "keywordTop3": [
       "I26",
       "I203",
@@ -1480,9 +1495,9 @@
       "I15",
       "I52"
      ],
-     "confidence": "very likely",
-     "score": 0.85,
-     "margin": 0.178,
+     "confidence": "likely",
+     "score": 0.879,
+     "margin": 0.202,
      "keywordTop3": [
       "I194",
       "I241",
@@ -1497,8 +1512,8 @@
       "I108",
       "I150"
      ],
-     "confidence": "likely",
-     "score": 0.707,
+     "confidence": "check",
+     "score": 0.753,
      "margin": 0.079,
      "keywordTop3": [
       "I108",
@@ -1514,9 +1529,9 @@
       "I86",
       "I15"
      ],
-     "confidence": "check",
-     "score": 0.691,
-     "margin": 0.017,
+     "confidence": "no match",
+     "score": 0.696,
+     "margin": 0.014,
      "keywordTop3": [
       "I86",
       "I194",
@@ -1529,11 +1544,11 @@
      "top3": [
       "I78",
       "I299",
-      "I214"
+      "I186"
      ],
      "confidence": "likely",
-     "score": 0.769,
-     "margin": 0.074,
+     "score": 0.784,
+     "margin": 0.076,
      "keywordTop3": [
       "I186",
       "I214",
@@ -1549,8 +1564,8 @@
       "I279"
      ],
      "confidence": "very likely",
-     "score": 0.907,
-     "margin": 0.276,
+     "score": 0.946,
+     "margin": 0.316,
      "keywordTop3": [
       "I65",
       "I199",
@@ -1565,9 +1580,9 @@
       "I160",
       "I169"
      ],
-     "confidence": "very likely",
-     "score": 0.787,
-     "margin": 0.105,
+     "confidence": "likely",
+     "score": 0.826,
+     "margin": 0.128,
      "keywordTop3": [
       "I137",
       "I222",
@@ -1583,8 +1598,8 @@
       "I294"
      ],
      "confidence": "very likely",
-     "score": 0.874,
-     "margin": 0.213,
+     "score": 0.925,
+     "margin": 0.267,
      "keywordTop3": [
       "I90",
       "I293",
@@ -1599,9 +1614,9 @@
       "I168",
       "I71"
      ],
-     "confidence": "very likely",
-     "score": 0.82,
-     "margin": 0.199,
+     "confidence": "likely",
+     "score": 0.852,
+     "margin": 0.198,
      "keywordTop3": [
       "I154",
       "I28",
@@ -1613,12 +1628,12 @@
      "answer": "I10",
      "top3": [
       "I10",
-      "I72",
-      "I39"
+      "I39",
+      "I72"
      ],
      "confidence": "very likely",
-     "score": 0.904,
-     "margin": 0.277,
+     "score": 0.943,
+     "margin": 0.314,
      "keywordTop3": [
       "I10",
       "I72",
@@ -1631,11 +1646,11 @@
      "top3": [
       "I237",
       "I251",
-      "I27"
+      "I263"
      ],
-     "confidence": "very likely",
-     "score": 0.8,
-     "margin": 0.192,
+     "confidence": "likely",
+     "score": 0.827,
+     "margin": 0.219,
      "keywordTop3": [
       "I237",
       "I228",
@@ -1651,8 +1666,8 @@
       "I251"
      ],
      "confidence": "likely",
-     "score": 0.77,
-     "margin": 0.084,
+     "score": 0.812,
+     "margin": 0.123,
      "keywordTop3": [
       "I51",
       "I195",
@@ -1668,7 +1683,7 @@
       "I229"
      ],
      "confidence": "check",
-     "score": 0.737,
+     "score": 0.735,
      "margin": 0.021,
      "keywordTop3": [
       "I164",
@@ -1684,9 +1699,9 @@
       "I151",
       "I149"
      ],
-     "confidence": "likely",
-     "score": 0.686,
-     "margin": 0.082,
+     "confidence": "check",
+     "score": 0.698,
+     "margin": 0.081,
      "keywordTop3": [
       "I231",
       "I151",
@@ -1699,11 +1714,11 @@
      "top3": [
       "I285",
       "I86",
-      "I121"
+      "I88"
      ],
-     "confidence": "very likely",
-     "score": 0.771,
-     "margin": 0.101,
+     "confidence": "likely",
+     "score": 0.806,
+     "margin": 0.125,
      "keywordTop3": [
       "I285",
       "I120",
@@ -1718,9 +1733,9 @@
       "I92",
       "I279"
      ],
-     "confidence": "very likely",
-     "score": 0.822,
-     "margin": 0.184,
+     "confidence": "likely",
+     "score": 0.864,
+     "margin": 0.21,
      "keywordTop3": [
       "I49",
       "I96",
@@ -1731,13 +1746,13 @@
      "ask": "A27",
      "answer": "I178",
      "top3": [
-      "I178",
       "I143",
+      "I178",
       "I118"
      ],
      "confidence": "check",
-     "score": 0.7,
-     "margin": 0.008,
+     "score": 0.721,
+     "margin": 0.013,
      "keywordTop3": [
       "I143",
       "I28",
@@ -1752,9 +1767,9 @@
       "I175",
       "I187"
      ],
-     "confidence": "very likely",
-     "score": 0.803,
-     "margin": 0.15,
+     "confidence": "likely",
+     "score": 0.836,
+     "margin": 0.185,
      "keywordTop3": [
       "I39",
       "I187",
@@ -1770,8 +1785,8 @@
       "I154"
      ],
      "confidence": "very likely",
-     "score": 0.877,
-     "margin": 0.205,
+     "score": 0.944,
+     "margin": 0.244,
      "keywordTop3": [
       "I115",
       "I279",
@@ -1786,9 +1801,9 @@
       "I34",
       "I28"
      ],
-     "confidence": "very likely",
-     "score": 0.757,
-     "margin": 0.145,
+     "confidence": "likely",
+     "score": 0.775,
+     "margin": 0.163,
      "keywordTop3": [
       "I77",
       "I82",
@@ -1815,34 +1830,36 @@
     "requests": 90,
     "withIdea": 60,
     "withoutIdea": 30,
-    "firstPick": 61.7,
+    "firstPick": 63.3,
     "top3": 73.3,
-    "firstPickCount": 37,
+    "firstPickCount": 38,
     "top3Count": 44,
     "keywordFirstPick": 26.7,
     "keywordTop3": 43.3,
-    "refusedCorrectly": 0,
-    "refusedWrongly": 1,
+    "refusedCorrectly": 13,
+    "refusedWrongly": 16,
+    "rightPicks": 38,
+    "rightPicksRefused": 3,
     "byConfidence": {
      "very likely": {
-      "requests": 12,
-      "right": 12,
+      "requests": 16,
+      "right": 16,
       "precision": 100
      },
      "likely": {
-      "requests": 16,
-      "right": 10,
-      "precision": 62.5
+      "requests": 4,
+      "right": 3,
+      "precision": 75
      },
      "check": {
-      "requests": 61,
-      "right": 15,
-      "precision": 24.6
+      "requests": 41,
+      "right": 16,
+      "precision": 39
      },
      "no match": {
-      "requests": 1,
-      "right": 0,
-      "precision": 0
+      "requests": 29,
+      "right": 13,
+      "precision": 44.8
      }
     }
    },
@@ -1854,34 +1871,36 @@
     "requests": 47,
     "withIdea": 33,
     "withoutIdea": 14,
-    "firstPick": 51.5,
+    "firstPick": 54.5,
     "top3": 60.6,
-    "firstPickCount": 17,
+    "firstPickCount": 18,
     "top3Count": 20,
     "keywordFirstPick": 24.2,
     "keywordTop3": 39.4,
-    "refusedCorrectly": 0,
-    "refusedWrongly": 1,
+    "refusedCorrectly": 7,
+    "refusedWrongly": 10,
+    "rightPicks": 18,
+    "rightPicksRefused": 1,
     "byConfidence": {
      "very likely": {
-      "requests": 6,
-      "right": 6,
+      "requests": 8,
+      "right": 8,
       "precision": 100
      },
      "likely": {
-      "requests": 6,
-      "right": 6,
-      "precision": 100
+      "requests": 4,
+      "right": 3,
+      "precision": 75
      },
      "check": {
-      "requests": 34,
-      "right": 5,
-      "precision": 14.7
+      "requests": 18,
+      "right": 6,
+      "precision": 33.3
      },
      "no match": {
-      "requests": 1,
-      "right": 0,
-      "precision": 0
+      "requests": 17,
+      "right": 7,
+      "precision": 41.2
      }
     }
    },
@@ -1895,28 +1914,30 @@
     "top3Count": 24,
     "keywordFirstPick": 29.6,
     "keywordTop3": 48.1,
-    "refusedCorrectly": 0,
-    "refusedWrongly": 0,
+    "refusedCorrectly": 6,
+    "refusedWrongly": 6,
+    "rightPicks": 20,
+    "rightPicksRefused": 2,
     "byConfidence": {
      "very likely": {
-      "requests": 6,
-      "right": 6,
+      "requests": 8,
+      "right": 8,
       "precision": 100
      },
      "likely": {
-      "requests": 10,
-      "right": 4,
-      "precision": 40
-     },
-     "check": {
-      "requests": 27,
-      "right": 10,
-      "precision": 37
-     },
-     "no match": {
       "requests": 0,
       "right": 0,
       "precision": null
+     },
+     "check": {
+      "requests": 23,
+      "right": 10,
+      "precision": 43.5
+     },
+     "no match": {
+      "requests": 12,
+      "right": 6,
+      "precision": 50
      }
     }
    },
@@ -1930,8 +1951,8 @@
       "I451"
      ],
      "confidence": "check",
-     "score": 0.758,
-     "margin": 0.015,
+     "score": 0.8,
+     "margin": 0.019,
      "keywordTop3": [
       "I743",
       "I173",
@@ -1944,11 +1965,11 @@
      "top3": [
       "I308",
       "I1092",
-      "I249"
+      "I969"
      ],
-     "confidence": "likely",
-     "score": 0.905,
-     "margin": 0.043,
+     "confidence": "very likely",
+     "score": 0.974,
+     "margin": 0.123,
      "keywordTop3": [
       "I234",
       "I308",
@@ -1963,9 +1984,9 @@
       "I621",
       "I1497"
      ],
-     "confidence": "check",
-     "score": 0.869,
-     "margin": 0.014,
+     "confidence": "no match",
+     "score": 0.844,
+     "margin": 0.012,
      "keywordTop3": [
       "I553",
       "I11",
@@ -1980,9 +2001,9 @@
       "I87",
       "I637"
      ],
-     "confidence": "check",
-     "score": 0.729,
-     "margin": 0.005,
+     "confidence": "no match",
+     "score": 0.782,
+     "margin": 0.012,
      "keywordTop3": [
       "I46",
       "I314",
@@ -1998,8 +2019,8 @@
       "I694"
      ],
      "confidence": "check",
-     "score": 0.788,
-     "margin": 0.027,
+     "score": 0.828,
+     "margin": 0.044,
      "keywordTop3": [
       "I798",
       "I1140",
@@ -2011,12 +2032,12 @@
      "answer": "I690",
      "top3": [
       "I690",
-      "I1460",
-      "I64"
+      "I64",
+      "I1460"
      ],
      "confidence": "very likely",
-     "score": 0.889,
-     "margin": 0.155,
+     "score": 0.928,
+     "margin": 0.181,
      "keywordTop3": [
       "I64",
       "I690",
@@ -2031,9 +2052,9 @@
       "I1066",
       "I1330"
      ],
-     "confidence": "likely",
-     "score": 0.849,
-     "margin": 0.046,
+     "confidence": "check",
+     "score": 0.871,
+     "margin": 0.049,
      "keywordTop3": [
       "I1330",
       "I1275",
@@ -2044,13 +2065,13 @@
      "ask": "A8",
      "answer": "NONE",
      "top3": [
-      "I1317",
       "I1190",
-      "I265"
+      "I1317",
+      "I882"
      ],
-     "confidence": "check",
-     "score": 0.77,
-     "margin": 0.007,
+     "confidence": "no match",
+     "score": 0.79,
+     "margin": 0.022,
      "keywordTop3": [
       "I1148",
       "I1450",
@@ -2066,8 +2087,8 @@
       "I1328"
      ],
      "confidence": "very likely",
-     "score": 1.032,
-     "margin": 0.253,
+     "score": 1.087,
+     "margin": 0.293,
      "keywordTop3": [
       "I458",
       "I1060",
@@ -2083,8 +2104,8 @@
       "I434"
      ],
      "confidence": "likely",
-     "score": 0.831,
-     "margin": 0.07,
+     "score": 0.873,
+     "margin": 0.092,
      "keywordTop3": [
       "I177",
       "I1372",
@@ -2095,13 +2116,13 @@
      "ask": "A11",
      "answer": "NONE",
      "top3": [
-      "I69",
       "I1132",
-      "I1375"
+      "I69",
+      "I227"
      ],
-     "confidence": "check",
-     "score": 0.81,
-     "margin": 0.003,
+     "confidence": "no match",
+     "score": 0.809,
+     "margin": 0.007,
      "keywordTop3": [
       "I227",
       "I553",
@@ -2114,11 +2135,11 @@
      "top3": [
       "I130",
       "I444",
-      "I1008"
+      "I580"
      ],
-     "confidence": "check",
-     "score": 0.807,
-     "margin": 0.023,
+     "confidence": "no match",
+     "score": 0.794,
+     "margin": 0.005,
      "keywordTop3": [
       "I553",
       "I821",
@@ -2134,8 +2155,8 @@
       "I46"
      ],
      "confidence": "very likely",
-     "score": 0.868,
-     "margin": 0.174,
+     "score": 0.909,
+     "margin": 0.198,
      "keywordTop3": [
       "I686",
       "I1455",
@@ -2146,13 +2167,13 @@
      "ask": "A14",
      "answer": "I979",
      "top3": [
-      "I59",
       "I979",
+      "I59",
       "I1197"
      ],
      "confidence": "check",
-     "score": 0.804,
-     "margin": 0.014,
+     "score": 0.857,
+     "margin": 0.015,
      "keywordTop3": [
       "I979",
       "I1012",
@@ -2167,9 +2188,9 @@
       "I59",
       "I510"
      ],
-     "confidence": "check",
-     "score": 0.752,
-     "margin": 0.008,
+     "confidence": "no match",
+     "score": 0.772,
+     "margin": 0.01,
      "keywordTop3": [
       "I646",
       "I1415",
@@ -2184,9 +2205,9 @@
       "I1219",
       "I754"
      ],
-     "confidence": "check",
-     "score": 0.701,
-     "margin": 0.01,
+     "confidence": "no match",
+     "score": 0.716,
+     "margin": 0.015,
      "keywordTop3": [
       "I793",
       "I1288",
@@ -2197,13 +2218,13 @@
      "ask": "A17",
      "answer": "NONE",
      "top3": [
-      "I711",
       "I1395",
-      "I1479"
+      "I711",
+      "I1274"
      ],
-     "confidence": "check",
-     "score": 0.751,
-     "margin": 0.014,
+     "confidence": "no match",
+     "score": 0.752,
+     "margin": 0.006,
      "keywordTop3": [
       "I11",
       "I553",
@@ -2218,9 +2239,9 @@
       "I1361",
       "I617"
      ],
-     "confidence": "likely",
-     "score": 0.854,
-     "margin": 0.069,
+     "confidence": "very likely",
+     "score": 0.908,
+     "margin": 0.077,
      "keywordTop3": [
       "I575",
       "I1186",
@@ -2232,11 +2253,11 @@
      "answer": "I996",
      "top3": [
       "I996",
-      "I457",
-      "I1095"
+      "I1095",
+      "I457"
      ],
      "confidence": "check",
-     "score": 0.764,
+     "score": 0.761,
      "margin": 0.04,
      "keywordTop3": [
       "I1437",
@@ -2248,13 +2269,13 @@
      "ask": "A20",
      "answer": "NONE",
      "top3": [
-      "I1197",
       "I233",
-      "I670"
+      "I670",
+      "I1197"
      ],
-     "confidence": "check",
-     "score": 0.739,
-     "margin": 0.009,
+     "confidence": "no match",
+     "score": 0.786,
+     "margin": 0.006,
      "keywordTop3": [
       "I1063",
       "I233",
@@ -2265,13 +2286,13 @@
      "ask": "A21",
      "answer": "I452",
      "top3": [
+      "I593",
       "I434",
-      "I177",
       "I452"
      ],
-     "confidence": "check",
-     "score": 0.835,
-     "margin": 0.006,
+     "confidence": "no match",
+     "score": 0.862,
+     "margin": 0.007,
      "keywordTop3": [
       "I553",
       "I11",
@@ -2283,12 +2304,12 @@
      "answer": "I156",
      "top3": [
       "I1495",
-      "I1434",
-      "I1257"
+      "I1257",
+      "I1434"
      ],
-     "confidence": "check",
-     "score": 0.798,
-     "margin": 0.038,
+     "confidence": "likely",
+     "score": 0.875,
+     "margin": 0.076,
      "keywordTop3": [
       "I465",
       "I1495",
@@ -2303,9 +2324,9 @@
       "I456",
       "I1029"
      ],
-     "confidence": "check",
-     "score": 0.796,
-     "margin": 0.01,
+     "confidence": "no match",
+     "score": 0.828,
+     "margin": 0.021,
      "keywordTop3": [
       "I671",
       "I1175",
@@ -2321,8 +2342,8 @@
       "I501"
      ],
      "confidence": "check",
-     "score": 0.851,
-     "margin": 0.027,
+     "score": 0.89,
+     "margin": 0.023,
      "keywordTop3": [
       "I1490",
       "I768",
@@ -2337,9 +2358,9 @@
       "I877",
       "I1231"
      ],
-     "confidence": "likely",
-     "score": 0.867,
-     "margin": 0.044,
+     "confidence": "check",
+     "score": 0.905,
+     "margin": 0.04,
      "keywordTop3": [
       "I877",
       "I623",
@@ -2352,11 +2373,11 @@
      "top3": [
       "I826",
       "I1373",
-      "I324"
+      "I1384"
      ],
      "confidence": "check",
-     "score": 0.788,
-     "margin": 0.006,
+     "score": 0.848,
+     "margin": 0.035,
      "keywordTop3": [
       "I950",
       "I694",
@@ -2367,13 +2388,13 @@
      "ask": "A27",
      "answer": "NONE",
      "top3": [
-      "I265",
       "I855",
-      "I419"
+      "I265",
+      "I1343"
      ],
      "confidence": "check",
-     "score": 0.862,
-     "margin": 0.012,
+     "score": 0.904,
+     "margin": 0.03,
      "keywordTop3": [
       "I553",
       "I11",
@@ -2389,8 +2410,8 @@
       "I144"
      ],
      "confidence": "check",
-     "score": 0.819,
-     "margin": 0.023,
+     "score": 0.837,
+     "margin": 0.044,
      "keywordTop3": [
       "I461",
       "I868",
@@ -2403,11 +2424,11 @@
      "top3": [
       "I1303",
       "I831",
-      "I786"
+      "I1317"
      ],
-     "confidence": "check",
-     "score": 0.813,
-     "margin": 0.007,
+     "confidence": "no match",
+     "score": 0.838,
+     "margin": 0.003,
      "keywordTop3": [
       "I798",
       "I244",
@@ -2423,8 +2444,8 @@
       "I468"
      ],
      "confidence": "check",
-     "score": 0.771,
-     "margin": 0.041,
+     "score": 0.812,
+     "margin": 0.014,
      "keywordTop3": [
       "I1463",
       "I266",
@@ -2454,11 +2475,11 @@
      "top3": [
       "I533",
       "I21",
-      "I238"
+      "I186"
      ],
-     "confidence": "likely",
-     "score": 0.79,
-     "margin": 0.065,
+     "confidence": "check",
+     "score": 0.808,
+     "margin": 0.029,
      "keywordTop3": [
       "I728",
       "I186",
@@ -2473,9 +2494,9 @@
       "I94",
       "I333"
      ],
-     "confidence": "check",
-     "score": 0.818,
-     "margin": 0.016,
+     "confidence": "no match",
+     "score": 0.819,
+     "margin": 0.003,
      "keywordTop3": [
       "I96",
       "I1367",
@@ -2491,8 +2512,8 @@
       "I300"
      ],
      "confidence": "likely",
-     "score": 0.845,
-     "margin": 0.073,
+     "score": 0.856,
+     "margin": 0.078,
      "keywordTop3": [
       "I868",
       "I553",
@@ -2504,12 +2525,12 @@
      "answer": "I1315",
      "top3": [
       "I1315",
-      "I1009",
-      "I1459"
+      "I1459",
+      "I1009"
      ],
      "confidence": "check",
-     "score": 0.716,
-     "margin": 0.014,
+     "score": 0.764,
+     "margin": 0.02,
      "keywordTop3": [
       "I1459",
       "I285",
@@ -2524,9 +2545,9 @@
       "I319",
       "I1403"
      ],
-     "confidence": "likely",
-     "score": 0.913,
-     "margin": 0.097,
+     "confidence": "very likely",
+     "score": 0.972,
+     "margin": 0.145,
      "keywordTop3": [
       "I369",
       "I553",
@@ -2542,8 +2563,8 @@
       "I533"
      ],
      "confidence": "check",
-     "score": 0.797,
-     "margin": 0.011,
+     "score": 0.842,
+     "margin": 0.026,
      "keywordTop3": [
       "I952",
       "I1097",
@@ -2573,11 +2594,11 @@
      "top3": [
       "I982",
       "I221",
-      "I85"
+      "I563"
      ],
-     "confidence": "check",
-     "score": 0.759,
-     "margin": 0.003,
+     "confidence": "no match",
+     "score": 0.789,
+     "margin": 0.012,
      "keywordTop3": [
       "I428",
       "I221",
@@ -2593,8 +2614,8 @@
       "I1403"
      ],
      "confidence": "check",
-     "score": 0.78,
-     "margin": 0.029,
+     "score": 0.817,
+     "margin": 0.03,
      "keywordTop3": [
       "I1403",
       "I369",
@@ -2606,12 +2627,12 @@
      "answer": "I644",
      "top3": [
       "I644",
-      "I684",
-      "I821"
+      "I821",
+      "I684"
      ],
      "confidence": "check",
-     "score": 0.818,
-     "margin": 0.015,
+     "score": 0.835,
+     "margin": 0.033,
      "keywordTop3": [
       "I644",
       "I1367",
@@ -2622,13 +2643,13 @@
      "ask": "A42",
      "answer": "I670",
      "top3": [
-      "I489",
+      "I1020",
       "I598",
-      "I1020"
+      "I489"
      ],
-     "confidence": "check",
-     "score": 0.741,
-     "margin": 0.001,
+     "confidence": "no match",
+     "score": 0.789,
+     "margin": 0.006,
      "keywordTop3": [
       "I955",
       "I1411",
@@ -2644,8 +2665,8 @@
       "I445"
      ],
      "confidence": "very likely",
-     "score": 1.024,
-     "margin": 0.168,
+     "score": 1.068,
+     "margin": 0.194,
      "keywordTop3": [
       "I306",
       "I445",
@@ -2657,12 +2678,12 @@
      "answer": "NONE",
      "top3": [
       "I1330",
-      "I817",
-      "I846"
+      "I846",
+      "I817"
      ],
-     "confidence": "likely",
-     "score": 0.799,
-     "margin": 0.073,
+     "confidence": "check",
+     "score": 0.793,
+     "margin": 0.063,
      "keywordTop3": [
       "I553",
       "I11",
@@ -2677,9 +2698,9 @@
       "I704",
       "I650"
      ],
-     "confidence": "check",
-     "score": 0.728,
-     "margin": 0.001,
+     "confidence": "no match",
+     "score": 0.736,
+     "margin": 0.009,
      "keywordTop3": [
       "I513",
       "I791",
@@ -2690,13 +2711,13 @@
      "ask": "A46",
      "answer": "I1420",
      "top3": [
-      "I518",
       "I1192",
+      "I518",
       "I85"
      ],
-     "confidence": "check",
-     "score": 0.753,
-     "margin": 0.002,
+     "confidence": "no match",
+     "score": 0.769,
+     "margin": 0.009,
      "keywordTop3": [
       "I849",
       "I180",
@@ -2712,8 +2733,8 @@
       "I163"
      ],
      "confidence": "very likely",
-     "score": 0.992,
-     "margin": 0.183,
+     "score": 1.034,
+     "margin": 0.205,
      "keywordTop3": [
       "I434",
       "I999",
@@ -2728,9 +2749,9 @@
       "I996",
       "I1311"
      ],
-     "confidence": "check",
-     "score": 0.713,
-     "margin": 0.01,
+     "confidence": "no match",
+     "score": 0.72,
+     "margin": 0,
      "keywordTop3": [
       "I996",
       "I1311",
@@ -2746,8 +2767,8 @@
       "I1049"
      ],
      "confidence": "very likely",
-     "score": 0.913,
-     "margin": 0.164,
+     "score": 0.958,
+     "margin": 0.211,
      "keywordTop3": [
       "I1470",
       "I81",
@@ -2760,11 +2781,11 @@
      "top3": [
       "I521",
       "I1421",
-      "I1196"
+      "I766"
      ],
-     "confidence": "likely",
-     "score": 0.779,
-     "margin": 0.045,
+     "confidence": "check",
+     "score": 0.816,
+     "margin": 0.051,
      "keywordTop3": [
       "I766",
       "I1029",
@@ -2779,9 +2800,9 @@
       "I876",
       "I541"
      ],
-     "confidence": "check",
-     "score": 0.721,
-     "margin": 0.012,
+     "confidence": "no match",
+     "score": 0.748,
+     "margin": 0.018,
      "keywordTop3": [
       "I577",
       "I541",
@@ -2794,10 +2815,10 @@
      "top3": [
       "I31",
       "I349",
-      "I394"
+      "I329"
      ],
      "confidence": "check",
-     "score": 0.79,
+     "score": 0.824,
      "margin": 0.005,
      "keywordTop3": [
       "I829",
@@ -2814,8 +2835,8 @@
       "I687"
      ],
      "confidence": "check",
-     "score": 0.949,
-     "margin": 0.014,
+     "score": 0.975,
+     "margin": 0.029,
      "keywordTop3": [
       "I553",
       "I11",
@@ -2831,8 +2852,8 @@
       "I629"
      ],
      "confidence": "very likely",
-     "score": 1.076,
-     "margin": 0.324,
+     "score": 1.136,
+     "margin": 0.347,
      "keywordTop3": [
       "I1300",
       "I596",
@@ -2844,12 +2865,12 @@
      "answer": "I513",
      "top3": [
       "I145",
-      "I513",
-      "I227"
+      "I227",
+      "I513"
      ],
      "confidence": "check",
-     "score": 0.897,
-     "margin": 0.006,
+     "score": 0.927,
+     "margin": 0.03,
      "keywordTop3": [
       "I1275",
       "I227",
@@ -2861,12 +2882,12 @@
      "answer": "NONE",
      "top3": [
       "I753",
-      "I1348",
+      "I922",
       "I563"
      ],
      "confidence": "check",
-     "score": 0.864,
-     "margin": 0.023,
+     "score": 0.87,
+     "margin": 0.032,
      "keywordTop3": [
       "I922",
       "I209",
@@ -2882,8 +2903,8 @@
       "I1451"
      ],
      "confidence": "check",
-     "score": 0.823,
-     "margin": 0.011,
+     "score": 0.843,
+     "margin": 0.039,
      "keywordTop3": [
       "I617",
       "I1451",
@@ -2895,12 +2916,12 @@
      "answer": "I475",
      "top3": [
       "I727",
-      "I419",
-      "I969"
+      "I969",
+      "I419"
      ],
-     "confidence": "likely",
-     "score": 0.804,
-     "margin": 0.042,
+     "confidence": "check",
+     "score": 0.829,
+     "margin": 0.047,
      "keywordTop3": [
       "I1062",
       "I1401",
@@ -2915,9 +2936,9 @@
       "I781",
       "I1359"
      ],
-     "confidence": "check",
-     "score": 0.798,
-     "margin": 0.011,
+     "confidence": "no match",
+     "score": 0.821,
+     "margin": 0.018,
      "keywordTop3": [
       "I215",
       "I489",
@@ -2930,11 +2951,11 @@
      "top3": [
       "I429",
       "I1351",
-      "I1405"
+      "I299"
      ],
      "confidence": "very likely",
-     "score": 1.091,
-     "margin": 0.408,
+     "score": 1.154,
+     "margin": 0.446,
      "keywordTop3": [
       "I429",
       "I1351",
@@ -2945,13 +2966,13 @@
      "ask": "A61",
      "answer": "NONE",
      "top3": [
-      "I996",
       "I1301",
+      "I996",
       "I977"
      ],
      "confidence": "check",
-     "score": 0.863,
-     "margin": 0.016,
+     "score": 0.888,
+     "margin": 0.011,
      "keywordTop3": [
       "I1301",
       "I553",
@@ -2964,11 +2985,11 @@
      "top3": [
       "I1492",
       "I1288",
-      "I1117"
+      "I112"
      ],
      "confidence": "check",
-     "score": 0.824,
-     "margin": 0.029,
+     "score": 0.848,
+     "margin": 0.049,
      "keywordTop3": [
       "I496",
       "I865",
@@ -2980,12 +3001,12 @@
      "answer": "I1236",
      "top3": [
       "I1236",
-      "I39",
+      "I72",
       "I1120"
      ],
-     "confidence": "very likely",
-     "score": 0.821,
-     "margin": 0.118,
+     "confidence": "likely",
+     "score": 0.845,
+     "margin": 0.135,
      "keywordTop3": [
       "I199",
       "I1307",
@@ -2998,11 +3019,11 @@
      "top3": [
       "I443",
       "I952",
-      "I100"
+      "I339"
      ],
      "confidence": "very likely",
-     "score": 0.846,
-     "margin": 0.099,
+     "score": 0.901,
+     "margin": 0.131,
      "keywordTop3": [
       "I443",
       "I339",
@@ -3018,8 +3039,8 @@
       "I1441"
      ],
      "confidence": "check",
-     "score": 0.798,
-     "margin": 0.036,
+     "score": 0.836,
+     "margin": 0.032,
      "keywordTop3": [
       "I347",
       "I1385",
@@ -3035,8 +3056,8 @@
       "I1414"
      ],
      "confidence": "very likely",
-     "score": 0.954,
-     "margin": 0.143,
+     "score": 0.988,
+     "margin": 0.169,
      "keywordTop3": [
       "I553",
       "I11",
@@ -3049,11 +3070,11 @@
      "top3": [
       "I158",
       "I222",
-      "I1224"
+      "I1033"
      ],
      "confidence": "check",
-     "score": 0.82,
-     "margin": 0.024,
+     "score": 0.841,
+     "margin": 0.012,
      "keywordTop3": [
       "I553",
       "I11",
@@ -3065,12 +3086,12 @@
      "answer": "NONE",
      "top3": [
       "I519",
-      "I272",
-      "I786"
+      "I1260",
+      "I272"
      ],
-     "confidence": "likely",
-     "score": 0.912,
-     "margin": 0.041,
+     "confidence": "check",
+     "score": 0.947,
+     "margin": 0.053,
      "keywordTop3": [
       "I553",
       "I11",
@@ -3086,8 +3107,8 @@
       "I555"
      ],
      "confidence": "check",
-     "score": 0.686,
-     "margin": 0.014,
+     "score": 0.699,
+     "margin": 0.011,
      "keywordTop3": [
       "I1108",
       "I344",
@@ -3099,12 +3120,12 @@
      "answer": "I808",
      "top3": [
       "I563",
-      "I753",
-      "I1440"
+      "I1440",
+      "I1190"
      ],
      "confidence": "check",
-     "score": 0.88,
-     "margin": 0.04,
+     "score": 0.897,
+     "margin": 0.05,
      "keywordTop3": [
       "I839",
       "I808",
@@ -3117,11 +3138,11 @@
      "top3": [
       "I915",
       "I587",
-      "I436"
+      "I1297"
      ],
-     "confidence": "check",
-     "score": 0.77,
-     "margin": 0.011,
+     "confidence": "no match",
+     "score": 0.793,
+     "margin": 0.014,
      "keywordTop3": [
       "I1168",
       "I692",
@@ -3136,9 +3157,9 @@
       "I1487",
       "I986"
      ],
-     "confidence": "likely",
-     "score": 0.849,
-     "margin": 0.053,
+     "confidence": "check",
+     "score": 0.856,
+     "margin": 0.064,
      "keywordTop3": [
       "I1137",
       "I96",
@@ -3149,13 +3170,13 @@
      "ask": "A73",
      "answer": "NONE",
      "top3": [
+      "I143",
       "I532",
-      "I1139",
-      "I250"
+      "I373"
      ],
-     "confidence": "check",
-     "score": 0.811,
-     "margin": 0.017,
+     "confidence": "no match",
+     "score": 0.822,
+     "margin": 0.005,
      "keywordTop3": [
       "I785",
       "I553",
@@ -3168,11 +3189,11 @@
      "top3": [
       "I1094",
       "I314",
-      "I987"
+      "I238"
      ],
      "confidence": "very likely",
-     "score": 0.898,
-     "margin": 0.136,
+     "score": 0.915,
+     "margin": 0.148,
      "keywordTop3": [
       "I1094",
       "I234",
@@ -3187,9 +3208,9 @@
       "I362",
       "I1092"
      ],
-     "confidence": "check",
-     "score": 0.817,
-     "margin": 0.015,
+     "confidence": "no match",
+     "score": 0.808,
+     "margin": 0.018,
      "keywordTop3": [
       "I1360",
       "I553",
@@ -3201,12 +3222,12 @@
      "answer": "I619",
      "top3": [
       "I619",
-      "I906",
+      "I500",
       "I687"
      ],
-     "confidence": "likely",
-     "score": 0.875,
-     "margin": 0.079,
+     "confidence": "very likely",
+     "score": 0.923,
+     "margin": 0.083,
      "keywordTop3": [
       "I619",
       "I687",
@@ -3221,9 +3242,9 @@
       "I638",
       "I1336"
      ],
-     "confidence": "likely",
-     "score": 0.794,
-     "margin": 0.055,
+     "confidence": "check",
+     "score": 0.818,
+     "margin": 0.051,
      "keywordTop3": [
       "I638",
       "I970",
@@ -3239,8 +3260,8 @@
       "I525"
      ],
      "confidence": "check",
-     "score": 0.891,
-     "margin": 0.039,
+     "score": 0.904,
+     "margin": 0.022,
      "keywordTop3": [
       "I1275",
       "I553",
@@ -3253,11 +3274,11 @@
      "top3": [
       "I226",
       "I930",
-      "I1287"
+      "I367"
      ],
      "confidence": "check",
-     "score": 0.687,
-     "margin": 0.039,
+     "score": 0.71,
+     "margin": 0.04,
      "keywordTop3": [
       "I955",
       "I1111",
@@ -3268,13 +3289,13 @@
      "ask": "A80",
      "answer": "I588",
      "top3": [
+      "I304",
       "I244",
-      "I1105",
       "I1092"
      ],
-     "confidence": "check",
-     "score": 0.76,
-     "margin": 0.001,
+     "confidence": "no match",
+     "score": 0.769,
+     "margin": 0.011,
      "keywordTop3": [
       "I553",
       "I11",
@@ -3287,11 +3308,11 @@
      "top3": [
       "I1445",
       "I1064",
-      "I1036"
+      "I1492"
      ],
-     "confidence": "likely",
-     "score": 0.861,
-     "margin": 0.091,
+     "confidence": "very likely",
+     "score": 0.894,
+     "margin": 0.112,
      "keywordTop3": [
       "I1445",
       "I1064",
@@ -3302,13 +3323,13 @@
      "ask": "A82",
      "answer": "I665",
      "top3": [
-      "I665",
       "I593",
+      "I665",
       "I1340"
      ],
-     "confidence": "check",
-     "score": 0.823,
-     "margin": 0.003,
+     "confidence": "no match",
+     "score": 0.825,
+     "margin": 0,
      "keywordTop3": [
       "I553",
       "I11",
@@ -3324,8 +3345,8 @@
       "I32"
      ],
      "confidence": "check",
-     "score": 0.871,
-     "margin": 0.025,
+     "score": 0.924,
+     "margin": 0.046,
      "keywordTop3": [
       "I502",
       "I688",
@@ -3337,12 +3358,12 @@
      "answer": "I1441",
      "top3": [
       "I324",
-      "I826",
-      "I1289"
+      "I1289",
+      "I826"
      ],
-     "confidence": "check",
-     "score": 0.757,
-     "margin": 0.009,
+     "confidence": "no match",
+     "score": 0.773,
+     "margin": 0.01,
      "keywordTop3": [
       "I1441",
       "I175",
@@ -3358,8 +3379,8 @@
       "I323"
      ],
      "confidence": "check",
-     "score": 0.784,
-     "margin": 0.041,
+     "score": 0.815,
+     "margin": 0.035,
      "keywordTop3": [
       "I1054",
       "I260",
@@ -3370,13 +3391,13 @@
      "ask": "A86",
      "answer": "I422",
      "top3": [
-      "I448",
       "I422",
-      "I187"
+      "I187",
+      "I448"
      ],
      "confidence": "check",
-     "score": 0.875,
-     "margin": 0.002,
+     "score": 0.931,
+     "margin": 0.041,
      "keywordTop3": [
       "I553",
       "I11",
@@ -3388,12 +3409,12 @@
      "answer": "NONE",
      "top3": [
       "I252",
-      "I1485",
+      "I327",
       "I53"
      ],
      "confidence": "check",
-     "score": 0.738,
-     "margin": 0.031,
+     "score": 0.775,
+     "margin": 0.05,
      "keywordTop3": [
       "I149",
       "I194",
@@ -3404,12 +3425,12 @@
      "ask": "A88",
      "answer": "NONE",
      "top3": [
-      "I1160",
       "I579",
-      "I130"
+      "I130",
+      "I1160"
      ],
-     "confidence": "check",
-     "score": 0.767,
+     "confidence": "no match",
+     "score": 0.773,
      "margin": 0.008,
      "keywordTop3": [
       "I227",
@@ -3422,12 +3443,12 @@
      "answer": "I545",
      "top3": [
       "I545",
-      "I1407",
-      "I1237"
+      "I586",
+      "I1407"
      ],
      "confidence": "check",
-     "score": 0.81,
-     "margin": 0.038,
+     "score": 0.835,
+     "margin": 0.07,
      "keywordTop3": [
       "I553",
       "I11",
@@ -3442,9 +3463,9 @@
       "I1159",
       "I150"
      ],
-     "confidence": "check",
-     "score": 0.744,
-     "margin": 0.008,
+     "confidence": "no match",
+     "score": 0.761,
+     "margin": 0.005,
      "keywordTop3": [
       "I1110",
       "I1159",
@@ -3471,34 +3492,36 @@
     "requests": 90,
     "withIdea": 60,
     "withoutIdea": 30,
-    "firstPick": 43.3,
-    "top3": 55,
-    "firstPickCount": 26,
-    "top3Count": 33,
+    "firstPick": 48.3,
+    "top3": 58.3,
+    "firstPickCount": 29,
+    "top3Count": 35,
     "keywordFirstPick": 40,
     "keywordTop3": 41.7,
-    "refusedCorrectly": 7,
-    "refusedWrongly": 6,
+    "refusedCorrectly": 20,
+    "refusedWrongly": 20,
+    "rightPicks": 29,
+    "rightPicksRefused": 6,
     "byConfidence": {
      "very likely": {
-      "requests": 9,
-      "right": 8,
-      "precision": 88.9
+      "requests": 4,
+      "right": 4,
+      "precision": 100
      },
      "likely": {
-      "requests": 16,
-      "right": 8,
-      "precision": 50
+      "requests": 13,
+      "right": 10,
+      "precision": 76.9
      },
      "check": {
-      "requests": 52,
-      "right": 10,
-      "precision": 19.2
+      "requests": 33,
+      "right": 9,
+      "precision": 27.3
      },
      "no match": {
-      "requests": 13,
-      "right": 7,
-      "precision": 53.8
+      "requests": 40,
+      "right": 20,
+      "precision": 50
      }
     }
    },
@@ -3510,34 +3533,36 @@
     "requests": 43,
     "withIdea": 30,
     "withoutIdea": 13,
-    "firstPick": 43.3,
-    "top3": 53.3,
-    "firstPickCount": 13,
-    "top3Count": 16,
+    "firstPick": 50,
+    "top3": 56.7,
+    "firstPickCount": 15,
+    "top3Count": 17,
     "keywordFirstPick": 40,
     "keywordTop3": 40,
-    "refusedCorrectly": 3,
-    "refusedWrongly": 2,
+    "refusedCorrectly": 9,
+    "refusedWrongly": 8,
+    "rightPicks": 15,
+    "rightPicksRefused": 3,
     "byConfidence": {
      "very likely": {
-      "requests": 4,
-      "right": 3,
-      "precision": 75
+      "requests": 1,
+      "right": 1,
+      "precision": 100
      },
      "likely": {
-      "requests": 9,
+      "requests": 6,
       "right": 4,
-      "precision": 44.4
+      "precision": 66.7
      },
      "check": {
-      "requests": 25,
-      "right": 6,
-      "precision": 24
+      "requests": 19,
+      "right": 7,
+      "precision": 36.8
      },
      "no match": {
-      "requests": 5,
-      "right": 3,
-      "precision": 60
+      "requests": 17,
+      "right": 9,
+      "precision": 52.9
      }
     }
    },
@@ -3545,34 +3570,36 @@
     "requests": 47,
     "withIdea": 30,
     "withoutIdea": 17,
-    "firstPick": 43.3,
-    "top3": 56.7,
-    "firstPickCount": 13,
-    "top3Count": 17,
+    "firstPick": 46.7,
+    "top3": 60,
+    "firstPickCount": 14,
+    "top3Count": 18,
     "keywordFirstPick": 40,
     "keywordTop3": 43.3,
-    "refusedCorrectly": 4,
-    "refusedWrongly": 4,
+    "refusedCorrectly": 11,
+    "refusedWrongly": 12,
+    "rightPicks": 14,
+    "rightPicksRefused": 3,
     "byConfidence": {
      "very likely": {
-      "requests": 5,
-      "right": 5,
+      "requests": 3,
+      "right": 3,
       "precision": 100
      },
      "likely": {
       "requests": 7,
-      "right": 4,
-      "precision": 57.1
+      "right": 6,
+      "precision": 85.7
      },
      "check": {
-      "requests": 27,
-      "right": 4,
-      "precision": 14.8
+      "requests": 14,
+      "right": 2,
+      "precision": 14.3
      },
      "no match": {
-      "requests": 8,
-      "right": 4,
-      "precision": 50
+      "requests": 23,
+      "right": 11,
+      "precision": 47.8
      }
     }
    },
@@ -3586,8 +3613,8 @@
       "I1187"
      ],
      "confidence": "check",
-     "score": 0.718,
-     "margin": 0.02,
+     "score": 0.731,
+     "margin": 0.013,
      "keywordTop3": [
       "I1142",
       "I755",
@@ -3598,13 +3625,13 @@
      "ask": "A2",
      "answer": "I1031",
      "top3": [
-      "I680",
       "I169",
+      "I680",
       "I178"
      ],
      "confidence": "check",
-     "score": 0.775,
-     "margin": 0.002,
+     "score": 0.786,
+     "margin": 0.004,
      "keywordTop3": [
       "I169",
       "I227",
@@ -3616,12 +3643,12 @@
      "answer": "I358",
      "top3": [
       "I1464",
-      "I607",
-      "I1228"
+      "I1228",
+      "I607"
      ],
      "confidence": "likely",
-     "score": 0.74,
-     "margin": 0.078,
+     "score": 0.761,
+     "margin": 0.092,
      "keywordTop3": [
       "I358",
       "I755",
@@ -3636,9 +3663,9 @@
       "I234",
       "I649"
      ],
-     "confidence": "check",
-     "score": 0.71,
-     "margin": 0.005,
+     "confidence": "no match",
+     "score": 0.73,
+     "margin": 0.012,
      "keywordTop3": [
       "I1096",
       "I1490",
@@ -3653,9 +3680,9 @@
       "I1343",
       "I330"
      ],
-     "confidence": "check",
-     "score": 0.759,
-     "margin": 0.011,
+     "confidence": "no match",
+     "score": 0.772,
+     "margin": 0.007,
      "keywordTop3": [
       "I1219",
       "I902",
@@ -3670,9 +3697,9 @@
       "I55",
       "I141"
      ],
-     "confidence": "very likely",
-     "score": 0.836,
-     "margin": 0.195,
+     "confidence": "likely",
+     "score": 0.877,
+     "margin": 0.222,
      "keywordTop3": [
       "I891",
       "I348",
@@ -3684,12 +3711,12 @@
      "answer": "NONE",
      "top3": [
       "I808",
-      "I918",
-      "I1433"
+      "I1433",
+      "I918"
      ],
-     "confidence": "check",
-     "score": 0.702,
-     "margin": 0.001,
+     "confidence": "no match",
+     "score": 0.721,
+     "margin": 0.003,
      "keywordTop3": [
       "I663",
       "I808",
@@ -3702,11 +3729,11 @@
      "top3": [
       "I390",
       "I954",
-      "I336"
+      "I988"
      ],
-     "confidence": "very likely",
-     "score": 0.789,
-     "margin": 0.105,
+     "confidence": "likely",
+     "score": 0.843,
+     "margin": 0.148,
      "keywordTop3": [
       "I390",
       "I735",
@@ -3719,11 +3746,11 @@
      "top3": [
       "I1231",
       "I472",
-      "I234"
+      "I122"
      ],
-     "confidence": "check",
+     "confidence": "no match",
      "score": 0.72,
-     "margin": 0.026,
+     "margin": 0.012,
      "keywordTop3": [
       "I735",
       "I699",
@@ -3736,11 +3763,11 @@
      "top3": [
       "I1189",
       "I632",
-      "I1446"
+      "I892"
      ],
-     "confidence": "likely",
-     "score": 0.765,
-     "margin": 0.061,
+     "confidence": "check",
+     "score": 0.779,
+     "margin": 0.065,
      "keywordTop3": [
       "I1189",
       "I103",
@@ -3756,8 +3783,8 @@
       "I137"
      ],
      "confidence": "likely",
-     "score": 0.84,
-     "margin": 0.086,
+     "score": 0.855,
+     "margin": 0.094,
      "keywordTop3": [
       "I792",
       "I1002",
@@ -3769,12 +3796,12 @@
      "answer": "I1190",
      "top3": [
       "I1190",
-      "I1464",
-      "I1295"
+      "I548",
+      "I1464"
      ],
-     "confidence": "very likely",
-     "score": 0.833,
-     "margin": 0.168,
+     "confidence": "likely",
+     "score": 0.824,
+     "margin": 0.132,
      "keywordTop3": [
       "I1190",
       "I607",
@@ -3807,8 +3834,8 @@
       "I1062"
      ],
      "confidence": "very likely",
-     "score": 0.888,
-     "margin": 0.193,
+     "score": 0.91,
+     "margin": 0.187,
      "keywordTop3": [
       "I235",
       "I1107",
@@ -3821,11 +3848,11 @@
      "top3": [
       "I990",
       "I146",
-      "I1474"
+      "I139"
      ],
      "confidence": "likely",
-     "score": 0.751,
-     "margin": 0.078,
+     "score": 0.778,
+     "margin": 0.105,
      "keywordTop3": [
       "I77",
       "I1159",
@@ -3841,7 +3868,7 @@
       "I592"
      ],
      "confidence": "likely",
-     "score": 0.813,
+     "score": 0.835,
      "margin": 0.079,
      "keywordTop3": [
       "I1265",
@@ -3858,8 +3885,8 @@
       "I607"
      ],
      "confidence": "check",
-     "score": 0.693,
-     "margin": 0.01,
+     "score": 0.701,
+     "margin": 0.019,
      "keywordTop3": [
       "I503",
       "I1053",
@@ -3871,12 +3898,12 @@
      "answer": "NONE",
      "top3": [
       "I215",
-      "I450",
-      "I148"
+      "I148",
+      "I939"
      ],
-     "confidence": "very likely",
-     "score": 0.811,
-     "margin": 0.105,
+     "confidence": "likely",
+     "score": 0.834,
+     "margin": 0.094,
      "keywordTop3": [
       "I215",
       "I323",
@@ -3888,12 +3915,12 @@
      "answer": "I1471",
      "top3": [
       "I626",
-      "I374",
-      "I525"
+      "I525",
+      "I75"
      ],
-     "confidence": "likely",
-     "score": 0.73,
-     "margin": 0.05,
+     "confidence": "check",
+     "score": 0.742,
+     "margin": 0.052,
      "keywordTop3": [
       "I1477",
       "I913",
@@ -3905,12 +3932,12 @@
      "answer": "I412",
      "top3": [
       "I659",
-      "I158",
-      "I176"
+      "I176",
+      "I158"
      ],
-     "confidence": "check",
+     "confidence": "no match",
      "score": 0.723,
-     "margin": 0.015,
+     "margin": 0.009,
      "keywordTop3": [
       "I151",
       "I176",
@@ -3923,11 +3950,11 @@
      "top3": [
       "I749",
       "I876",
-      "I921"
+      "I743"
      ],
      "confidence": "very likely",
-     "score": 0.852,
-     "margin": 0.112,
+     "score": 0.887,
+     "margin": 0.133,
      "keywordTop3": [
       "I749",
       "I1008",
@@ -3940,11 +3967,11 @@
      "top3": [
       "I1211",
       "I338",
-      "I58"
+      "I53"
      ],
-     "confidence": "check",
-     "score": 0.692,
-     "margin": 0.007,
+     "confidence": "no match",
+     "score": 0.709,
+     "margin": 0.01,
      "keywordTop3": [
       "I971",
       "I1490",
@@ -3960,8 +3987,8 @@
       "I738"
      ],
      "confidence": "likely",
-     "score": 0.761,
-     "margin": 0.051,
+     "score": 0.837,
+     "margin": 0.127,
      "keywordTop3": [
       "I89",
       "I663",
@@ -3977,7 +4004,7 @@
       "I61"
      ],
      "confidence": "check",
-     "score": 0.688,
+     "score": 0.711,
      "margin": 0.012,
      "keywordTop3": [
       "I488",
@@ -3994,8 +4021,8 @@
       "I312"
      ],
      "confidence": "check",
-     "score": 0.727,
-     "margin": 0.031,
+     "score": 0.725,
+     "margin": 0.012,
      "keywordTop3": [
       "I1130",
       "I1179",
@@ -4010,9 +4037,9 @@
       "I626",
       "I1092"
      ],
-     "confidence": "check",
-     "score": 0.707,
-     "margin": 0.008,
+     "confidence": "no match",
+     "score": 0.713,
+     "margin": 0.007,
      "keywordTop3": [
       "I1062",
       "I1459",
@@ -4023,13 +4050,13 @@
      "ask": "A27",
      "answer": "NONE",
      "top3": [
+      "I77",
       "I1034",
-      "I1465",
-      "I1176"
+      "I1465"
      ],
      "confidence": "no match",
-     "score": 0.671,
-     "margin": 0.006,
+     "score": 0.68,
+     "margin": 0.009,
      "keywordTop3": [
       "I420",
       "I771",
@@ -4044,9 +4071,9 @@
       "I954",
       "I336"
      ],
-     "confidence": "very likely",
-     "score": 0.833,
-     "margin": 0.146,
+     "confidence": "likely",
+     "score": 0.875,
+     "margin": 0.18,
      "keywordTop3": [
       "I626",
       "I624",
@@ -4062,8 +4089,8 @@
       "I1281"
      ],
      "confidence": "check",
-     "score": 0.726,
-     "margin": 0.024,
+     "score": 0.735,
+     "margin": 0.02,
      "keywordTop3": [
       "I1143",
       "I585",
@@ -4074,13 +4101,13 @@
      "ask": "A30",
      "answer": "I334",
      "top3": [
-      "I1340",
       "I334",
+      "I1340",
       "I617"
      ],
-     "confidence": "check",
-     "score": 0.731,
-     "margin": 0.004,
+     "confidence": "no match",
+     "score": 0.733,
+     "margin": 0.002,
      "keywordTop3": [
       "I617",
       "I1230",
@@ -4096,8 +4123,8 @@
       "I407"
      ],
      "confidence": "check",
-     "score": 0.707,
-     "margin": 0.028,
+     "score": 0.713,
+     "margin": 0.029,
      "keywordTop3": [
       "I10",
       "I407",
@@ -4110,11 +4137,11 @@
      "top3": [
       "I279",
       "I885",
-      "I203"
+      "I636"
      ],
      "confidence": "likely",
-     "score": 0.751,
-     "margin": 0.06,
+     "score": 0.801,
+     "margin": 0.097,
      "keywordTop3": [
       "I279",
       "I467",
@@ -4126,12 +4153,12 @@
      "answer": "I1464",
      "top3": [
       "I735",
-      "I112",
-      "I649"
+      "I649",
+      "I1464"
      ],
-     "confidence": "likely",
+     "confidence": "check",
      "score": 0.689,
-     "margin": 0.048,
+     "margin": 0.043,
      "keywordTop3": [
       "I85",
       "I1416",
@@ -4144,11 +4171,11 @@
      "top3": [
       "I1129",
       "I312",
-      "I1029"
+      "I1200"
      ],
      "confidence": "no match",
-     "score": 0.673,
-     "margin": 0.001,
+     "score": 0.679,
+     "margin": 0.002,
      "keywordTop3": [
       "I1200",
       "I1281",
@@ -4160,12 +4187,12 @@
      "answer": "NONE",
      "top3": [
       "I876",
-      "I1129",
-      "I749"
+      "I503",
+      "I1129"
      ],
-     "confidence": "check",
+     "confidence": "no match",
      "score": 0.736,
-     "margin": 0.023,
+     "margin": 0.021,
      "keywordTop3": [
       "I323",
       "I215",
@@ -4177,12 +4204,12 @@
      "answer": "I781",
      "top3": [
       "I781",
-      "I792",
-      "I550"
+      "I550",
+      "I792"
      ],
-     "confidence": "check",
-     "score": 0.769,
-     "margin": 0.013,
+     "confidence": "no match",
+     "score": 0.777,
+     "margin": 0.01,
      "keywordTop3": [
       "I426",
       "I460",
@@ -4193,13 +4220,13 @@
      "ask": "A37",
      "answer": "I1398",
      "top3": [
+      "I1398",
       "I411",
-      "I487",
-      "I1398"
+      "I487"
      ],
-     "confidence": "check",
-     "score": 0.762,
-     "margin": 0.005,
+     "confidence": "no match",
+     "score": 0.769,
+     "margin": 0.006,
      "keywordTop3": [
       "I1398",
       "I646",
@@ -4214,9 +4241,9 @@
       "I60",
       "I510"
      ],
-     "confidence": "check",
-     "score": 0.711,
-     "margin": 0.003,
+     "confidence": "no match",
+     "score": 0.721,
+     "margin": 0.015,
      "keywordTop3": [
       "I390",
       "I10",
@@ -4231,7 +4258,7 @@
       "I1383",
       "I1353"
      ],
-     "confidence": "check",
+     "confidence": "no match",
      "score": 0.698,
      "margin": 0.013,
      "keywordTop3": [
@@ -4249,8 +4276,8 @@
       "I657"
      ],
      "confidence": "check",
-     "score": 0.729,
-     "margin": 0.025,
+     "score": 0.736,
+     "margin": 0.017,
      "keywordTop3": [
       "I907",
       "I703",
@@ -4263,11 +4290,11 @@
      "top3": [
       "I365",
       "I257",
-      "I1406"
+      "I303"
      ],
-     "confidence": "likely",
-     "score": 0.756,
-     "margin": 0.066,
+     "confidence": "check",
+     "score": 0.772,
+     "margin": 0.074,
      "keywordTop3": [
       "I365",
       "I575",
@@ -4283,8 +4310,8 @@
       "I815"
      ],
      "confidence": "check",
-     "score": 0.711,
-     "margin": 0.029,
+     "score": 0.72,
+     "margin": 0.03,
      "keywordTop3": [
       "I489",
       "I872",
@@ -4297,11 +4324,11 @@
      "top3": [
       "I1046",
       "I115",
-      "I608"
+      "I1125"
      ],
-     "confidence": "likely",
-     "score": 0.747,
-     "margin": 0.071,
+     "confidence": "check",
+     "score": 0.756,
+     "margin": 0.065,
      "keywordTop3": [
       "I10",
       "I1204",
@@ -4317,8 +4344,8 @@
       "I894"
      ],
      "confidence": "check",
-     "score": 0.718,
-     "margin": 0.016,
+     "score": 0.742,
+     "margin": 0.04,
      "keywordTop3": [
       "I1043",
       "I941",
@@ -4329,13 +4356,13 @@
      "ask": "A45",
      "answer": "I1108",
      "top3": [
+      "I690",
       "I1119",
-      "I1295",
-      "I690"
+      "I1295"
      ],
-     "confidence": "check",
-     "score": 0.694,
-     "margin": 0.003,
+     "confidence": "no match",
+     "score": 0.696,
+     "margin": 0.002,
      "keywordTop3": [
       "I375",
       "I33",
@@ -4348,11 +4375,11 @@
      "top3": [
       "I607",
       "I1092",
-      "I742"
+      "I303"
      ],
-     "confidence": "likely",
-     "score": 0.744,
-     "margin": 0.05,
+     "confidence": "check",
+     "score": 0.743,
+     "margin": 0.048,
      "keywordTop3": [
       "I196",
       "I926",
@@ -4369,7 +4396,7 @@
      ],
      "confidence": "no match",
      "score": 0.669,
-     "margin": 0.006,
+     "margin": 0.008,
      "keywordTop3": [
       "I54",
       "I375",
@@ -4380,13 +4407,13 @@
      "ask": "A48",
      "answer": "NONE",
      "top3": [
-      "I4",
       "I115",
+      "I4",
       "I1068"
      ],
-     "confidence": "check",
-     "score": 0.718,
-     "margin": 0.001,
+     "confidence": "no match",
+     "score": 0.724,
+     "margin": 0.003,
      "keywordTop3": [
       "I115",
       "I895",
@@ -4398,11 +4425,11 @@
      "answer": "I486",
      "top3": [
       "I731",
-      "I452",
+      "I566",
       "I270"
      ],
      "confidence": "no match",
-     "score": 0.681,
+     "score": 0.694,
      "margin": 0.003,
      "keywordTop3": [
       "I27",
@@ -4414,13 +4441,13 @@
      "ask": "A50",
      "answer": "I63",
      "top3": [
-      "I115",
       "I63",
-      "I4"
+      "I115",
+      "I87"
      ],
      "confidence": "check",
-     "score": 0.729,
-     "margin": 0.016,
+     "score": 0.751,
+     "margin": 0.014,
      "keywordTop3": [
       "I63",
       "I115",
@@ -4435,9 +4462,9 @@
       "I1475",
       "I495"
      ],
-     "confidence": "likely",
-     "score": 0.734,
-     "margin": 0.046,
+     "confidence": "check",
+     "score": 0.741,
+     "margin": 0.038,
      "keywordTop3": [
       "I1475",
       "I495",
@@ -4452,9 +4479,9 @@
       "I974",
       "I527"
      ],
-     "confidence": "check",
-     "score": 0.729,
-     "margin": 0.021,
+     "confidence": "no match",
+     "score": 0.727,
+     "margin": 0.01,
      "keywordTop3": [
       "I610",
       "I1412",
@@ -4467,11 +4494,11 @@
      "top3": [
       "I882",
       "I731",
-      "I41"
+      "I511"
      ],
      "confidence": "check",
-     "score": 0.751,
-     "margin": 0.025,
+     "score": 0.774,
+     "margin": 0.049,
      "keywordTop3": [
       "I511",
       "I486",
@@ -4484,11 +4511,11 @@
      "top3": [
       "I527",
       "I352",
-      "I1469"
+      "I610"
      ],
      "confidence": "likely",
-     "score": 0.799,
-     "margin": 0.093,
+     "score": 0.826,
+     "margin": 0.113,
      "keywordTop3": [
       "I527",
       "I1452",
@@ -4501,11 +4528,11 @@
      "top3": [
       "I1007",
       "I721",
-      "I1249"
+      "I39"
      ],
-     "confidence": "no match",
-     "score": 0.65,
-     "margin": 0.05,
+     "confidence": "check",
+     "score": 0.66,
+     "margin": 0.053,
      "keywordTop3": [
       "I721",
       "I711",
@@ -4520,9 +4547,9 @@
       "I115",
       "I1292"
      ],
-     "confidence": "check",
-     "score": 0.706,
-     "margin": 0.002,
+     "confidence": "no match",
+     "score": 0.722,
+     "margin": 0.008,
      "keywordTop3": [
       "I115",
       "I1494",
@@ -4533,13 +4560,13 @@
      "ask": "A57",
      "answer": "I561",
      "top3": [
+      "I1346",
       "I480",
-      "I447",
-      "I1209"
+      "I447"
      ],
-     "confidence": "check",
-     "score": 0.704,
-     "margin": 0.004,
+     "confidence": "no match",
+     "score": 0.706,
+     "margin": 0.003,
      "keywordTop3": [
       "I735",
       "I649",
@@ -4551,12 +4578,12 @@
      "answer": "NONE",
      "top3": [
       "I794",
-      "I749",
-      "I610"
+      "I610",
+      "I749"
      ],
      "confidence": "check",
-     "score": 0.716,
-     "margin": 0.03,
+     "score": 0.724,
+     "margin": 0.037,
      "keywordTop3": [
       "I989",
       "I1412",
@@ -4572,8 +4599,8 @@
       "I111"
      ],
      "confidence": "check",
-     "score": 0.736,
-     "margin": 0.02,
+     "score": 0.776,
+     "margin": 0.05,
      "keywordTop3": [
       "I1286",
       "I569",
@@ -4589,8 +4616,8 @@
       "I386"
      ],
      "confidence": "very likely",
-     "score": 1.036,
-     "margin": 0.389,
+     "score": 1.086,
+     "margin": 0.421,
      "keywordTop3": [
       "I1288",
       "I1337",
@@ -4605,9 +4632,9 @@
       "I1029",
       "I312"
      ],
-     "confidence": "check",
-     "score": 0.755,
-     "margin": 0.02,
+     "confidence": "no match",
+     "score": 0.759,
+     "margin": 0.014,
      "keywordTop3": [
       "I1029",
       "I22",
@@ -4619,12 +4646,12 @@
      "answer": "I765",
      "top3": [
       "I765",
-      "I611",
-      "I1014"
+      "I1014",
+      "I611"
      ],
      "confidence": "likely",
-     "score": 0.751,
-     "margin": 0.082,
+     "score": 0.774,
+     "margin": 0.096,
      "keywordTop3": [
       "I765",
       "I285",
@@ -4639,9 +4666,9 @@
       "I19",
       "I526"
      ],
-     "confidence": "no match",
-     "score": 0.676,
-     "margin": 0.023,
+     "confidence": "check",
+     "score": 0.688,
+     "margin": 0.022,
      "keywordTop3": [
       "I631",
       "I80",
@@ -4653,12 +4680,12 @@
      "answer": "I1237",
      "top3": [
       "I1058",
-      "I548",
-      "I1333"
+      "I671",
+      "I548"
      ],
      "confidence": "no match",
-     "score": 0.665,
-     "margin": 0.001,
+     "score": 0.688,
+     "margin": 0.02,
      "keywordTop3": [
       "I1467",
       "I518",
@@ -4671,11 +4698,11 @@
      "top3": [
       "I946",
       "I141",
-      "I876"
+      "I696"
      ],
      "confidence": "check",
-     "score": 0.728,
-     "margin": 0.028,
+     "score": 0.738,
+     "margin": 0.03,
      "keywordTop3": [
       "I285",
       "I1486",
@@ -4688,11 +4715,11 @@
      "top3": [
       "I358",
       "I1487",
-      "I1364"
+      "I234"
      ],
      "confidence": "no match",
-     "score": 0.667,
-     "margin": 0.001,
+     "score": 0.678,
+     "margin": 0.003,
      "keywordTop3": [
       "I358",
       "I891",
@@ -4708,8 +4735,8 @@
       "I662"
      ],
      "confidence": "check",
-     "score": 0.744,
-     "margin": 0.015,
+     "score": 0.756,
+     "margin": 0.028,
      "keywordTop3": [
       "I662",
       "I1494",
@@ -4721,12 +4748,12 @@
      "answer": "NONE",
      "top3": [
       "I921",
-      "I1335",
-      "I521"
+      "I521",
+      "I1335"
      ],
-     "confidence": "check",
-     "score": 0.691,
-     "margin": 0.016,
+     "confidence": "no match",
+     "score": 0.703,
+     "margin": 0.024,
      "keywordTop3": [
       "I51",
       "I782",
@@ -4742,8 +4769,8 @@
       "I1340"
      ],
      "confidence": "check",
-     "score": 0.699,
-     "margin": 0.038,
+     "score": 0.72,
+     "margin": 0.051,
      "keywordTop3": [
       "I1169",
       "I765",
@@ -4759,8 +4786,8 @@
       "I1311"
      ],
      "confidence": "check",
-     "score": 0.702,
-     "margin": 0.033,
+     "score": 0.734,
+     "margin": 0.052,
      "keywordTop3": [
       "I942",
       "I358",
@@ -4775,9 +4802,9 @@
       "I1335",
       "I1062"
      ],
-     "confidence": "check",
-     "score": 0.728,
-     "margin": 0.014,
+     "confidence": "no match",
+     "score": 0.733,
+     "margin": 0.011,
      "keywordTop3": [
       "I1467",
       "I1335",
@@ -4792,9 +4819,9 @@
       "I161",
       "I602"
      ],
-     "confidence": "check",
-     "score": 0.725,
-     "margin": 0.012,
+     "confidence": "no match",
+     "score": 0.724,
+     "margin": 0.004,
      "keywordTop3": [
       "I602",
       "I1267",
@@ -4807,7 +4834,7 @@
      "top3": [
       "I1092",
       "I926",
-      "I742"
+      "I1442"
      ],
      "confidence": "no match",
      "score": 0.682,
@@ -4823,12 +4850,12 @@
      "answer": "I1096",
      "top3": [
       "I649",
-      "I1096",
-      "I894"
+      "I894",
+      "I1096"
      ],
-     "confidence": "check",
-     "score": 0.745,
-     "margin": 0.007,
+     "confidence": "no match",
+     "score": 0.752,
+     "margin": 0.003,
      "keywordTop3": [
       "I1393",
       "I735",
@@ -4844,7 +4871,7 @@
       "I708"
      ],
      "confidence": "check",
-     "score": 0.703,
+     "score": 0.742,
      "margin": 0.027,
      "keywordTop3": [
       "I62",
@@ -4860,9 +4887,9 @@
       "I13",
       "I904"
      ],
-     "confidence": "check",
-     "score": 0.717,
-     "margin": 0.014,
+     "confidence": "no match",
+     "score": 0.716,
+     "margin": 0.003,
      "keywordTop3": [
       "I68",
       "I1216",
@@ -4877,9 +4904,9 @@
       "I4",
       "I625"
      ],
-     "confidence": "likely",
-     "score": 0.771,
-     "margin": 0.056,
+     "confidence": "check",
+     "score": 0.788,
+     "margin": 0.072,
      "keywordTop3": [
       "I1346",
       "I602",
@@ -4895,8 +4922,8 @@
       "I781"
      ],
      "confidence": "very likely",
-     "score": 0.943,
-     "margin": 0.2,
+     "score": 1.001,
+     "margin": 0.234,
      "keywordTop3": [
       "I438",
       "I1459",
@@ -4908,12 +4935,12 @@
      "answer": "I86",
      "top3": [
       "I86",
-      "I921",
-      "I749"
+      "I1467",
+      "I921"
      ],
      "confidence": "check",
-     "score": 0.754,
-     "margin": 0,
+     "score": 0.793,
+     "margin": 0.026,
      "keywordTop3": [
       "I86",
       "I1467",
@@ -4928,9 +4955,9 @@
       "I55",
       "I104"
      ],
-     "confidence": "check",
-     "score": 0.689,
-     "margin": 0.001,
+     "confidence": "no match",
+     "score": 0.705,
+     "margin": 0.019,
      "keywordTop3": [
       "I306",
       "I1419",
@@ -4945,7 +4972,7 @@
       "I1223",
       "I676"
      ],
-     "confidence": "no match",
+     "confidence": "check",
      "score": 0.66,
      "margin": 0.013,
      "keywordTop3": [
@@ -4959,12 +4986,12 @@
      "answer": "I1092",
      "top3": [
       "I1092",
-      "I607",
-      "I1096"
+      "I1096",
+      "I607"
      ],
      "confidence": "check",
-     "score": 0.702,
-     "margin": 0.034,
+     "score": 0.7,
+     "margin": 0.015,
      "keywordTop3": [
       "I1159",
       "I735",
@@ -4975,13 +5002,13 @@
      "ask": "A83",
      "answer": "I15",
      "top3": [
-      "I158",
       "I980",
+      "I158",
       "I690"
      ],
-     "confidence": "check",
-     "score": 0.684,
-     "margin": 0.012,
+     "confidence": "no match",
+     "score": 0.694,
+     "margin": 0.01,
      "keywordTop3": [
       "I914",
       "I12",
@@ -4993,12 +5020,12 @@
      "answer": "I858",
      "top3": [
       "I527",
-      "I1289",
+      "I610",
       "I858"
      ],
-     "confidence": "check",
+     "confidence": "no match",
      "score": 0.699,
-     "margin": 0.019,
+     "margin": 0.009,
      "keywordTop3": [
       "I884",
       "I1459",
@@ -5010,12 +5037,12 @@
      "answer": "I1195",
      "top3": [
       "I1195",
-      "I942",
-      "I4"
+      "I4",
+      "I942"
      ],
-     "confidence": "check",
+     "confidence": "no match",
      "score": 0.686,
-     "margin": 0.005,
+     "margin": 0.004,
      "keywordTop3": [
       "I909",
       "I1399",
@@ -5031,8 +5058,8 @@
       "I503"
      ],
      "confidence": "no match",
-     "score": 0.668,
-     "margin": 0.002,
+     "score": 0.673,
+     "margin": 0.001,
      "keywordTop3": [
       "I252",
       "I416",
@@ -5047,7 +5074,7 @@
       "I506",
       "I19"
      ],
-     "confidence": "check",
+     "confidence": "no match",
      "score": 0.683,
      "margin": 0.015,
      "keywordTop3": [
@@ -5065,8 +5092,8 @@
       "I861"
      ],
      "confidence": "check",
-     "score": 0.724,
-     "margin": 0.02,
+     "score": 0.765,
+     "margin": 0.061,
      "keywordTop3": [
       "I103",
       "I1159",
@@ -5079,11 +5106,11 @@
      "top3": [
       "I1014",
       "I1328",
-      "I47"
+      "I625"
      ],
-     "confidence": "check",
-     "score": 0.734,
-     "margin": 0.004,
+     "confidence": "no match",
+     "score": 0.753,
+     "margin": 0.005,
      "keywordTop3": [
       "I661",
       "I1446",
@@ -5094,13 +5121,13 @@
      "ask": "A90",
      "answer": "NONE",
      "top3": [
-      "I982",
       "I1335",
-      "I749"
+      "I982",
+      "I94"
      ],
      "confidence": "no match",
      "score": 0.671,
-     "margin": 0,
+     "margin": 0.001,
      "keywordTop3": [
       "I1384",
       "I143",
@@ -5109,5 +5136,127 @@
     }
    ]
   }
- }
+ },
+ "noMatchTradeoff": [
+  {
+   "label": "Top score line only, 0.70",
+   "chosen": false,
+   "params": {
+    "floor": 0.7,
+    "standoutFloor": -1
+   },
+   "tuning": {
+    "noIdea": 27,
+    "refused": 4,
+    "right": 64,
+    "rightRefused": 4
+   },
+   "heldOut": {
+    "noIdea": 33,
+    "refused": 4,
+    "right": 64,
+    "rightRefused": 4
+   }
+  },
+  {
+   "label": "Top score line only, 0.75",
+   "chosen": false,
+   "params": {
+    "floor": 0.75,
+    "standoutFloor": -1
+   },
+   "tuning": {
+    "noIdea": 27,
+    "refused": 14,
+    "right": 64,
+    "rightRefused": 12
+   },
+   "heldOut": {
+    "noIdea": 33,
+    "refused": 15,
+    "right": 64,
+    "rightRefused": 10
+   }
+  },
+  {
+   "label": "Standout line 0.028",
+   "chosen": false,
+   "params": {
+    "floor": 0.6,
+    "standoutFloor": 0.028
+   },
+   "tuning": {
+    "noIdea": 27,
+    "refused": 8,
+    "right": 64,
+    "rightRefused": 3
+   },
+   "heldOut": {
+    "noIdea": 33,
+    "refused": 11,
+    "right": 64,
+    "rightRefused": 2
+   }
+  },
+  {
+   "label": "Chosen: top score 0.6, standout 0.036",
+   "chosen": true,
+   "params": {
+    "floor": 0.6,
+    "standoutFloor": 0.036
+   },
+   "tuning": {
+    "noIdea": 27,
+    "refused": 16,
+    "right": 64,
+    "rightRefused": 4
+   },
+   "heldOut": {
+    "noIdea": 33,
+    "refused": 17,
+    "right": 64,
+    "rightRefused": 5
+   }
+  },
+  {
+   "label": "Standout line 0.044",
+   "chosen": false,
+   "params": {
+    "floor": 0.6,
+    "standoutFloor": 0.044
+   },
+   "tuning": {
+    "noIdea": 27,
+    "refused": 19,
+    "right": 64,
+    "rightRefused": 9
+   },
+   "heldOut": {
+    "noIdea": 33,
+    "refused": 21,
+    "right": 64,
+    "rightRefused": 6
+   }
+  },
+  {
+   "label": "Standout line 0.052",
+   "chosen": false,
+   "params": {
+    "floor": 0.6,
+    "standoutFloor": 0.052
+   },
+   "tuning": {
+    "noIdea": 27,
+    "refused": 20,
+    "right": 64,
+    "rightRefused": 11
+   },
+   "heldOut": {
+    "noIdea": 33,
+    "refused": 23,
+    "right": 64,
+    "rightRefused": 9
+   }
+  }
+ ]
 }

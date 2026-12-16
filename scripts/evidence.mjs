@@ -10,6 +10,17 @@ const file = (f) => sha256(fs.readFileSync(path.join(ROOT, f)));
 const params = matcher.DEFAULTS;
 const embedFn = await makeEmbedFn();
 
+const TRADEOFF = [
+  { label: 'Top score line only, 0.70', params: { floor: 0.70, standoutFloor: -1 } },
+  { label: 'Top score line only, 0.75', params: { floor: 0.75, standoutFloor: -1 } },
+  { label: 'Standout line 0.028', params: { floor: params.floor, standoutFloor: 0.028 } },
+  { label: `Chosen: top score ${params.floor}, standout ${params.standoutFloor}`, params: { floor: params.floor, standoutFloor: params.standoutFloor }, chosen: true },
+  { label: 'Standout line 0.044', params: { floor: params.floor, standoutFloor: 0.044 } },
+  { label: 'Standout line 0.052', params: { floor: params.floor, standoutFloor: 0.052 } },
+];
+const tradeoff = TRADEOFF.map((t) => ({ label: t.label, chosen: !!t.chosen, params: t.params, tuning: { noIdea: 0, refused: 0, right: 0, rightRefused: 0 }, heldOut: { noIdea: 0, refused: 0, right: 0, rightRefused: 0 } }));
+
+const allRows = { tuning: [], heldOut: [] };
 const results = {
   model: { name: 'bge-small-en-v1.5, 8-bit', onnxSha256: '6c9c6101a956d62dfb5e7190c538226c0c5bb9cb27b651234b6df063ee7dbfe4', vocabSha256: '07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3' },
   matcher: { params, calibrationSha256: file('src/matcher/calibration.json'), sourceSha256: sha256(['bm25.js', 'embedder.js', 'matcher.js', 'tokenizer.js'].map((f) => file(`src/matcher/${f}`)).join('')) },
@@ -23,6 +34,15 @@ for (const name of SET_NAMES) {
   const rows = rankSet(set, prep, params);
   const semanticRows = rankSet(set, prep, { ...params, keywordWeight: 0 });
   const all = summarize(rows);
+  TRADEOFF.forEach((t, i) => {
+    const r = rankSet(set, prep, { ...params, ...t.params });
+    for (const [half, dev] of [['tuning', true], ['heldOut', false]]) {
+      const x = summarize(r.filter((row) => row.dev === dev));
+      const o = tradeoff[i][half];
+      o.noIdea += x.withoutIdea; o.refused += x.refusedCorrectly; o.right += x.rightPicks; o.rightRefused += x.rightPicksRefused;
+    }
+  });
+  allRows.tuning.push(...rows.filter((r) => r.dev)); allRows.heldOut.push(...rows.filter((r) => !r.dev));
   results.sets[name] = {
     about: set.meta.about,
     tracker: set.meta.tracker,
@@ -42,6 +62,7 @@ for (const name of SET_NAMES) {
   console.log(name, 'first pick', all.firstPick, 'top 3', all.top3, 'keyword', all.keywordFirstPick, 'texts verified', verified, '/', total);
 }
 
+results.noMatchTradeoff = tradeoff;
 fs.writeFileSync(path.join(ROOT, 'evidence/results.json'), JSON.stringify(results, null, 1) + '\n');
 
 // ---- RESULTS.md ----
@@ -59,7 +80,14 @@ const cell = (w) => (w.requests ? `${w.right} of ${w.requests} (${pc(w.precision
 for (const n of SET_NAMES) { const b = results.sets[n].all.byConfidence; L.push(`| ${label[n]} | ${cell(b['very likely'])} | ${cell(b.likely)} | ${cell(b.check)} | ${cell(b['no match'])} |`); }
 L.push('', '## Requests with no idea in the list', '', '| Set | Requests with no idea | Refused ("no match") | Requests with an idea refused by mistake |', '|---|---|---|---|');
 for (const n of SET_NAMES) { const a = results.sets[n].all; if (a.withoutIdea) L.push(`| ${label[n]} | ${a.withoutIdea} | ${a.refusedCorrectly} | ${a.refusedWrongly} |`); }
-L.push('', '## Tuning half and held-out half', '', `The keyword weight and the confidence lines were chosen on the tuning half only (requests whose first sha256 byte of "<set>/<request id>" is below 128). The held-out half was never used for tuning. Chosen values: keyword weight ${params.keywordWeight}, no-match floor ${params.floor}, gap for "likely" ${params.likelyMargin}, gap for "very likely" ${params.veryLikelyMargin}.`, '');
+L.push('', '## Each word on the tuning half and the held-out half', '', 'All four sets together. Right means the first pick is the true idea, or "no match" for a request with no idea.', '');
+L.push('| Half | Very likely | Likely | Check | No match |', '|---|---|---|---|---|');
+for (const [h, t] of [['tuning', 'Tuning half'], ['heldOut', 'Held-out half']]) { const b = summarize(allRows[h]).byConfidence; L.push(`| ${t} | ${cell(b['very likely'])} | ${cell(b.likely)} | ${cell(b.check)} | ${cell(b['no match'])} |`); }
+L.push('', '## What the "no match" rule costs', '', 'Requests with no idea that the matcher refuses, against right first picks it refuses by mistake. All four sets together; the line was chosen on the tuning half only.', '');
+L.push('| Rule | Tuning half: refused with no idea | Tuning half: right picks refused | Held-out half: refused with no idea | Held-out half: right picks refused |', '|---|---|---|---|---|');
+const tcell = (a, b) => `${a} of ${b} (${b ? Math.round((1000 * a) / b) / 10 : 0}%)`;
+for (const t of tradeoff) L.push(`| ${t.label} | ${tcell(t.tuning.refused, t.tuning.noIdea)} | ${tcell(t.tuning.rightRefused, t.tuning.right)} | ${tcell(t.heldOut.refused, t.heldOut.noIdea)} | ${tcell(t.heldOut.rightRefused, t.heldOut.right)} |`);
+L.push('', '## Tuning half and held-out half', '', `The keyword weight and the confidence lines were chosen on the tuning half only (requests whose first sha256 byte of "<set>/<request id>" is below 128). The held-out half was never used for tuning. Chosen values: keyword weight ${params.keywordWeight}. "No match" when the top score is under ${params.floor} or the first idea stands out from the next four by less than ${params.standoutFloor}. "Very likely" needs a gap of at least ${params.veryLikelyMargin} and a top score of at least ${params.veryLikelyScore}. "Likely" needs a gap of at least ${params.likelyMargin} and a top score of at least ${params.likelyScore}.`, '');
 L.push('| Set | Tuning half first pick / top 3 | Held-out half first pick / top 3 |', '|---|---|---|');
 for (const n of SET_NAMES) { const s = results.sets[n]; L.push(`| ${label[n]} | ${pc(s.tuningHalf.firstPick)} / ${pc(s.tuningHalf.top3)} (${s.tuningHalf.withIdea}) | ${pc(s.heldOutHalf.firstPick)} / ${pc(s.heldOutHalf.top3)} (${s.heldOutHalf.withIdea}) |`); }
 L.push('', '## Inputs', '', '| Set | Tracker | Answers sha256 | Texts checked against their sha256 |', '|---|---|---|---|');

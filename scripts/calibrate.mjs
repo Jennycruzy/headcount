@@ -15,7 +15,7 @@ for (const name of SET_NAMES) {
 }
 
 const GRID = [0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.4, 0.5, 0.6, 0.8, 1.0];
-const NEUTRAL = { floor: -1, likelyMargin: 9, veryLikelyMargin: 9 };
+const NEUTRAL = { floor: -1, standoutFloor: -1, likelyMargin: 9, likelyScore: 9, veryLikelyMargin: 9, veryLikelyScore: 9 };
 const grid = [];
 for (const w of GRID) {
   const per = sets.map(({ set, prep }) => summarize(rankSet(set, prep, { ...NEUTRAL, keywordWeight: w }).filter((r) => r.dev)));
@@ -29,45 +29,87 @@ console.log('tuning grid (tuning half only):', JSON.stringify(grid));
 console.log('chosen keyword weight', best.keywordWeight);
 
 const pooled = sets.flatMap(({ set, prep }) => rankSet(set, prep, { ...NEUTRAL, keywordWeight: best.keywordWeight }).filter((r) => r.dev))
-  .map((r) => ({ score: r.topScore, margin: r.margin, ok: r.top[0] === r.answer, none: r.answer === 'NONE' }));
+  .map((r) => ({ score: r.topScore, margin: r.margin, standout: r.standout, ok: r.top[0] === r.answer, none: r.answer === 'NONE' }));
+const rightPicks = pooled.filter((r) => !r.none && r.ok).length;
+const nones = pooled.filter((r) => r.none).length;
+const q = (x, d = 3) => Math.round(x * 10 ** d) / 10 ** d;
+const frange = (from, to, step) => { const o = []; for (let x = from; x <= to + 1e-9; x += step) o.push(q(x)); return o; };
 
-// Floor: refusing a request that has no idea gains 1, refusing a correct pick loses 1.
-const byScore = [...pooled].sort((a, b) => a.score - b.score);
-let bestGain = 0; let floor = byScore[0].score - 0.001; let gain = 0;
-for (const r of byScore) {
-  gain += r.none ? 1 : r.ok ? -1 : 0;
-  if (gain > bestGain) { bestGain = gain; floor = r.score; }
+// 1. "no match": a low top score, or a first idea that does not stand out from the next four.
+//    Most requests with no idea refused, while losing at most 10% of the right first picks.
+const MAX_LOSS = 0.10;
+let refusal = null;
+for (const floor of frange(0.6, 0.76, 0.01)) {
+  for (const standoutFloor of frange(0, 0.08, 0.002)) {
+    const refused = pooled.filter((r) => r.score < floor || r.standout < standoutFloor);
+    const gain = refused.filter((r) => r.none).length;
+    const loss = refused.filter((r) => !r.none && r.ok).length;
+    if (loss / rightPicks > MAX_LOSS + 1e-9) continue;
+    const better = !refusal || gain > refusal.gain || (gain === refusal.gain && loss < refusal.loss);
+    if (better) refusal = { floor, standoutFloor, gain, loss };
+  }
 }
-floor += 1e-3;
+const kept = pooled.filter((r) => !(r.score < refusal.floor || r.standout < refusal.standoutFloor));
 
-// Gaps: among requests the matcher does not refuse, the lowest gap where everything above it is precise enough.
-const kept = pooled.filter((r) => r.score >= floor).sort((a, b) => b.margin - a.margin);
-function gapFor(minPrecision, minSupport) {
-  let right = 0; let found = null;
-  kept.forEach((r, i) => {
-    if (r.ok) right += 1;
-    if (i + 1 >= minSupport && right / (i + 1) >= minPrecision) found = r.margin;
-  });
-  if (found === null) throw new Error(`no gap reaches ${minPrecision} precision over ${minSupport} requests`);
-  return found;
+// 2. Words, on the requests that are not refused. Each word needs a gap AND a top score.
+//    Target 95% right for "very likely" and 85% for "likely" (the likely group does not include the very likely
+//    ones); two points of safety are added on the tuning half. Among the pairs of rules that pass, the pair that
+//    labels the most requests wins.
+const SAFETY = 0.02;
+const MARGINS = frange(0, 0.16, 0.005);
+const SCORES = frange(0.6, 0.95, 0.01);
+let words = null;
+for (const vm of MARGINS) {
+  for (const vs of SCORES) {
+    const veryGroup = kept.filter((r) => r.margin >= vm && r.score >= vs);
+    const veryRight = veryGroup.filter((r) => r.ok).length;
+    if (veryGroup.length < 15 || veryRight / veryGroup.length < 0.95 + SAFETY - 1e-9) continue;
+    const rest = kept.filter((r) => !(r.margin >= vm && r.score >= vs));
+    for (const lm of MARGINS) {
+      for (const ls of SCORES) {
+        const g = rest.filter((r) => r.margin >= lm && r.score >= ls);
+        const right = g.filter((r) => r.ok).length;
+        if (g.length < 10 || right / g.length < 0.85 + SAFETY - 1e-9) continue;
+        const total = veryGroup.length + g.length;
+        if (!words || total > words.total || (total === words.total && lm + ls < words.likely.margin + words.likely.score)) {
+          words = { total, very: { margin: vm, score: vs, n: veryGroup.length, right: veryRight }, likely: { margin: lm, score: ls, n: g.length, right } };
+        }
+      }
+    }
+  }
 }
-const veryLikelyMargin = gapFor(0.95, 15);
-const likelyMargin = Math.min(gapFor(0.8, 25), veryLikelyMargin);
-const round = (x) => Math.round(x * 1000) / 1000;
-const params = { keywordWeight: best.keywordWeight, floor: round(floor), likelyMargin: round(likelyMargin), veryLikelyMargin: round(veryLikelyMargin) };
+if (!words) throw new Error('no pair of rules reaches the targets');
+const { very, likely } = words;
+const params = {
+  keywordWeight: best.keywordWeight,
+  floor: refusal.floor,
+  standoutFloor: refusal.standoutFloor,
+  likelyMargin: likely.margin,
+  likelyScore: likely.score,
+  veryLikelyMargin: very.margin,
+  veryLikelyScore: very.score,
+};
 const out = {
   params,
   tuning: {
     how: 'Each request in each set falls in the tuning half or the held-out half by the first byte of sha256("<set>/<request id>"): below 128 is tuning. Only tuning requests were used here.',
     tuningRequests: pooled.length,
     keywordWeightGrid: grid,
+    atTheChosenSettings: {
+      noIdeaRequests: nones,
+      refusedWithNoIdea: pooled.filter((r) => r.none && (r.score < refusal.floor || r.standout < refusal.standoutFloor)).length,
+      rightFirstPicks: rightPicks,
+      rightFirstPicksRefused: refusal.loss,
+      veryLikely: { requests: very.n, right: very.right },
+      likelyOnly: { requests: likely.n, right: likely.right },
+    },
     rules: {
       keywordWeight: 'highest sum of first pick and top 3 on the tuning half, averaged over the four sets',
-      floor: 'top score that refuses the most requests with no idea per correct pick it also refuses',
-      veryLikelyMargin: 'lowest gap between first and second idea where everything at or above it is at least 95% right over at least 15 requests',
-      likelyMargin: 'same at 80% over at least 25 requests',
+      noMatch: 'top score under the floor, or standout (first idea minus the mean of ideas 2 to 5) under the standout floor; chosen to refuse the most requests with no idea while losing at most 10% of the right first picks',
+      veryLikely: 'gap and top score both at or above their lines; at least 97% right on the tuning half over at least 15 requests',
+      likely: 'same, among the requests that are not very likely: at least 87% right over at least 10 requests; the pair of rules that labels the most requests wins',
     },
   },
 };
 fs.writeFileSync(path.join(ROOT, 'src/matcher/calibration.json'), JSON.stringify(out, null, 2) + '\n');
-console.log('wrote calibration', JSON.stringify(params));
+console.log('wrote calibration', JSON.stringify(params), JSON.stringify(out.tuning.atTheChosenSettings));

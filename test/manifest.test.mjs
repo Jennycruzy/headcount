@@ -17,8 +17,8 @@ describe('manifest', () => {
     expect(manifest).toMatch(/name: nodejs22\.x/);
     expect(manifest).toMatch(/memoryMB: 1024/);
   });
-  it('leaves the app id as a placeholder to be filled at registration', () => {
-    expect(manifest).toMatch(/id: ari:cloud:ecosystem::app\/REPLACE-WITH-APP-ID/);
+  it('carries the registered app id', () => {
+    expect(manifest).toMatch(/id: ari:cloud:ecosystem::app\/[0-9a-f-]{36}/);
   });
   it('points the page at the built interface', () => {
     expect(manifest).toMatch(/path: static\/headcount-ui\/build/);

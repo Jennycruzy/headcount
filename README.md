@@ -9,10 +9,10 @@ The matcher runs inside the Forge app with no outside service. It was measured o
 <!-- numbers:start -->
 | Test | Ideas | Requests with an idea | First pick | Top 3 | Keyword search first pick | Right when it says "very likely" |
 |---|---|---|---|---|---|---|
-| Hard set, 300 ideas | 300 | 60 | 58.3% | 78.3% | 31.7% | 100% (17 of 17) |
-| Requests filed in 2026, 300 ideas | 300 | 30 | 83.3% | 90% | 70% | 100% (17 of 17) |
-| 1,500 ideas | 1,500 | 60 | 61.7% | 73.3% | 26.7% | 100% (12 of 12) |
-| Apache Spark, 1,500 issues | 1,500 | 60 | 43.3% | 55% | 40% | 88.9% (8 of 9) |
+| Hard set, 300 ideas | 300 | 60 | 60% | 76.7% | 31.7% | 100% (12 of 12) |
+| Requests filed in 2026, 300 ideas | 300 | 30 | 83.3% | 93.3% | 70% | 100% (6 of 6) |
+| 1,500 ideas | 1,500 | 60 | 63.3% | 73.3% | 26.7% | 100% (16 of 16) |
+| Apache Spark, 1,500 issues | 1,500 | 60 | 48.3% | 58.3% | 40% | 100% (4 of 4) |
 <!-- numbers:end -->
 
 Two numbers per test, side by side: the first-pick column is the hard number, the "very likely" column is how often the matcher is right when it is most sure (counted over all requests of the test, including those with no idea in the list). Both come from the same run. The full tables, with the requests that had no idea in the list and the split between tuning and held-out requests, are in [evidence/RESULTS.md](evidence/RESULTS.md).
@@ -22,7 +22,7 @@ Two numbers per test, side by side: the first-pick column is the hard number, th
 1. Every idea is scored against a request in two ways: a keyword score (BM25 over the idea title, its description and the titles of requests already linked to it) and a meaning score (the bge-small-en-v1.5 model, 8-bit, running inside the Forge function).
 2. The idea's meaning score is the best of three: its title, its title with description, and any request already linked to it.
 3. The two scores are added with a keyword weight that was chosen on a tuning half of the test requests. The held-out half was never used for tuning.
-4. The result carries a confidence word: "very likely", "likely" or "check". Below a floor the matcher says "no match" and suggests a new idea.
+4. The result carries a confidence word. "Very likely" and "likely" each need a wide gap between the first and second idea and a high top score. "No match" is said when the top score is low or the first idea does not stand out from the next four, and the request goes to "new idea".
 5. Nothing is linked without a person approving it.
 
 ## Run it

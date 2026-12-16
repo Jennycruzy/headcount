@@ -50,7 +50,7 @@ describe('blend', () => {
     { id: 'C', key: 'C-1', title: 'Offline use', titleVec: unit(0, 0, 1), titleDescriptionVec: null, linkedVecs: [], words: words('offline use') },
   ];
   const index = createIndex(docs);
-  const params = { keywordWeight: 0.2, floor: 0.3, likelyMargin: 0.1, veryLikelyMargin: 0.3 };
+  const params = { keywordWeight: 0.2, floor: 0.3, standoutFloor: -1, likelyMargin: 0.1, likelyScore: 0.3, veryLikelyMargin: 0.3, veryLikelyScore: 0.3 };
 
   it('uses the best of title, title with description, and linked request vectors', () => {
     const r = matchRequest(index, { title: 'zzz' }, unit(0.2, 0.2, 1), { params });
@@ -84,18 +84,28 @@ describe('blend', () => {
 });
 
 describe('confidence words', () => {
-  const p = { floor: 0.3, likelyMargin: 0.1, veryLikelyMargin: 0.3 };
+  const p = { floor: 0.5, standoutFloor: 0.04, likelyMargin: 0.06, likelyScore: 0.75, veryLikelyMargin: 0.05, veryLikelyScore: 0.88 };
   it('says no match when the top score is under the floor, however wide the gap', () => {
-    expect(confidenceWord(0.29, 0.5, p)).toBe('no match');
+    expect(confidenceWord(0.49, 0.5, 0.5, p)).toBe('no match');
+  });
+  it('says no match when the first idea does not stand out from the next four, even with a high top score', () => {
+    expect(confidenceWord(0.9, 0.06, 0.039, p)).toBe('no match');
+    expect(confidenceWord(0.9, 0.06, 0.04, p)).toBe('very likely');
   });
   it('says check when the first pick does not stand clear of the second', () => {
-    expect(confidenceWord(0.7, 0.0, p)).toBe('check');
-    expect(confidenceWord(0.7, 0.099, p)).toBe('check');
+    expect(confidenceWord(0.8, 0.0, 0.1, p)).toBe('check');
+    expect(confidenceWord(0.8, 0.059, 0.1, p)).toBe('check');
   });
-  it('says likely and very likely at their gaps', () => {
-    expect(confidenceWord(0.7, 0.1, p)).toBe('likely');
-    expect(confidenceWord(0.7, 0.299, p)).toBe('likely');
-    expect(confidenceWord(0.7, 0.3, p)).toBe('very likely');
+  it('needs both the gap and the top score for likely', () => {
+    expect(confidenceWord(0.8, 0.06, 0.1, p)).toBe('likely');
+    expect(confidenceWord(0.74, 0.2, 0.2, p)).toBe('check');
+    expect(confidenceWord(0.8, 0.059, 0.2, p)).toBe('check');
+  });
+  it('needs both the gap and the top score for very likely', () => {
+    expect(confidenceWord(0.88, 0.05, 0.1, p)).toBe('very likely');
+    expect(confidenceWord(0.87, 0.3, 0.3, p)).toBe('likely');
+    expect(confidenceWord(0.95, 0.049, 0.3, p)).toBe('check');
+    expect(confidenceWord(0.87, 0.05, 0.3, p)).toBe('check');
   });
   it('sets noMatch on the result when the top score is under the floor', () => {
     const index = createIndex([{ id: 'A', key: 'A', title: 'x', titleVec: unit(1, 0), titleDescriptionVec: null, linkedVecs: [], words: [] }]);
@@ -103,14 +113,20 @@ describe('confidence words', () => {
     expect(r.noMatch).toBe(true);
     expect(r.confidence).toBe('no match');
   });
-  it('reports the gap between the first and second idea', () => {
+  it('reports the gap and the standout of the first idea', () => {
     const docs = [
       { id: 'A', key: 'A', title: 'a', titleVec: unit(1, 0), titleDescriptionVec: null, linkedVecs: [], words: [] },
       { id: 'B', key: 'B', title: 'b', titleVec: unit(0, 1), titleDescriptionVec: null, linkedVecs: [], words: [] },
     ];
-    const r = matchRequest(createIndex(docs), { title: 'z' }, unit(1, 0), { params: { keywordWeight: 0, floor: 0.3, likelyMargin: 0.1, veryLikelyMargin: 0.3 } });
+    const r = matchRequest(createIndex(docs), { title: 'z' }, unit(1, 0), { params: { keywordWeight: 0, ...p, floor: 0.3 } });
     expect(r.margin).toBeCloseTo(1, 5);
+    expect(r.standout).toBeCloseTo(1, 5);
     expect(r.confidence).toBe('very likely');
+  });
+  it('refuses a request that sits about equally close to several ideas', () => {
+    const docs = ['A', 'B', 'C', 'D', 'E'].map((id, i) => ({ id, key: id, title: id, titleVec: unit(1, 0.01 * i), titleDescriptionVec: null, linkedVecs: [], words: [] }));
+    const r = matchRequest(createIndex(docs), { title: 'z' }, unit(1, 0), { params: { keywordWeight: 0, ...p, floor: 0.3 } });
+    expect(r.confidence).toBe('no match');
   });
 });
 

@@ -119,7 +119,7 @@ export function rankSet(set, prep, params, top = 3) {
     const kw = matcher.keywordRank(set.ideas.map((x) => x.title), `${r.title} ${r.text.slice(0, 200)}`);
     rows.push({
       id: r.id, answer,
-      top: res.matches.map((m) => m.id), topScore: res.matches[0].score, margin: res.margin, confidence: res.confidence,
+      top: res.matches.map((m) => m.id), topScore: res.matches[0].score, margin: res.margin, standout: res.standout, confidence: res.confidence,
       keywordTop: kw.slice(0, 3).map((x) => set.ideas[x].id),
       dev: isDev(set.name, r.id),
     });
@@ -148,6 +148,8 @@ export function summarize(rows) {
     keywordFirstPick: pct(kw1, ans.length), keywordTop3: pct(kw3, ans.length),
     refusedCorrectly: none.filter((r) => r.confidence === 'no match').length,
     refusedWrongly: ans.filter((r) => r.confidence === 'no match').length,
+    rightPicks: first,
+    rightPicksRefused: ans.filter((r) => r.confidence === 'no match' && r.top[0] === r.answer).length,
     byConfidence: words,
   };
 }

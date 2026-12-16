@@ -6,10 +6,10 @@ Produced by `npm run evidence` from the matcher code in `src/matcher/`, the same
 
 | Set | Requests with an idea | First pick | Top 3 | Keyword search first pick | Keyword top 3 | Vectors only first pick |
 |---|---|---|---|---|---|---|
-| Hard set, 300 ideas | 60 | 58.3% | 78.3% | 31.7% | 45% | 56.7% |
-| Requests filed in 2026, 300 ideas | 30 | 83.3% | 90% | 70% | 76.7% | 83.3% |
-| 1,500 ideas | 60 | 61.7% | 73.3% | 26.7% | 43.3% | 60% |
-| Apache Spark, 1,500 issues | 60 | 43.3% | 55% | 40% | 41.7% | 43.3% |
+| Hard set, 300 ideas | 60 | 60% | 76.7% | 31.7% | 45% | 56.7% |
+| Requests filed in 2026, 300 ideas | 30 | 83.3% | 93.3% | 70% | 76.7% | 83.3% |
+| 1,500 ideas | 60 | 63.3% | 73.3% | 26.7% | 43.3% | 60% |
+| Apache Spark, 1,500 issues | 60 | 48.3% | 58.3% | 40% | 41.7% | 43.3% |
 
 Keyword search is BM25 over idea titles only, the search a person has today.
 
@@ -19,28 +19,50 @@ A request counts as right when the first pick is the true idea, or, for a reques
 
 | Set | Very likely | Likely | Check | No match |
 |---|---|---|---|---|
-| Hard set, 300 ideas | 17 of 17 (100%) | 7 of 11 (63.6%) | 10 of 24 (41.7%) | 0 of 8 (0%) |
-| Requests filed in 2026, 300 ideas | 17 of 17 (100%) | 6 of 8 (75%) | 2 of 3 (66.7%) | 0 of 2 (0%) |
-| 1,500 ideas | 12 of 12 (100%) | 10 of 16 (62.5%) | 15 of 61 (24.6%) | 0 of 1 (0%) |
-| Apache Spark, 1,500 issues | 8 of 9 (88.9%) | 8 of 16 (50%) | 10 of 52 (19.2%) | 7 of 13 (53.8%) |
+| Hard set, 300 ideas | 12 of 12 (100%) | 5 of 6 (83.3%) | 19 of 34 (55.9%) | 0 of 8 (0%) |
+| Requests filed in 2026, 300 ideas | 6 of 6 (100%) | 15 of 16 (93.8%) | 4 of 6 (66.7%) | 0 of 2 (0%) |
+| 1,500 ideas | 16 of 16 (100%) | 3 of 4 (75%) | 16 of 41 (39%) | 13 of 29 (44.8%) |
+| Apache Spark, 1,500 issues | 4 of 4 (100%) | 10 of 13 (76.9%) | 9 of 33 (27.3%) | 20 of 40 (50%) |
 
 ## Requests with no idea in the list
 
 | Set | Requests with no idea | Refused ("no match") | Requests with an idea refused by mistake |
 |---|---|---|---|
-| 1,500 ideas | 30 | 0 | 1 |
-| Apache Spark, 1,500 issues | 30 | 7 | 6 |
+| 1,500 ideas | 30 | 13 | 16 |
+| Apache Spark, 1,500 issues | 30 | 20 | 20 |
+
+## Each word on the tuning half and the held-out half
+
+All four sets together. Right means the first pick is the true idea, or "no match" for a request with no idea.
+
+| Half | Very likely | Likely | Check | No match |
+|---|---|---|---|---|
+| Tuning half | 17 of 17 (100%) | 21 of 24 (87.5%) | 22 of 57 (38.6%) | 16 of 41 (39%) |
+| Held-out half | 21 of 21 (100%) | 12 of 15 (80%) | 26 of 57 (45.6%) | 17 of 38 (44.7%) |
+
+## What the "no match" rule costs
+
+Requests with no idea that the matcher refuses, against right first picks it refuses by mistake. All four sets together; the line was chosen on the tuning half only.
+
+| Rule | Tuning half: refused with no idea | Tuning half: right picks refused | Held-out half: refused with no idea | Held-out half: right picks refused |
+|---|---|---|---|---|
+| Top score line only, 0.70 | 4 of 27 (14.8%) | 4 of 64 (6.3%) | 4 of 33 (12.1%) | 4 of 64 (6.3%) |
+| Top score line only, 0.75 | 14 of 27 (51.9%) | 12 of 64 (18.8%) | 15 of 33 (45.5%) | 10 of 64 (15.6%) |
+| Standout line 0.028 | 8 of 27 (29.6%) | 3 of 64 (4.7%) | 11 of 33 (33.3%) | 2 of 64 (3.1%) |
+| Chosen: top score 0.6, standout 0.036 | 16 of 27 (59.3%) | 4 of 64 (6.3%) | 17 of 33 (51.5%) | 5 of 64 (7.8%) |
+| Standout line 0.044 | 19 of 27 (70.4%) | 9 of 64 (14.1%) | 21 of 33 (63.6%) | 6 of 64 (9.4%) |
+| Standout line 0.052 | 20 of 27 (74.1%) | 11 of 64 (17.2%) | 23 of 33 (69.7%) | 9 of 64 (14.1%) |
 
 ## Tuning half and held-out half
 
-The keyword weight and the confidence lines were chosen on the tuning half only (requests whose first sha256 byte of "<set>/<request id>" is below 128). The held-out half was never used for tuning. Chosen values: keyword weight 0.2, no-match floor 0.683, gap for "likely" 0.041, gap for "very likely" 0.099.
+The keyword weight and the confidence lines were chosen on the tuning half only (requests whose first sha256 byte of "<set>/<request id>" is below 128). The held-out half was never used for tuning. Chosen values: keyword weight 0.3. "No match" when the top score is under 0.6 or the first idea stands out from the next four by less than 0.036. "Very likely" needs a gap of at least 0.055 and a top score of at least 0.88. "Likely" needs a gap of at least 0.075 and a top score of at least 0.76.
 
 | Set | Tuning half first pick / top 3 | Held-out half first pick / top 3 |
 |---|---|---|
-| Hard set, 300 ideas | 46.9% / 71.9% (32) | 71.4% / 85.7% (28) |
-| Requests filed in 2026, 300 ideas | 94.1% / 100% (17) | 69.2% / 76.9% (13) |
-| 1,500 ideas | 51.5% / 60.6% (33) | 74.1% / 88.9% (27) |
-| Apache Spark, 1,500 issues | 43.3% / 53.3% (30) | 43.3% / 56.7% (30) |
+| Hard set, 300 ideas | 50% / 68.8% (32) | 71.4% / 85.7% (28) |
+| Requests filed in 2026, 300 ideas | 88.2% / 100% (17) | 76.9% / 84.6% (13) |
+| 1,500 ideas | 54.5% / 60.6% (33) | 74.1% / 88.9% (27) |
+| Apache Spark, 1,500 issues | 50% / 56.7% (30) | 46.7% / 60% (30) |
 
 ## Inputs
 
@@ -51,4 +73,4 @@ The keyword weight and the confidence lines were chosen on the tuning half only 
 | 1,500 ideas | jira.atlassian.com | `da1a33f0bf754c4e` | 1511 of 1583 |
 | Apache Spark, 1,500 issues | issues.apache.org | `f7916123720b3fff` | 89 of 90 |
 
-Model file sha256 `6c9c6101a956d62d`, matcher settings sha256 `7b93d41fe02e73b3`. Full inputs and every prediction are in `results.json`.
+Model file sha256 `6c9c6101a956d62d`, matcher settings sha256 `21173608be2485c9`. Full inputs and every prediction are in `results.json`.
