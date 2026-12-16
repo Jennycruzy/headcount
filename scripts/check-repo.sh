@@ -26,7 +26,7 @@ for text in "$added" "$( [ -n "$msg_file" ] && cat "$msg_file" || true)"; do
   check 'AI attribution' 'co-authored-by|generated with|claude|anthropic|chatgpt|openai|copilot|\bAI[- ]?(generated|assisted|written)' "$text"
   check_case 'internal label' '(\bG[0-9]+\b|\bv0\.[0-9]|\bP[0-9]{1,2}\b)' "$text"
   check 'month-day date' '\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]* [0-9]{1,2}\b|\b[0-9]{1,2} (jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b' "$text"
-  check_case 'internal doc word' '\bSPEC\b|HANDOFF|codegeist-private' "$text"
+  check_case 'internal doc word' '\bSPEC\b|HANDOFF|[a-z]+-private/' "$text"
   check_case 'secret pattern' 'ATATT|ghp_[A-Za-z0-9]|github_pat_|AKIA[0-9A-Z]{12}|BEGIN (RSA |EC )?PRIVATE KEY' "$text"
 done
 check 'word rule' '\b(insights?|signals?|leverag(e|es|ing)|seamless(ly)?|ai-powered|revolutioni[sz]e)\b' "$added_prose"
