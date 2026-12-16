@@ -67,6 +67,15 @@ for (const [name, fn] of Object.entries(engine.resolvers)) {
 exports.handler = resolver.getDefinitions();
 exports.consumer = (event) => engine.consume(event);
 
+// ---- Rovo agent actions and MCP tools (one function each; they call the same engine as the screens) ----
+exports.whichIdea = (payload, context) => engine.actions.whichIdea(payload || {}, context);
+exports.whoIsAsking = (payload, context) => engine.actions.whoIsAsking(payload || {}, context);
+exports.demandShift = (payload, context) => engine.actions.demandShift(payload || {}, context);
+exports.findRepeatIdeas = (payload, context) => engine.actions.findRepeatIdeas(payload || {}, context);
+exports.approveMatch = (payload, context) => engine.actions.approveMatch(payload || {}, context);
+exports.recoverDemand = (payload, context) => engine.actions.recoverDemand(payload || {}, context);
+exports.draftIdea = (payload, context) => engine.actions.draftIdea(payload || {}, context);
+
 // ---- Teamwork Graph ----
 exports.onConnectionChange = (request) => teamworkGraph.onConnectionChange(request);
 

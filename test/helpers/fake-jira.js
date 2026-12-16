@@ -123,7 +123,7 @@ function createFakeJira(options = {}) {
     if ((m = /^\/rest\/api\/3\/issue\/([^/]+)\/comment$/.exec(path)) && method === 'POST') {
       const issue = issues.get(decodeURIComponent(m[1]));
       if (!issue) return response(404, {});
-      const comment = { id: String(issue.fields.comment.comments.length + 1), body, author: { accountId: 'user-1', accountType: 'atlassian' } };
+      const comment = { id: String(issue.fields.comment.comments.length + 1), body: body.body, author: { accountId: 'user-1', accountType: 'atlassian' } };
       issue.fields.comment.comments.push(comment);
       return response(201, comment);
     }

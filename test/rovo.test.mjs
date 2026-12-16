@@ -1,0 +1,208 @@
+import { describe, it, expect } from 'vitest';
+import fs from 'node:fs';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+const yaml = require('yaml');
+const { tinySnapshot, tinyVectors, fakeEmbedder } = require('./helpers/fixtures.js');
+const { harness } = require('./helpers/harness.js');
+const { createGraph, parseComment } = require('../src/engine/graph.js');
+
+const manifest = yaml.parse(fs.readFileSync(new URL('../manifest.yml', import.meta.url), 'utf8'));
+const indexSource = fs.readFileSync(new URL('../src/index.js', import.meta.url), 'utf8');
+
+async function ready({ graph } = {}) {
+  const snapshot = tinySnapshot();
+  const t = harness({ snapshot, vectors: tinyVectors(snapshot), embedder: fakeEmbedder, graph });
+  await t.call('startSample'); await t.queue.idle();
+  await t.call('startRecover'); await t.queue.idle();
+  t.bySource = (s) => [...t.fake.issues.values()].find((i) => i.props['headcount-source'] && i.props['headcount-source'].key === s);
+  t.buildQueue = async () => { await t.call('startQueue'); await t.queue.idle(); return (await t.call('queueList')).cards; };
+  t.act = (name, payload = {}, context = { principal: { accountId: 'user-1' } }) => t.engine.actions[name](payload, context);
+  return t;
+}
+
+describe('the agent and its actions in the manifest', () => {
+  const actions = manifest.modules.action;
+  const agent = manifest.modules['rovo:agent'][0];
+  it('makes every action a GET with every input optional, as the site requires', () => {
+    expect(actions.map((a) => a.key).sort()).toEqual(['approve-match', 'demand-shift', 'draft-idea', 'find-repeat-ideas', 'recover-demand', 'which-idea', 'who-is-asking']);
+    for (const a of actions) {
+      expect(a.actionVerb, a.key).toBe('GET');
+      expect(Object.keys(a.inputs).length, a.key).toBeGreaterThan(0);
+      for (const [name, input] of Object.entries(a.inputs)) { expect(input.required, `${a.key}.${name}`).toBe(false); expect(input.type).toBe('string'); }
+    }
+  });
+  it('points each action at a function in the one handler file, and exports it', () => {
+    for (const a of actions) {
+      const fn = manifest.modules.function.find((f) => f.key === a.function);
+      expect(fn, a.key).toBeTruthy();
+      expect(fn.handler).toMatch(/^index\.[a-zA-Z]+$/);
+      expect(indexSource).toContain(`exports.${fn.handler.split('.')[1]} =`);
+    }
+  });
+  it('gives the agent every action, no skills, and a prompt that forces real results and a yes before a write', () => {
+    expect([...agent.actions].sort()).toEqual(actions.map((a) => a.key).sort());
+    expect(agent.skills).toBeUndefined();
+    expect(agent.prompt).toMatch(/Never name an idea, a key, a person or a count that an action did not return/);
+    expect(agent.prompt).toMatch(/call which-idea first/);
+    for (const w of ['approve-match', 'recover-demand', 'draft-idea']) expect(agent.prompt).toContain(w);
+    expect(agent.prompt).toMatch(/Never set confirm yes on your own/);
+    expect(agent.conversationStarters.length).toBeGreaterThan(1);
+  });
+  it('says in each write action\'s description that it needs the person\'s yes', () => {
+    for (const k of ['approve-match', 'recover-demand']) expect(actions.find((a) => a.key === k).description).toMatch(/confirm yes/);
+  });
+  it('sets the Rovo tag for the app', () => {
+    expect(manifest.app.rovo.tag).toBeTruthy();
+  });
+});
+
+describe('which-idea', () => {
+  it('returns the top 3 with a confidence word and the people counted on each idea', async () => {
+    const t = await ready();
+    const r = await t.act('whichIdea', { requestText: 'Allow exporting a board as pdf' });
+    expect(r).toMatchObject({ ok: true, confidence: expect.any(String), noMatch: expect.any(Boolean) });
+    expect(r.matches).toHaveLength(3);
+    expect(r.matches[0]).toMatchObject({ key: t.bySource('PUB-1').key, title: 'Export boards to PDF', score: expect.any(Number) });
+    expect(r.matches[0].people).toBeGreaterThan(0);
+  });
+  it('reads a request from Jira by its key', async () => {
+    const t = await ready();
+    const cards = await t.buildQueue();
+    const pdf = cards.find((c) => c.title.includes('pdf'));
+    const r = await t.act('whichIdea', { requestKey: pdf.request });
+    expect(r).toMatchObject({ ok: true, request: pdf.request });
+    expect(r.matches[0].key).toBe(t.bySource('PUB-1').key);
+  });
+  it('answers in a sentence when no input is given, or the key is unknown', async () => {
+    const t = await ready();
+    expect(await t.act('whichIdea', {})).toMatchObject({ ok: false, code: 'empty-request' });
+    expect(await t.act('whichIdea', { requestKey: 'HC-99999' })).toMatchObject({ ok: false, code: 'unknown-request', message: expect.stringContaining('HC-99999') });
+  });
+  it('writes nothing', async () => {
+    const t = await ready();
+    t.fake.clearCalls();
+    await t.act('whichIdea', { requestText: 'Dark theme' });
+    expect(t.fake.writes()).toHaveLength(0);
+  });
+  it('says which project to use when Headcount is set up in more than one, and takes a named project', async () => {
+    const t = await ready();
+    await t.store.set('settings', 'project:OTHER', { mode: 'sample', project: 'OTHER' });
+    const r = await t.act('whichIdea', { requestText: 'Dark theme' });
+    expect(r).toMatchObject({ ok: false, code: 'which-project', projects: ['HC', 'OTHER'] });
+    expect(await t.act('whichIdea', { requestText: 'Dark theme', project: 'hc' })).toMatchObject({ ok: true });
+  });
+  it('says there are no ideas yet when Headcount is not set up (H004)', async () => {
+    const t = harness({ snapshot: tinySnapshot(), vectors: {}, embedder: fakeEmbedder });
+    expect(await t.engine.actions.whichIdea({ requestText: 'x' }, {})).toMatchObject({ ok: false, code: 'H004' });
+  });
+});
+
+describe('who-is-asking', () => {
+  it('returns the people count and the requests behind an idea, from the stored count', async () => {
+    const t = await ready();
+    const idea = t.bySource('PUB-1').key;
+    const r = await t.act('whoIsAsking', { ideaKey: idea });
+    expect(r).toMatchObject({ ok: true, counted: true, idea, title: 'Export boards to PDF' });
+    const counts = (await t.call('counts')).ideas.find((i) => i.key === idea);
+    expect(r.people).toBe(counts.people);
+    expect(r.requests.length).toBe(counts.closed);
+    expect(r.people_list.length).toBeGreaterThan(0);
+  });
+  it('is plain about an idea that is not counted, and about a missing key', async () => {
+    const t = await ready();
+    expect(await t.act('whoIsAsking', { ideaKey: 'HC-9999' })).toMatchObject({ ok: true, counted: false });
+    expect(await t.act('whoIsAsking', {})).toMatchObject({ ok: false, code: 'empty-idea' });
+  });
+});
+
+describe('demand-shift and find-repeat-ideas', () => {
+  it('reports what was approved in the last days, the last Recover and what still waits', async () => {
+    const t = await ready();
+    const cards = await t.buildQueue();
+    const pdf = cards.find((c) => c.title.includes('pdf'));
+    await t.call('approve', { request: pdf.request, idea: t.bySource('PUB-1').key });
+    const r = await t.act('demandShift', { days: '7' });
+    expect(r).toMatchObject({ ok: true, days: 7, approvedRequests: 1, stillUnmatched: 2 });
+    expect(r.ideasGained[0]).toMatchObject({ idea: t.bySource('PUB-1').key, title: 'Export boards to PDF', requests: 1 });
+    expect(r.lastRecover).toMatchObject({ finished: expect.any(String) });
+  });
+  it('uses a week when no days are given, and caps absurd values', async () => {
+    const t = await ready();
+    expect((await t.act('demandShift', {})).days).toBe(7);
+    expect((await t.act('demandShift', { days: '9999' })).days).toBe(90);
+    expect((await t.act('demandShift', { days: 'abc' })).days).toBe(7);
+  });
+  it('lists idea pairs that read almost the same, and nothing when there are none', async () => {
+    const t = await ready();
+    const r = await t.act('findRepeatIdeas', {});
+    expect(r).toMatchObject({ ok: true, found: 0, pairs: [] });
+    const twinSnapshot = tinySnapshot();
+    twinSnapshot.ideas.push({ ...twinSnapshot.ideas[0], key: 'PUB-4', requests: [] });
+    const twin = harness({ snapshot: twinSnapshot, vectors: tinyVectors(twinSnapshot), embedder: fakeEmbedder });
+    await twin.call('startSample'); await twin.queue.idle();
+    const pairs = await twin.engine.actions.findRepeatIdeas({}, {});
+    expect(pairs).toMatchObject({ ok: true, found: 1 });
+    expect(pairs.pairs[0]).toMatchObject({ similarity: 1, a: { title: 'Export boards to PDF' }, b: { title: 'Export boards to PDF' } });
+  });
+});
+
+describe('write actions ask for a yes first', () => {
+  it('approve-match changes nothing without confirm yes', async () => {
+    const t = await ready();
+    const cards = await t.buildQueue();
+    const pdf = cards.find((c) => c.title.includes('pdf'));
+    t.fake.clearCalls();
+    for (const confirm of [undefined, '', 'no', 'maybe', 'yes please']) {
+      const r = await t.act('approveMatch', { requestKey: pdf.request, ideaKey: t.bySource('PUB-1').key, confirm });
+      expect(r).toMatchObject({ ok: false, code: 'needs-confirm', message: expect.stringContaining('yes') });
+    }
+    expect(t.fake.writes()).toHaveLength(0);
+    expect((await t.call('queueList')).cards.some((c) => c.request === pdf.request)).toBe(true);
+  });
+  it('approve-match with a yes links the request, counts it, and leaves the note that the graph trigger reads', async () => {
+    const t = await ready({ graph: createGraph({ graph: { setObjects: async () => ({ success: true }) }, kv: { get: async () => 'conn', set: async () => {}, delete: async () => {} } }) });
+    const cards = await t.buildQueue();
+    const pdf = cards.find((c) => c.title.includes('pdf'));
+    const idea = t.bySource('PUB-1').key;
+    const before = (await t.call('counts')).ideas.find((i) => i.key === idea).people;
+    const r = await t.act('approveMatch', { requestKey: pdf.request, ideaKey: idea, confirm: 'YES' });
+    expect(r).toMatchObject({ ok: true, idea, graph: { ok: true, via: 'comment' } });
+    expect(r.people).toBeGreaterThanOrEqual(before);
+    const note = t.fake.issues.get(pdf.request).fields.comment.comments.map((c) => parseComment(c.body)).filter(Boolean);
+    expect(note).toEqual([{ idea, title: 'Export boards to PDF', people: r.people }]);
+    // the note does not add the approver to the request's people
+    expect((await t.call('counts')).ideas.find((i) => i.key === idea).people).toBe(r.people);
+  });
+  it('approve-match asks for both keys, and says when the request has no card', async () => {
+    const t = await ready();
+    expect(await t.act('approveMatch', { confirm: 'yes' })).toMatchObject({ ok: false, code: 'empty-request' });
+    await expect(t.act('approveMatch', { requestKey: 'HC-1', ideaKey: 'HC-2', confirm: 'yes' })).rejects.toThrow();
+  });
+  it('recover-demand starts nothing without confirm yes, and starts a Recover with it', async () => {
+    const t = await ready();
+    const jobsBefore = (await t.store.list('job')).length;
+    expect(await t.act('recoverDemand', {})).toMatchObject({ ok: false, code: 'needs-confirm' });
+    expect((await t.store.list('job')).length).toBe(jobsBefore);
+    const r = await t.act('recoverDemand', { confirm: 'yes' });
+    expect(r).toMatchObject({ ok: true, job: { kind: 'recover', state: 'queued' } });
+    await t.queue.idle();
+  });
+  it('draft-idea shows the draft without a yes, creates the idea with one', async () => {
+    const t = await ready();
+    const cards = await t.buildQueue();
+    const quantum = cards.find((c) => c.title.includes('Quantum'));
+    t.fake.clearCalls();
+    const draft = await t.act('draftIdea', { requestKey: quantum.request });
+    expect(draft).toMatchObject({ ok: true, created: false, draft: 'Quantum computing integration' });
+    expect(t.fake.writes()).toHaveLength(0);
+    const made = await t.act('draftIdea', { requestKey: quantum.request, title: 'Quantum integrations', confirm: 'yes' });
+    expect(made).toMatchObject({ ok: true, idea: expect.any(String) });
+    expect(t.fake.writes().length).toBeGreaterThan(0);
+  });
+  it('draft-idea names the queue when the request is not in it', async () => {
+    const t = await ready();
+    expect(await t.act('draftIdea', { requestKey: 'HC-1' })).toMatchObject({ ok: false, code: 'unknown-request' });
+    expect(await t.act('draftIdea', {})).toMatchObject({ ok: false, code: 'unknown-request' });
+  });
+});

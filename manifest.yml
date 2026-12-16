@@ -12,6 +12,168 @@ modules:
       resolver:
         function: resolver-fn
       icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4ca.png
+  action:
+    - key: which-idea
+      name: Which idea is this request?
+      function: which-idea-fn
+      actionVerb: GET
+      description: "Given a customer request (its Jira key, or its text), return the 3 product ideas it most likely belongs to, with how sure Headcount is and how many people ask for each. Reads only."
+      inputs:
+        requestKey:
+          title: Request key
+          type: string
+          required: false
+          description: "Jira key of a request in this site, for example SUP-12."
+        requestText:
+          title: Request text
+          type: string
+          required: false
+          description: "The request as text, title on the first line. Use this when there is no Jira key."
+        project:
+          title: Project
+          type: string
+          required: false
+          description: "Jira project key. Leave empty when Headcount is set up in only one project."
+    - key: who-is-asking
+      name: Who is asking for this idea?
+      function: who-is-asking-fn
+      actionVerb: GET
+      description: "Return the people count behind a product idea and the requests they came through. Reads only."
+      inputs:
+        ideaKey:
+          title: Idea key
+          type: string
+          required: false
+          description: "Jira key of the idea, for example JRACLOUD-87269."
+        project:
+          title: Project
+          type: string
+          required: false
+          description: "Jira project key. Leave empty when Headcount is set up in only one project."
+    - key: demand-shift
+      name: What moved this week?
+      function: demand-shift-fn
+      actionVerb: GET
+      description: "Summarise what moved in demand over the last days: requests approved onto ideas, the last Recover climbers, and how many requests still wait. Reads only."
+      inputs:
+        days:
+          title: Days
+          type: string
+          required: false
+          description: "How many days back, 1 to 90. Default 7."
+        project:
+          title: Project
+          type: string
+          required: false
+          description: "Jira project key. Leave empty when Headcount is set up in only one project."
+    - key: find-repeat-ideas
+      name: Which ideas ask the same thing?
+      function: find-repeat-ideas-fn
+      actionVerb: GET
+      description: "List pairs of open ideas whose titles read almost the same. Reads only."
+      inputs:
+        limit:
+          title: Limit
+          type: string
+          required: false
+          description: "How many pairs, up to 20. Default 10."
+        project:
+          title: Project
+          type: string
+          required: false
+          description: "Jira project key. Leave empty when Headcount is set up in only one project."
+    - key: approve-match
+      name: Approve a match
+      function: approve-match-fn
+      actionVerb: GET
+      description: "Link a request to an idea and count its people. This changes Jira: only call it after the person said yes, and pass confirm yes. Without confirm yes it changes nothing."
+      inputs:
+        requestKey:
+          title: Request key
+          type: string
+          required: false
+          description: "Jira key of the request."
+        ideaKey:
+          title: Idea key
+          type: string
+          required: false
+          description: "Jira key of the idea it belongs to."
+        confirm:
+          title: Confirm
+          type: string
+          required: false
+          description: "Must be the word yes, said by the person."
+        project:
+          title: Project
+          type: string
+          required: false
+          description: "Jira project key. Leave empty when Headcount is set up in only one project."
+    - key: recover-demand
+      name: Recover demand
+      function: recover-demand-fn
+      actionVerb: GET
+      description: "Count the people found in closed requests and write the totals onto the ideas. This changes Jira: only call it after the person said yes, and pass confirm yes. Without confirm yes it changes nothing."
+      inputs:
+        confirm:
+          title: Confirm
+          type: string
+          required: false
+          description: "Must be the word yes, said by the person."
+        project:
+          title: Project
+          type: string
+          required: false
+          description: "Jira project key. Leave empty when Headcount is set up in only one project."
+    - key: draft-idea
+      name: Draft a new idea from a request
+      function: draft-idea-fn
+      actionVerb: GET
+      description: "Draft a title for a new idea from a request in the morning queue. With confirm yes it creates the idea and links the request; without it, it only shows the draft."
+      inputs:
+        requestKey:
+          title: Request key
+          type: string
+          required: false
+          description: "Jira key of a request in the morning queue."
+        title:
+          title: Title
+          type: string
+          required: false
+          description: "Optional title to use instead of the draft."
+        confirm:
+          title: Confirm
+          type: string
+          required: false
+          description: "Must be the word yes, said by the person, to create the idea."
+        project:
+          title: Project
+          type: string
+          required: false
+          description: "Jira project key. Leave empty when Headcount is set up in only one project."
+  rovo:agent:
+    - key: headcount-agent
+      name: Headcount
+      description: "Counts how many people asked for each product idea, finds the idea a request belongs to, and links it after you say yes."
+      prompt: |
+        You help a product manager see how many real people ask for each product idea in Jira.
+        Always call an action and quote what it returns. Never name an idea, a key, a person or a count that an action did not return, and never guess one. If an action returns ok false, say its message in your own words and stop.
+        When given a customer request (text or a Jira key), call which-idea first. Show the best idea with its Jira key, its title, how many people already ask for it and the confidence word, and name the other two ideas. Say plainly when the word is check or no match.
+        To answer who asks for an idea, call who-is-asking. To answer what moved, call demand-shift. To find ideas that ask the same thing, call find-repeat-ideas.
+        approve-match, recover-demand and draft-idea change Jira. First say exactly what will change and ask the person to say yes. Only after they say yes, call the action with confirm set to yes. Never set confirm yes on your own.
+        Keep answers short and in plain words. Do not change the priority or the status of any idea.
+      conversationStarters:
+        - Which idea does this request belong to?
+        - How many people ask for this idea?
+        - What moved in demand this week?
+        - Which ideas ask the same thing?
+      actions:
+        - which-idea
+        - who-is-asking
+        - demand-shift
+        - find-repeat-ideas
+        - approve-match
+        - recover-demand
+        - draft-idea
   graph:connector:
     - key: headcount-demand
       name: Headcount demand
@@ -43,6 +205,20 @@ modules:
     - key: consumer-fn
       handler: index.consumer
       timeoutSeconds: 300
+    - key: which-idea-fn
+      handler: index.whichIdea
+    - key: who-is-asking-fn
+      handler: index.whoIsAsking
+    - key: demand-shift-fn
+      handler: index.demandShift
+    - key: find-repeat-ideas-fn
+      handler: index.findRepeatIdeas
+    - key: approve-match-fn
+      handler: index.approveMatch
+    - key: recover-demand-fn
+      handler: index.recoverDemand
+    - key: draft-idea-fn
+      handler: index.draftIdea
     - key: on-connection-change-fn
       handler: index.onConnectionChange
     - key: on-comment-fn
@@ -62,6 +238,13 @@ permissions:
     - read:graph:conversation:external
     - read:graph:issue:jira
 app:
+  rovo:
+    tag: hcount
+    description: "Counts how many people asked for each product idea in Jira"
+    keywords:
+      - demand
+      - ideas
+      - feedback
   runtime:
     name: nodejs22.x
     memoryMB: 1024

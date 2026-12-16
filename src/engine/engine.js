@@ -16,6 +16,7 @@ const { draftIdeaTitle } = require('./text');
 const { layoutClusters } = require('./layout');
 const { unpackVector } = require('../matcher/vectors');
 const { commentText } = require('./graph');
+const { whichIdea: findIdea, repeatIdeas: findRepeats, demandShift: shiftOf } = require('./demand');
 
 function createEngine(deps) {
   const { jira, store, queue } = deps;
@@ -302,6 +303,78 @@ function createEngine(deps) {
     });
   }
 
+  // ---- Rovo actions and MCP tools: the same engine functions the screens use, and a yes before any write ----
+  const NEEDS_YES = { ok: false, code: 'needs-confirm', message: 'This changes Jira. Ask the person to say yes first, then call this again with confirm set to "yes".' };
+  const saidYes = (payload) => String((payload && payload.confirm) || '').trim().toLowerCase() === 'yes';
+  /** The project an action works on: the one named, else the only project Headcount is set up in. */
+  async function actionProject(payload) {
+    const named = payload && payload.project && String(payload.project).trim().toUpperCase();
+    if (named) return named;
+    const set = (await store.list('settings', 'project:')).filter((e) => e.value && e.value.mode);
+    if (set.length === 1) return set[0].value.project || set[0].id.replace(/^project:/, '');
+    if (set.length > 1) throw Object.assign(new Error('more than one project'), { which: set.map((e) => e.value.project || e.id.replace(/^project:/, '')) });
+    throw new HeadcountError('H004', 'no project is set up');
+  }
+  const actionContext = (project, context) => ({ accountId: (context && ((context.principal && context.principal.accountId) || context.accountId)) || 'rovo', extension: { project: { key: project } } });
+  /** Runs one action: finds the project, turns a thrown code into its sentence. */
+  async function act(payload, context, fn) {
+    try {
+      let project;
+      try { project = await actionProject(payload); } catch (e) {
+        if (e && e.which) return { ok: false, code: 'which-project', message: `Headcount is set up in ${e.which.join(', ')}. Say which project to use.`, projects: e.which };
+        throw e;
+      }
+      return await fn(project, actionContext(project, context));
+    } catch (e) { return toFailure(e); }
+  }
+  const titlesOf = async (project) => {
+    const index = await getIndex({ store, snapshot, vectors, project });
+    return { index, titleOf: (key) => { const d = index.docs.find((x) => x.key === key); return d ? d.title : null; } };
+  };
+  const actions = {
+    whichIdea: (payload, context) => act(payload, context, async (project) => {
+      const { index } = await titlesOf(project);
+      return findIdea({ index, embedder: await deps.embedder(), store, jira: deps.userJira || jira, request: payload.requestKey ? { key: payload.requestKey } : { text: payload.requestText } });
+    }),
+    whoIsAsking: (payload, context) => act(payload, context, async (project, ctx) => {
+      const key = String(payload.ideaKey || '').trim().toUpperCase();
+      if (!key) return { ok: false, code: 'empty-idea', message: 'Give the idea key, for example JRACLOUD-87269.' };
+      const e = await evidence({ issue: key }, ctx);
+      if (!e.ok || !e.counted) return e.ok ? { ok: true, counted: false, idea: key, message: `${key} has not been counted yet. Run Recover first.` } : e;
+      return {
+        ok: true, counted: true, idea: key, title: e.title, people: e.people, ownPeople: e.ownPeople, foundPeople: e.foundPeople, votesNotCounted: e.votesNotCounted,
+        requests: e.requests.slice(0, 10).map((r) => ({ key: r.key, title: r.title, closed: r.closed, people: r.people })), moreRequests: Math.max(0, e.requests.length - 10),
+        people_list: e.rows.slice(0, 20).map((r) => ({ who: r.name || r.id, onIdea: r.onIdea, through: r.via.slice(0, 2).map((v) => `${v.role} ${v.request}`) })),
+      };
+    }),
+    demandShift: (payload, context) => act(payload, context, async (project) => {
+      const { titleOf } = await titlesOf(project);
+      return shiftOf({ store, days: payload.days, now, titleOf });
+    }),
+    findRepeatIdeas: (payload, context) => act(payload, context, async (project) => repeatIdeasOf(project, payload)),
+    approveMatch: (payload, context) => act(payload, context, async (project, ctx) => {
+      if (!saidYes(payload)) return NEEDS_YES;
+      if (!payload.requestKey || !payload.ideaKey) return { ok: false, code: 'empty-request', message: 'Give the request key and the idea key to link.' };
+      return approveCard({ request: String(payload.requestKey).toUpperCase(), idea: String(payload.ideaKey).toUpperCase() }, ctx, { graphVia: 'comment' });
+    }),
+    recoverDemand: (payload, context) => act(payload, context, async (project, ctx) => {
+      if (!saidYes(payload)) return NEEDS_YES;
+      return startRecover({}, ctx);
+    }),
+    draftIdea: (payload, context) => act(payload, context, async (project, ctx) => {
+      const key = String(payload.requestKey || '').trim().toUpperCase();
+      const card = key ? await store.get('match', key) : null;
+      if (!card) return { ok: false, code: 'unknown-request', message: 'That request is not in the morning queue. Run the queue first, then name a request from it.' };
+      const title = String(payload.title || '').trim() || draftIdeaTitle(card.title);
+      if (!saidYes(payload)) return { ok: true, created: false, request: key, draft: title, message: `Draft idea title: "${title}". Ask the person to say yes to create it.` };
+      return createIdea({ request: key, title }, ctx);
+    }),
+  };
+  async function repeatIdeasOf(project, payload) {
+    const { index } = await titlesOf(project);
+    return findRepeats({ index, limit: Math.min(20, Number(payload && payload.limit) || 10) });
+  }
+
   const resolvers = { layout, workspace, startSample, loadStatus, startRecover, useMyBacklog, startQueue, queueList, approve: approveCard, undo: undoCard, reject: rejectCard, draftTitle, createIdea, startSelfTest, lastSelfTest, jobStatus, counts, evidence };
 
   /** The queue consumer: one entry point for every job. */
@@ -320,7 +393,7 @@ function createEngine(deps) {
     }
   }
 
-  return { resolvers, consume, sample: { total: totalItems(plan()), steps: graph().nodes.length, snapshot, vectors, heldBack: prepared.heldBack } };
+  return { resolvers, actions, consume, sample: { total: totalItems(plan()), steps: graph().nodes.length, snapshot, vectors, heldBack: prepared.heldBack } };
 }
 
 module.exports = { createEngine, SAMPLE_LABEL };
