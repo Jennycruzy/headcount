@@ -14,6 +14,10 @@ The Demand Map is a night map of ideas: each idea is a lamp, sized by the people
 - **Morning queue**: each open request arrives with the idea Headcount proposes. On the sample, 25 of the cards are real requests the public tracker closed into one of the sample ideas, held back from it so you can match them yourself; after you decide, the card says which idea the public tracker chose, and the queue counts how many of your approvals matched. Approve with `A`, pick another with `1`, `2`, `3`, mark it not a match with `N`, or start a new idea. Every link can be undone, and the idea's count goes back to what it was.
 - **Evidence** for any idea, in the Map and as a panel on the Jira issue: the people who filed or commented on the idea, the people Recover found in its requests, and the link to each source.
 - **Self-test**: replays up to 100 requests in the order they were filed, matches each one with only the links that existed before it, and scores itself next to keyword search, listing every miss. It only reads.
+- **Rovo agent**: ask "Headcount" in Rovo which idea a request belongs to, who asks for an idea, what moved this week, or which ideas ask the same thing. It answers only from what the app's actions return, and it asks for your yes before it links a request, runs Recover or creates an idea.
+- **MCP server**: `which-idea`, `who-is-asking` and `demand-shift`, read only, for an IDE or another agent.
+- **Teamwork Graph**: Recover and every approval publish each idea and the requests counted toward it, tied to the Jira issues, so other Atlassian tools can read who asked for what.
+- **Weekly page**: "Demand this week" in the Confluence space you pick in Settings, in plain text.
 - **How we know**: the measured tables below, plus a box where you can try your own request.
 - **Sample backlog**: load 302 real public ideas with their closed requests into a project you own, and see all of the above on real data.
 
@@ -48,6 +52,17 @@ Replayed in the order the 100 requests were filed (2003-05-16 to 2026-07-22). Ea
 
 Right when each word is shown, as it would have happened: very likely 26 of 26, likely 11 of 14, check 24 of 50, no match 4 of 10. 35 misses, 20 of them with the right idea in the top 3.
 <!-- selftest:end -->
+
+## Why it only works on Atlassian
+
+| Part | What it uses on Atlassian | What it gives you |
+|---|---|---|
+| Counts | Jira issue links, the chains of closed requests, and entity properties on each idea | The people behind an idea, counted from requests that were closed and forgotten, written back onto the idea itself. |
+| Matcher | The model runs inside the Forge function; no request text leaves your site | First pick 65% against 52% for keyword search on the sample, as it would have happened (see the self-test above). |
+| Rovo agent | Seven Forge actions: `which-idea`, `who-is-asking`, `demand-shift`, `find-repeat-ideas`, `approve-match`, `recover-demand`, `draft-idea` | Ask in chat; the agent quotes the actions' results, and the three that change Jira need your yes. |
+| MCP server | `rovo:mcp` over `which-idea`, `who-is-asking` and `demand-shift` | A developer pastes a customer request in an IDE and gets the idea and its people, without opening Jira. |
+| Teamwork Graph | A graph connector: one conversation per idea, one message per counted request, tied to the Jira issues | Other Atlassian tools can read who asked for what. When the connector is not connected the count is kept and the app says where an admin connects it. |
+| Weekly page | A scheduled trigger and the Confluence API | "Demand this week" lands where the team already reads. |
 
 ## How it works
 
@@ -86,6 +101,9 @@ The repository holds only keys, titles, answer keys and sha256 hashes of the tex
 |---|---|
 | `read:jira-work` | Read ideas, requests, their votes, comments and links, so people can be counted. |
 | `write:jira-work` | Write the count on each idea, create the sample issues, and add or remove a link only when you approve or undo it. |
-| `storage:app` | Keep the queue, the undo history and the last self-test inside the app's own storage. |
+| `storage:app` | Keep the queue, the undo history, the last self-test and the settings inside the app's own storage. |
+| `read:object:jira`, `write:object:jira`, `delete:object:jira` | Let the Teamwork Graph connector write, replace and remove the objects it publishes. |
+| `read:graph:message:external`, `read:graph:conversation:external`, `read:graph:issue:jira` | Read back the messages and conversations the connector published, and the Jira issues they are tied to. |
+| `read:space:confluence`, `write:page:confluence` | Find the space you pick in Settings and write the weekly page there. |
 
 The manifest declares no outside network access and no web trigger. The model runs inside the app, so no request text leaves your site.

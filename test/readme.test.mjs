@@ -49,4 +49,14 @@ describe('README', () => {
     expect(part).toContain(`${selftest.misses.length} misses`);
     expect(readme).toContain('npm run selftest-sample');
   });
+
+  it('lists every Rovo action and every permission the manifest declares, and gives the 65% only from the self-test', async () => {
+    const yaml = (await import('node:module')).createRequire(import.meta.url)('yaml');
+    const manifest = yaml.parse(read('manifest.yml'));
+    for (const a of manifest.modules.action) expect(readme).toContain(`\`${a.key}\``);
+    for (const scope of manifest.permissions.scopes) expect(readme).toContain(`\`${scope}\``);
+    const table = readme.split('## Why it only works on Atlassian')[1].split('## How it works')[0];
+    expect(table).toContain(`First pick ${selftest.replay.firstPick}% against ${selftest.keyword.firstPick}%`);
+    expect(table).toContain(`${manifest.modules.action.length === 7 ? 'Seven' : 'WRONG'} Forge actions`);
+  });
 });
