@@ -1,0 +1,688 @@
+{
+ "note": "Self-test on the bundled sample: 100 closed requests, every request taken off its idea first. Written by npm run selftest-sample.",
+ "sample": "2026-12-16",
+ "n": 100,
+ "cold": {
+  "firstPick": 57,
+  "top3": 76,
+  "firstPickCount": 57,
+  "top3Count": 76
+ },
+ "keyword": {
+  "firstPick": 48,
+  "top3": 69,
+  "firstPickCount": 48,
+  "top3Count": 69
+ },
+ "withLinks": {
+  "firstPick": 100,
+  "top3": 100,
+  "firstPickCount": 100,
+  "top3Count": 100
+ },
+ "byWord": {
+  "very likely": {
+   "n": 36,
+   "right": 33
+  },
+  "likely": {
+   "n": 12,
+   "right": 9
+  },
+  "check": {
+   "n": 36,
+   "right": 14
+  },
+  "no match": {
+   "n": 16,
+   "right": 1
+  }
+ },
+ "misses": [
+  {
+   "request": "JRACLOUD-74620",
+   "title": "Include Story point statistic for Workload pie chart",
+   "url": "https://jira.atlassian.com/browse/JRACLOUD-74620",
+   "truth": {
+    "key": "JRACLOUD-62109",
+    "title": "Make it possible to summarize Story Points, and other custom fields, in Two Dimensional Gadget or other statistics view"
+   },
+   "picked": {
+    "key": "JRACLOUD-90636",
+    "title": "Sum story points or hour estimates for any epic links"
+   },
+   "inTop3": true,
+   "confidence": "no match"
+  },
+  {
+   "request": "JSDCLOUD-2433",
+   "title": "Nfeed or similar for Jira On Demand",
+   "url": "https://jira.atlassian.com/browse/JSDCLOUD-2433",
+   "truth": {
+    "key": "JSDCLOUD-86",
+    "title": "Several picker field types can't be added to a request type"
+   },
+   "picked": {
+    "key": "JRACLOUD-1924",
+    "title": "Ability to make Jira 'read only'"
+   },
+   "inTop3": false,
+   "confidence": "no match"
+  },
+  {
+   "request": "JRACLOUD-68423",
+   "title": "Hide/Show Fields based on permission",
+   "url": "https://jira.atlassian.com/browse/JRACLOUD-68423",
+   "truth": {
+    "key": "JRACLOUD-69298",
+    "title": "Allow fields to be hidden/edited when certain group or users views a ticket i.e field-level security"
+   },
+   "picked": {
+    "key": "JRACLOUD-41352",
+    "title": "Ability to display or hide a field based on option selected from another field (dynamic fields)"
+   },
+   "inTop3": false,
+   "confidence": "check"
+  },
+  {
+   "request": "JSDCLOUD-4556",
+   "title": "different base URL for servicedesk",
+   "url": "https://jira.atlassian.com/browse/JSDCLOUD-4556",
+   "truth": {
+    "key": "JSDCLOUD-513",
+    "title": "Make it possible to use service desk in combination with subdomains"
+   },
+   "picked": {
+    "key": "JSDCLOUD-4534",
+    "title": "Multiple question CSAT survey"
+   },
+   "inTop3": true,
+   "confidence": "check"
+  },
+  {
+   "request": "JRACLOUD-72494",
+   "title": "Customisable linked issues fields view and order.",
+   "url": "https://jira.atlassian.com/browse/JRACLOUD-72494",
+   "truth": {
+    "key": "JRACLOUD-36490",
+    "title": "Add columns / fields to the Linked issues section"
+   },
+   "picked": {
+    "key": "JRACLOUD-16281",
+    "title": "Allow to sort / customise the order of Issue Links"
+   },
+   "inTop3": true,
+   "confidence": "check"
+  },
+  {
+   "request": "JSWCLOUD-18391",
+   "title": "Next gen board swimlanes by priority",
+   "url": "https://jira.atlassian.com/browse/JSWCLOUD-18391",
+   "truth": {
+    "key": "JRACLOUD-85691",
+    "title": "Custom swimlanes / more Group By options on team-managed projects"
+   },
+   "picked": {
+    "key": "JRACLOUD-91263",
+    "title": "Add to list of fields that Swimlanes can be based on i.e. Swimlanes categories"
+   },
+   "inTop3": false,
+   "confidence": "check"
+  },
+  {
+   "request": "JSWCLOUD-10181",
+   "title": "Share Working Days info across Agile boards",
+   "url": "https://jira.atlassian.com/browse/JSWCLOUD-10181",
+   "truth": {
+    "key": "JRACLOUD-91091",
+    "title": "As a user I want to set non-working days for multiple boards at once"
+   },
+   "picked": {
+    "key": "JRACLOUD-85653",
+    "title": "Days in column indicator dots should respect non-working days for the board"
+   },
+   "inTop3": true,
+   "confidence": "no match"
+  },
+  {
+   "request": "JRACLOUD-27064",
+   "title": "Set Default Comment Group Per Project",
+   "url": "https://jira.atlassian.com/browse/JRACLOUD-27064",
+   "truth": {
+    "key": "JRACLOUD-9091",
+    "title": "Default value for \"Comment Viewable By\""
+   },
+   "picked": {
+    "key": "JRACLOUD-28225",
+    "title": "Mentions of groups"
+   },
+   "inTop3": true,
+   "confidence": "check"
+  },
+  {
+   "request": "JRACLOUD-77509",
+   "title": "Include a \"soft-delete\" in Jira, to mark issues as deleted but not delete them entirely from the database",
+   "url": "https://jira.atlassian.com/browse/JRACLOUD-77509",
+   "truth": {
+    "key": "JRACLOUD-36415",
+    "title": "Have a Trash/Recycle Bin in JIRA for issues (work items)"
+   },
+   "picked": {
+    "key": "JRACLOUD-72631",
+    "title": "Provide users with a plain text markdown editor"
+   },
+   "inTop3": true,
+   "confidence": "no match"
+  },
+  {
+   "request": "JRACLOUD-68203",
+   "title": "Allow users to hide add-ons' sections from the issue view",
+   "url": "https://jira.atlassian.com/browse/JRACLOUD-68203",
+   "truth": {
+    "key": "JRACLOUD-75009",
+    "title": "Ability to hide third-party app fields"
+   },
+   "picked": {
+    "key": "JSDCLOUD-10317",
+    "title": "Ability to hide Assets object custom field in customer portal"
+   },
+   "inTop3": false,
+   "confidence": "no match"
+  },
+  {
+   "request": "JRACLOUD-66834",
+   "title": "JQL to exclude Epics without having to specify each epic, like \"Epic Link\" not in (\"Epic-1\",\"Epic-2\")",
+   "url": "https://jira.atlassian.com/browse/JRACLOUD-66834",
+   "truth": {
+    "key": "JRACLOUD-18839",
+    "title": "Create a JQL functionality to filter the sub-task / child issue for a field value of the parent issue"
+   },
+   "picked": {
+    "key": "JRACLOUD-23030",
+    "title": "Not equals operator (!=) excludes results with empty values in JQL"
+   },
+   "inTop3": false,
+   "confidence": "check"
+  },
+  {
+   "request": "JRACLOUD-5158",
+   "title": "Sub-tasks should appear below the issue in Issue Navigator",
+   "url": "https://jira.atlassian.com/browse/JRACLOUD-5158",
+   "truth": {
+    "key": "JRACLOUD-9197",
+    "title": "Sort Issue Navigator by parent-children pairs / nesting in search results"
+   },
+   "picked": {
+    "key": "JRACLOUD-7990",
+    "title": "Restrict sub-tasks by issue type"
+   },
+   "inTop3": false,
+   "confidence": "check"
+  },
+  {
+   "request": "JRACLOUD-83638",
+   "title": "Disable Market place visible option to end users",
+   "url": "https://jira.atlassian.com/browse/JRACLOUD-83638",
+   "truth": {
+    "key": "JRACLOUD-74471",
+    "title": "Ability to disable app requests for site-admins"
+   },
+   "picked": {
+    "key": "CONFCLOUD-79223",
+    "title": "Option to Disable Atlassian Advertising Notifications on Confluence"
+   },
+   "inTop3": false,
+   "confidence": "check"
+  },
+  {
+   "request": "JSWCLOUD-13742",
+   "title": "Add a new swimlane based on components for Kanban boards to reduce effort to setup and maintain boards",
+   "url": "https://jira.atlassian.com/browse/JSWCLOUD-13742",
+   "truth": {
+    "key": "JRACLOUD-91263",
+    "title": "Add to list of fields that Swimlanes can be based on i.e. Swimlanes categories"
+   },
+   "picked": {
+    "key": "JRACLOUD-88030",
+    "title": "Swimlane for Parent field"
+   },
+   "inTop3": true,
+   "confidence": "check"
+  },
+  {
+   "request": "JRACLOUD-61702",
+   "title": "Ability to change the default project view",
+   "url": "https://jira.atlassian.com/browse/JRACLOUD-61702",
+   "truth": {
+    "key": "JRACLOUD-36467",
+    "title": "Ability to configure/select which overview section is shown by default when a Project is opened i.e. a landing page"
+   },
+   "picked": {
+    "key": "JRACLOUD-59453",
+    "title": "Ability to change which Permission Scheme is used by default when creating new projects"
+   },
+   "inTop3": true,
+   "confidence": "check"
+  },
+  {
+   "request": "JRACLOUD-29874",
+   "title": "A build-in notification system and a history log ",
+   "url": "https://jira.atlassian.com/browse/JRACLOUD-29874",
+   "truth": {
+    "key": "JRACLOUD-30286",
+    "title": "Ability to see WorkBox-like notifications in JIRA"
+   },
+   "picked": {
+    "key": "CONFCLOUD-22396",
+    "title": "Track sharing page history"
+   },
+   "inTop3": false,
+   "confidence": "check"
+  },
+  {
+   "request": "JSDCLOUD-8228",
+   "title": "Option to set organization as watcher when creating requests that are shared with organization",
+   "url": "https://jira.atlassian.com/browse/JSDCLOUD-8228",
+   "truth": {
+    "key": "JSDCLOUD-14475",
+    "title": "More ways to work with Organization field in Automation - conditions, action to send email to users in an organization, identify organization of request participants"
+   },
+   "picked": {
+    "key": "CONFCLOUD-45480",
+    "title": "Disable Notify Watchers By default in Confluence"
+   },
+   "inTop3": false,
+   "confidence": "no match"
+  },
+  {
+   "request": "JRACLOUD-34882",
+   "title": "Allow project administrators to configure more project settings",
+   "url": "https://jira.atlassian.com/browse/JRACLOUD-34882",
+   "truth": {
+    "key": "JRACLOUD-3156",
+    "title": "Required: Project Group Administrator"
+   },
+   "picked": {
+    "key": "JRACLOUD-16325",
+    "title": "Customise Issue Links per project"
+   },
+   "inTop3": false,
+   "confidence": "no match"
+  },
+  {
+   "request": "JSDCLOUD-2368",
+   "title": "Edit issue details in customer portal",
+   "url": "https://jira.atlassian.com/browse/JSDCLOUD-2368",
+   "truth": {
+    "key": "JSDCLOUD-93",
+    "title": "Allow Editing of Fields through the Service Desk Request"
+   },
+   "picked": {
+    "key": "JSDCLOUD-1506",
+    "title": "Use Jira Wiki Editor in Customer portal "
+   },
+   "inTop3": false,
+   "confidence": "no match"
+  },
+  {
+   "request": "JRACLOUD-36170",
+   "title": "As a jira-administrator, I would like to specify the Global (non-configured project) Issue Type Scheme.",
+   "url": "https://jira.atlassian.com/browse/JRACLOUD-36170",
+   "truth": {
+    "key": "JRACLOUD-8926",
+    "title": "It should be possible to choose which issue type scheme is used by default"
+   },
+   "picked": {
+    "key": "JRACLOUD-87186",
+    "title": "As a team-managed user, I want to be able to define a default issue type in the project's settings"
+   },
+   "inTop3": true,
+   "confidence": "no match"
+  },
+  {
+   "request": "JRACLOUD-68543",
+   "title": "Ability to order the linked Issues",
+   "url": "https://jira.atlassian.com/browse/JRACLOUD-68543",
+   "truth": {
+    "key": "JRACLOUD-16281",
+    "title": "Allow to sort / customise the order of Issue Links"
+   },
+   "picked": {
+    "key": "JRACLOUD-36490",
+    "title": "Add columns / fields to the Linked issues section"
+   },
+   "inTop3": true,
+   "confidence": "very likely"
+  },
+  {
+   "request": "CONFCLOUD-34762",
+   "title": "Audit Log in UI for Confluence",
+   "url": "https://jira.atlassian.com/browse/CONFCLOUD-34762",
+   "truth": {
+    "key": "CONFCLOUD-5231",
+    "title": "Page history should show when a page has been moved from one space to another"
+   },
+   "picked": {
+    "key": "JRACLOUD-68267",
+    "title": "Jira audit log retention period needs to be increased"
+   },
+   "inTop3": false,
+   "confidence": "likely"
+  },
+  {
+   "request": "JRACLOUD-35903",
+   "title": "Two dimensional filter gadget should include estimate fields",
+   "url": "https://jira.atlassian.com/browse/JRACLOUD-35903",
+   "truth": {
+    "key": "JRACLOUD-62109",
+    "title": "Make it possible to summarize Story Points, and other custom fields, in Two Dimensional Gadget or other statistics view"
+   },
+   "picked": {
+    "key": "JSDCLOUD-4770",
+    "title": "Add \"Organization\" field on \"Statistic Type\" option for Issue Statistic gadget and other gadgets"
+   },
+   "inTop3": true,
+   "confidence": "check"
+  },
+  {
+   "request": "JRACLOUD-62344",
+   "title": "Increase the size of the Status \"label\" displayed",
+   "url": "https://jira.atlassian.com/browse/JRACLOUD-62344",
+   "truth": {
+    "key": "JRACLOUD-63999",
+    "title": "Ability to customize workflow status colors (status category colours)"
+   },
+   "picked": {
+    "key": "CONFCLOUD-6810",
+    "title": "Watch Labels"
+   },
+   "inTop3": false,
+   "confidence": "no match"
+  },
+  {
+   "request": "JRACLOUD-36283",
+   "title": "Passivating a Componenet",
+   "url": "https://jira.atlassian.com/browse/JRACLOUD-36283",
+   "truth": {
+    "key": "JRACLOUD-10507",
+    "title": "Archive project components"
+   },
+   "picked": {
+    "key": "JRACLOUD-846",
+    "title": "Support for subcomponents"
+   },
+   "inTop3": false,
+   "confidence": "check"
+  },
+  {
+   "request": "CLOUD-9226",
+   "title": "Allow Custom CSS",
+   "url": "https://jira.atlassian.com/browse/CLOUD-9226",
+   "truth": {
+    "key": "CONFCLOUD-36137",
+    "title": "Allow customized CSS in Confluence Cloud"
+   },
+   "picked": {
+    "key": "JSDCLOUD-1673",
+    "title": "Enable custom css for JIRA Service Desk"
+   },
+   "inTop3": true,
+   "confidence": "check"
+  },
+  {
+   "request": "JRACLOUD-26630",
+   "title": "Maintenance Mode for Jira",
+   "url": "https://jira.atlassian.com/browse/JRACLOUD-26630",
+   "truth": {
+    "key": "JRACLOUD-1924",
+    "title": "Ability to make Jira 'read only'"
+   },
+   "picked": {
+    "key": "JRACLOUD-92365",
+    "title": "As a developer, I want the Issue Detail View in the plan and work mode to support the different JIRA custom field abstract classes so that my own custom field can be displayed"
+   },
+   "inTop3": false,
+   "confidence": "no match"
+  },
+  {
+   "request": "JSWCLOUD-13628",
+   "title": "Allow user to hide Sprints from Backlog page",
+   "url": "https://jira.atlassian.com/browse/JSWCLOUD-13628",
+   "truth": {
+    "key": "JRACLOUD-90759",
+    "title": "Collapse/Expand All button to collapse or expand all sprints in the Backlog"
+   },
+   "picked": {
+    "key": "JRACLOUD-85706",
+    "title": "Able to collapse columns on Kanban and Scrum boards"
+   },
+   "inTop3": true,
+   "confidence": "check"
+  },
+  {
+   "request": "JRACLOUD-67824",
+   "title": "Ability to move Single Project to New Instance",
+   "url": "https://jira.atlassian.com/browse/JRACLOUD-67824",
+   "truth": {
+    "key": "JRACLOUD-34307",
+    "title": "Allow Single Project Export - offline backup that can be re-imported"
+   },
+   "picked": {
+    "key": "JSDCLOUD-1317",
+    "title": "Ability to copy request types to another Service Management project."
+   },
+   "inTop3": true,
+   "confidence": "check"
+  },
+  {
+   "request": "JRACLOUD-74798",
+   "title": "Project status - archive project",
+   "url": "https://jira.atlassian.com/browse/JRACLOUD-74798",
+   "truth": {
+    "key": "JRACLOUD-77966",
+    "title": "Ability to archive projects in Standard Plan"
+   },
+   "picked": {
+    "key": "JRACLOUD-10507",
+    "title": "Archive project components"
+   },
+   "inTop3": true,
+   "confidence": "very likely"
+  },
+  {
+   "request": "JSWCLOUD-9686",
+   "title": "As an admin, I'd like the ability to limit the number of issues on rows and/or columns in Kanban board",
+   "url": "https://jira.atlassian.com/browse/JSWCLOUD-9686",
+   "truth": {
+    "key": "JRACLOUD-86557",
+    "title": "Ability to have cell Swimlane min/max constraints"
+   },
+   "picked": {
+    "key": "JRACLOUD-86585",
+    "title": "As a project manager I would like to spread one Kanban WIP limit across multiple subcolumns"
+   },
+   "inTop3": false,
+   "confidence": "check"
+  },
+  {
+   "request": "JRACLOUD-73048",
+   "title": "Make file markup available in the new issue view",
+   "url": "https://jira.atlassian.com/browse/JRACLOUD-73048",
+   "truth": {
+    "key": "JRACLOUD-72631",
+    "title": "Provide users with a plain text markdown editor"
+   },
+   "picked": {
+    "key": "JRACLOUD-72506",
+    "title": "Creating/Adding Child/subtask should allow selecting any project"
+   },
+   "inTop3": false,
+   "confidence": "no match"
+  },
+  {
+   "request": "CONFCLOUD-74349",
+   "title": "Include legacy fields in the Unified User Profile",
+   "url": "https://jira.atlassian.com/browse/CONFCLOUD-74349",
+   "truth": {
+    "key": "JRACLOUD-6354",
+    "title": "Custom User Properties"
+   },
+   "picked": {
+    "key": "CONFCLOUD-5286",
+    "title": "Allow user profiles to be customised"
+   },
+   "inTop3": false,
+   "confidence": "check"
+  },
+  {
+   "request": "JRACLOUD-34797",
+   "title": "Configuration of Default Comment and Worklog Visibility on Project Level",
+   "url": "https://jira.atlassian.com/browse/JRACLOUD-34797",
+   "truth": {
+    "key": "JRACLOUD-9091",
+    "title": "Default value for \"Comment Viewable By\""
+   },
+   "picked": {
+    "key": "JRACLOUD-36467",
+    "title": "Ability to configure/select which overview section is shown by default when a Project is opened i.e. a landing page"
+   },
+   "inTop3": true,
+   "confidence": "no match"
+  },
+  {
+   "request": "JRACLOUD-1714",
+   "title": "When saving the change log for description, save a diff",
+   "url": "https://jira.atlassian.com/browse/JRACLOUD-1714",
+   "truth": {
+    "key": "JRACLOUD-20112",
+    "title": "See side-by-side highlighted diffs of issue text-fields in history as if they were source-code"
+   },
+   "picked": {
+    "key": "JRACLOUD-76121",
+    "title": "Auto-saving the Description in new issue view"
+   },
+   "inTop3": false,
+   "confidence": "check"
+  },
+  {
+   "request": "JRACLOUD-41401",
+   "title": "Clone permission",
+   "url": "https://jira.atlassian.com/browse/JRACLOUD-41401",
+   "truth": {
+    "key": "JRACLOUD-8497",
+    "title": "Ability to disable \"Clone Issue\" link per project"
+   },
+   "picked": {
+    "key": "JRACLOUD-5052",
+    "title": "Allow different \"Clone Issue\" options"
+   },
+   "inTop3": false,
+   "confidence": "check"
+  },
+  {
+   "request": "JSWCLOUD-9740",
+   "title": "As a board user, be able to filter on Epics, Versions and Users",
+   "url": "https://jira.atlassian.com/browse/JSWCLOUD-9740",
+   "truth": {
+    "key": "JRACLOUD-85789",
+    "title": "Quick filters which displays a drop-down for each value for a field"
+   },
+   "picked": {
+    "key": "JRACLOUD-67108",
+    "title": "JQL to filter issues with/without subtasks / child issues"
+   },
+   "inTop3": false,
+   "confidence": "likely"
+  },
+  {
+   "request": "JRACLOUD-82719",
+   "title": "Ability to lock certain custom field value",
+   "url": "https://jira.atlassian.com/browse/JRACLOUD-82719",
+   "truth": {
+    "key": "JRACLOUD-69298",
+    "title": "Allow fields to be hidden/edited when certain group or users views a ticket i.e field-level security"
+   },
+   "picked": {
+    "key": "JRACLOUD-7936",
+    "title": "Add 3+ level cascading custom field type"
+   },
+   "inTop3": false,
+   "confidence": "check"
+  },
+  {
+   "request": "JSWCLOUD-6474",
+   "title": "Enable Common Configuration for all the boards",
+   "url": "https://jira.atlassian.com/browse/JSWCLOUD-6474",
+   "truth": {
+    "key": "JRACLOUD-94946",
+    "title": "As a Scrum Master I would like to use a predefined template for my Agile Board"
+   },
+   "picked": {
+    "key": "JRACLOUD-94779",
+    "title": "Add the ability to define board configuration through the REST API"
+   },
+   "inTop3": false,
+   "confidence": "check"
+  },
+  {
+   "request": "JRACLOUD-69843",
+   "title": "reporting on change history - Calculation of time spent in a particular status",
+   "url": "https://jira.atlassian.com/browse/JRACLOUD-69843",
+   "truth": {
+    "key": "JRACLOUD-63103",
+    "title": "Way to collect exact time a issue spend in a workflow (Time in status) - JIRA Cloud"
+   },
+   "picked": {
+    "key": "JRACLOUD-90221",
+    "title": "Implement report for tracking time in status in JIRA"
+   },
+   "inTop3": true,
+   "confidence": "likely"
+  },
+  {
+   "request": "JRACLOUD-87529",
+   "title": "Pinned comments",
+   "url": "https://jira.atlassian.com/browse/JRACLOUD-87529",
+   "truth": {
+    "key": "JRACLOUD-74995",
+    "title": "Pin a Comment on an Issue"
+   },
+   "picked": {
+    "key": "JRACLOUD-60438",
+    "title": "Pin multiple/important comments to the very top of issue"
+   },
+   "inTop3": true,
+   "confidence": "very likely"
+  },
+  {
+   "request": "JRACLOUD-89313",
+   "title": "Ability to show custom fields in scope section",
+   "url": "https://jira.atlassian.com/browse/JRACLOUD-89313",
+   "truth": {
+    "key": "JRACLOUD-88146",
+    "title": "Extend the support of custom fields in Advanced Roadmaps"
+   },
+   "picked": {
+    "key": "JRACLOUD-1991",
+    "title": "Custom fields for Projects"
+   },
+   "inTop3": false,
+   "confidence": "no match"
+  },
+  {
+   "request": "JRACLOUD-67019",
+   "title": "Strange behavior with Contains operator when Text is separated from Number with an Underscore",
+   "url": "https://jira.atlassian.com/browse/JRACLOUD-67019",
+   "truth": {
+    "key": "JRACLOUD-75866",
+    "title": "Searching JIRA issues for special characters (in text fields) does not work"
+   },
+   "picked": {
+    "key": "JRACLOUD-7582",
+    "title": "Inconsistency in rendering of number fields"
+   },
+   "inTop3": true,
+   "confidence": "no match"
+  }
+ ]
+}

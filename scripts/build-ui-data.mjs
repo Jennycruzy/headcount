@@ -41,5 +41,7 @@ const sets = Object.entries(results.sets).map(([name, s]) => ({
   firstPick: s.all.firstPick, top3: s.all.top3, keywordFirstPick: s.all.keywordFirstPick, keywordTop3: s.all.keywordTop3,
   byConfidence: s.all.byConfidence, refusedCorrectly: s.all.refusedCorrectly, tuning: s.tuningHalf, heldOut: s.heldOutHalf,
 }));
-fs.writeFileSync(path.join(out, 'evidence-ui.json'), JSON.stringify({ sets, tradeoff: results.noMatchTradeoff, matcher: results.matcher.params || null, model: results.model.name }));
+const st = read('evidence/selftest.json');
+const selftest = { n: st.n, cold: st.cold, keyword: st.keyword, withLinks: st.withLinks, misses: st.misses.length, inTop3: st.misses.filter((m) => m.inTop3).length };
+fs.writeFileSync(path.join(out, 'evidence-ui.json'), JSON.stringify({ selftest, sets, tradeoff: results.noMatchTradeoff, matcher: results.matcher.params || null, model: results.model.name }));
 console.log('ui data', ideas.length, 'ideas', incoming.length, 'incoming', sets.length, 'sets');

@@ -5,6 +5,8 @@ const read = (p) => fs.readFileSync(new URL(`../${p}`, import.meta.url), 'utf8')
 const results = JSON.parse(read('evidence/results.json'));
 const readme = read('README.md');
 
+const selftest = JSON.parse(read('evidence/selftest.json'));
+
 describe('README', () => {
   const block = readme.split('<!-- numbers:start -->')[1].split('<!-- numbers:end -->')[0];
   const rows = block.split('\n').filter((l) => l.startsWith('|')).slice(2);
@@ -35,6 +37,16 @@ describe('README', () => {
   });
 
   it('names the commands that reproduce the numbers', () => {
-    for (const c of ['npm test', 'npm run fetch-model', 'npm run evidence']) expect(readme).toContain(c);
+    for (const c of ['npm test', 'npm run fetch-model', 'npm run evidence', 'npm run selftest-sample']) expect(readme).toContain(c);
+  });
+
+  it('carries the self-test numbers from evidence/selftest.json, and only those', () => {
+    const part = readme.split('<!-- selftest:start -->')[1].split('<!-- selftest:end -->')[0];
+    expect(part).toContain(`${selftest.cold.firstPick}%`);
+    expect(part).toContain(`${selftest.cold.top3}%`);
+    expect(part).toContain(`${selftest.keyword.firstPick}%`);
+    expect(part).toContain(`${selftest.keyword.top3}%`);
+    expect(part).toContain(`${selftest.misses.length} misses`);
+    expect(readme).toContain('npm run selftest-sample');
   });
 });

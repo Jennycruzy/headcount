@@ -6,14 +6,14 @@ Headcount shows how many people asked for each idea in your Jira backlog, includ
 
 On Atlassian's own public tracker, the idea `JRACLOUD-87269` shows 130 votes. Another 112 votes sit on requests that were closed against it, and 29 distinct people filed or commented on the idea and those requests. Press Recover in the Demand Map and the idea grows to include all of them. Votes and people are kept as separate numbers, because a vote does not say who voted. Every number opens the list of public issues it came from.
 
-The Demand Map is a night map of ideas: each idea is a lamp, sized by the people behind it. Closed requests drift out of the dark and settle on their idea, and the ranked list beside the map re-sorts as they arrive. A time slider replays the backlog from 2002 to today. The list is fully usable from the keyboard, and the motion turns off when your system asks for reduced motion.
+The Demand Map is a night map of ideas: each idea is a lamp, sized by the people behind it, and ideas that mean similar things sit together in labelled themes. Closed requests stream in from three source edges at the left and settle on their idea, the ranked list beside the map re-sorts as they arrive, and a Biggest climbs strip shows which ideas moved most. A time slider replays the backlog from 2002 to today. The list is fully usable from the keyboard, and the motion turns off when your system asks for reduced motion.
 
 ## What is in the app
 
 - **Demand Map** with a ranked list, a people/votes switch and the time-lapse.
-- **Morning queue**: each open request arrives with the idea Headcount proposes. Approve with `A`, pick another with `1`, `2`, `3`, mark it not a match with `N`, or start a new idea. Every link can be undone, and the idea's count goes back to what it was.
-- **Evidence** for any idea, in the Map and as a panel on the Jira issue: the people, the requests, and the link to each source.
-- **Self-test**: hides the links your team already made, finds each request's idea again and scores itself next to keyword search. It only reads.
+- **Morning queue**: each open request arrives with the idea Headcount proposes. On the sample, 25 of the cards are real requests the public tracker closed into one of the sample ideas, held back from it so you can match them yourself; after you decide, the card says which idea the public tracker chose, and the queue counts how many of your approvals matched. Approve with `A`, pick another with `1`, `2`, `3`, mark it not a match with `N`, or start a new idea. Every link can be undone, and the idea's count goes back to what it was.
+- **Evidence** for any idea, in the Map and as a panel on the Jira issue: the people who filed or commented on the idea, the people Recover found in its requests, and the link to each source.
+- **Self-test**: takes every request off its idea, finds the idea again from its title and scores itself next to keyword search, listing every miss. It only reads.
 - **How we know**: the measured tables below, plus a box where you can try your own request.
 - **Sample backlog**: load 302 real public ideas with their closed requests into a project you own, and see all of the above on real data.
 
@@ -31,6 +31,19 @@ The matcher runs inside the Forge app with no outside service. It was measured o
 <!-- numbers:end -->
 
 Two numbers per test, side by side: the first-pick column is the hard number, the "very likely" column is how often the matcher is right when it is most sure (counted over all requests of the test, including those with no idea in the list). Both come from the same run. The full tables, with the requests that had no idea in the list and the split between tuning and held-out requests, are in [evidence/RESULTS.md](evidence/RESULTS.md).
+
+## Self-test on the sample
+
+The self-test runs on the sample's closed requests with every request taken off its idea, so each idea is known by its title alone. The numbers are written by `npm run selftest-sample` into `evidence/selftest.json`, offline, with the same engine and matcher the app runs.
+
+<!-- selftest:start -->
+| Search | First pick | Top 3 |
+|---|---|---|
+| Headcount | 57% | 76% |
+| Keyword search | 48% | 69% |
+
+43 misses, 19 of them with the right idea in the top 3. With the team's links kept the first pick is 100%; sister requests share titles, so that figure flatters the matcher.
+<!-- selftest:end -->
 
 ## How it works
 
