@@ -29,6 +29,8 @@ export function MapScreen({ data: DATA, load, counts, jiraKey, onOpenQueue, init
   const [job, setJob] = useState<Job | null>(null);
   const [banner, setBanner] = useState<string | null>(null);
   const raf = useRef(0);
+  // The list scrolls to the biggest climber only after Recover is pressed here, never when it opens on counts that already exist.
+  const pressedRecover = useRef(false);
   const recovered = recover >= 0.7;
   const done = recover >= 1;
 
@@ -73,6 +75,7 @@ export function MapScreen({ data: DATA, load, counts, jiraKey, onOpenQueue, init
   const loadShare = load && load.state !== 'none' ? Math.min(1, (load.created ?? 0) / Math.max(1, load.total)) : 1;
 
   const startRecover = useCallback(async () => {
+    pressedRecover.current = true;
     setBanner(null);
     if (reduced) setRecover(1);
     else {
@@ -92,7 +95,7 @@ export function MapScreen({ data: DATA, load, counts, jiraKey, onOpenQueue, init
   useEffect(() => () => cancelAnimationFrame(raf.current), []);
   // When Recover finishes, show where the biggest climber now sits in the ranked list.
   useEffect(() => {
-    if (!done || !climbs.length || unit !== 'people') return;
+    if (!done || !pressedRecover.current || !climbs.length || unit !== 'people') return;
     const key = climbs[0].idea.k;
     setFocus(key);
     const at = rows.findIndex((r) => r.idea.k === key);

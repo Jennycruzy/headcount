@@ -31,6 +31,17 @@ const laneOf = (kind: number) => (kind === 0 ? LANE_Y[0] : kind === 2 ? LANE_Y[1
 const LANE_X0 = -478; const LANE_W = 86;
 export const LANE_COLORS = ['#6fb8ff', '#ff8f70', '#b9a6ff'];
 export const laneColor = (kind: number) => (kind === 0 ? LANE_COLORS[0] : kind === 1 ? LANE_COLORS[1] : LANE_COLORS[2]);
+type Box = { x0: number; y0: number; x1: number; y1: number };
+const hit = (a: Box, b: Box) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
+let measureCtx: CanvasRenderingContext2D | null | undefined;
+/** Width of a label in pixels at the map's label size. */
+function textWidth(text: string, px: number, weight = 400): number {
+  if (measureCtx === undefined) measureCtx = typeof document !== 'undefined' ? document.createElement('canvas').getContext('2d') : null;
+  if (!measureCtx) return text.length * px * 0.56;
+  measureCtx.font = `${weight} ${px}px system-ui, sans-serif`;
+  return measureCtx.measureText(text).width;
+}
+const BAR_H = 54; // the controls along the top (Recover, Count by, the size legend) and the time-lapse along the bottom
 const rnd = (n: number) => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
 
 const FS = `varying vec3 vC; varying float vA; void main(){ float d=length(gl_PointCoord-0.5); if(d>0.5||vA<=0.0) discard; gl_FragColor=vec4(vC,(0.5-d)*1.6*vA); }`;
@@ -171,6 +182,42 @@ export function DemandMap(props: MapProps) {
   useEffect(() => { api.current?.dirty(); }, [props.recover, props.now, props.load, props.unit, props.ideas]);
 
   const pos = (i: number): [number, number] => (api.current && size.w ? api.current.toCss(i) : [0, 0]);
+  /**
+   * Which idea labels fit. The theme labels, the lane captions, the controls and the legend are placed first; an idea label
+   * takes the right of its dot, then the left, and is left out when both would sit on something already placed.
+   */
+  const placedIdeaLabels = (): { i: number; x: number; y: number; left: boolean }[] => {
+    if (!api.current || !size.w) return [];
+    const taken: Box[] = [{ x0: 0, y0: 0, x1: size.w, y1: BAR_H }, { x0: 0, y0: size.h - BAR_H, x1: size.w, y1: size.h }];
+    const [, sy] = api.current.scale();
+    for (const c of props.clusters) {
+      if (!c.label) continue;
+      const [x, y] = api.current.xy(c.x, c.y); const w = textWidth(c.label, 11); const bottom = y - (c.r + 0.045) * sy - 2;
+      taken.push({ x0: x - w / 2 - 3, x1: x + w / 2 + 3, y0: bottom - 15, y1: bottom + 1 });
+    }
+    for (const l of props.lanes) {
+      const top = (0.5 - laneOf(l.kind)[0]) * size.h;
+      const w = Math.max(textWidth(l.label, 11, 600), textWidth(`${l.count.toLocaleString('en-US')} ${l.note}`, 11));
+      taken.push({ x0: 6, x1: 16 + w + 4, y0: top - 34, y1: top - 2 });
+    }
+    for (const m of props.marks) {
+      const [x, y] = pos(m.idx); const w = textWidth(m.text, 12, 600) + 22; const flip = x > size.w - 300;
+      taken.push({ x0: flip ? x - w : x, x1: flip ? x : x + w, y0: y - 10, y1: y + 10 });
+    }
+    const out: { i: number; x: number; y: number; left: boolean }[] = [];
+    for (const i of props.labelIdx) {
+      if (props.ideas[i].born > props.now) continue;
+      const [x, y] = pos(i); const w = textWidth(props.labelText(i), 12);
+      const sides = x > size.w - 230 ? [true, false] : [false, true];
+      for (const left of sides) {
+        const box: Box = left ? { x0: x - 10 - w, x1: x - 10, y0: y - 8, y1: y + 8 } : { x0: x + 10, x1: x + 10 + w, y0: y - 8, y1: y + 8 };
+        if (box.x0 < 2 || box.x1 > size.w - 2) continue;
+        if (taken.some((t) => hit(t, box))) continue;
+        taken.push(box); out.push({ i, x, y, left }); break;
+      }
+    }
+    return out;
+  };
   const nearest = (clientX: number, clientY: number) => {
     const r = host.current!.getBoundingClientRect();
     let best = -1; let bd = 18 * 18;
@@ -203,7 +250,7 @@ export function DemandMap(props: MapProps) {
                 <i className="edge" /><span className="lane-lbl"><b>{l.label}</b>{l.count.toLocaleString('en-US')} {l.note}</span>
               </div>
             ); })}
-            {props.labelIdx.map((i) => { const [x, y] = pos(i); return props.ideas[i].born <= props.now ? <div key={props.ideas[i].k} className="lbl" style={{ left: x, top: y, transform: x > size.w - 230 ? 'translate(calc(-100% - 10px), -50%)' : undefined }}>{props.labelText(i)}</div> : null; })}
+            {placedIdeaLabels().map((l) => <div key={props.ideas[l.i].k} className="lbl" style={{ left: l.x, top: l.y, transform: l.left ? 'translate(calc(-100% - 10px), -50%)' : undefined }}>{props.labelText(l.i)}</div>)}
             {props.marks.map((m) => { const [x, y] = pos(m.idx); return <div key={m.idx} className="mark" style={{ left: x, top: y, transform: x > size.w - 300 ? 'translate(-100%, 0)' : undefined }}><i className="ring" /><span className="mark-lbl" style={x > size.w - 300 ? { right: 22, left: 'auto' } : undefined}>{m.text}</span></div>; })}
           </>
         )}
