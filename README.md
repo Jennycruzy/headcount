@@ -1,0 +1,53 @@
+# Headcount
+
+Headcount shows how many people asked for each idea in your Jira backlog. It matches new requests to the idea they belong to, counts the people behind each idea, and lets you approve every match in one click.
+
+## How well it matches
+
+The matcher runs inside the Forge app with no outside service. It was measured on real requests from public trackers, against a plain keyword search over idea titles. The numbers below are written by `npm run evidence` from `evidence/results.json`.
+
+<!-- numbers:start -->
+| Test | Ideas | Requests with an idea | First pick | Top 3 | Keyword search first pick | Right when it says "very likely" |
+|---|---|---|---|---|---|---|
+| Hard set, 300 ideas | 300 | 60 | 58.3% | 78.3% | 31.7% | 100% (17 of 17) |
+| Requests filed in 2026, 300 ideas | 300 | 30 | 83.3% | 90% | 70% | 100% (17 of 17) |
+| 1,500 ideas | 1,500 | 60 | 61.7% | 73.3% | 26.7% | 100% (12 of 12) |
+| Apache Spark, 1,500 issues | 1,500 | 60 | 43.3% | 55% | 40% | 88.9% (8 of 9) |
+<!-- numbers:end -->
+
+Two numbers per test, side by side: the first-pick column is the hard number, the "very likely" column is how often the matcher is right when it is most sure (counted over all requests of the test, including those with no idea in the list). Both come from the same run. The full tables, with the requests that had no idea in the list and the split between tuning and held-out requests, are in [evidence/RESULTS.md](evidence/RESULTS.md).
+
+## How it works
+
+1. Every idea is scored against a request in two ways: a keyword score (BM25 over the idea title, its description and the titles of requests already linked to it) and a meaning score (the bge-small-en-v1.5 model, 8-bit, running inside the Forge function).
+2. The idea's meaning score is the best of three: its title, its title with description, and any request already linked to it.
+3. The two scores are added with a keyword weight that was chosen on a tuning half of the test requests. The held-out half was never used for tuning.
+4. The result carries a confidence word: "very likely", "likely" or "check". Below a floor the matcher says "no match" and suggests a new idea.
+5. Nothing is linked without a person approving it.
+
+## Run it
+
+```
+npm install
+npm run fetch-model     # downloads the model and checks its sha256
+npm test                # tokenizer, vector, keyword, blend and confidence tests
+npm run evidence        # re-measures every number above
+```
+
+`npm run fetch-model` writes the model files to `src/matcher/generated/`. They are not committed. The Forge bundle imports them, so run it before `forge deploy`.
+
+The interface is in `static/headcount-ui`. Build it with `npm run build:ui` (run `npm install` inside that folder first).
+
+To put the app on a site you own: `forge register`, then `npm run fetch-model`, `npm run build:ui` and `forge deploy`. The app id in `manifest.yml` is filled in by `forge register`. The function needs 1024 MB, which the manifest sets.
+
+### What `npm run evidence` does
+
+The repository holds only keys, titles, answer keys and sha256 hashes of the texts. The texts themselves are public, so the script downloads them from jira.atlassian.com and issues.apache.org (two requests a second at most), checks each one against its hash, and caches it in `.cache/`. It then runs the same matcher code the Forge app runs and rewrites `evidence/results.json`, `evidence/RESULTS.md` and the table above. The result is the same on every run.
+
+## What the sample shows
+
+`JRACLOUD-87269` on Atlassian's public tracker shows 130 votes. Another 112 votes sit on requests that were closed against it, and 29 distinct people filed or commented on the idea and those requests. Votes and people are kept as separate numbers, because a vote does not say who voted. The figures come from `app/sample/snapshot.json`; each row links to its public source issue.
+
+## Sample backlog
+
+`app/sample/snapshot.json` holds public facts from jira.atlassian.com: issue key, title, dates, status, vote count, the links between issues, and a salted hash of each public account id so people can be counted without names. It holds no descriptions and no comment text. Every row links to its public source issue. `evidence/sample.sha256` locks the file. `node scripts/build-sample.mjs` rebuilds it from the public site, and `node scripts/build-sample-vectors.mjs` recomputes the stored vectors for the sample titles.

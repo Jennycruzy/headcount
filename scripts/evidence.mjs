@@ -73,7 +73,7 @@ if (fs.existsSync(readme)) {
   const t = fs.readFileSync(readme, 'utf8');
   const a = '<!-- numbers:start -->'; const b = '<!-- numbers:end -->';
   if (t.includes(a) && t.includes(b)) {
-    const rows = ['| Test | Ideas | Requests | First pick | Top 3 | Keyword search first pick | When it says "very likely" |', '|---|---|---|---|---|---|---|'];
+    const rows = ['| Test | Ideas | Requests with an idea | First pick | Top 3 | Keyword search first pick | Right when it says "very likely" |', '|---|---|---|---|---|---|---|'];
     for (const n of SET_NAMES) { const s = results.sets[n]; const v = s.all.byConfidence['very likely']; rows.push(`| ${label[n]} | ${s.ideas.toLocaleString('en-US')} | ${s.all.withIdea} | ${pc(s.all.firstPick)} | ${pc(s.all.top3)} | ${pc(s.all.keywordFirstPick)} | ${v.requests ? `${pc(v.precision)} (${v.right} of ${v.requests})` : 'none'} |`); }
     fs.writeFileSync(readme, t.slice(0, t.indexOf(a) + a.length) + '\n' + rows.join('\n') + '\n' + t.slice(t.indexOf(b)));
   }
