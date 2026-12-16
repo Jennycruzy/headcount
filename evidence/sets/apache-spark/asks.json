@@ -1,0 +1,542 @@
+[
+ {
+  "id": "A1",
+  "key": "SPARK-29103",
+  "title": "CheckAnalysis for data source V2 ALTER TABLE ignores case sensitivity",
+  "textSha256": "d4f6e33eed9b03dddacf8764caabcaade520be5e04199f6770ecd0ed1f0a58f1"
+ },
+ {
+  "id": "A2",
+  "key": "SPARK-47393",
+  "title": "Collation info should be exposed through system view",
+  "textSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ {
+  "id": "A3",
+  "key": "SPARK-6801",
+  "title": "spark-submit is not able to identify Alive Master in case of multiple master",
+  "textSha256": "f8517993df08cfd26f2be621cba08bd98ca3c0a89933b01915e59ffaf08423b6"
+ },
+ {
+  "id": "A4",
+  "key": "SPARK-32102",
+  "title": "Broken link to java source code in Spark Scala api doc",
+  "textSha256": "2a6b3c39d9cdbea0b0df76b44b8238d5441b49ca7fb7f1d63342edfca384732d"
+ },
+ {
+  "id": "A5",
+  "key": "SPARK-57578",
+  "title": "[SQL] UTF8String.codePointFrom/trimLeft/trimRight out-of-bounds read on truncated trailing UTF-8 sequences",
+  "textSha256": "93b2ce5bbf34b5b1e0a7879e48853c610865f82fb2dd6b18d5317029082265db"
+ },
+ {
+  "id": "A6",
+  "key": "SPARK-2611",
+  "title": "VPC Issue while creating an ec2 cluster",
+  "textSha256": "3dfed8842cc877a132a1831ad67495b42875bed6205c67cec426791e907fcbe9"
+ },
+ {
+  "id": "A7",
+  "key": "SPARK-27810",
+  "title": "PySpark breaks Cloudpickle serialization of collections.namedtuple objects",
+  "textSha256": "7007e459923b3d83c509ce6ab3b657183aeb554f0a06f159fa52a4f6b27efdd5"
+ },
+ {
+  "id": "A8",
+  "key": "SPARK-6610",
+  "title": "mlllib explicit ALS checkpoint does not work",
+  "textSha256": "823c5b623ef3488a2726bcc36c28e3a88277501759f3a7a58a725c6be0353214"
+ },
+ {
+  "id": "A9",
+  "key": "SPARK-32775",
+  "title": "[k8s] Spark client dependency support ignores non-local paths",
+  "textSha256": "c799d01086627f5255b01b6f0abb8af621055654d7b6e4f75623cc89a92442ad"
+ },
+ {
+  "id": "A10",
+  "key": "SPARK-31928",
+  "title": "Flaky test: StreamingDeduplicationSuite.test no-data flag",
+  "textSha256": "95197ae4651a2a9575cdd3cacf59deaea045e8cde31f0e17db5bea4e9c6d7eb6"
+ },
+ {
+  "id": "A11",
+  "key": "SPARK-60940",
+  "title": "Vectorized Parquet/ORC readers return wrong values for map column DEFAULTs ",
+  "textSha256": "290612164f4ff15bf33a359c4054f37d12fb923ef4ac2bea09582cac01fbde21"
+ },
+ {
+  "id": "A12",
+  "key": "SPARK-5347",
+  "title": "InputMetrics bug when inputSplit is not instanceOf FileSplit",
+  "textSha256": "c3278563de371b5422cb9d590887f78d6ff18a3a7ad25904e7fbf6a7921d1b3a"
+ },
+ {
+  "id": "A13",
+  "key": "SPARK-16566",
+  "title": "Bug in SparseMatrix multiplication with SparseVector",
+  "textSha256": "a5fdc4d3f092dcfedac6fdb77adbd236ac4078433a44775724fd4306cb0849fe"
+ },
+ {
+  "id": "A14",
+  "key": "SPARK-12779",
+  "title": "StringIndexer should handle null",
+  "textSha256": "43b3b033f88ca7c8af5b6964b4f0fca69bb3e28ce264de3c4d19c740c557953c"
+ },
+ {
+  "id": "A15",
+  "key": "SPARK-2442",
+  "title": "Add a Hadoop Writable serializer",
+  "textSha256": "8663a9663ceba531846f60debc87b1df1ec42a68a0761045643fdd1211424934"
+ },
+ {
+  "id": "A16",
+  "key": "SPARK-11990",
+  "title": "DataFrame recompute UDF in some situation.",
+  "textSha256": "dd59194aac640ab60da37ac01613f70bc8c0742b2aa845381a36af205347c685"
+ },
+ {
+  "id": "A17",
+  "key": "SPARK-10927",
+  "title": "Spark history uses the application name instead of the ID",
+  "textSha256": "308514289f84b89e796583d99437abe42defb76c8d19b63abeb9280ce6b7a444"
+ },
+ {
+  "id": "A18",
+  "key": "SPARK-27712",
+  "title": "createDataFrame() reorders row",
+  "textSha256": "f989e6edf1940ee2ba82563c5bff9a61f45535f98f900dd0a1a3aaaac8236ee3"
+ },
+ {
+  "id": "A19",
+  "key": "SPARK-18756",
+  "title": "Memory leak in Spark streaming",
+  "textSha256": "951534053e230569acc952367b6223d07a37d6a6ff536968fd0c1f8baec11aae"
+ },
+ {
+  "id": "A20",
+  "key": "SPARK-7564",
+  "title": "performance bottleneck in SparkSQL using columnar storage",
+  "textSha256": "3ccbfd8039a657b8e9901bc3d2147c69a4cadf655b45cbaf35e34cf299351302"
+ },
+ {
+  "id": "A21",
+  "key": "SPARK-9685",
+  "title": "\"Unsupported dataType: char(X)\" in Hive",
+  "textSha256": "42e90b5216450c391c9578a64d2e91781adb3b47ba6185797c5f329f7b8c8aca"
+ },
+ {
+  "id": "A22",
+  "key": "SPARK-35597",
+  "title": "CTE With clause not working when using JDBC connection",
+  "textSha256": "6ca3349875170f4cbadcb1d07ede855d83eafeca763e1f4182b0ec307dfbe29d"
+ },
+ {
+  "id": "A23",
+  "key": "SPARK-17797",
+  "title": "getNumClasses support non-double datatypes",
+  "textSha256": "8dd7ab39698cdf13e542ae8f4c498a95e70de28acdef2e68c14376c4be505ea2"
+ },
+ {
+  "id": "A24",
+  "key": "SPARK-21670",
+  "title": "Encoders.bean() throws UnsupportedOperationException if Java Bean Class contains an enum",
+  "textSha256": "69c68be183936aa961ee4c324c2418a64621209d1c0c8cd3297f2d3ed39fa4d0"
+ },
+ {
+  "id": "A25",
+  "key": "SPARK-58073",
+  "title": "Avoid eagerly importing numpy in StatefulProcessorApiClient",
+  "textSha256": "6906dd3e00bf9f3f938a3c84864dc03e7eb14c5957fc0ec68cfbfa0b16b63505"
+ },
+ {
+  "id": "A26",
+  "key": "SPARK-39082",
+  "title": "Fix FsHistoryProvider race condition between update and clean app data",
+  "textSha256": "b08ab52d5c28c9d9cba179730675672f4711aae171c4a73d4a4601be93dadf81"
+ },
+ {
+  "id": "A27",
+  "key": "SPARK-32027",
+  "title": "EventLoggingListener threw  java.util.ConcurrentModificationException",
+  "textSha256": "ce45ac54c2af97c230ed4d4a1268411dd001f7240e3f65a436b34858cd9ffb9d"
+ },
+ {
+  "id": "A28",
+  "key": "SPARK-1647",
+  "title": "Prevent data loss when Streaming driver goes down",
+  "textSha256": "83121cce3a82f0cbcf1dbfa54ee2994d37f29c00427f4ccb1997031756ee3644"
+ },
+ {
+  "id": "A29",
+  "key": "SPARK-41125",
+  "title": "Simple call to createDataFrame fails with PicklingError but only on python3.11",
+  "textSha256": "c0e6517810424557ed89a8e4edab291d0b39db679d368a2329019645ed2d3eb8"
+ },
+ {
+  "id": "A30",
+  "key": "SPARK-20804",
+  "title": "Join with null safe equality fails with AnalysisException",
+  "textSha256": "32e203ed79fac7bca537807e091f05078bceaf678f752232d87ef74aea93e0b0"
+ },
+ {
+  "id": "A31",
+  "key": "SPARK-33413",
+  "title": "SparkUI / Executor Page doesn't work where under external reverse proxy",
+  "textSha256": "d902874455051a2afff8d037c690d2591a7338c2584f7b35a47653642dcb2d65"
+ },
+ {
+  "id": "A32",
+  "key": "SPARK-48619",
+  "title": "Fix GROUP BY MapType feature",
+  "textSha256": "743d4dc38ff62f411b32775712d8ee9fa7b9869ef32e61c333362dcbc71708e8"
+ },
+ {
+  "id": "A33",
+  "key": "SPARK-9007",
+  "title": "start-slave.sh changed API in 1.4 and the documentation got updated to mention the old API",
+  "textSha256": "6d678adffa803585cec1bf0d4b4eb68dc1efe6038b3d3a44ea388df0470d58e1"
+ },
+ {
+  "id": "A34",
+  "key": "SPARK-26658",
+  "title": "Pyspark job is unable to serialize large objects ",
+  "textSha256": "7da2f9cac69c43a6f32e6599916e1e8bc86fd72c1f71392ab88e62de75adfbc4"
+ },
+ {
+  "id": "A35",
+  "key": "SPARK-39842",
+  "title": "Inconsistent parsing of unusually encoded CSV",
+  "textSha256": "839505b3803bf4d1cc7b929dcd2299dfbe00b586a2901199e1b3e7ff0ad36694"
+ },
+ {
+  "id": "A36",
+  "key": "SPARK-7117",
+  "title": "SparkSQL and Spark sometimes throw exceptions when reading Parquet files.",
+  "textSha256": "3c0ed067a72ca0dcf6299d293849b919f4a5711c3138e28ca52d59086f4a5112"
+ },
+ {
+  "id": "A37",
+  "key": "SPARK-6828",
+  "title": "Spark returns misleading message when client is incompatible with server",
+  "textSha256": "9da571cc7721b20e25b9f3c906c4fb6733c3328801b05081cd2eb6ed2006b085"
+ },
+ {
+  "id": "A38",
+  "key": "SPARK-30986",
+  "title": "Structured Streaming: mapGroupsWithState UDT serialization does not work",
+  "textSha256": "cf6acca18f02545b720c33d8a4ed9d81390de7e008d0ea38be8a7c72ed07c560"
+ },
+ {
+  "id": "A39",
+  "key": "SPARK-14919",
+  "title": "Spark Cannot be used with software that requires jackson-databind 2.6+: RDDOperationScope",
+  "textSha256": "e0f1701b554dc6acc7410c3b75b650a69e6ba0e141503105bf7157357b128f95"
+ },
+ {
+  "id": "A40",
+  "key": "SPARK-39763",
+  "title": "Executor memory footprint substantially increases while reading zstd compressed parquet files",
+  "textSha256": "047ecb26f18786f31923857bea72a22d4cb30834e3020fdaaa2cdef9a96e57a5"
+ },
+ {
+  "id": "A41",
+  "key": "SPARK-1559",
+  "title": "Add conf dir to CLASSPATH in compute-classpath.sh dependent on whether SPARK_CONF_DIR is set",
+  "textSha256": "33d06aa38656560edc5f526c1c415ff9d61c40be27bc1cd51d651d6ce4d9402c"
+ },
+ {
+  "id": "A42",
+  "key": "SPARK-3587",
+  "title": "Spark SQL can't support lead() over() window function",
+  "textSha256": "62b1cced40501ee529d08ad16d631069060ed7574144eeeabe19a6423e2dd57a"
+ },
+ {
+  "id": "A43",
+  "key": "SPARK-23194",
+  "title": "from_json in FAILFAST mode doesn't fail fast, instead it just returns nulls",
+  "textSha256": "c7087836c7c39ee0c2b7b0aed5cbe03e0fc1d49284ad68b08b1f22e07ea432f5"
+ },
+ {
+  "id": "A44",
+  "key": "SPARK-26145",
+  "title": "Not Able To Read Data From Hive 3.0 Using Spark 2.3",
+  "textSha256": "a5643dbb7a3d809302c5826dc7e069071c929e1d5a485770619aa1904fc5b3df"
+ },
+ {
+  "id": "A45",
+  "key": "SPARK-30552",
+  "title": "Chained spark column expressions with distinct windows specs produce inefficient DAG",
+  "textSha256": "8fbbb6152b13ca22264659da3ed5e40696ece8d5c5be4e97dd9134a9a402e194"
+ },
+ {
+  "id": "A46",
+  "key": "SPARK-47556",
+  "title": "[K8] Spark App ID collision resulting in deleting wrong resources",
+  "textSha256": "c6ff3b74e671035ef69bd73bde3f6ea85b4a6cc1fa06dfa680c76eea5e43c411"
+ },
+ {
+  "id": "A47",
+  "key": "SPARK-47287",
+  "title": "Aggregate in not causes ",
+  "textSha256": "08ef49504e43f73354b89dae9f663bc77c41f10e23a6d3f8db0da297964737af"
+ },
+ {
+  "id": "A48",
+  "key": "SPARK-44881",
+  "title": "Executor stucked on retrying to fetch shuffle data when `java.lang.OutOfMemoryError. unable to create native thread` exception occurred.",
+  "textSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ {
+  "id": "A49",
+  "key": "SPARK-26741",
+  "title": "Analyzer incorrectly resolves aggregate function outside of Aggregate operators",
+  "textSha256": "b5ea0b483a4c02052358f705329c89fd078a5a3233d00c22ca988655b2b5ce45"
+ },
+ {
+  "id": "A50",
+  "key": "SPARK-4238",
+  "title": "Perform network-level retry of shuffle file fetches",
+  "textSha256": "8a34523f17b0f73786bafdc4a046512c18e33fc2a6e62fb20e9c1ac664208c00"
+ },
+ {
+  "id": "A51",
+  "key": "SPARK-4275",
+  "title": "./sbt/sbt assembly command fails if path has <space> in the name",
+  "textSha256": "cdf3bbd615632a94c305fe77367ff007c9ceab14aafe3a4469676f51457fd3b6"
+ },
+ {
+  "id": "A52",
+  "key": "SPARK-21002",
+  "title": "Syntax error regression when creating Hive storage handlers on Spark shell",
+  "textSha256": "54021daf52075410c828b2ec519d5e07c897e9e28db0710e22037644152fa49e"
+ },
+ {
+  "id": "A53",
+  "key": "SPARK-38512",
+  "title": "ResolveFunctions implemented incorrectly requiring multiple passes to Resolve Nested Expressions ",
+  "textSha256": "5b2ca2b6544d7671bd031aeac8d335d7fcd3d0fb25678d32fa319e37c4abd7d4"
+ },
+ {
+  "id": "A54",
+  "key": "SPARK-9701",
+  "title": "allow not automatically using HiveContext with spark-shell when hive support built in",
+  "textSha256": "50eebc3bd03cce37cc7e26475148a44cc81c79933b53c77ead0b3915a218d13c"
+ },
+ {
+  "id": "A55",
+  "key": "SPARK-22264",
+  "title": "History server will be unavailable if there is an event log file with large size",
+  "textSha256": "6dd9cc47c38be2c75668913e1d92254f06ae22dd9b88b1215c18f73b1f756c0a"
+ },
+ {
+  "id": "A56",
+  "key": "SPARK-15519",
+  "title": "Shuffle Service fails to start if first yarn.nodemanager.local-dirs is bad",
+  "textSha256": "0bd7fb97c2239040c3a111d739b5e4d02093b35fbc9c6e1b492ad2cdc52006df"
+ },
+ {
+  "id": "A57",
+  "key": "SPARK-37981",
+  "title": "Deletes columns with all Null as default.",
+  "textSha256": "0964c38c457390a2a5afe931889bb3ca3371b0cc7376842057aa7fef0aabe8fc"
+ },
+ {
+  "id": "A58",
+  "key": "SPARK-34210",
+  "title": "Cannot create a record reader because of a previous error when spark accesses the hive on HBase table ",
+  "textSha256": "42de5888dc0d34b9258c79af0841b76f9ec6ae8cfb3f6a8aa33bfad8633edaca"
+ },
+ {
+  "id": "A59",
+  "key": "SPARK-20743",
+  "title": "Spark ignores JVM Locale parsing CSV data",
+  "textSha256": "b01ce2df76107efd7b2b158d442fdad5777973ce926ca4007b665cf103e5cc79"
+ },
+ {
+  "id": "A60",
+  "key": "SPARK-58981",
+  "title": "Remove dead and broken AutoSerializer class",
+  "textSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ {
+  "id": "A61",
+  "key": "SPARK-61412",
+  "title": "Send the user agent as client_type on the execute, analyze, config, interrupt, release and error-detail requests, as PySpark does",
+  "textSha256": "afd64c9655500a7c0663b636bcd85b6dd9dd57085e448dda449a0b2abee26488"
+ },
+ {
+  "id": "A62",
+  "key": "SPARK-27114",
+  "title": "SQL Tab shows duplicate executions for some commands",
+  "textSha256": "93fe9883f2c98aa986cb11fd839c992ee399189c6e87ecf9ea156e21f71a17fa"
+ },
+ {
+  "id": "A63",
+  "key": "SPARK-42910",
+  "title": "Generic annotation of class attribute in abstract class is NOT initalized in inherited classes",
+  "textSha256": "482fb82f8037c355aa408200a6c8a6bebcc02615369e6fb3a3e5c946bd8d6d0e"
+ },
+ {
+  "id": "A64",
+  "key": "SPARK-47527",
+  "title": "Cache miss for queries using With expressions",
+  "textSha256": "8218174273a6136cb909c14338f0f693e6ad0917dac1045aaa917f01d8821d49"
+ },
+ {
+  "id": "A65",
+  "key": "SPARK-39395",
+  "title": "Spark Thriftserver enabled LDAP，Error using beeline connection: error code 49 - invalid credentials",
+  "textSha256": "495b83f9d87ffe07aa74709559a12ec224d7fd5bc41c4fea7199cc7851937803"
+ },
+ {
+  "id": "A66",
+  "key": "SPARK-28244",
+  "title": "Problem to recognize Kubernetes cluster address from Scala",
+  "textSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ {
+  "id": "A67",
+  "key": "SPARK-19528",
+  "title": "external shuffle service registration timeout is very short with heavy workloads when dynamic allocation is enabled ",
+  "textSha256": "a84f6d93822203fef4349402763a82e381902c4280ec8735ea41ea89b667de19"
+ },
+ {
+  "id": "A68",
+  "key": "SPARK-46617",
+  "title": "Create-table-if-not-exists overwrites tables",
+  "textSha256": "d4f4121322b2006bc21bd7b402cad7503a571186a0188ad8b7faee8344d3e01f"
+ },
+ {
+  "id": "A69",
+  "key": "SPARK-27685",
+  "title": "`union` doesn't promote non-nullable columns of struct to nullable",
+  "textSha256": "53df402969f9078c026769b6a3496ba8c26e2bfc0edc49dfc33caeb603541dde"
+ },
+ {
+  "id": "A70",
+  "key": "SPARK-1499",
+  "title": "Workers continuously produce failing executors",
+  "textSha256": "2b48fa8521895e3e74bd5935511d8acb76ecd719e04c0d423d9611bd69b7aea7"
+ },
+ {
+  "id": "A71",
+  "key": "SPARK-37096",
+  "title": "Where clause and where operator will report error on varchar column type",
+  "textSha256": "d79d5338f58fe3dc85193aef97b41cf557745dc232232b15fd93e718a37f883c"
+ },
+ {
+  "id": "A72",
+  "key": "SPARK-20103",
+  "title": "Spark structured steaming from kafka - last message processed again after resume from checkpoint",
+  "textSha256": "43663342f319e560ea9b6e64a3352e0c320d311a1e9e076682d4436eaf8ff706"
+ },
+ {
+  "id": "A73",
+  "key": "SPARK-49546",
+  "title": "Zookeeper node interruption causes Active spark master to exit",
+  "textSha256": "1e90520c9785e091b5c548cbb4f20c2e352b976c4c1c630f81239eedbebe996c"
+ },
+ {
+  "id": "A74",
+  "key": "SPARK-37873",
+  "title": "SQL Syntax links are broken",
+  "textSha256": "975f656c08519a053d12791b1cf262c6552846e409f6d43b177853a9ec87944a"
+ },
+ {
+  "id": "A75",
+  "key": "SPARK-34159",
+  "title": "LocalityPlacementStrategySuite hangs in Github Actions occasionally ",
+  "textSha256": "bb50a148d0a84c699f1ba4d44136ed036a5c65332e8fc6d47b9b5735c11da4f3"
+ },
+ {
+  "id": "A76",
+  "key": "SPARK-38038",
+  "title": "DataSourceV2 OrcTable can't support read partition doesn't contains \"=\"",
+  "textSha256": "aa83b3595c429166cd5c5ee0611ba19a4589ed981c20c523953b69faac9c0bdb"
+ },
+ {
+  "id": "A77",
+  "key": "SPARK-6011",
+  "title": "Out of disk space due to Spark not deleting shuffle files of lost executors",
+  "textSha256": "43d16526b4b006962dd3b2ba0dd7d3ef0c1011e74b66c2770d5b7a980ef9e910"
+ },
+ {
+  "id": "A78",
+  "key": "SPARK-21921",
+  "title": "Remove `spark.sql.parquet.cacheMetadata`",
+  "textSha256": "2e4db10a9af36e3ad32334554f0bbca74e15e02396b4021e530eaa12ac486bbb"
+ },
+ {
+  "id": "A79",
+  "key": "SPARK-26234",
+  "title": "Column list specification in INSERT statement",
+  "textSha256": "049861ecda2d8a98dd31ca116d2f9c896a50a0a3e4caceda13f16d325ebf90a1"
+ },
+ {
+  "id": "A80",
+  "key": "SPARK-40684",
+  "title": "Update embedded vis-timeline javascript resources",
+  "textSha256": "a4419f0c2dbeb29f4f5d451f8dfdb00979d2d0f2bc75c59c2874174215e7a2ef"
+ },
+ {
+  "id": "A81",
+  "key": "SPARK-35688",
+  "title": "GeneratePredicate eliminate will fail  in some case",
+  "textSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ {
+  "id": "A82",
+  "key": "SPARK-19362",
+  "title": "master UI kill link stops spark context but leave it active",
+  "textSha256": "6461a0a6b94989a9160fdf78b0200c620a1eb119f8cdd2a48f7568f91691f25b"
+ },
+ {
+  "id": "A83",
+  "key": "SPARK-12691",
+  "title": "Multiple unionAll on Dataframe goes growingly slow.",
+  "textSha256": "d271918ec3cad59fa64b1660ee7ddf6ba3b6490ac7388f9d5fd8b97cda117cba"
+ },
+ {
+  "id": "A84",
+  "key": "SPARK-6507",
+  "title": "Create separate Hive Driver instance for each SQL query in HiveThriftServer2",
+  "textSha256": "ec0ecc487a140a2c7d73c999a2fdafdd57a1f1eecc5efa140d09f6b46a41355a"
+ },
+ {
+  "id": "A85",
+  "key": "SPARK-672",
+  "title": "Executor gets stuck in a \"zombie\" state after running out of memory",
+  "textSha256": "fae3232fd8c102c335261cf305466a2bb86ef696b5936183860b3c66b9627965"
+ },
+ {
+  "id": "A86",
+  "key": "SPARK-28079",
+  "title": "CSV fails to detect corrupt record unless \"columnNameOfCorruptRecord\" is manually added to the schema",
+  "textSha256": "67f83e20753a72f48a872b71104abc286785246c99ba47f1a9ad0abeaeeeb846"
+ },
+ {
+  "id": "A87",
+  "key": "SPARK-41073",
+  "title": "Spark ThriftServer generate huge amounts of DelegationToken",
+  "textSha256": "17e9a9fde008d5f63b21ce296b5ab3f7af8418cbbb5dff6c0c3a206273ebee72"
+ },
+ {
+  "id": "A88",
+  "key": "SPARK-11348",
+  "title": "Replace addOnCompleteCallback with addTaskCompletionListener() in UnsafeExternalSorter",
+  "textSha256": "56cfaaaa6843785b9772bdd02d5067e361302df10cf6b9aef34dac2237a9ccbe"
+ },
+ {
+  "id": "A89",
+  "key": "SPARK-3563",
+  "title": "Shuffle data not always be cleaned",
+  "textSha256": "cecb14fc03fdf6716b3a3a04d293481df6edf6ad96904a830ca63a0899e0b941"
+ },
+ {
+  "id": "A90",
+  "key": "SPARK-34865",
+  "title": "cannot resolve methods when & col in spark java",
+  "textSha256": "d144481821785ac06c8cdae431c4ccf190ab9ef64188280ebb701f778a9305d6"
+ }
+]

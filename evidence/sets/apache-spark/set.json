@@ -1,0 +1,7 @@
+{
+ "name": "apache-spark",
+ "tracker": "issues.apache.org",
+ "about": "1,500 Apache Spark issues, 90 duplicate reports (60 with a matching issue, 30 with none).",
+ "asks": 90,
+ "ideas": 1500
+}

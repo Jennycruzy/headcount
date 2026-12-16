@@ -1,0 +1,1202 @@
+[
+ {
+  "id": "I1",
+  "title": "Let Confluence Admins change user profile pictures"
+ },
+ {
+  "id": "I2",
+  "title": "Extend functionality of portfolioChildIssuesOf() to improve searchability"
+ },
+ {
+  "id": "I3",
+  "title": "Add ability to copy templates"
+ },
+ {
+  "id": "I4",
+  "title": "Implement issue locking"
+ },
+ {
+  "id": "I5",
+  "title": "Story Points field should appear as a badge on Kanban board cards (as it does on Scrum boards)"
+ },
+ {
+  "id": "I6",
+  "title": "Ability to import issues with parent-child(epic-task) relationship to team-managed project"
+ },
+ {
+  "id": "I7",
+  "title": "Add more sort / order by options in the child / subtask / linked issues section when viewing an epic / parent issue"
+ },
+ {
+  "id": "I8",
+  "title": "Milestones for Advanced Roadmaps"
+ },
+ {
+  "id": "I9",
+  "title": "Easily create a copy of an entire space"
+ },
+ {
+  "id": "I10",
+  "title": "Mentions of groups"
+ },
+ {
+  "id": "I11",
+  "title": "Customise Issue Links per project"
+ },
+ {
+  "id": "I12",
+  "title": "Disable Notify Watchers By default in Confluence"
+ },
+ {
+  "id": "I13",
+  "title": "Allow admins to translate items configurable in the administration section"
+ },
+ {
+  "id": "I14",
+  "title": "Add a \"Pull request approved\" to workflow triggers"
+ },
+ {
+  "id": "I15",
+  "title": "Restrict creation of issues based on issue type"
+ },
+ {
+  "id": "I16",
+  "title": "Add type of work in Log work"
+ },
+ {
+  "id": "I17",
+  "title": "Allow custom Release Note templates for JIRA Cloud"
+ },
+ {
+  "id": "I18",
+  "title": "Disable portal automatic responses based on customer notifications settings"
+ },
+ {
+  "id": "I19",
+  "title": "Ability to add images in request form in customer portal"
+ },
+ {
+  "id": "I20",
+  "title": "Add the ability to define board configuration through the REST API"
+ },
+ {
+  "id": "I21",
+  "title": "Ability to remove/hide the \"Recently used forms\" from portal"
+ },
+ {
+  "id": "I22",
+  "title": "Allow translation of custom field options"
+ },
+ {
+  "id": "I23",
+  "title": "Support for Microsoft OneNote"
+ },
+ {
+  "id": "I24",
+  "title": "Easier re-order / sorting of Statuses"
+ },
+ {
+  "id": "I25",
+  "title": "Attachment issue with emailed comments  - Ignore email icons when auto-importing attachments from email replies"
+ },
+ {
+  "id": "I26",
+  "title": "Dynamic SLA Goal in JSM"
+ },
+ {
+  "id": "I27",
+  "title": "Rename any system field via the admin section"
+ },
+ {
+  "id": "I28",
+  "title": "Allow user profiles to be customised"
+ },
+ {
+  "id": "I29",
+  "title": "Ability to display or hide a field based on option selected from another field (dynamic fields)"
+ },
+ {
+  "id": "I30",
+  "title": "Milestones for Basic Roadmaps"
+ },
+ {
+  "id": "I31",
+  "title": "Ability To Add Custom Field Values to Customer Notifications"
+ },
+ {
+  "id": "I32",
+  "title": "Kanban Epics Support"
+ },
+ {
+  "id": "I33",
+  "title": "Ability to hide third-party app fields"
+ },
+ {
+  "id": "I34",
+  "title": "Ability to disable \"Clone Issue\" link per project"
+ },
+ {
+  "id": "I35",
+  "title": "Ability to export all tickets: As a Service Desk Customer, I want to export the Service Desk Requests fields (csv, excel) to be able to foll"
+ },
+ {
+  "id": "I36",
+  "title": "Create a separate permission for Create New project."
+ },
+ {
+  "id": "I37",
+  "title": "Ability to change which Permission Scheme is used by default when creating new projects"
+ },
+ {
+  "id": "I38",
+  "title": "Create a JQL functionality to filter the sub-task / child issue for a field value of the parent issue"
+ },
+ {
+  "id": "I39",
+  "title": "Ability to add a Time/Duration Custom Field"
+ },
+ {
+  "id": "I40",
+  "title": "Ability to vote on an issue on Customer Portal"
+ },
+ {
+  "id": "I41",
+  "title": "Sub-tasks as an applicable issue type for Request Types"
+ },
+ {
+  "id": "I42",
+  "title": "Allow further customization of the \"Code\" macro in the new editor (Different background color & ability to collapse the code block)"
+ },
+ {
+  "id": "I43",
+  "title": "Sub-tasks no longer have their estimate and time tracked on the parent (Epic) issue for the new Full View Issue experience"
+ },
+ {
+  "id": "I44",
+  "title": "Ability to copy request types to another Service Management project."
+ },
+ {
+  "id": "I45",
+  "title": "Terraform Provider for all of Atlassian Cloud"
+ },
+ {
+  "id": "I46",
+  "title": "Add API to be able to retrieve Assets object field values"
+ },
+ {
+  "id": "I47",
+  "title": "Comment on page via email"
+ },
+ {
+  "id": "I48",
+  "title": "Numbered Headings"
+ },
+ {
+  "id": "I49",
+  "title": "Allow users to limit the number of items the change-history macro returns"
+ },
+ {
+  "id": "I50",
+  "title": "Include request history in customer notifications"
+ },
+ {
+  "id": "I51",
+  "title": "Ability to export users and organization per projects"
+ },
+ {
+  "id": "I52",
+  "title": "Have a Trash/Recycle Bin in JIRA for issues (work items)"
+ },
+ {
+  "id": "I53",
+  "title": "Change the customer e-mail address "
+ },
+ {
+  "id": "I54",
+  "title": "Custom swimlanes / more Group By options on team-managed projects"
+ },
+ {
+  "id": "I55",
+  "title": "Add fields (view only) in Customer Portal"
+ },
+ {
+  "id": "I56",
+  "title": "Required \"Select List (cascading)\" custom field allows user to set child value to None if the field has a default value"
+ },
+ {
+  "id": "I57",
+  "title": "Support retrieval of user metadata from LDAP"
+ },
+ {
+  "id": "I58",
+  "title": "Ability to create JIRA issues from a form embedded in a Confluence view page"
+ },
+ {
+  "id": "I59",
+  "title": "Provide users with a plain text markdown editor"
+ },
+ {
+  "id": "I60",
+  "title": "Allow control of whether comment field will be shown on Edit and Transition/resolution screens"
+ },
+ {
+  "id": "I61",
+  "title": "JQL search for issues added and removed from a sprint"
+ },
+ {
+  "id": "I62",
+  "title": "Allow Single Project Export - offline backup that can be re-imported"
+ },
+ {
+  "id": "I63",
+  "title": "Configuring the default order of actions to desc. in advanced settings does not reflect in the new issue view"
+ },
+ {
+  "id": "I64",
+  "title": "Add 3+ level cascading custom field type"
+ },
+ {
+  "id": "I65",
+  "title": "Support Wiki Markup for the new editor"
+ },
+ {
+  "id": "I66",
+  "title": "Ability to adjust font size"
+ },
+ {
+  "id": "I67",
+  "title": "Ability to hide agent name in customer portal"
+ },
+ {
+  "id": "I68",
+  "title": "Archive project components"
+ },
+ {
+  "id": "I69",
+  "title": "Allow Service Desk administrator to disable the \"Share\" feature"
+ },
+ {
+  "id": "I70",
+  "title": "Custom card colors in team-managed projects"
+ },
+ {
+  "id": "I71",
+  "title": "As a user, I would like to add Customer Request Type,  Affected Services  field into Dashboard Gadget"
+ },
+ {
+  "id": "I72",
+  "title": "Allow to set multiple teams on issues"
+ },
+ {
+  "id": "I73",
+  "title": "Global variables "
+ },
+ {
+  "id": "I74",
+  "title": "Extend the support of custom fields in Advanced Roadmaps"
+ },
+ {
+  "id": "I75",
+  "title": "Allow multiple boards in team-managed projects"
+ },
+ {
+  "id": "I76",
+  "title": "The ability to query remote link data via JQL"
+ },
+ {
+  "id": "I77",
+  "title": "Allow site-admins to disable purple welcome page on user onboarding"
+ },
+ {
+  "id": "I78",
+  "title": "Allow configuration of Service Desk default mail handler"
+ },
+ {
+  "id": "I79",
+  "title": "Support RTL languages (e.g. Hebrew, Arabic, Persian) for editing and searching"
+ },
+ {
+  "id": "I80",
+  "title": "Make it possible to summarize Story Points, and other custom fields, in Two Dimensional Gadget or other statistics view"
+ },
+ {
+  "id": "I81",
+  "title": "Ability to pick Version from another Project"
+ },
+ {
+  "id": "I82",
+  "title": "Project Admin : Edit Workflow and Manage Issue Layouts permission doesn't work with JSM company managed projects "
+ },
+ {
+  "id": "I83",
+  "title": "Native MacOS App (Catalyst) for Confluence"
+ },
+ {
+  "id": "I84",
+  "title": "Ability to share components between projects"
+ },
+ {
+  "id": "I85",
+  "title": "Support for assigning a task to multiple users"
+ },
+ {
+  "id": "I86",
+  "title": "Service Desk templates"
+ },
+ {
+  "id": "I87",
+  "title": "Allow news (blog-posts) date change not only at creation, but also when editing..."
+ },
+ {
+  "id": "I88",
+  "title": "Extend Group administration page to show more use locations"
+ },
+ {
+  "id": "I89",
+  "title": "quick filters on the backlog to apply to the Epics panel as well as the issues"
+ },
+ {
+  "id": "I90",
+  "title": "Dashboard layout should be more flexible"
+ },
+ {
+  "id": "I91",
+  "title": "Placeholder text on templates created with the new editor cannot be selected nor edited"
+ },
+ {
+  "id": "I92",
+  "title": "Two Dimensional Filter Statistics gadget to support Team type fields"
+ },
+ {
+  "id": "I93",
+  "title": "Bulk deactivate users"
+ },
+ {
+  "id": "I94",
+  "title": "Issue Templates"
+ },
+ {
+  "id": "I95",
+  "title": "Jira desktop app"
+ },
+ {
+  "id": "I96",
+  "title": "Allow Manipulation of Confluence Databases using the REST API"
+ },
+ {
+  "id": "I97",
+  "title": "Ability to use Quick Filters on Agile reports"
+ },
+ {
+  "id": "I98",
+  "title": "Modify \"name\" and \"email\" fields from the Issue collector"
+ },
+ {
+  "id": "I99",
+  "title": "Add the Sprint details in the New Jira navigation layout for the Sprint"
+ },
+ {
+  "id": "I100",
+  "title": "Time Tracking Setup Per Project"
+ },
+ {
+  "id": "I101",
+  "title": "Add a comment via REST API on behalf of another user"
+ },
+ {
+  "id": "I102",
+  "title": "Add cloning as a bulk operation"
+ },
+ {
+  "id": "I103",
+  "title": "Macro: incoming links"
+ },
+ {
+  "id": "I104",
+  "title": "Limit group picker to filter out desired groups"
+ },
+ {
+  "id": "I105",
+  "title": "Negotiated Dates capability - calculate SLA times based on dates on issue"
+ },
+ {
+  "id": "I106",
+  "title": "Differentiate between a draft pull request and a normal pull request in workflow triggers"
+ },
+ {
+  "id": "I107",
+  "title": "Request type schemes"
+ },
+ {
+  "id": "I108",
+  "title": "Ability to create components to team-managed projects"
+ },
+ {
+  "id": "I109",
+  "title": "Allow linking a BitBucket branch with a Jira ticket without having to include the ticket key in the branch name."
+ },
+ {
+  "id": "I110",
+  "title": "Forms: Display/Hide forms by default on an issue"
+ },
+ {
+  "id": "I111",
+  "title": "\"Raise this request on behalf of\" for customers"
+ },
+ {
+  "id": "I112",
+  "title": "Improve the way Labels can be deleted in JIRA"
+ },
+ {
+  "id": "I113",
+  "title": "Provide the ability for Cloud Admins to access application logs"
+ },
+ {
+  "id": "I114",
+  "title": "Wallboard public sharing link"
+ },
+ {
+  "id": "I115",
+  "title": "Allow editing issue layouts of issue types without request types"
+ },
+ {
+  "id": "I116",
+  "title": "As a project manager I would like to spread one Kanban WIP limit across multiple subcolumns"
+ },
+ {
+  "id": "I117",
+  "title": "Add option to show page status in various macros"
+ },
+ {
+  "id": "I118",
+  "title": "Bulk Import Customers or Organizations from External File"
+ },
+ {
+  "id": "I119",
+  "title": "Sub-tasks should inherit selectable fields from the parent task"
+ },
+ {
+  "id": "I120",
+  "title": "Ability to enable/disable the new status dropdown in the create issue view by project"
+ },
+ {
+  "id": "I121",
+  "title": "Reset issue counter"
+ },
+ {
+  "id": "I122",
+  "title": "Ability to display screens on Approve/Deny Service Desk Transitions"
+ },
+ {
+  "id": "I123",
+  "title": "Add the ability to display custom fields and other system field to the request page"
+ },
+ {
+  "id": "I124",
+  "title": "JQL to filter issues with/without subtasks / child issues"
+ },
+ {
+  "id": "I125",
+  "title": "Ability to disable the personal spaces creation automatically"
+ },
+ {
+  "id": "I126",
+  "title": "Allow 'No default' for Priority"
+ },
+ {
+  "id": "I127",
+  "title": "As a user, I should be able to change the color of labels for better visibility. "
+ },
+ {
+  "id": "I128",
+  "title": "Provide API to create, edit and remove events from a calendar"
+ },
+ {
+  "id": "I129",
+  "title": "Ability to have colors, icons, fonts for Custom Fields"
+ },
+ {
+  "id": "I130",
+  "title": "Ability to nest third-party macros on the new editor"
+ },
+ {
+  "id": "I131",
+  "title": "Move issues up and down in Epic to any desired position (manual re-order rather than sort)"
+ },
+ {
+  "id": "I132",
+  "title": "Custom User Properties"
+ },
+ {
+  "id": "I133",
+  "title": "Ability to customize the fields shown on cards in team-managed projects (backlog + board)"
+ },
+ {
+  "id": "I134",
+  "title": "Allow gadgets to show statistics using story points instead of issue counts"
+ },
+ {
+  "id": "I135",
+  "title": "Ability to add approval feature to JSW and JWM projects' workflows"
+ },
+ {
+  "id": "I136",
+  "title": "Option to drill down to the Subtask level in the Timeline (Formerly Roadmap)"
+ },
+ {
+  "id": "I137",
+  "title": "Allow JSD to make comment required on transition in Customer Portal"
+ },
+ {
+  "id": "I138",
+  "title": "Add REST API endpoint for generating space exports"
+ },
+ {
+  "id": "I139",
+  "title": "Allow user groups to be added into Service Management organization "
+ },
+ {
+  "id": "I140",
+  "title": "Ability to hide Assets object custom field in customer portal"
+ },
+ {
+  "id": "I141",
+  "title": "/rest/api/3/issue/ REST API endpoint provides only a part of a Development info associated with an issue"
+ },
+ {
+  "id": "I142",
+  "title": "Allow the use of other standard custom fields as placeholders in the filter issue scope AQL"
+ },
+ {
+  "id": "I143",
+  "title": "Azure Integration for JSM Assets"
+ },
+ {
+  "id": "I144",
+  "title": "Ability to configure a default board to show for a project"
+ },
+ {
+  "id": "I145",
+  "title": "Customize mail subject line"
+ },
+ {
+  "id": "I146",
+  "title": "Creating a Space Template "
+ },
+ {
+  "id": "I147",
+  "title": "Allow sprint start and end dates to be searched by JQL and displayed as columns in filters"
+ },
+ {
+  "id": "I148",
+  "title": "Take into Account sub-tasks when calculating the Workload by Assignee"
+ },
+ {
+  "id": "I149",
+  "title": "Ability to export Assets data from Object Schema"
+ },
+ {
+  "id": "I150",
+  "title": "Approval steps should not bypass workflow validator"
+ },
+ {
+  "id": "I151",
+  "title": "Form Conditions: More possibilities with conditions"
+ },
+ {
+  "id": "I152",
+  "title": "Create a Linked Issue Screen"
+ },
+ {
+  "id": "I153",
+  "title": "Ability to preserve and set default \"order by\" for issue under Epics"
+ },
+ {
+  "id": "I154",
+  "title": "Update JIRA issue from Confluence page"
+ },
+ {
+  "id": "I155",
+  "title": "Allow different \"Clone Issue\" options"
+ },
+ {
+  "id": "I156",
+  "title": "Allow to sort / customise the order of Issue Links"
+ },
+ {
+  "id": "I157",
+  "title": "Search for Labels using wildcards"
+ },
+ {
+  "id": "I158",
+  "title": "Customization options for the \"Your Work\" Page"
+ },
+ {
+  "id": "I159",
+  "title": "Allow to rename an existing SLA"
+ },
+ {
+  "id": "I160",
+  "title": "Customize visibility of labels in the Backlog view of team-managed projects"
+ },
+ {
+  "id": "I161",
+  "title": "New Macro: Provide Page Break macro"
+ },
+ {
+  "id": "I162",
+  "title": "Support for custom SVG avatars."
+ },
+ {
+  "id": "I163",
+  "title": "Allow Editing of Fields through the Service Desk Request"
+ },
+ {
+  "id": "I164",
+  "title": " Display human-readable the rank on the card in the backlog."
+ },
+ {
+  "id": "I165",
+  "title": "Option to exclude non-working days or weekend from timeline"
+ },
+ {
+  "id": "I166",
+  "title": "Ability to have issues from other projects on a team-managed project/board"
+ },
+ {
+  "id": "I167",
+  "title": "Allow status field to be moved/placed anywhere on the screen"
+ },
+ {
+  "id": "I168",
+  "title": "Hide the \"Share With\" Field at Customer Portal Fields"
+ },
+ {
+  "id": "I169",
+  "title": "Auto-refresh and/or warn user if the ticket has changed"
+ },
+ {
+  "id": "I170",
+  "title": "Bulk edit resolution"
+ },
+ {
+  "id": "I171",
+  "title": "As a project manager, in order to have a big picture of my projects, i need to see epic from different projects in the Roadmap"
+ },
+ {
+  "id": "I172",
+  "title": "Team Field Integration for Notification Schemes / Automation"
+ },
+ {
+  "id": "I173",
+  "title": "On the Roadmap, Epic should \"adjust\" the child start and due dates"
+ },
+ {
+  "id": "I174",
+  "title": "Assign ticket to group"
+ },
+ {
+  "id": "I175",
+  "title": "Add a feature to copy/paste components between projects"
+ },
+ {
+  "id": "I176",
+  "title": "Rename file attachment after file has been attached"
+ },
+ {
+  "id": "I177",
+  "title": "Default value for \"Comment Viewable By\""
+ },
+ {
+  "id": "I178",
+  "title": "Being able to create notification groups based by \"Issue Type\""
+ },
+ {
+  "id": "I179",
+  "title": "Include attachments or link to attachments in notification emails"
+ },
+ {
+  "id": "I180",
+  "title": "Days in column indicator dots should respect non-working days for the board"
+ },
+ {
+  "id": "I181",
+  "title": "Page edit permissions should be inherited by pages, like view permissions are"
+ },
+ {
+  "id": "I182",
+  "title": "As Confluence Admin I would like to configure default Email Settings for users"
+ },
+ {
+  "id": "I183",
+  "title": "Group usage - List of project permission per group"
+ },
+ {
+  "id": "I184",
+  "title": "Ability to prevent Jira admins creating team-managed spaces"
+ },
+ {
+  "id": "I185",
+  "title": "Allow adding Request Participant field into Request Form in Customer Portal"
+ },
+ {
+  "id": "I186",
+  "title": "Able to collapse columns on Kanban and Scrum boards"
+ },
+ {
+  "id": "I187",
+  "title": "Provide a public REST API endpoint to convert between ADF, HTML, Markup and Markdown now that pf-editor-service has been decommissioned"
+ },
+ {
+  "id": "I188",
+  "title": "Deep copy / clone an issue to the same project or a different project"
+ },
+ {
+  "id": "I189",
+  "title": "Option for making page-publish/edit comments mandatory"
+ },
+ {
+  "id": "I190",
+  "title": "Option to disable emoticons / emoji / smiley when typing colon in JIRA"
+ },
+ {
+  "id": "I191",
+  "title": "Allow users to view group members"
+ },
+ {
+  "id": "I192",
+  "title": "Canned Responses - Resolution/Transition Screen"
+ },
+ {
+  "id": "I193",
+  "title": "Include working days and hours on advanced roadmaps"
+ },
+ {
+  "id": "I194",
+  "title": "Ability to configure/select which overview section is shown by default when a Project is opened i.e. a landing page"
+ },
+ {
+  "id": "I195",
+  "title": "Ability to move objects to another object type within object schema in Assets"
+ },
+ {
+  "id": "I196",
+  "title": "Allow Assignee to be Shown on Customer Portal"
+ },
+ {
+  "id": "I197",
+  "title": "Ability to copy Workflow to new Team Managed projects "
+ },
+ {
+  "id": "I198",
+  "title": "Ability to change the customer portal width."
+ },
+ {
+  "id": "I199",
+  "title": "Hide or filter out portal only users (JSM Customers) who don't have Jira application access to appear on assignee, reporters, project lead, "
+ },
+ {
+  "id": "I200",
+  "title": "View all inline comments at once"
+ },
+ {
+  "id": "I201",
+  "title": "Pin a Comment on an Issue"
+ },
+ {
+  "id": "I202",
+  "title": "Reorder pages alphabetically (permanently)"
+ },
+ {
+  "id": "I203",
+  "title": "Support for subcomponents"
+ },
+ {
+  "id": "I204",
+  "title": "Ability to configure SMTP server (JIRA Cloud)"
+ },
+ {
+  "id": "I205",
+  "title": "Nest Expand or other Bodied Macros in another Macro"
+ },
+ {
+  "id": "I206",
+  "title": "Restricting access to user names and profiles"
+ },
+ {
+  "id": "I207",
+  "title": "Ability to hide sidebar from users from anonymous users"
+ },
+ {
+  "id": "I208",
+  "title": "Jump to fields for editing Keyboard shortcut do not work (\",\" or \"gg\" or \".\")"
+ },
+ {
+  "id": "I209",
+  "title": "Filter by fix version release or start date"
+ },
+ {
+  "id": "I210",
+  "title": "user-defined workflow scheme as default for new projects"
+ },
+ {
+  "id": "I211",
+  "title": "More ways to work with Organization field in Automation - conditions, action to send email to users in an organization, identify organizatio"
+ },
+ {
+  "id": "I212",
+  "title": "Ability to create multiple unique forms under an individual issue/request type"
+ },
+ {
+  "id": "I213",
+  "title": "As an Advanced Roadmaps user, I want to be able to baseline a plan against target dates"
+ },
+ {
+  "id": "I214",
+  "title": "Edit name for active workflows and workflow schemes"
+ },
+ {
+  "id": "I215",
+  "title": "Nested Spaces"
+ },
+ {
+  "id": "I216",
+  "title": "Provide ability to link issues and update issue link type via bulk change"
+ },
+ {
+  "id": "I217",
+  "title": "Restrict sub-tasks by issue type"
+ },
+ {
+  "id": "I218",
+  "title": "Support adding a Jira group to the \"Request participants\" field"
+ },
+ {
+  "id": "I219",
+  "title": "Users would like to set default Agile board for a project when using new sidebar"
+ },
+ {
+  "id": "I220",
+  "title": "Ability to view subtasks on the Board in team-managed projects (without using grouping)"
+ },
+ {
+  "id": "I221",
+  "title": "Bring back the option to add macros within a numbered or bulleted list"
+ },
+ {
+  "id": "I222",
+  "title": "Merge issue feature needed"
+ },
+ {
+  "id": "I223",
+  "title": "Quick filters which displays a drop-down for each value for a field"
+ },
+ {
+  "id": "I224",
+  "title": "Team field not supported for sorting on gadgets, JQL or boards"
+ },
+ {
+  "id": "I225",
+  "title": "Provide Log of customer notifications that are successfully sent"
+ },
+ {
+  "id": "I226",
+  "title": "JQL search with working days range"
+ },
+ {
+  "id": "I227",
+  "title": "When using Assets object cascading fields, the dependent field value doesn’t get removed automatically when the master field value is change"
+ },
+ {
+  "id": "I228",
+  "title": "Sum story points or hour estimates for any epic links"
+ },
+ {
+  "id": "I229",
+  "title": "Assets integration with Microsoft Intune"
+ },
+ {
+  "id": "I230",
+  "title": "Issue Collectors should be embeddable in pages in Confluence OnDemand without needing the HTML Macro"
+ },
+ {
+  "id": "I231",
+  "title": "Ability to change the widget language"
+ },
+ {
+  "id": "I232",
+  "title": "Ability to disable app requests for site-admins"
+ },
+ {
+  "id": "I233",
+  "title": "Ability to change comment order in the new portal design"
+ },
+ {
+  "id": "I234",
+  "title": "Allow further customization for date and date/time field (that's not limited to Account preferences)"
+ },
+ {
+  "id": "I235",
+  "title": "Add Organization as Statistic Type for dashboard reporting "
+ },
+ {
+  "id": "I236",
+  "title": "Provide an option to enable/disable auto-wrap of fields in the Modern work item view feature"
+ },
+ {
+  "id": "I237",
+  "title": "Required: Project Group Administrator"
+ },
+ {
+  "id": "I238",
+  "title": "LDAP integration with Assets"
+ },
+ {
+  "id": "I239",
+  "title": "Hide page author/owner and page history from certain users"
+ },
+ {
+  "id": "I240",
+  "title": "Add columns / fields to the Linked issues section"
+ },
+ {
+  "id": "I241",
+  "title": "Ability to notify a group when a page blog or space is changed (group watches)"
+ },
+ {
+  "id": "I242",
+  "title": "JIRA Cloud REST API increase the limit for maxResults "
+ },
+ {
+  "id": "I243",
+  "title": "Allow Versions of components"
+ },
+ {
+  "id": "I244",
+  "title": "Improve HTML parsing for emails containing nested tables "
+ },
+ {
+  "id": "I245",
+  "title": "Add \"Organization\" field on \"Statistic Type\" option for Issue Statistic gadget and other gadgets"
+ },
+ {
+  "id": "I246",
+  "title": "Several picker field types can't be added to a request type"
+ },
+ {
+  "id": "I247",
+  "title": "Ability to bulk delete drafts"
+ },
+ {
+  "id": "I248",
+  "title": "Extend 'Mentions' to work with groups as well"
+ },
+ {
+  "id": "I249",
+  "title": "As a user, I'd like to be able to create issue collector for Team-managed projects"
+ },
+ {
+  "id": "I250",
+  "title": "Allow the creation of Multiple Sub-task issue types in Team Managed projects"
+ },
+ {
+  "id": "I251",
+  "title": "Ability to change the description for \"Portal Groups\""
+ },
+ {
+  "id": "I252",
+  "title": "Ability to have condition to start, pause and stop SLA based on custom field value"
+ },
+ {
+  "id": "I253",
+  "title": "Ability to customize workflow status colors (status category colours)"
+ },
+ {
+  "id": "I254",
+  "title": "Page Properties Report Macro - Ability to define column widths"
+ },
+ {
+  "id": "I255",
+  "title": "Webhook logging for Jira"
+ },
+ {
+  "id": "I256",
+  "title": "Send Notifications to Service Desk Organization Members By Default"
+ },
+ {
+  "id": "I257",
+  "title": "JQL search/basic search on ProForma/Forms fields"
+ },
+ {
+  "id": "I258",
+  "title": "Create a dashboard gadget for the Velocity Chart and Sprint Report"
+ },
+ {
+  "id": "I259",
+  "title": "Make \"Request participants\" custom field available to security level configuration"
+ },
+ {
+  "id": "I260",
+  "title": "Ability to set a JIRA Agile board as home page "
+ },
+ {
+  "id": "I261",
+  "title": "Make Satisfaction comment searchable via JQL, and expose Satisfaction survey API"
+ },
+ {
+  "id": "I262",
+  "title": "Ability to prevent closing an issue if all linked \"is blocked by\" issues are not closed"
+ },
+ {
+  "id": "I263",
+  "title": "Customize Resolution field in team-managed projects"
+ },
+ {
+  "id": "I264",
+  "title": "Improve Jira issue loading - screen is not refreshed as soon as an Automation rule makes changes to the issue"
+ },
+ {
+  "id": "I265",
+  "title": "Send email + in-app notification when a comment has an emoji reaction e.g. thumbs-up"
+ },
+ {
+  "id": "I266",
+  "title": "Merge Users"
+ },
+ {
+  "id": "I267",
+  "title": "Ability to hide Automation for Jira field from the issue view."
+ },
+ {
+  "id": "I268",
+  "title": "Configure working days in team-managed projects"
+ },
+ {
+  "id": "I269",
+  "title": "Provide ability to customise email templates that are used for notifications and subscriptions"
+ },
+ {
+  "id": "I270",
+  "title": "Share Releases across Multiple projects"
+ },
+ {
+  "id": "I271",
+  "title": "create the ability to 'add' page permissions for users and groups"
+ },
+ {
+  "id": "I272",
+  "title": "Ability to add More Epic Colors in JIRA Cloud"
+ },
+ {
+  "id": "I273",
+  "title": "Allow for access to common variables in Blueprints templates"
+ },
+ {
+  "id": "I274",
+  "title": "As an admin, I would like to get 'Last login' details using REST API so that I can deactivate users who haven't logged in recently"
+ },
+ {
+  "id": "I275",
+  "title": "To-do lists (checkboxes) / action items / checklists in text fields via automation"
+ },
+ {
+  "id": "I276",
+  "title": "Ability to configure Threaded Comments in Jira"
+ },
+ {
+  "id": "I277",
+  "title": "Allow nested JQL function calls"
+ },
+ {
+  "id": "I278",
+  "title": "Please add color to labels in Jira.  "
+ },
+ {
+  "id": "I279",
+  "title": "The JQL function \"membersOf\" is valid only when used with the user Groups."
+ },
+ {
+  "id": "I280",
+  "title": "Ability to display a transition screen  in team-managed projects"
+ },
+ {
+  "id": "I281",
+  "title": "Customisable panels in the Backlog"
+ },
+ {
+  "id": "I282",
+  "title": "Add ability to set comment via email by agents to Internal Comment (Applicable only for CMP)"
+ },
+ {
+  "id": "I283",
+  "title": "Support cross-project usage in Timeline (formerly simple roadmaps)"
+ },
+ {
+  "id": "I284",
+  "title": "Display last comment in issue navigator column"
+ },
+ {
+  "id": "I285",
+  "title": "Make \"Organizations\" custom field available for Work Management and Software Projects"
+ },
+ {
+  "id": "I286",
+  "title": "Make it possible to use service desk in combination with subdomains"
+ },
+ {
+  "id": "I287",
+  "title": "Ability to share Roadmaps / projects without consuming a license"
+ },
+ {
+  "id": "I288",
+  "title": "Edit in Markdown with the new editor"
+ },
+ {
+  "id": "I289",
+  "title": "Move issues from backlog to the board (and vice-versa) from the issue view"
+ },
+ {
+  "id": "I290",
+  "title": "Allow users to configure the delimiter / separator in CSV export"
+ },
+ {
+  "id": "I291",
+  "title": "Allow fields to be hidden/edited when certain group or users views a ticket i.e field-level security"
+ },
+ {
+  "id": "I292",
+  "title": "Add the ability to disable Atlassian's Advertisement in a site"
+ },
+ {
+  "id": "I293",
+  "title": "Provide an outgoing email logs "
+ },
+ {
+  "id": "I294",
+  "title": "Ability to set floating Table of Contents"
+ },
+ {
+  "id": "I295",
+  "title": "Allow customized CSS in Confluence Cloud"
+ },
+ {
+  "id": "I296",
+  "title": "Ability to archive projects in Standard Plan"
+ },
+ {
+  "id": "I297",
+  "title": "Custom fields for Projects"
+ },
+ {
+  "id": "I298",
+  "title": "Affects Version/s in team-managed projects"
+ },
+ {
+  "id": "I299",
+  "title": "Default values of system fields"
+ },
+ {
+  "id": "I300",
+  "title": "View linked issue in the Customer Portal"
+ }
+]

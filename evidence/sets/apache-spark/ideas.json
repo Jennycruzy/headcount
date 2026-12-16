@@ -1,0 +1,6002 @@
+[
+ {
+  "id": "I1",
+  "title": "Reduce configuration overhead when resolving views and SQL function bodies"
+ },
+ {
+  "id": "I2",
+  "title": "support arrow uint64 conversion"
+ },
+ {
+  "id": "I3",
+  "title": "Allow scalar subquery merging in plans with CTEs"
+ },
+ {
+  "id": "I4",
+  "title": "Make executor hold storage-aware for reliably-stored shuffles"
+ },
+ {
+  "id": "I5",
+  "title": "Make the return value of method `castToString` be `Any => UTF8String`"
+ },
+ {
+  "id": "I6",
+  "title": "Enable arrow_cast for all pandas UDF eval types"
+ },
+ {
+  "id": "I7",
+  "title": "Skip outer reference validation under Filter in single-pass resolver"
+ },
+ {
+  "id": "I8",
+  "title": "Promote trunc from a datetime only function to a datetime&mathematical function"
+ },
+ {
+  "id": "I9",
+  "title": "Add PySpark's Params API, param maps and persistence to the native evaluators"
+ },
+ {
+  "id": "I10",
+  "title": "RuleExecutor.PlanChangeLogger does work even when it doesn't log"
+ },
+ {
+  "id": "I11",
+  "title": "duplicated common expressions in different With should be projected only once"
+ },
+ {
+  "id": "I12",
+  "title": "Complex sql with expand operator and code gen enabled, very slow"
+ },
+ {
+  "id": "I13",
+  "title": "Factor out `HiveTableRelation` read path resolution"
+ },
+ {
+  "id": "I14",
+  "title": " Upgrade `RoaringBitmap` to 1.2.1"
+ },
+ {
+  "id": "I15",
+  "title": "Union logical plan should support arbitrary number of children (rather than binary)"
+ },
+ {
+  "id": "I16",
+  "title": "Add schema evolution options to views "
+ },
+ {
+  "id": "I17",
+  "title": "Add test cases for LZ4 and SNAPPY for text"
+ },
+ {
+  "id": "I18",
+  "title": "define configs in text files"
+ },
+ {
+  "id": "I19",
+  "title": "Improve type annotation for SparkContext._accumulatorServer"
+ },
+ {
+  "id": "I20",
+  "title": "Skip trimAll call when doing string to timestamp"
+ },
+ {
+  "id": "I21",
+  "title": "Defer the expensive filter conditions that cannot fail by cost when splitting a projection"
+ },
+ {
+  "id": "I22",
+  "title": "CommitMetadata should set stateUniqueIds to None in V1"
+ },
+ {
+  "id": "I23",
+  "title": "Define NULL semantics for KLL quantile and rank getter arrays"
+ },
+ {
+  "id": "I24",
+  "title": "RocksDB setLevelCompactionDynamicLevelBytes should be set to false"
+ },
+ {
+  "id": "I25",
+  "title": "Moving tests to related Suites"
+ },
+ {
+  "id": "I26",
+  "title": "Unify v1 and v2 `ALTER TABLE .. `DROP|RENAME` COLUMN[S] ...` tests"
+ },
+ {
+  "id": "I27",
+  "title": "Extend SELECT * support outside of select list"
+ },
+ {
+  "id": "I28",
+  "title": "Refuse the releases of executions once the interpreter has begun to shut down, as PySpark's release pool does"
+ },
+ {
+  "id": "I29",
+  "title": "Start V4 stream-stream join eviction scans after the previous cutoff when the eviction column is not late-filtered"
+ },
+ {
+  "id": "I30",
+  "title": "Convert a pandas DataFrame under rebound type names or patched type classes through PySpark's conversion, as PySpark doe"
+ },
+ {
+  "id": "I31",
+  "title": "[CONNECT][PYTHON] Unable to create a new session when the default session is closed by the server"
+ },
+ {
+  "id": "I32",
+  "title": "Add test for DSV2 Tables with multi-part names on SessionCatalog"
+ },
+ {
+  "id": "I33",
+  "title": "See if regular MiMa can deal with multiple jars"
+ },
+ {
+  "id": "I34",
+  "title": "Simplify statements related to `filter`"
+ },
+ {
+  "id": "I35",
+  "title": "Throw proper user facing error message when lambda function is out of place in `HigherOrderFunction`"
+ },
+ {
+  "id": "I36",
+  "title": "Avoid listing when V2 lineage is provided in RocksDB"
+ },
+ {
+  "id": "I37",
+  "title": "Refine the error message for YearMonthIntervalType in df.collect"
+ },
+ {
+  "id": "I38",
+  "title": "Order of rules BooleanSimplification and SimplifyBinaryComparison is suboptimal in achieving idempotency"
+ },
+ {
+  "id": "I39",
+  "title": "Make max broadcast table size configurable"
+ },
+ {
+  "id": "I40",
+  "title": "Don't skip a runtime bloom filter for a DPP filter that physical planning drops"
+ },
+ {
+  "id": "I41",
+  "title": "Reorder BindParameters and ResolveIdentifierClause rules to converge to fixpoint faster"
+ },
+ {
+  "id": "I42",
+  "title": "Narrow down default regex of sql options redaction."
+ },
+ {
+  "id": "I43",
+  "title": "AQE: CoalescePartitions causes BHJ performance regression via under-utilization"
+ },
+ {
+  "id": "I44",
+  "title": "Add a config to use the earliest offset for date_trunc at a DST fall-back overlap"
+ },
+ {
+  "id": "I45",
+  "title": "Improve Python Column access performance with PyO3 frozen"
+ },
+ {
+  "id": "I46",
+  "title": "Create a function lookup registry for non-sql functions"
+ },
+ {
+  "id": "I47",
+  "title": "Support changing stateless shuffle partitions upon restart of streaming query"
+ },
+ {
+  "id": "I48",
+  "title": "Avoid redundant byte reads in the UTF8String.levenshteinDistance inner loop"
+ },
+ {
+  "id": "I49",
+  "title": "Add subquery cast support to collation type coercion"
+ },
+ {
+  "id": "I50",
+  "title": "Is it possible to dynamically add backend service to ingress with Kubernetes?"
+ },
+ {
+  "id": "I51",
+  "title": "Pass table state options while loading tables"
+ },
+ {
+  "id": "I52",
+  "title": "Skip column name validation in PS"
+ },
+ {
+  "id": "I53",
+  "title": "Using SQLConf provided by SparkSession first."
+ },
+ {
+  "id": "I54",
+  "title": "Do not push a filter condition that can fail below an Aggregate or a Window ahead of the conditions that stay above it"
+ },
+ {
+  "id": "I55",
+  "title": "Shaded Jetty in spark-core 4.1.2 flagged for [2026-2332, 2026-10050] (NVD 9.1); looking for a workaround while Iceberg/N"
+ },
+ {
+  "id": "I56",
+  "title": "Add copying of tags and origin to AliasHelper.trimNonTopLevelAliases"
+ },
+ {
+  "id": "I57",
+  "title": "Push down Join through Union when the right side is broadcastable"
+ },
+ {
+  "id": "I58",
+  "title": "Use withSQLConf in tests "
+ },
+ {
+  "id": "I59",
+  "title": "Reduce allocations when computing TreeNode node names"
+ },
+ {
+  "id": "I60",
+  "title": "Deduplicate Scala UDF handling in the SparkConnectPlanner"
+ },
+ {
+  "id": "I61",
+  "title": "DataStreamReader.table() should reject user-specified schema instead of silently ignoring it"
+ },
+ {
+  "id": "I62",
+  "title": "Upgrade codecov/codecov-action from v2 to v4 in GitHub Actions"
+ },
+ {
+  "id": "I63",
+  "title": "Shuffle fetches should be retried at a lower level"
+ },
+ {
+  "id": "I64",
+  "title": "Add ArimaRegression for time series forecasting in MLlib"
+ },
+ {
+  "id": "I65",
+  "title": "Upgrade `checkstyle` to 10.18.0 & `scalafmt` to 3.8.3"
+ },
+ {
+  "id": "I66",
+  "title": "Return single-pass result as the dual run analysis result"
+ },
+ {
+  "id": "I67",
+  "title": "Implement full trim sensitivity support"
+ },
+ {
+  "id": "I68",
+  "title": "Support full table scanning of partitioned table is prohibited"
+ },
+ {
+  "id": "I69",
+  "title": "Classify PostgreSQL permission-denied errors during JDBC schema resolution"
+ },
+ {
+  "id": "I70",
+  "title": "Split the Rust migration notes into the 4.3 line and the unreleased 4.4 line, and qualify the claim that the Rust API mi"
+ },
+ {
+  "id": "I71",
+  "title": "Fix stale entries in RuleIdCollection"
+ },
+ {
+  "id": "I72",
+  "title": "Upgrade `jdbc` related test dependencies"
+ },
+ {
+  "id": "I73",
+  "title": "Upgrade the minimum version of Pandas in PS to 2.2.0"
+ },
+ {
+  "id": "I74",
+  "title": "Give a second to wait for Spark Connect server to fully start"
+ },
+ {
+  "id": "I75",
+  "title": "DiskBlockData.toNettyForSsl() reads entire disk-cached blocks into memory instead of streaming them, causing executor OO"
+ },
+ {
+  "id": "I76",
+  "title": "Avoid empty fallback gRPC errors"
+ },
+ {
+  "id": "I77",
+  "title": "Correct MakeDTInterval and MakeYMInterval to catch Java exceptions"
+ },
+ {
+  "id": "I78",
+  "title": "Restore Partition columns in HiveExternalCatalog#alterTable"
+ },
+ {
+  "id": "I79",
+  "title": "Create shared interface for SparkSession.Builder"
+ },
+ {
+  "id": "I80",
+  "title": "Format the whole code base"
+ },
+ {
+  "id": "I81",
+  "title": "Upgrade black to 26.3.1"
+ },
+ {
+  "id": "I82",
+  "title": "Unnecessary Integer unboxing in UnivocityParser"
+ },
+ {
+  "id": "I83",
+  "title": "Spread provably unmatchable left outer join rows across shuffle partitions"
+ },
+ {
+  "id": "I84",
+  "title": "Upgrade `MySQL` & `Mariadb` docker image version"
+ },
+ {
+  "id": "I85",
+  "title": "Skip master post-merge documentation builds covered by Pages"
+ },
+ {
+  "id": "I86",
+  "title": "Support specification of column names in INSERT INTO"
+ },
+ {
+  "id": "I87",
+  "title": "Define retry-able errors"
+ },
+ {
+  "id": "I88",
+  "title": " pmod silently wraps around for INT/BIGINT with large-magnitude negative divisors"
+ },
+ {
+  "id": "I89",
+  "title": "WeightCol support non-double datatypes"
+ },
+ {
+  "id": "I90",
+  "title": "Optimize the memory usage in kde examples"
+ },
+ {
+  "id": "I91",
+  "title": "Support dict type for pyspark.sql.functions.lit"
+ },
+ {
+  "id": "I92",
+  "title": "Remove unnecessary `git clean` from pip tests script"
+ },
+ {
+  "id": "I93",
+  "title": "Disable writing collated data to file formats that don't support them in non managed tables"
+ },
+ {
+  "id": "I94",
+  "title": "Replace deprecated classes and methods of arrow-vector called in Spark"
+ },
+ {
+  "id": "I95",
+  "title": "Register sql.columnar.* to KryoSerializer"
+ },
+ {
+  "id": "I96",
+  "title": "Refactor batch creation style in Optimizer"
+ },
+ {
+  "id": "I97",
+  "title": "saprk jvm xmx and container momory need to be set separately"
+ },
+ {
+  "id": "I98",
+  "title": "[PYTHON] Enable @udtf decorator to support returnType as first positional argument"
+ },
+ {
+  "id": "I99",
+  "title": "Add missing register method to Connect UDFRegistration"
+ },
+ {
+  "id": "I100",
+  "title": "Fix RocksDB code style violation"
+ },
+ {
+  "id": "I101",
+  "title": "Support variant_from_arrays and variant_from_entries "
+ },
+ {
+  "id": "I102",
+  "title": "Fix collated string matching"
+ },
+ {
+  "id": "I103",
+  "title": "Move `src/test/java/test/*` to `src/test/java/*`"
+ },
+ {
+  "id": "I104",
+  "title": "Extending Spark 3.5 LTS Period For Security "
+ },
+ {
+  "id": "I105",
+  "title": "CHECK constraints checked through predicateSql use the writer's session settings and stay VALID over time"
+ },
+ {
+  "id": "I106",
+  "title": "Add implicit cast for accessing collated map with literal"
+ },
+ {
+  "id": "I107",
+  "title": "Change toString to toPrettySQL when building Aliases in ResolveAggregateFunctions"
+ },
+ {
+  "id": "I108",
+  "title": "Refactor ChannelBuilder system"
+ },
+ {
+  "id": "I109",
+  "title": "Compact SQL plan visualization with detail side panel"
+ },
+ {
+  "id": "I110",
+  "title": "Delegate standard numeric discretization stages to Rust"
+ },
+ {
+  "id": "I111",
+  "title": "Avoid per-value regex compilation when parsing decimals in CSV/JSON/XML"
+ },
+ {
+  "id": "I112",
+  "title": "Add Spark MCP (Model Context Protocol) server"
+ },
+ {
+  "id": "I113",
+  "title": "Guard ByteUnit.toBytes against long overflow"
+ },
+ {
+  "id": "I114",
+  "title": "percentile function not monotonically increasing"
+ },
+ {
+  "id": "I115",
+  "title": "Fail fast on the first shuffle block fetch failure"
+ },
+ {
+  "id": "I116",
+  "title": "Support SparkSession.getOrCreateDataFrame in Spark Connect"
+ },
+ {
+  "id": "I117",
+  "title": "Support more pushdown functions for MySQL connector"
+ },
+ {
+  "id": "I118",
+  "title": "Judge the adaptive partial aggregation spill check by the recent rows, with a higher threshold"
+ },
+ {
+  "id": "I119",
+  "title": "Avoid repeated parsing in JSON_TABLE"
+ },
+ {
+  "id": "I120",
+  "title": "Clean up the useless code related to TransformWithStateInPySparkStateServer"
+ },
+ {
+  "id": "I121",
+  "title": "Add tests for invalid input shape to the predict_batch_udf in pyspark/ml/functions.py"
+ },
+ {
+  "id": "I122",
+  "title": "Fix `spark-common-utils` module to have explicit `commons-lang3` dependency"
+ },
+ {
+  "id": "I123",
+  "title": "Using configuration after DriverPlugin loaded to build defaultResourceProfile"
+ },
+ {
+  "id": "I124",
+  "title": "Add BloomFilter V3 that keeps the expected false positive probability of small filters, and use it as default"
+ },
+ {
+  "id": "I125",
+  "title": "Fix bad implicit string type context calculation #49114"
+ },
+ {
+  "id": "I126",
+  "title": "Make the `size` of the installed packages output in `descending` order, and add a `header`"
+ },
+ {
+  "id": "I127",
+  "title": "Migrate _LEGACY_ERROR_TEMP_3014 to EMPTY_COLLECTION_NOT_ALLOWED"
+ },
+ {
+  "id": "I128",
+  "title": "Expose array_to_vector and vector_to_array in the native Rust ML API"
+ },
+ {
+  "id": "I129",
+  "title": "Add WINDOW_FUNCTION_FRAME_NOT_ORDERED error to replace _LEGACY_ERROR_TEMP_1037"
+ },
+ {
+  "id": "I130",
+  "title": "Consolidate VALUE_ALLOWED into VALUE_NOT_ALLOWED in PySpark"
+ },
+ {
+  "id": "I131",
+  "title": "Intern the attribute names that StorageLevel reads and sets"
+ },
+ {
+  "id": "I132",
+  "title": "Remove unused helper function `PythonSQLUtils.makeInterval`"
+ },
+ {
+  "id": "I133",
+  "title": "Add TryMakeTimestampLTZ and TryMakeTimestampNTZ expression alternatives"
+ },
+ {
+  "id": "I134",
+  "title": "DataFrameStatFunctions.bloomFilter is collation-blind on non-binary collation columns"
+ },
+ {
+  "id": "I135",
+  "title": "Restore PR labeler (without `pull_request_target`)"
+ },
+ {
+  "id": "I136",
+  "title": "Memory based MLCache eviction policy"
+ },
+ {
+  "id": "I137",
+  "title": "Avoid parsing the requested schema twice per split in the vectorized Parquet reader"
+ },
+ {
+  "id": "I138",
+  "title": "Eliminate the aggregation if the group keys is the subset of the partition keys"
+ },
+ {
+  "id": "I139",
+  "title": "Replace self-defined variables with Hadoop ContainerExitStatus"
+ },
+ {
+  "id": "I140",
+  "title": "Document the requirement of seed in protos"
+ },
+ {
+  "id": "I141",
+  "title": "Remove the invalid assertion of remote mode for spark sql shell "
+ },
+ {
+  "id": "I142",
+  "title": "Upgrade upload-artifact action to v4"
+ },
+ {
+  "id": "I143",
+  "title": "Fast-path exact primitive values in Column methods"
+ },
+ {
+  "id": "I144",
+  "title": "Refactor PythonPipelineSuite on top of APITest"
+ },
+ {
+  "id": "I145",
+  "title": "Unify classmethod and eval type conventions across bench_eval_type.py mixins"
+ },
+ {
+  "id": "I146",
+  "title": "Support custom write metrics for shuffle storage plugins"
+ },
+ {
+  "id": "I147",
+  "title": "Collation session level settings"
+ },
+ {
+  "id": "I148",
+  "title": "SparkSession.createDataFrame should warn for unsupported options"
+ },
+ {
+  "id": "I149",
+  "title": "Fix typos in storage package comments"
+ },
+ {
+  "id": "I150",
+  "title": "Make StreamingQueryListener.spark settable"
+ },
+ {
+  "id": "I151",
+  "title": "SPIP: Using Remote storage for shuffle"
+ },
+ {
+  "id": "I152",
+  "title": "[SQL] Match FileSourceScanLike to get metadata instead of FileSourceScanExec"
+ },
+ {
+  "id": "I153",
+  "title": "Retain empty protobuf message in schema for rpotobuf connector"
+ },
+ {
+  "id": "I154",
+  "title": "Let GitHub Actions work for spark-connect-rust"
+ },
+ {
+  "id": "I155",
+  "title": "Delegate standard CrossValidator operations to Rust"
+ },
+ {
+  "id": "I156",
+  "title": "Spark Connect Streaming ForeachBatch log improvement"
+ },
+ {
+  "id": "I157",
+  "title": "Use columnar Arrow for supported pandas timestamp input in Spark Connect Rust"
+ },
+ {
+  "id": "I158",
+  "title": "Optimize spark jdbc write speed with Multi-Row Inserts"
+ },
+ {
+  "id": "I159",
+  "title": "Improve fixed-width field write performance in `UnsafeRowWriter`"
+ },
+ {
+  "id": "I160",
+  "title": "Support native FMClassifier, MultilayerPerceptronClassifier and OneVsRest"
+ },
+ {
+  "id": "I161",
+  "title": "Structured streaming batch with fixed interval trigger is committed only when next batch is about to start"
+ },
+ {
+  "id": "I162",
+  "title": "Improve the codecNameMap for the compression codec"
+ },
+ {
+  "id": "I163",
+  "title": "Simplify LIKE patterns containing escaped wildcards"
+ },
+ {
+  "id": "I164",
+  "title": "Run the full matrix in sampled post-merge CI"
+ },
+ {
+  "id": "I165",
+  "title": "InferFiltersFromConstraints rule does not infer filter conditions for complex join expressions"
+ },
+ {
+  "id": "I166",
+  "title": "Improve type annotation for vector operations and factories"
+ },
+ {
+  "id": "I167",
+  "title": "Initial support for non-constant expressions in VALUES list (excluding correlation references and SQL UDFs)"
+ },
+ {
+  "id": "I168",
+  "title": "Reduce memory in local data to Arrow conversion"
+ },
+ {
+  "id": "I169",
+  "title": "Support for inheriting default collation from schema to View"
+ },
+ {
+  "id": "I170",
+  "title": "Extend OptimizeRand optimizer to support arithmetic expressions"
+ },
+ {
+  "id": "I171",
+  "title": "Migrate _LEGACY_ERROR_TEMP_1228 to DECIMAL_SCALE_EXCEEDS_PRECISION"
+ },
+ {
+  "id": "I172",
+  "title": "Avoid integer overflow when computing ML feature and image sizes"
+ },
+ {
+  "id": "I173",
+  "title": "Improve message of BINARY_ARITHMETIC_OVERFLOW"
+ },
+ {
+  "id": "I174",
+  "title": "Reenable MyPy data test"
+ },
+ {
+  "id": "I175",
+  "title": "LIMIT can be improved"
+ },
+ {
+  "id": "I176",
+  "title": "Avoid serializing cached columnar RDDs in whole-stage closures"
+ },
+ {
+  "id": "I177",
+  "title": "Fold InnerJoin with single-row LocalRelation/OneRowRelation into Project"
+ },
+ {
+  "id": "I178",
+  "title": "Language support for collations"
+ },
+ {
+  "id": "I179",
+  "title": "Change log level to waring in UnifiedMemoryManager"
+ },
+ {
+  "id": "I180",
+  "title": "Fix all E721 type comparison violations"
+ },
+ {
+  "id": "I181",
+  "title": "Introduce snapshot upload lag detection through StateStoreCoordinator"
+ },
+ {
+  "id": "I182",
+  "title": "Simplify regex functions with `lit`"
+ },
+ {
+  "id": "I183",
+  "title": "Support Hive 3.1 metastore"
+ },
+ {
+  "id": "I184",
+  "title": "Estimate the size of an ASOF JOIN from its left side"
+ },
+ {
+  "id": "I185",
+  "title": "Enforce keyword-only arguments in serializer __init__ methods"
+ },
+ {
+  "id": "I186",
+  "title": "Add warnings for implicit cartesian products (cross joins) during query planning"
+ },
+ {
+  "id": "I187",
+  "title": "Reduce branch-4.1 scheduled CI to weekly"
+ },
+ {
+  "id": "I188",
+  "title": "Remove switch for remoteReadNioBufferConversion"
+ },
+ {
+  "id": "I189",
+  "title": "Cleanup remaining references to Python 3.10 or earlier in the build"
+ },
+ {
+  "id": "I190",
+  "title": "Remove unnecessary type: ignore[union-attr] in pyspark.ml"
+ },
+ {
+  "id": "I191",
+  "title": "Build createDataFrame's Arrow columns straight from tuples of plain values"
+ },
+ {
+  "id": "I192",
+  "title": "Refactor CatalogManager"
+ },
+ {
+  "id": "I193",
+  "title": "Improve traceback display for pyspark testing utility functions"
+ },
+ {
+  "id": "I194",
+  "title": "Data source expression normalization scales poorly for wide schemas"
+ },
+ {
+  "id": "I195",
+  "title": "[SQL] binaryFile archive support via wholeFile option"
+ },
+ {
+  "id": "I196",
+  "title": "Track Unschedulable executor pods as a distinct pod state and log the scheduler reason"
+ },
+ {
+  "id": "I197",
+  "title": "Increase the timeout of the `sql - other tests` job to 180 minutes"
+ },
+ {
+  "id": "I198",
+  "title": "Fix type hint for _SimpleStreamReaderWrapper.getCache"
+ },
+ {
+  "id": "I199",
+  "title": "XML: Capture values interspersed between elements"
+ },
+ {
+  "id": "I200",
+  "title": "Add FrameLessOffsetWindowFunction validation to validateResolvedWindowExpression for reuse in single-pass analyzer"
+ },
+ {
+  "id": "I201",
+  "title": "Remove`sql-tests/results/try_arithmetic.sql.out.java21`"
+ },
+ {
+  "id": "I202",
+  "title": "Make in-limit SQL test deterministic"
+ },
+ {
+  "id": "I203",
+  "title": "Drop unused sameOrderExpressions from GroupPartitionsExec k-way merge ordering"
+ },
+ {
+  "id": "I204",
+  "title": "Detect cyclic node ids when loading decision tree and bisecting k-means models"
+ },
+ {
+  "id": "I205",
+  "title": "Add failure messages to MemoryPool require checks"
+ },
+ {
+  "id": "I206",
+  "title": "[SQL][XML] Fix issues in skipping nested structure fields not selected in schema"
+ },
+ {
+  "id": "I207",
+  "title": "InjectRuntimeFilter should accept a DSv2 scan with a fully pushed selective filter as the bloom filter creation side"
+ },
+ {
+  "id": "I208",
+  "title": "Additional dialect support"
+ },
+ {
+  "id": "I209",
+  "title": "StreamingPythonRunner don't need redundant logic for starting python process"
+ },
+ {
+  "id": "I210",
+  "title": "Fix the 2b+ rows in a single rowgroup for row_index in Parquet reader"
+ },
+ {
+  "id": "I211",
+  "title": "Upgrade slf4j to 2.0.10"
+ },
+ {
+  "id": "I212",
+  "title": "Collapse check-then-create-dir pattern into single call"
+ },
+ {
+  "id": "I213",
+  "title": "Shade jackson core"
+ },
+ {
+  "id": "I214",
+  "title": "Bring python/tests and the hand-written pyspark shim under the ruff lint gate in Spark Connect Rust"
+ },
+ {
+  "id": "I215",
+  "title": "Make createDataFrame of a StructType whose fields hold an object that is not a StructField PySpark's, of its errors and "
+ },
+ {
+  "id": "I216",
+  "title": "[CORE] Add ActiveProcessorCount JVM option support for local mode"
+ },
+ {
+  "id": "I217",
+  "title": "Expand DataFrame query context coverage to pyspark.sql.functions and make _with_origin re-entrant"
+ },
+ {
+  "id": "I218",
+  "title": "Use exists instead of filter(...).nonEmpty in MasterPage"
+ },
+ {
+  "id": "I219",
+  "title": "Move shared streaming progress classes to sql/api"
+ },
+ {
+  "id": "I220",
+  "title": "Remove unused `tableSampleClause` in `build()` method of `MsSqlServerSQLQueryBuilder` and `DB2SQLQueryBuilder`"
+ },
+ {
+  "id": "I221",
+  "title": "Optimized hadoop-aws dependency, aws-java-sdk-bundle jar is too large"
+ },
+ {
+  "id": "I222",
+  "title": "Add index range check for UnsafeRow.pointTo when baseObject is byte array"
+ },
+ {
+  "id": "I223",
+  "title": "Create a shared interface for Dataset"
+ },
+ {
+  "id": "I224",
+  "title": "Handle floating-point normalization in array set operations"
+ },
+ {
+  "id": "I225",
+  "title": "Upgrade `h2` to 2.3.232, `postgresql` to 42.7.4 and `mssql` to 12.8.1.jre11"
+ },
+ {
+  "id": "I226",
+  "title": "WholeStageCodegen can lead to IllegalAccessError when accessing unsafeRow"
+ },
+ {
+  "id": "I227",
+  "title": "Validate correlations through resolved metric-view plans"
+ },
+ {
+  "id": "I228",
+  "title": "Fix the PySpark differences that the review of the last 200 commits found in the types, Columns, windows, table argument"
+ },
+ {
+  "id": "I229",
+  "title": "Add dedicated validation script for distributions"
+ },
+ {
+  "id": "I230",
+  "title": "[Arbitrary State Support] State TTL support - MapState"
+ },
+ {
+  "id": "I231",
+  "title": "Fix casts on complex types in collation coercion"
+ },
+ {
+  "id": "I232",
+  "title": "clean up DataTypeUtils.canWrite"
+ },
+ {
+  "id": "I233",
+  "title": "SQLAppStatusListener.aggregateMetrics has O(N^2) cost when merging driver accumulator updates"
+ },
+ {
+  "id": "I234",
+  "title": "Use `sbt.IO` in `SparkBuild.scala` to avoid naming conflicts with `java.io.IO` in Java 23"
+ },
+ {
+  "id": "I235",
+  "title": "StringIndexer transform fails when column contains nulls"
+ },
+ {
+  "id": "I236",
+  "title": "Make spark-profiler as a part of release and publish to maven central repo"
+ },
+ {
+  "id": "I237",
+  "title": "Pass the session in meta algorithm python writers"
+ },
+ {
+  "id": "I238",
+  "title": "Improve Length expression error messaging"
+ },
+ {
+  "id": "I239",
+  "title": "Replace `limit(2)` with `limit(1)` in `NonLeafStatementExec`"
+ },
+ {
+  "id": "I240",
+  "title": "Make the build, pyspark and docker job timeouts callable inputs"
+ },
+ {
+  "id": "I241",
+  "title": "Protect connect UdfUtils"
+ },
+ {
+  "id": "I242",
+  "title": "The result of explain is incorrect for CreateTableAsSelect"
+ },
+ {
+  "id": "I243",
+  "title": "Avoid allocation and boxing in UTF8String ASCII case conversion"
+ },
+ {
+  "id": "I244",
+  "title": "Optimize _get_jvm_function in PySpark."
+ },
+ {
+  "id": "I245",
+  "title": "Avoid per-row param read in `Tokenizer`"
+ },
+ {
+  "id": "I246",
+  "title": "Add new golden file tests for NATURAL JOIN with GROUP BY, HAVING, ORDER BY and LCAs"
+ },
+ {
+  "id": "I247",
+  "title": "Support int to decimal return type coercion in Arrow UDFs"
+ },
+ {
+  "id": "I248",
+  "title": "Lazily materialize UnsafeMapData key/value arrays to reduce allocations"
+ },
+ {
+  "id": "I249",
+  "title": "Separate unresolved Rust client plan payloads from structural inputs"
+ },
+ {
+  "id": "I250",
+  "title": "Clean up query execution listeners in DSv2 write tests"
+ },
+ {
+  "id": "I251",
+  "title": "Add DataFrame APIs for new SQL functions to generate random strings or numbers within ranges"
+ },
+ {
+  "id": "I252",
+  "title": "Explain the differences between nullValue and emptyValue when reading CSV"
+ },
+ {
+  "id": "I253",
+  "title": "Add Origin to RelationCommon in protobuf defnition"
+ },
+ {
+  "id": "I254",
+  "title": "Improve exception for non-deterministic default values"
+ },
+ {
+  "id": "I255",
+  "title": "Suppress the exception in ExecutePlanResponseReattachableIterator.__del__"
+ },
+ {
+  "id": "I256",
+  "title": "Avoid call conf.resolver repeated in TableOutputResolver"
+ },
+ {
+  "id": "I257",
+  "title": "Convert spark.sql.artifact.copyFromLocalToFs.allowDestLocal to a static conf"
+ },
+ {
+  "id": "I258",
+  "title": "Accept more expressions that can not fail in `ExprUtils.canEvaluateUnconditionally`"
+ },
+ {
+  "id": "I259",
+  "title": "Add integrated tests for Scalar Pandas Iterator UDF"
+ },
+ {
+  "id": "I260",
+  "title": "Upgrade `MsSql` docker image version"
+ },
+ {
+  "id": "I261",
+  "title": "Upgrade buf plugins to `v28.3`"
+ },
+ {
+  "id": "I262",
+  "title": "Overload type hints of fillna of dataframe is incorrect"
+ },
+ {
+  "id": "I263",
+  "title": "Make `createDataFrame` trigger Config RPC at most once"
+ },
+ {
+  "id": "I264",
+  "title": "Increase maxBatchSize for Connect's sqlCommandResult"
+ },
+ {
+  "id": "I265",
+  "title": "Disable external DTD loading in UDFXPathUtil"
+ },
+ {
+  "id": "I266",
+  "title": "Incremental parsing of event logs in SHS"
+ },
+ {
+  "id": "I267",
+  "title": "Add codegen support for KLL sketch functions"
+ },
+ {
+  "id": "I268",
+  "title": "Delegate standard BisectingKMeans operations to Rust"
+ },
+ {
+  "id": "I269",
+  "title": "Implement `ps.sql`"
+ },
+ {
+  "id": "I270",
+  "title": "Apply SQL-defined function on scalar"
+ },
+ {
+  "id": "I271",
+  "title": "Decide every whole-day shift of a stream-stream join through StreamingJoinHelper.constantTimeShiftMicros"
+ },
+ {
+  "id": "I272",
+  "title": "Extend nested column pruning through array-returning functions"
+ },
+ {
+  "id": "I273",
+  "title": "Do not test SET command in Python UDTF test"
+ },
+ {
+  "id": "I274",
+  "title": "Drop temporary functions in Pandas UDF tests"
+ },
+ {
+  "id": "I275",
+  "title": "Support SqlServer connector for DSv2 Join pushdown"
+ },
+ {
+  "id": "I276",
+  "title": "Publish Apache Spark 4.2.0 to docker registry"
+ },
+ {
+  "id": "I277",
+  "title": "Allow SELECT and INSERT to target a specific branch on SupportsBranching tables"
+ },
+ {
+  "id": "I278",
+  "title": "Ensure that the KafkaSourceRDD in kafka sql connector supports generic deserializers"
+ },
+ {
+  "id": "I279",
+  "title": "Support GROUP BY for MapType"
+ },
+ {
+  "id": "I280",
+  "title": "Promote SerializableConfiguration to Stable"
+ },
+ {
+  "id": "I281",
+  "title": "Make the tests, the CI guards and the design docs consistent with the last 100 commits"
+ },
+ {
+  "id": "I282",
+  "title": "Support optional column, field, variable, and named parameter references"
+ },
+ {
+  "id": "I283",
+  "title": "Apply new rangeScan API in StateStore to stream-stream join v4"
+ },
+ {
+  "id": "I284",
+  "title": "Improve ExtractPythonUDF Documentation"
+ },
+ {
+  "id": "I285",
+  "title": "When creating a table through ThriftServer, set the table owner to the connected user"
+ },
+ {
+  "id": "I286",
+  "title": "Increase PerMethodRecompilationCutoff and PerBytecodeRecompilationCutoff"
+ },
+ {
+  "id": "I287",
+  "title": "Fix the error class for sameSemantics"
+ },
+ {
+  "id": "I288",
+  "title": "Add FileIndex fullyPushedFilter hint for physical plan"
+ },
+ {
+  "id": "I289",
+  "title": "Add whole-stage codegen to the sort-merge ASOF join"
+ },
+ {
+  "id": "I290",
+  "title": "Simplify AbstractStringTypes class hierarchy"
+ },
+ {
+  "id": "I291",
+  "title": "  `metricPeaks` can be directly constructed as an immutable.ArraySeq instead of use `mutable.ArraySeq.toSeq` in `Executo"
+ },
+ {
+  "id": "I292",
+  "title": "AppId is set as AppName in status rest api"
+ },
+ {
+  "id": "I293",
+  "title": "Add date and time conversions simplifier rule to optimizer"
+ },
+ {
+  "id": "I294",
+  "title": "A column DEFAULT with a failing NULLIF or BETWEEN in a never-taken branch is rejected"
+ },
+ {
+  "id": "I295",
+  "title": "Expose Local Iterator in Spark Connect Go Client (For Streaming Rows)"
+ },
+ {
+  "id": "I296",
+  "title": "Replace calls to bridged APIs based on SparkSession#sqlContext with SparkSession API"
+ },
+ {
+  "id": "I297",
+  "title": "UnresolvedException thrown instead of INVALID_LAMBDA_FUNCTION_CALL.NON_HIGHER_ORDER_FUNCTION"
+ },
+ {
+  "id": "I298",
+  "title": " Replace modulo with bitmask in BloomFilter hot paths"
+ },
+ {
+  "id": "I299",
+  "title": "Allow preserving Hive-style column order to be configurable"
+ },
+ {
+  "id": "I300",
+  "title": "Upgrade Github Action image for `TPCDSQueryBenchmark` from 20.04 to latest"
+ },
+ {
+  "id": "I301",
+  "title": "Hll sketch aggregate support for strings with collation"
+ },
+ {
+  "id": "I302",
+  "title": "Support colon-sign operator to access fields in Variant data type."
+ },
+ {
+  "id": "I303",
+  "title": "avoid duplicate Classes and Resources in classpath of SPARK_HOME/jars/*.jar"
+ },
+ {
+  "id": "I304",
+  "title": "Fix formatting of error messages with treeNode"
+ },
+ {
+  "id": "I305",
+  "title": "Move python packaging test with test-install"
+ },
+ {
+  "id": "I306",
+  "title": "Upgrade critical parquet CVE"
+ },
+ {
+  "id": "I307",
+  "title": "TimestampNTZType.fromInternal not use the deprecated methods"
+ },
+ {
+  "id": "I308",
+  "title": "Support codegen for json_tuple"
+ },
+ {
+  "id": "I309",
+  "title": "Add Dataset.localCheckpoint(eager: Boolean, storageLevel: Option[StorageLevel]) API"
+ },
+ {
+  "id": "I310",
+  "title": "Exclude `io.netty:netty-tcnative-boringssl-static` from `zookeeper`"
+ },
+ {
+  "id": "I311",
+  "title": "Typo in `BadRecordException` class doc"
+ },
+ {
+  "id": "I312",
+  "title": "Support free-threaded (no-GIL) CPython in pyspark-client-rust"
+ },
+ {
+  "id": "I313",
+  "title": "Refactor windowFunction validation logic from checkAnalysis for reuse in single-pass analyzer"
+ },
+ {
+  "id": "I314",
+  "title": "Introduce contextIndependentFoldable attribute for Expressions"
+ },
+ {
+  "id": "I315",
+  "title": "State store source can't read from RocksDB"
+ },
+ {
+  "id": "I316",
+  "title": "Improve UDF Packet Serialization"
+ },
+ {
+  "id": "I317",
+  "title": "Upgrade `Arrow` to 16.1.0"
+ },
+ {
+  "id": "I318",
+  "title": "YarnShuffleService should use YARN getRecoveryPath() for leveldb location"
+ },
+ {
+  "id": "I319",
+  "title": "Unify column conversion for connect dataframe"
+ },
+ {
+  "id": "I320",
+  "title": "Fix grammar in build file comments"
+ },
+ {
+  "id": "I321",
+  "title": "Accept inferred signed-int64 NumPy ndarray input in Spark Connect Rust"
+ },
+ {
+  "id": "I322",
+  "title": "Allow for option error-subconditions"
+ },
+ {
+  "id": "I323",
+  "title": "make `from_xml` support StructType schema"
+ },
+ {
+  "id": "I324",
+  "title": "Patch remaining Python version checks to enforce 3.11 minimum"
+ },
+ {
+  "id": "I325",
+  "title": "Enable casting to/from char/varchar"
+ },
+ {
+  "id": "I326",
+  "title": "Add the native LogisticRegression model and summaries to the Python binding, with PySpark's Params API and thresholds"
+ },
+ {
+  "id": "I327",
+  "title": "Propose removal of SessionState/SharedState/ExperimentalMethods from public interface."
+ },
+ {
+  "id": "I328",
+  "title": "Job attempt path conflicts in o.a.hadoop..FileOutputCommitter "
+ },
+ {
+  "id": "I329",
+  "title": "Support distributed map join for medium-sized build tables via SQL hint"
+ },
+ {
+  "id": "I330",
+  "title": "Avoid redundant volatile reads of lazy caches in UTF8String"
+ },
+ {
+  "id": "I331",
+  "title": "Manage memory used by external cache"
+ },
+ {
+  "id": "I332",
+  "title": "Upgrade Py4J from 0.10.9.8 to 0.10.9.9"
+ },
+ {
+  "id": "I333",
+  "title": "Infer generated column partition filters"
+ },
+ {
+  "id": "I334",
+  "title": "Unexpected Cartesian product when using eqNullSafe in join with a derived table"
+ },
+ {
+  "id": "I335",
+  "title": "Add opt-in restrictions for data source client options, schema URLs, and class loading"
+ },
+ {
+  "id": "I336",
+  "title": "Add support for checkpointing to Spark Connect"
+ },
+ {
+  "id": "I337",
+  "title": "Add DataFrame API and Spark Connect support for TABLESAMPLE SYSTEM block sampling"
+ },
+ {
+  "id": "I338",
+  "title": "Classify syntax error in JDBC dialects"
+ },
+ {
+  "id": "I339",
+  "title": "Add Python trigger for RTM to support stateless python queries (no UDFs)"
+ },
+ {
+  "id": "I340",
+  "title": "[SQL][ML] Consolidate vector_to_array Catalyst expressions"
+ },
+ {
+  "id": "I341",
+  "title": "Use LZ4 safeDecompressor"
+ },
+ {
+  "id": "I342",
+  "title": "Support unwrap string type to date type in UnwrapCastInBinaryComparison"
+ },
+ {
+  "id": "I343",
+  "title": "Add an end-to-end Spark Connect client benchmark harness (Rust drop-in vs reference PySpark)"
+ },
+ {
+  "id": "I344",
+  "title": "Add a code-generated SQL expression for ML vector dot products"
+ },
+ {
+  "id": "I345",
+  "title": "Cache Spark Connect Rust session server version"
+ },
+ {
+  "id": "I346",
+  "title": "Paranoid quoting in shell to allow install dirs with spaces within."
+ },
+ {
+  "id": "I347",
+  "title": "Add SupportsRuntimeCatalystFilter API"
+ },
+ {
+  "id": "I348",
+  "title": "Add SECURITY.md + AGENTS.md Security section for scan-agent discoverability"
+ },
+ {
+  "id": "I349",
+  "title": "Show offset value in TakeOrderedAndProjectExec"
+ },
+ {
+  "id": "I350",
+  "title": "Don't store dual-run enabled and tentative mode enabled confs during view creation"
+ },
+ {
+  "id": "I351",
+  "title": "Remove `IllegalImportsChecker` for `scala.collection.Seq/IndexedSeq` from `scalastyle-config.xml`"
+ },
+ {
+  "id": "I352",
+  "title": "Do not append the default remote repository when custom Ivy settings are used for Hive metastore jars"
+ },
+ {
+  "id": "I353",
+  "title": "EventTimeWatermark should be resolved when referencing recursive type"
+ },
+ {
+  "id": "I354",
+  "title": "Spark Connect should support str ndarray"
+ },
+ {
+  "id": "I355",
+  "title": "Bump embedded SRS registry to PROJ 9.8.1"
+ },
+ {
+  "id": "I356",
+  "title": "StringIndexer sort arrays in executors"
+ },
+ {
+  "id": "I357",
+  "title": "SparkSQL AI Function"
+ },
+ {
+  "id": "I358",
+  "title": "Support HA in standalone cluster mode"
+ },
+ {
+  "id": "I359",
+  "title": "Reuse JsonFactory instances in the variant module"
+ },
+ {
+  "id": "I360",
+  "title": "Delete `StagePageSuite.scala`"
+ },
+ {
+  "id": "I361",
+  "title": "Remove type: ignore[union-attr] for the JVM and gateway handles"
+ },
+ {
+  "id": "I362",
+  "title": "Make `withColumnRenamed` reuse the implementation of `withColumnsRenamed`"
+ },
+ {
+  "id": "I363",
+  "title": "Add tests for QuotingUtils.quoteIdentifier and escapeSingleQuotedString"
+ },
+ {
+  "id": "I364",
+  "title": "Function resolution masks FORBIDDEN_OPERATION as UNRESOLVED_ROUTINE"
+ },
+ {
+  "id": "I365",
+  "title": "SPARK_CONF_DIR should override all present configs"
+ },
+ {
+  "id": "I366",
+  "title": "Convert only timestamp-bearing ORC file columns when checking timestamp compatibility per split"
+ },
+ {
+  "id": "I367",
+  "title": "[spark-connect-rust] Registry a DataFrame from Polars"
+ },
+ {
+  "id": "I368",
+  "title": "Implement Avro encoding for MapState and PrefixKeyScanStateEncoder"
+ },
+ {
+  "id": "I369",
+  "title": "Unify the usage of `distributed_sequence_id`"
+ },
+ {
+  "id": "I370",
+  "title": "Fix duplicated path in lint-scala scalafmt failure message"
+ },
+ {
+  "id": "I371",
+  "title": "Improve type annotation for _CrossValidatorReadWrite"
+ },
+ {
+  "id": "I372",
+  "title": "Support Avro encoding for TransformWithState operator - ValueState"
+ },
+ {
+  "id": "I373",
+  "title": "ReorderJoin: near-cartesian join from a condition that folds to a single-side predicate"
+ },
+ {
+  "id": "I374",
+  "title": "SparkConnectStreamingQueryCache Log improvement"
+ },
+ {
+  "id": "I375",
+  "title": "Support DISTINCT aggregate window functions with unbounded preceding frames"
+ },
+ {
+  "id": "I376",
+  "title": "ANSI type coercion allocates excessively for unchanged expressions"
+ },
+ {
+  "id": "I377",
+  "title": "Add missing timeouts to scheduled GitHub Actions jobs"
+ },
+ {
+  "id": "I378",
+  "title": "Add feature flag for object level collations"
+ },
+ {
+  "id": "I379",
+  "title": "Add utility to convert CatalogStatistics to V2 Statistics for DSv2 connectors"
+ },
+ {
+  "id": "I380",
+  "title": "Upgrade `scala-xml` to 2.3"
+ },
+ {
+  "id": "I381",
+  "title": "Remove unnecessary .keys() in dict iterations"
+ },
+ {
+  "id": "I382",
+  "title": "Support Serializing Spark Sessions in ForEachBAtch"
+ },
+ {
+  "id": "I383",
+  "title": "Run `git cherry-pick --abort` if backporting is denied by committer"
+ },
+ {
+  "id": "I384",
+  "title": "Split parquet reads more granularly"
+ },
+ {
+  "id": "I385",
+  "title": "Move `ProblemFilters` that do not belong to defaultExcludes to `v40excludes`."
+ },
+ {
+  "id": "I386",
+  "title": "Remove or Deprecate ExperimentalMethods"
+ },
+ {
+  "id": "I387",
+  "title": "Consolidate shared Rust ML value and summary helpers"
+ },
+ {
+  "id": "I388",
+  "title": "Simplify conditionals with predicate branches"
+ },
+ {
+  "id": "I389",
+  "title": "Optimize ThreadPool usage in Arrow UDF concurrent execution"
+ },
+ {
+  "id": "I390",
+  "title": "explicit checkpoint does not work"
+ },
+ {
+  "id": "I391",
+  "title": "SPIP: Write schema narrowing for column-level UPDATE and MERGE in DSv2"
+ },
+ {
+  "id": "I392",
+  "title": "Preserve the output ordering of full outer sort merge JOIN"
+ },
+ {
+  "id": "I393",
+  "title": "Inline wrap_udf into the batched UDF dispatch branch in worker.py"
+ },
+ {
+  "id": "I394",
+  "title": "`nonEmpty`/`isEmpty` should be used for empty checks for explicit `Iterable`"
+ },
+ {
+  "id": "I395",
+  "title": "\"size(array)\" forces full read of nested array columns and prevents column pruning for Parquet/Delta arrays"
+ },
+ {
+  "id": "I396",
+  "title": "use smaller target size when coalescing partitions with exploding joins"
+ },
+ {
+  "id": "I397",
+  "title": "Enable bounded UnsafeExternalSorter spill merge by default"
+ },
+ {
+  "id": "I398",
+  "title": "Simplify schema calculation code for Merge Into Schema Evolution"
+ },
+ {
+  "id": "I399",
+  "title": "Pin pandas==2.0.3 for pypy3.8"
+ },
+ {
+  "id": "I400",
+  "title": "Restrict charsets in CSVOptions"
+ },
+ {
+  "id": "I401",
+  "title": "Upgrade Py4J from 0.10.9.7 to 0.10.9.8"
+ },
+ {
+  "id": "I402",
+  "title": "Make DefaultParamsReader/Writer handle metadata with spark session"
+ },
+ {
+  "id": "I403",
+  "title": "Try to schedule tasks to the same executor"
+ },
+ {
+  "id": "I404",
+  "title": "Refactor analyzer rules"
+ },
+ {
+  "id": "I405",
+  "title": "collect_list sql() includes RESPECT NULLS"
+ },
+ {
+  "id": "I406",
+  "title": "SQL DAG and Physical Plan Node Mapping Implementation"
+ },
+ {
+  "id": "I407",
+  "title": "Allow executor feature steps to create resources"
+ },
+ {
+  "id": "I408",
+  "title": "Change description-file to description_file for 3.5"
+ },
+ {
+  "id": "I409",
+  "title": "Upgrade xmlschema-core to 2.3.1"
+ },
+ {
+  "id": "I410",
+  "title": "Upgrade Transport block cipher mode to GCM"
+ },
+ {
+  "id": "I411",
+  "title": "Decide how Spark Connect error condition names may evolve without breaking released clients"
+ },
+ {
+  "id": "I412",
+  "title": "Do not borrow/release a kryo instance for every value in a complex type value when doing serialization/deserialization i"
+ },
+ {
+  "id": "I413",
+  "title": "Simplify the Java version check in `SparkBuild.scala`"
+ },
+ {
+  "id": "I414",
+  "title": "Propagate Spark Connect session user"
+ },
+ {
+  "id": "I415",
+  "title": "Pyspark StreamingQuery lastProgress and friend should return actual StreamingQueryProgress"
+ },
+ {
+  "id": "I416",
+  "title": "Make XML schema inference incremental, aligning with CSV"
+ },
+ {
+  "id": "I417",
+  "title": "Refine some fractional GPU resource calculation tests."
+ },
+ {
+  "id": "I418",
+  "title": "Python DataSource API: support declaring output partitioning to avoid redundant write-side sort"
+ },
+ {
+  "id": "I419",
+  "title": "Log Warning for Calling .unpersist() on Locally Checkpointed RDDs"
+ },
+ {
+  "id": "I420",
+  "title": "Speed up test_parity_listener"
+ },
+ {
+  "id": "I421",
+  "title": "Integrate frameless as part of Spark"
+ },
+ {
+  "id": "I422",
+  "title": "[Arbitrary State Support] Allow users to set EventTime timestamp properly in TransformWithState for watermark evaluation"
+ },
+ {
+  "id": "I423",
+  "title": "Incorporate Java Virtual Threads"
+ },
+ {
+  "id": "I424",
+  "title": "Improve error messages for routine related errors"
+ },
+ {
+  "id": "I425",
+  "title": "Fail the stream callback and close the channel when installing the stream interceptor fails"
+ },
+ {
+  "id": "I426",
+  "title": "Proper error handling for file status when reading files"
+ },
+ {
+  "id": "I427",
+  "title": "Add collation aware string filters"
+ },
+ {
+  "id": "I428",
+  "title": "Support related nested WITH expression"
+ },
+ {
+  "id": "I429",
+  "title": "Window measures"
+ },
+ {
+  "id": "I430",
+  "title": "Suggest try_abs and try_negative in the overflow errors of abs, negative and the unary minus"
+ },
+ {
+  "id": "I431",
+  "title": "Also truncate the schema row for show function"
+ },
+ {
+  "id": "I432",
+  "title": "DataSourceV2 ParquetScan should implements SupportsRuntimeV2Filtering to support DPP"
+ },
+ {
+  "id": "I433",
+  "title": "Use `c.m.c.j.Driver` instead of `c.m.j.Driver` in `MySQLNamespaceSuite`"
+ },
+ {
+  "id": "I434",
+  "title": "Carry the AS-OF join direction to SortMergeAsOfJoinExec instead of inferring it from the as-of condition"
+ },
+ {
+  "id": "I435",
+  "title": "SparkSession.Builder sets the configs in batch"
+ },
+ {
+  "id": "I436",
+  "title": "[OPTIMIZATION] Avoid redundant waiting-stage scans and job-preflight traversals"
+ },
+ {
+  "id": "I437",
+  "title": "Delegate standard target encoding, vector indexing and feature hashing to Rust"
+ },
+ {
+  "id": "I438",
+  "title": "Delete spark.sql.parquet.cacheMetadata"
+ },
+ {
+  "id": "I439",
+  "title": "Should handling of `IllegalStateException` where the message contains the keyword `Memory leaked` in the `afterAll` meth"
+ },
+ {
+  "id": "I440",
+  "title": "Support DataFrame.combine in fallback mode"
+ },
+ {
+  "id": "I441",
+  "title": "InlineCTE should keep not-inlined relations in the original WithCTE node"
+ },
+ {
+  "id": "I442",
+  "title": "Improve pandas udf return type error message"
+ },
+ {
+  "id": "I443",
+  "title": "Remove unnecessary type: ignore in ML and Connect"
+ },
+ {
+  "id": "I444",
+  "title": "parse_sql(sqlstr) function"
+ },
+ {
+  "id": "I445",
+  "title": "Spark task execution with Java execution option has an injection problem"
+ },
+ {
+  "id": "I446",
+  "title": "Remove unnecessary synchronized"
+ },
+ {
+  "id": "I447",
+  "title": "json_tuple throw PySparkValueError for empty fields"
+ },
+ {
+  "id": "I448",
+  "title": "Broken support for explode on a Map in typed API"
+ },
+ {
+  "id": "I449",
+  "title": "Track original predicates for DSv2 inferred filters"
+ },
+ {
+  "id": "I450",
+  "title": "Create a shared DataFrameStatFunctions interface"
+ },
+ {
+  "id": "I451",
+  "title": "Remove the ANSI config suggestion in CANNOT_PARSE_TIMESTAMP"
+ },
+ {
+  "id": "I452",
+  "title": "Set analyzed on analysis failure"
+ },
+ {
+  "id": "I453",
+  "title": " Fix SerialVersionUids for all/most classes that are serialized"
+ },
+ {
+  "id": "I454",
+  "title": "Replace `Local[..]` with `\"Local[...]\"` in the docs"
+ },
+ {
+  "id": "I455",
+  "title": "Add missing package to pyproject.toml for lint"
+ },
+ {
+  "id": "I456",
+  "title": "Add a docker image for spark connect codegen"
+ },
+ {
+  "id": "I457",
+  "title": "Add task-level spans to correlate Spark tasks with executor profiling samples"
+ },
+ {
+  "id": "I458",
+  "title": "Batch setup inserts in DSv2 runtime filter tests"
+ },
+ {
+  "id": "I459",
+  "title": "Read Maven resolution settings from session configuration"
+ },
+ {
+  "id": "I460",
+  "title": "Get function with improper argument should throw proper exception instead of an internal one"
+ },
+ {
+  "id": "I461",
+  "title": "Optimize DISTINCT window aggregate execution"
+ },
+ {
+  "id": "I462",
+  "title": "Streaming foreachBatch should put initialization logic inside try"
+ },
+ {
+  "id": "I463",
+  "title": "Extract a helper method to eliminate the duplicate code in `GrpcExceptionConverter` that retrieves `MessageParameters` f"
+ },
+ {
+  "id": "I464",
+  "title": "simplify code in AnsiTypeCoercion"
+ },
+ {
+  "id": "I465",
+  "title": "Add the typed models of the regression estimators to the native Rust ML API: their members, summaries and persistence"
+ },
+ {
+  "id": "I466",
+  "title": "Task rerun caused by executor decommission triggered by DRA"
+ },
+ {
+  "id": "I467",
+  "title": "Don't reinstantiate InSubquery in InTypeCoercion if there are no changes"
+ },
+ {
+  "id": "I468",
+  "title": "Move `remove unused installation package logic` from `each test job` to `create the docker image`"
+ },
+ {
+  "id": "I469",
+  "title": "Batch setup inserts in enhanced runtime partition filter tests"
+ },
+ {
+  "id": "I470",
+  "title": "Upgrade mssql-jdbc to 12.6.2.jre11"
+ },
+ {
+  "id": "I471",
+  "title": "always throw FAILED_READ_FILE error when fail to read files"
+ },
+ {
+  "id": "I472",
+  "title": "Specify AsyncProfilerLoader.extractionDir to spark local dir"
+ },
+ {
+  "id": "I473",
+  "title": "Fix NPE in getJoinedRows when skipNullsForStreamStreamJoins is enabled"
+ },
+ {
+  "id": "I474",
+  "title": "SELECT * EXCEPT(all fields from a struct) results in an assertion failure"
+ },
+ {
+  "id": "I475",
+  "title": "Built-in V2 file scans should report columnarSupportMode() instead of packing every file at planning"
+ },
+ {
+  "id": "I476",
+  "title": "Combine the two retrievals of `taskDescription` in `CoarseGrainedExecutorBackend#statusUpdate`"
+ },
+ {
+  "id": "I477",
+  "title": "ExpressionEncoder should track its AgnosticEncoder"
+ },
+ {
+  "id": "I478",
+  "title": "Apply the per-RPC deadlines of PySpark Connect in the Rust client, and reattach an execution past its deadline"
+ },
+ {
+  "id": "I479",
+  "title": "Activate pipelined shuffles for Real-Time Mode streaming queries to support Stateful Queries"
+ },
+ {
+  "id": "I480",
+  "title": "Remove spark.sql.analyzer.preferColumnOverLcaInArrayIndex"
+ },
+ {
+  "id": "I481",
+  "title": "Refactor `QueryExecutionMetering` instantiation"
+ },
+ {
+  "id": "I482",
+  "title": "Do not trigger CI when unrelated file is changed"
+ },
+ {
+  "id": "I483",
+  "title": "Reduce unidoc CI log noise with -Xdoclint:-missing and -verbose post-filter"
+ },
+ {
+  "id": "I484",
+  "title": "Support left and right joins pushdown in JDBC v2 connectors"
+ },
+ {
+  "id": "I485",
+  "title": "Ratelimit kafka publish in spark"
+ },
+ {
+  "id": "I486",
+  "title": "Verify plan integrity for special expressions"
+ },
+ {
+  "id": "I487",
+  "title": "Use unresolvable host name in SparkConnectClientSuite"
+ },
+ {
+  "id": "I488",
+  "title": "Add Java Enum Support for TypedConfigBuilder"
+ },
+ {
+  "id": "I489",
+  "title": "Add Window function support"
+ },
+ {
+  "id": "I490",
+  "title": "Write schema files after schema has changed for for State Schema V3"
+ },
+ {
+  "id": "I491",
+  "title": "Remove TempResolvedColumns from InheritAnalysisRules name"
+ },
+ {
+  "id": "I492",
+  "title": "Skip testing `sql/pipelines` module in the Maven daily test when the input branch is branch-4.0."
+ },
+ {
+  "id": "I493",
+  "title": "Document config \"spark.default.parallelism\""
+ },
+ {
+  "id": "I494",
+  "title": "Spark stdout and stderr getting removed at end of spark job triggered from cloudera hue workflow"
+ },
+ {
+  "id": "I495",
+  "title": "Align SBT assembly shade rules and dependency overrides with Maven"
+ },
+ {
+  "id": "I496",
+  "title": "Enhance the console sink to provide watermark and state information"
+ },
+ {
+  "id": "I497",
+  "title": "Copy a freqItems value only when storing it in the counter map"
+ },
+ {
+  "id": "I498",
+  "title": "Support configurable intermediate storage levels in BisectingKMeans"
+ },
+ {
+  "id": "I499",
+  "title": "Throw a proper exception when Arrow schemas are mismatched"
+ },
+ {
+  "id": "I500",
+  "title": "Implement State TTL for Value State"
+ },
+ {
+  "id": "I501",
+  "title": "Replace JVM assert with JUnit Assert in tests"
+ },
+ {
+  "id": "I502",
+  "title": "Remove the legacy datetime rebasing SQL configs"
+ },
+ {
+  "id": "I503",
+  "title": "Uses AbstractParser instead of CsvParser for CSV parser signature"
+ },
+ {
+  "id": "I504",
+  "title": "Fix resolveExprsAndAddMissingAttrs missing attributes logic"
+ },
+ {
+  "id": "I505",
+  "title": "Allow Table catalog objects to be passed directly to read.table() and writeTo()"
+ },
+ {
+  "id": "I506",
+  "title": "TPCDSQueryBenchmark: make hardcoded SparkConf overridable via setIfMissing"
+ },
+ {
+  "id": "I507",
+  "title": "Add configuration for `log4j.configurationFile` in the PySpark submission args of `run_individual_python_test`"
+ },
+ {
+  "id": "I508",
+  "title": "Use different ShuffleOrigin for the shuffle required from stateful operators"
+ },
+ {
+  "id": "I509",
+  "title": "Use last attempt metrics for DSv2 DML"
+ },
+ {
+  "id": "I510",
+  "title": "Spark structured streaming: Add microbatch timestamp to foreachBatch method"
+ },
+ {
+  "id": "I511",
+  "title": "Add a new Optimizer rule to flatten nested MapConcat expressions"
+ },
+ {
+  "id": "I512",
+  "title": "Avoid using a classproperty in threadpool for Python Connect client"
+ },
+ {
+  "id": "I513",
+  "title": "SPIP: Unified Spark CLI"
+ },
+ {
+  "id": "I514",
+  "title": "Cache SQL metrics in MergeRowsExec interpreted iterator"
+ },
+ {
+  "id": "I515",
+  "title": "Add experimental embedded Rust Spark Connect server with Spark JVM engine"
+ },
+ {
+  "id": "I516",
+  "title": "Avoid RPC to validate column name with cached schema"
+ },
+ {
+  "id": "I517",
+  "title": "Implement efficient cross-partition windows"
+ },
+ {
+  "id": "I518",
+  "title": "Normalize references of generic and upper-case transforms in CREATE/REPLACE TABLE"
+ },
+ {
+  "id": "I519",
+  "title": "Change to use whitelist to generate assemblyExcludedJars for the connect server module"
+ },
+ {
+  "id": "I520",
+  "title": "Add collate and collation to non-sql APIs"
+ },
+ {
+  "id": "I521",
+  "title": "V2SessionCatalog#createTable should not load the table"
+ },
+ {
+  "id": "I522",
+  "title": "Propagate function signature in `DataFrame(...).transform(...)`"
+ },
+ {
+  "id": "I523",
+  "title": "Enhance \"SparkConnectGrpcException: Received message larger than max\" error message"
+ },
+ {
+  "id": "I524",
+  "title": "support date_sub on V2ExpressionBuilder"
+ },
+ {
+  "id": "I525",
+  "title": "Accumulate task-level execution memory in stage and display in Spark UI"
+ },
+ {
+  "id": "I526",
+  "title": "Improve type annotations in python/pyspark/pandas/spark/accessors.py"
+ },
+ {
+  "id": "I527",
+  "title": "Provide user an option to init SQLContext or HiveContext in spark shell"
+ },
+ {
+  "id": "I528",
+  "title": "Document the behavior difference of `extraction` between element_at and try_element_at"
+ },
+ {
+  "id": "I529",
+  "title": "Version JDBC connectors"
+ },
+ {
+  "id": "I530",
+  "title": "Support converting sort merge join to shuffled hash join in AQE physical plan"
+ },
+ {
+  "id": "I531",
+  "title": "Enhance SparkSql FileSourceScanExec for easy integration"
+ },
+ {
+  "id": "I532",
+  "title": "Extract reusable DESCRIBE analysis helpers"
+ },
+ {
+  "id": "I533",
+  "title": "Introduce `SHOW COLLATIONS LIKE ...` syntax to show all collations"
+ },
+ {
+  "id": "I534",
+  "title": "Vendor PySpark's pyspark.sql.connect.local_server, and run the official tests that pass with the Python client"
+ },
+ {
+  "id": "I535",
+  "title": "Allow char/varchar in string expressions"
+ },
+ {
+  "id": "I536",
+  "title": "Change utf8 collation names to UTF8_BINARY"
+ },
+ {
+  "id": "I537",
+  "title": "Inject LocalLimitExec when matching OffsetAndLimit or LimitAndOffset"
+ },
+ {
+  "id": "I538",
+  "title": "Support pinning a SparkApplication attempt to a single topology zone"
+ },
+ {
+  "id": "I539",
+  "title": "Close remaining PySpark 4.2.0 Spark Connect public-API parity gaps in the Rust drop-in (connect submodule import paths a"
+ },
+ {
+  "id": "I540",
+  "title": "Remove a wrong note in dataframe.isEmpty"
+ },
+ {
+  "id": "I541",
+  "title": "Bugfix: not all DF execute paths notify Observation.get"
+ },
+ {
+  "id": "I542",
+  "title": "Disable partitioning on collated columns"
+ },
+ {
+  "id": "I543",
+  "title": "Enforce strict Unicode validation in JSON parsing"
+ },
+ {
+  "id": "I544",
+  "title": "Cache `DataFrame.isStreaming`"
+ },
+ {
+  "id": "I545",
+  "title": "Hash aggregate support for strings with collation"
+ },
+ {
+  "id": "I546",
+  "title": "Support configurable intermediate storage levels in OneVsRest"
+ },
+ {
+  "id": "I547",
+  "title": "Switch interface and implementations"
+ },
+ {
+  "id": "I548",
+  "title": "[SQL] InputMetrics.recordsRead reports CachedBatch count instead of row count for cached DataFrame reads"
+ },
+ {
+  "id": "I549",
+  "title": "LocalDataToArrowConversion should check the nullability"
+ },
+ {
+  "id": "I550",
+  "title": "Spark supporting Parquet V2"
+ },
+ {
+  "id": "I551",
+  "title": "Add additional e2e testing for streaming shuffle (part 7)"
+ },
+ {
+  "id": "I552",
+  "title": "Memoize a join condition's common expression instead of inlining it into every reference"
+ },
+ {
+  "id": "I553",
+  "title": "Remove TypedAggregateExpression from protocol"
+ },
+ {
+  "id": "I554",
+  "title": "An optimization for SparkOptimizer to prune column after RewriteSubquery"
+ },
+ {
+  "id": "I555",
+  "title": "Support high precision DECIMAL256 in SparkSQL and Dataframe"
+ },
+ {
+  "id": "I556",
+  "title": "Replace Breeze delegation in vector and matrix primitives"
+ },
+ {
+  "id": "I557",
+  "title": "Change `MetricsAggregate/V2Aggregator`'s `serialize/deserialize` to call `SparkSerDeUtils`'s `serialize/deserialize` met"
+ },
+ {
+  "id": "I558",
+  "title": "Add `SortLike` trait similar to `ShuffleLike`"
+ },
+ {
+  "id": "I559",
+  "title": "Upgrade jersey to 3.0.16"
+ },
+ {
+  "id": "I560",
+  "title": "SPIP: Single-pass Analyzer for Catalyst"
+ },
+ {
+  "id": "I561",
+  "title": "Add configuration to support JacksonGenrator to keep fields with null values"
+ },
+ {
+  "id": "I562",
+  "title": "Offer to lower the JIRA Affects Version in the merge script when it is later than the fix version"
+ },
+ {
+  "id": "I563",
+  "title": "Upgrade github cache action to v4 "
+ },
+ {
+  "id": "I564",
+  "title": "Correctly propogate SQL options to WriteBuilder"
+ },
+ {
+  "id": "I565",
+  "title": "Avoid unnecessary operations in `attach_distributed_sequence_column`"
+ },
+ {
+  "id": "I566",
+  "title": "Move function resolution code out of Analyzer.scala"
+ },
+ {
+  "id": "I567",
+  "title": "[Arbitrary State Support] State TTL support - ListState"
+ },
+ {
+  "id": "I568",
+  "title": "Add DataFrame API for table-valued functions"
+ },
+ {
+  "id": "I569",
+  "title": "Fix incorrect error class in create_data_source.py"
+ },
+ {
+  "id": "I570",
+  "title": "Add native Scala enum support to Dataset Encoders"
+ },
+ {
+  "id": "I571",
+  "title": "Optimize cannot write data to relations with multiple paths error log"
+ },
+ {
+  "id": "I572",
+  "title": "Implement validation for the TransformWithStateExec operator using OperatorStateMetadataV2"
+ },
+ {
+  "id": "I573",
+  "title": "Share immutable field names across decoded rows in the Rust Spark Connect client"
+ },
+ {
+  "id": "I574",
+  "title": "Factor literal handling out of `plan.py`"
+ },
+ {
+  "id": "I575",
+  "title": "set max file counter through spark conf"
+ },
+ {
+  "id": "I576",
+  "title": "Attach per-consumer memory breakdown to UNABLE_TO_ACQUIRE_MEMORY task errors"
+ },
+ {
+  "id": "I577",
+  "title": "SPIP: Catalog-backed SQL Functions with Catalog SPI and CRUD"
+ },
+ {
+  "id": "I578",
+  "title": "Clarify that pivot may trigger an eager computation"
+ },
+ {
+  "id": "I579",
+  "title": "Strip alias before wrapping outer references under HAVING"
+ },
+ {
+  "id": "I580",
+  "title": "Support TLS and mutual TLS (mTLS) for the Spark Connect gRPC server"
+ },
+ {
+  "id": "I581",
+  "title": "Require the same broadcast mode when a DPP filter reuses a broadcast without AQE"
+ },
+ {
+  "id": "I582",
+  "title": "Push down filters through TypedFilter"
+ },
+ {
+  "id": "I583",
+  "title": "Fix the inconsistency of syntax `show columns` between v1 and v2"
+ },
+ {
+  "id": "I584",
+  "title": "Collect the reference cycles through the DataFrames that the native ML models of the Python client keep, as PySpark coll"
+ },
+ {
+  "id": "I585",
+  "title": "add SortOrder for window function which has no orderSpec"
+ },
+ {
+  "id": "I586",
+  "title": "Allow Expand pre-aggregation for filtered distinct aggregates"
+ },
+ {
+  "id": "I587",
+  "title": "Complete the decision tree, random forest and gradient-boosted tree classification models of the Rust client to PySpark'"
+ },
+ {
+  "id": "I588",
+  "title": "[BUILD] Upgrade Apache Parquet from 1.17.1 to 1.18.0"
+ },
+ {
+  "id": "I589",
+  "title": "Implement remaining v2 view DDL and inspection commands"
+ },
+ {
+  "id": "I590",
+  "title": "Add getMessageParameters and getQueryContext support"
+ },
+ {
+  "id": "I591",
+  "title": "Delegate standard vector feature transformers to Rust"
+ },
+ {
+  "id": "I592",
+  "title": "[SQL][ML] Replace vector_to_array UDFs with a runtime-replaceable expression"
+ },
+ {
+  "id": "I593",
+  "title": "Use ArrowBatchTransformer.enforce_schema to replace manual type coercion logic"
+ },
+ {
+  "id": "I594",
+  "title": "Add off-heap mode support for on-heap-only memory consumers"
+ },
+ {
+  "id": "I595",
+  "title": "[spark-connect-rust] Fix & Update CI Steps"
+ },
+ {
+  "id": "I596",
+  "title": "normalize the column name in AlterTable"
+ },
+ {
+  "id": "I597",
+  "title": "Improve type annotations in install.py"
+ },
+ {
+  "id": "I598",
+  "title": "CONNECT_SESSION_PLAN_CACHE_SIZE is too small for certain programming patterns"
+ },
+ {
+  "id": "I599",
+  "title": "Refresh PySpark README"
+ },
+ {
+  "id": "I600",
+  "title": "Support native RandomForestClassifier training and prediction"
+ },
+ {
+  "id": "I601",
+  "title": "Make the related Protobuf UT run well in IDE"
+ },
+ {
+  "id": "I602",
+  "title": "Actively Releasing Disk Space After Application Completion in Spark Standalone Mode"
+ },
+ {
+  "id": "I603",
+  "title": "Unify the user agent with json"
+ },
+ {
+  "id": "I604",
+  "title": "Make `to_csv` support the output of `array/struct/map` as pretty strings"
+ },
+ {
+  "id": "I605",
+  "title": "Decide streaming source evolution once per query run"
+ },
+ {
+  "id": "I606",
+  "title": "Recover Python traceback from JVM error message"
+ },
+ {
+  "id": "I607",
+  "title": "Don't set the executor id to \"driver\" when SparkContext is created by the executor side"
+ },
+ {
+  "id": "I608",
+  "title": "Avoid per-row exceptions when inferring TimeType in JSON, CSV, and XM"
+ },
+ {
+  "id": "I609",
+  "title": "Change the never changed 'var' to 'val'"
+ },
+ {
+  "id": "I610",
+  "title": "Add com.mysql.cj to spark.sql.hive.metastore.sharedPrefixes"
+ },
+ {
+  "id": "I611",
+  "title": "Ability for Spark to execute \"embarassingly parallel\" operations"
+ },
+ {
+  "id": "I612",
+  "title": "Support the remaining native clustering algorithms: LDA and PowerIterationClustering"
+ },
+ {
+  "id": "I613",
+  "title": "Extend PySpark testing framework util functions with basic data tests"
+ },
+ {
+  "id": "I614",
+  "title": "Single-pass resolver code health improvements"
+ },
+ {
+  "id": "I615",
+  "title": "Add a streaming source for S3 multipart uploads in progress"
+ },
+ {
+  "id": "I616",
+  "title": "Widening type promotion from int/long to decimal and support custom decimal logic type for int in AvroDeserializer"
+ },
+ {
+  "id": "I617",
+  "title": "Make SparkFileUtils.recursiveList null-safe and linear-time"
+ },
+ {
+  "id": "I618",
+  "title": "Add session level default Collation"
+ },
+ {
+  "id": "I619",
+  "title": "Move compare_or_generate_golden_matrix into GoldenFileTestMixin"
+ },
+ {
+  "id": "I620",
+  "title": "Optimize hot-key skew joins by splitting into a broadcast branch for hot keys and a sort-merge branch for the rest"
+ },
+ {
+  "id": "I621",
+  "title": "Compile a lookup-shaped CASE WHEN on a string key to a hash probe"
+ },
+ {
+  "id": "I622",
+  "title": "Avoid a redundant map lookup in CollectFrequentItems"
+ },
+ {
+  "id": "I623",
+  "title": "Extend verify_return_type for Iterable/Collection and reuse it across pandas UDF sites"
+ },
+ {
+  "id": "I624",
+  "title": "By default, prevent shadowing of system schemas."
+ },
+ {
+  "id": "I625",
+  "title": "Shuffle can silently drop data when MapStatus metadata is corrupted between mapper and reducer"
+ },
+ {
+  "id": "I626",
+  "title": "Prevent data loss in Spark Streaming on driver failure using Write Ahead Logs"
+ },
+ {
+  "id": "I627",
+  "title": "Remove experimental tag from toArrow() PySpark DataFrame method"
+ },
+ {
+  "id": "I628",
+  "title": "Read the details of the status of a failure as upb reads them, of PySpark's errors, in the Python client"
+ },
+ {
+  "id": "I629",
+  "title": "use addAll instead of add function  in TaskMetrics  to accelerate"
+ },
+ {
+  "id": "I630",
+  "title": "Group the native Python fitMultiple iterator with estimator fit dispatch"
+ },
+ {
+  "id": "I631",
+  "title": "Add PySpark's LDAModel, the base class of the native LocalLDAModel and DistributedLDAModel"
+ },
+ {
+  "id": "I632",
+  "title": "Remove invalid test for spark.sql.execution.arrow.useLargeVarTypes"
+ },
+ {
+  "id": "I633",
+  "title": "Delta DataFrameWriter saveAsTable with Overwrite mode broken in connect mode"
+ },
+ {
+  "id": "I634",
+  "title": "Group Rust ML classification implementations by algorithm"
+ },
+ {
+  "id": "I635",
+  "title": "Use EmptyRelation dedicated node in static empty relation propagation"
+ },
+ {
+  "id": "I636",
+  "title": "KeyGroupedPartitionig shouldn't group partitions when not needed"
+ },
+ {
+  "id": "I637",
+  "title": "Build and Run with Java 21"
+ },
+ {
+  "id": "I638",
+  "title": "Support sort_keys option inside to_json"
+ },
+ {
+  "id": "I639",
+  "title": "Remove legacy `docker-for-desktop` logic"
+ },
+ {
+  "id": "I640",
+  "title": "Preserve ownership of deferred pipelined task completions"
+ },
+ {
+  "id": "I641",
+  "title": "Add usage examples for the get_json_object function"
+ },
+ {
+  "id": "I642",
+  "title": "Create Column Node API for UDFs"
+ },
+ {
+  "id": "I643",
+  "title": "Collation integration with Parquet"
+ },
+ {
+  "id": "I644",
+  "title": "Scan 8 bytes at a time in UTF8String.contains and binary contains"
+ },
+ {
+  "id": "I645",
+  "title": "Loosen Ruby dependency specs for doc build"
+ },
+ {
+  "id": "I646",
+  "title": "Add a configuration for SparkContext.setCheckpointDir"
+ },
+ {
+  "id": "I647",
+  "title": "Improve ORDER BY testing coverage for non-orderable sort expressions"
+ },
+ {
+  "id": "I648",
+  "title": "Add HMAC to pyspark.sql.functions"
+ },
+ {
+  "id": "I649",
+  "title": "Move org.apache.spark.sql.expressions.javalang.typed/scalalang.type to sql/api"
+ },
+ {
+  "id": "I650",
+  "title": "Add rule that pushes Project through Offset"
+ },
+ {
+  "id": "I651",
+  "title": "Use the same `versions. json` in the dropdown of different versions of PySpark documents"
+ },
+ {
+  "id": "I652",
+  "title": "Migrate the jdbc driver of mariadb from 2.x to 3.x"
+ },
+ {
+  "id": "I653",
+  "title": "Adding state store level metrics for last uploaded snapshot version in RocksDB"
+ },
+ {
+  "id": "I654",
+  "title": "Use master branch's Dockerfile for release builds"
+ },
+ {
+  "id": "I655",
+  "title": "  Create the StateSchemaV3 file format, and write this out for the TransformWithStateExec operator"
+ },
+ {
+  "id": "I656",
+  "title": "Document sinks in declarative pipelines programming guide"
+ },
+ {
+  "id": "I657",
+  "title": "Improve parquet read performance by reducing getting default values"
+ },
+ {
+  "id": "I658",
+  "title": "Keep the import caches of Spark's own zip archives when Python workers invalidate import caches"
+ },
+ {
+  "id": "I659",
+  "title": "Optimize spark partition size"
+ },
+ {
+  "id": "I660",
+  "title": "Support Custom configuration of exposed types: ClusterIP, Nodeport, LoadBalancer, Ingress"
+ },
+ {
+  "id": "I661",
+  "title": "Implement python worker to run python streaming data source"
+ },
+ {
+  "id": "I662",
+  "title": "Enhance spark-operator to deploy External Shuffle Service as DaemonSet"
+ },
+ {
+  "id": "I663",
+  "title": "Reduce data types for pickle without importing copyreg per object"
+ },
+ {
+  "id": "I664",
+  "title": "Validate Arrow schema from mapInArrow & mapInPandas & DataSource"
+ },
+ {
+  "id": "I665",
+  "title": "Disable post-merge CI on branch-4.x"
+ },
+ {
+  "id": "I666",
+  "title": "Fix minor grammar/typos in sql-programming-guide.md"
+ },
+ {
+  "id": "I667",
+  "title": "Share immutable logical plans and expressions in Spark Connect Rust"
+ },
+ {
+  "id": "I668",
+  "title": "Use the `ErrorCode` and `SQLState` returned in SQLException to make errors more accurate"
+ },
+ {
+  "id": "I669",
+  "title": "Infer additional constraints by substituting attribute=literal bindings"
+ },
+ {
+  "id": "I670",
+  "title": "Replace equivalent expression to <=> in join condition for "
+ },
+ {
+  "id": "I671",
+  "title": "Cache Table with Parameter markers returns wrong error"
+ },
+ {
+  "id": "I672",
+  "title": "Implement codegen for MapFilter"
+ },
+ {
+  "id": "I673",
+  "title": "Add group by alias tests to the group-by-alias.sql"
+ },
+ {
+  "id": "I674",
+  "title": "Add a new v2 Predicate BOOLEAN_EXPRESSION"
+ },
+ {
+  "id": "I675",
+  "title": "Share one loader that skips failed ServiceLoader providers and gives up after repeated failures"
+ },
+ {
+  "id": "I676",
+  "title": "Avoid exponential NullIf plan growth"
+ },
+ {
+  "id": "I677",
+  "title": "SPIP: Spark Connect Gateway — Session Affinity, Auth, and Multi-Tenancy for Spark Connect Servers"
+ },
+ {
+  "id": "I678",
+  "title": "Support Apache Arrow View types in ArrowColumnVector"
+ },
+ {
+  "id": "I679",
+  "title": "Declare the minimum supported Rust of the published crates as 1.88, which their dependencies need, and check it in CI"
+ },
+ {
+  "id": "I680",
+  "title": "Support for table and view level collations"
+ },
+ {
+  "id": "I681",
+  "title": "Prune nested fields of a struct whose fields are split between a generator and the query above it"
+ },
+ {
+  "id": "I682",
+  "title": "Allow bare literals for __and__ and __or__ of Column"
+ },
+ {
+  "id": "I683",
+  "title": "Improve the error message for describe table with partition columns"
+ },
+ {
+  "id": "I684",
+  "title": "Use the standard Properties.clone instead of manual clone"
+ },
+ {
+  "id": "I685",
+  "title": "Generated code throws Exception without line number"
+ },
+ {
+  "id": "I686",
+  "title": "Avoid map-output epoch bump on an empty host cleanup when all shuffles are reliably stored and push-based shuffle is on"
+ },
+ {
+  "id": "I687",
+  "title": "Server side column name validation"
+ },
+ {
+  "id": "I688",
+  "title": "Change the signature of the hllInvalidLgK query execution error to take an integer as 4th argument"
+ },
+ {
+  "id": "I689",
+  "title": "Swallow non-fatal Throwables when resolving tables in spark.catalog.listTables()"
+ },
+ {
+  "id": "I690",
+  "title": "Chained union/withColumn expressions slow down query analysis"
+ },
+ {
+  "id": "I691",
+  "title": "Memoize the retained session-config overlay for view and SQL function body confs"
+ },
+ {
+  "id": "I692",
+  "title": "Reject unknown module names in `dev/run-tests`"
+ },
+ {
+  "id": "I693",
+  "title": "Support configuring limit control for SQL to use maximum cores"
+ },
+ {
+  "id": "I694",
+  "title": "Support native NaiveBayes training and prediction"
+ },
+ {
+  "id": "I695",
+  "title": "Replace unnecessary AtomicInteger with int"
+ },
+ {
+  "id": "I696",
+  "title": "Warn `spark.sql.execution.arrow.pyspark.fallback.enabled` in Connect"
+ },
+ {
+  "id": "I697",
+  "title": "Delegate standard RandomForestClassifier operations to Rust"
+ },
+ {
+  "id": "I698",
+  "title": "Pass message parameters in metadata of ErrorInfo"
+ },
+ {
+  "id": "I699",
+  "title": "Update License & Notice according to the dependency changes"
+ },
+ {
+  "id": "I700",
+  "title": "Reorganize Ruby script to build API docs"
+ },
+ {
+  "id": "I701",
+  "title": "Add Parquet file reader metrics to scan"
+ },
+ {
+  "id": "I702",
+  "title": "Support configurable intermediate storage levels in iterative classifiers"
+ },
+ {
+  "id": "I703",
+  "title": "Passdown fileLength when reading parquet footer to avoid call HDFS namenode in executor side"
+ },
+ {
+  "id": "I704",
+  "title": "Keep in the type stubs the docstrings that PySpark's objects have at run time, so that editors show PySpark's documentat"
+ },
+ {
+  "id": "I705",
+  "title": "Handle / Validate proxy target in WebUI"
+ },
+ {
+  "id": "I706",
+  "title": "Delegate standard Pipeline and PipelineModel operations to Rust"
+ },
+ {
+  "id": "I707",
+  "title": "Parse interval fractional seconds without building a padded string in IntervalUtils"
+ },
+ {
+  "id": "I708",
+  "title": "Extract repeated checkout + sync steps into composite GitHub Action"
+ },
+ {
+  "id": "I709",
+  "title": "Strip outer reference before creating a name in toPrettySQL"
+ },
+ {
+  "id": "I710",
+  "title": "Create DataFrame API endpoints for new 'zeroifnull' and 'nullifzero' functions"
+ },
+ {
+  "id": "I711",
+  "title": "Spark Connect - Support Configurable Idle Timeout of Connect Server "
+ },
+ {
+  "id": "I712",
+  "title": "Add shims for all classic only classes"
+ },
+ {
+  "id": "I713",
+  "title": "Skip test_value_state_ttl_expiration in Coverage build"
+ },
+ {
+  "id": "I714",
+  "title": "Enable GitHub Pages for spark-connect-rust and point the repo homepage at the docs site"
+ },
+ {
+  "id": "I715",
+  "title": "Introduce plan cache in SparkConnectPlanner to improve performance of Analyze requests"
+ },
+ {
+  "id": "I716",
+  "title": "Move eval type specific data to eval_conf for UDTF"
+ },
+ {
+  "id": "I717",
+  "title": "Move ReduceAggregator to sql/api"
+ },
+ {
+  "id": "I718",
+  "title": "Group Rust ML feature implementations by algorithm"
+ },
+ {
+  "id": "I719",
+  "title": "Derive outputOrdering from KeyedPartitioning"
+ },
+ {
+  "id": "I720",
+  "title": "Support fit_multiple for LinearRegression in the Rust client"
+ },
+ {
+  "id": "I721",
+  "title": "spark.history.fs.update.interval calling too many directory pollings when spark log dir contains many sparkEvent apps "
+ },
+ {
+  "id": "I722",
+  "title": "From json/xml should not change collations in the given schema"
+ },
+ {
+  "id": "I723",
+  "title": "Add flag to disable session collation by default"
+ },
+ {
+  "id": "I724",
+  "title": "CHECK constraint violation messages list a function name without parentheses or a variable as a column"
+ },
+ {
+  "id": "I725",
+  "title": "Use the cursor scan for ASOF joins with a tolerance"
+ },
+ {
+  "id": "I726",
+  "title": "Resolve the name of a gRPC target of a dns://<server>/ authority through that DNS server, as gRPC's c-ares resolver does"
+ },
+ {
+  "id": "I727",
+  "title": "Unify StreamingPythonRunner and PythonPlannerRunner"
+ },
+ {
+  "id": "I728",
+  "title": "Fix thread safety issue in ICU Collator"
+ },
+ {
+  "id": "I729",
+  "title": "[CONNECT][CLIENT] Add grpc RetryInfo handling to Spark Connect retry policies"
+ },
+ {
+  "id": "I730",
+  "title": "Smart select tests for PySpark testing framework"
+ },
+ {
+  "id": "I731",
+  "title": "Introduce ResolveUnresolvedHaving rule in the Analyzer"
+ },
+ {
+  "id": "I732",
+  "title": "Implement Column.isNaN"
+ },
+ {
+  "id": "I733",
+  "title": "Avoid copying the whole SQL config registry on every SQLConf entry registration"
+ },
+ {
+  "id": "I734",
+  "title": "Set spark.sql.legacy.timeParserPolicy to CORRECTED by default"
+ },
+ {
+  "id": "I735",
+  "title": "https://github.com/apache/spark/pull/59505/changes"
+ },
+ {
+  "id": "I736",
+  "title": "Upgrade checkStyle to `10.14.0`."
+ },
+ {
+  "id": "I737",
+  "title": "[CONNECT] session.stop() should be best effort"
+ },
+ {
+  "id": "I738",
+  "title": "Support int to DecimalType return type coercion in Pandas UDFs (useArrow=True)"
+ },
+ {
+  "id": "I739",
+  "title": "Allow a query to be defined as a DAG"
+ },
+ {
+  "id": "I740",
+  "title": "Add CollectSetWIthLimit"
+ },
+ {
+  "id": "I741",
+  "title": "Make the native evaluators follow pyspark.ml.evaluation, not the deprecated pyspark.ml.connect, in the Python client"
+ },
+ {
+  "id": "I742",
+  "title": "Remove createExecutorEnv from SparkEnv"
+ },
+ {
+  "id": "I743",
+  "title": "Support push down char and varchar predicates to Hive Metastore"
+ },
+ {
+  "id": "I744",
+  "title": "PS: SQLProcessor.execute() builds a string inefficiently by concatenation"
+ },
+ {
+  "id": "I745",
+  "title": "Implement skipna parameter for any()"
+ },
+ {
+  "id": "I746",
+  "title": "Make createLocalRelationProto support TimestampType"
+ },
+ {
+  "id": "I747",
+  "title": "TransformWithState secondary index sizes should be proportional to primary indexes"
+ },
+ {
+  "id": "I748",
+  "title": "Use StrictMath for sin, cos, tan, tanh and cbrt for platform independence"
+ },
+ {
+  "id": "I749",
+  "title": "spark-sql do not support for column datatype of CHAR"
+ },
+ {
+  "id": "I750",
+  "title": "Introduce Join Pushdown to Datasource V2"
+ },
+ {
+  "id": "I751",
+  "title": "Let a Rust UDF read the session's Python worker environment"
+ },
+ {
+  "id": "I752",
+  "title": "Allow setting ignoreNulls for array_agg"
+ },
+ {
+  "id": "I753",
+  "title": "Upgrade jupiter-interface to 0.13.3 and Junit5 to 5.11.4"
+ },
+ {
+  "id": "I754",
+  "title": "Fast paths for converting Arrow string, binary, numeric and boolean columns to Python rows"
+ },
+ {
+  "id": "I755",
+  "title": "Collect metrics for data source V2 in case the command fails"
+ },
+ {
+  "id": "I756",
+  "title": "Use overrideStdFeatures instead of setFeatureMask"
+ },
+ {
+  "id": "I757",
+  "title": "Reduce the size of release"
+ },
+ {
+  "id": "I758",
+  "title": "Delegate standard LogisticRegression operations to Rust"
+ },
+ {
+  "id": "I759",
+  "title": "Allow to propagated extra configurations to executor"
+ },
+ {
+  "id": "I760",
+  "title": "Deny ApplyCharTypePadding from applying on specific In expressions"
+ },
+ {
+  "id": "I761",
+  "title": "Use a byte-length guard in LikeSimplification for 'prefix%suffix'"
+ },
+ {
+  "id": "I762",
+  "title": "Clean up the broadcast data generated when sql execution ends"
+ },
+ {
+  "id": "I763",
+  "title": "Support remote Properties Files from hdfs in Spark Submit --properties-file Option"
+ },
+ {
+  "id": "I764",
+  "title": "Is it possible to allocate executor pod in parallel"
+ },
+ {
+  "id": "I765",
+  "title": "SQL tab shows two jobs for one SQL command"
+ },
+ {
+  "id": "I766",
+  "title": "Set the task result size accumulator in place in TaskResultGetter"
+ },
+ {
+  "id": "I767",
+  "title": "Allow Geo types with SRIDs from the pre-built registry"
+ },
+ {
+  "id": "I768",
+  "title": "Send DML Metrics to V2Write"
+ },
+ {
+  "id": "I769",
+  "title": "Update Netty libs in LICENSE-binary"
+ },
+ {
+  "id": "I770",
+  "title": "Quote constraint name and columns in description and toDDL"
+ },
+ {
+  "id": "I771",
+  "title": "Move a group of constants to `pyspark.util`"
+ },
+ {
+  "id": "I772",
+  "title": "Upgrade PyO3 to 0.29 in the Python client, so that its PyO3 classes do not leak the instance dict that CPython 3.11 and "
+ },
+ {
+  "id": "I773",
+  "title": "Use consistent blockId for block data access in external block handler"
+ },
+ {
+  "id": "I774",
+  "title": "Coalesce OR-connected equality and IN predicates on the same column into a single IN"
+ },
+ {
+  "id": "I775",
+  "title": "Unify RESULT_ROWS_MISMATCH message and consolidate row count verification in worker.py"
+ },
+ {
+  "id": "I776",
+  "title": "Avoid numeric conversion probes for exact built-in string inputs in Spark Connect Rust"
+ },
+ {
+  "id": "I777",
+  "title": "Require the arguments field in built-in function documentation"
+ },
+ {
+  "id": "I778",
+  "title": "[SQL][Enhancement] hint enhancement"
+ },
+ {
+  "id": "I779",
+  "title": "to_date ... too slow"
+ },
+ {
+  "id": "I780",
+  "title": "Eliminate warnings in docker image building"
+ },
+ {
+  "id": "I781",
+  "title": "Update Spark to use the latest version of Parquet libraries"
+ },
+ {
+  "id": "I782",
+  "title": "Rename CREATE_FUNC_WITH_IF_NOT_EXISTS_AND_REPLACE to CREATE_ROUTINE_WITH_IF_NOT_EXISTS_AND_REPLACE"
+ },
+ {
+  "id": "I783",
+  "title": "Surface timestamp_seconds/millis/micros overflow as a Spark error condition instead of raw ArithmeticException"
+ },
+ {
+  "id": "I784",
+  "title": "Unwrap the cast of a DSv2 scalar subquery runtime filter before pushing it down"
+ },
+ {
+  "id": "I785",
+  "title": "Refactor `upcast` resolution out"
+ },
+ {
+  "id": "I786",
+  "title": "Upgrade `postgresql` to 42.7.4"
+ },
+ {
+  "id": "I787",
+  "title": "Guard against path traversal in install_spark tar extraction"
+ },
+ {
+  "id": "I788",
+  "title": "Support partially clustered distribution and skew join split for LeftSingle and ExistenceJoin"
+ },
+ {
+  "id": "I789",
+  "title": "Report the Python objects of the options of readers and writers to the garbage collector only as gc-shared's rules allow"
+ },
+ {
+  "id": "I790",
+  "title": "MiMa checks should run for all sql projects"
+ },
+ {
+  "id": "I791",
+  "title": "Log class path along with the failed to load class on ClassNotFoundException in SparkSubmit"
+ },
+ {
+  "id": "I792",
+  "title": "Fix vectorized Parquet/ORC reads of existence defaults with wide decimals or nested NULLs"
+ },
+ {
+  "id": "I793",
+  "title": "UI: add column for 'total time across all tasks'"
+ },
+ {
+  "id": "I794",
+  "title": "[spark-connect-rust] Support JDBC Reader and Writer"
+ },
+ {
+  "id": "I795",
+  "title": "Use build-helper-maven-plugin to manage the code for volcano"
+ },
+ {
+  "id": "I796",
+  "title": "Support unwrap string type to date type in UnwrapCastInBinaryComparison"
+ },
+ {
+  "id": "I797",
+  "title": "Decide the remaining equality-key forms in the stream-stream join watermark direction check"
+ },
+ {
+  "id": "I798",
+  "title": "Align SQL function groupings across APIs and documentation"
+ },
+ {
+  "id": "I799",
+  "title": "Simplify `StatFunctions.multipleApproxQuantiles` with dataframe APIs"
+ },
+ {
+  "id": "I800",
+  "title": "Memoize a subexpression repeated inside a conditional branch"
+ },
+ {
+  "id": "I801",
+  "title": "Optimize hasAttemptOnHost from O(m) linear scan to O(1) HashSet lookup to avoid taskSetLock timeout"
+ },
+ {
+  "id": "I802",
+  "title": "Add ManagedConsumer SPI for shrinkable external storage memory"
+ },
+ {
+  "id": "I803",
+  "title": "Remove unused PrimitiveKeyOpenHashMap"
+ },
+ {
+  "id": "I804",
+  "title": "Add Streaming query id and batch id to task scheduling logs"
+ },
+ {
+  "id": "I805",
+  "title": "Adding state store level metrics for last uploaded snapshot version in HDFS State Stores"
+ },
+ {
+  "id": "I806",
+  "title": "Modify state eviction metrics in TransformWithState to represent physical deletions"
+ },
+ {
+  "id": "I807",
+  "title": "Support PyArrow Table input through the C Stream interface in Spark Connect Rust"
+ },
+ {
+  "id": "I808",
+  "title": "Upgrade Cloudpickle to 3.1.0"
+ },
+ {
+  "id": "I809",
+  "title": "Force offset log VERSION_2 when streaming source evolution is enabled"
+ },
+ {
+  "id": "I810",
+  "title": "Raise KeyboardInterrupt once the server answers the interrupt, as PySpark does"
+ },
+ {
+  "id": "I811",
+  "title": "The `start` value of `paramIndex` for the error class `UNEXPECTED_INPUT_TYPE` should be `1`1"
+ },
+ {
+  "id": "I812",
+  "title": "Handle zeros and ones in ReorderAssociativeOperator"
+ },
+ {
+  "id": "I813",
+  "title": "Remove usage of ipython_genutils"
+ },
+ {
+  "id": "I814",
+  "title": "Return NULL from KLL quantile getters for an empty sketch"
+ },
+ {
+  "id": "I815",
+  "title": "Limit spark.sql.legacy.earlyEvalCurrentTime in ResolveTableSpec to OPTIONS values"
+ },
+ {
+  "id": "I816",
+  "title": "to_timestamp with a numeric input and a format fails with INTERNAL_ERROR instead of DATATYPE_MISMATCH"
+ },
+ {
+  "id": "I817",
+  "title": "Move `merge_spark_docker_pr.py` to `dev` directory"
+ },
+ {
+  "id": "I818",
+  "title": "Eliminate the absolute line reference for literalinclude"
+ },
+ {
+  "id": "I819",
+  "title": "Push LIMIT through LEFT ASOF JOIN into its left side"
+ },
+ {
+  "id": "I820",
+  "title": "Support GROUP BY calendar_interval_type"
+ },
+ {
+  "id": "I821",
+  "title": "Regenerate AttributeReferences to Aliases with collated expression trees"
+ },
+ {
+  "id": "I822",
+  "title": "Explicitly commit/revert jar removals"
+ },
+ {
+  "id": "I823",
+  "title": "Upgrade Guava used by the connect module to 33.2.1-jre"
+ },
+ {
+  "id": "I824",
+  "title": "Support driver metrics for DS v2 write"
+ },
+ {
+  "id": "I825",
+  "title": "Strictly close the resources used in `JsonUtils#toJsonString` to avoid memory leaks"
+ },
+ {
+  "id": "I826",
+  "title": "DecimalAggregates: peel scale-preserving widening Cast for Sum and Average"
+ },
+ {
+  "id": "I827",
+  "title": "Revise KeyedPartitioning handling in UnionExec output partitioning"
+ },
+ {
+  "id": "I828",
+  "title": "Delegate standard OneVsRest operations to Rust"
+ },
+ {
+  "id": "I829",
+  "title": "Fix Databricks Dialect not wrapping some syntax errors properly"
+ },
+ {
+  "id": "I830",
+  "title": "Upgrade `datasketches-java` to 5.0.1"
+ },
+ {
+  "id": "I831",
+  "title": "\tAdd SparkSession.listFiles and SparkSession.listArchives for Spark Connect"
+ },
+ {
+  "id": "I832",
+  "title": "Restrict charsets in JsonOptions"
+ },
+ {
+  "id": "I833",
+  "title": "Excessive Info logging from RocksDb operations causing too big executor stderr files"
+ },
+ {
+  "id": "I834",
+  "title": "Give the Connect DataFrame and the classic pyspark.sql.DataFrame PySpark's docstrings as help() shows them"
+ },
+ {
+  "id": "I835",
+  "title": "Upgrade PyArrow to 23"
+ },
+ {
+  "id": "I836",
+  "title": "Supporting extraction of Values from BinaryType "
+ },
+ {
+  "id": "I837",
+  "title": "ArtifactManager follow-up: better/lighter registration logic during cloning"
+ },
+ {
+  "id": "I838",
+  "title": "Enforce type checking in from_avro and to_avro functions"
+ },
+ {
+  "id": "I839",
+  "title": "Support InputRDDCodegen interruption on task cancellation"
+ },
+ {
+  "id": "I840",
+  "title": "Extract reusable SET CATALOG name resolution helper"
+ },
+ {
+  "id": "I841",
+  "title": "Improve Storage Partition Join"
+ },
+ {
+  "id": "I842",
+  "title": "Add nullability check for if inputs of to_avro align with schema"
+ },
+ {
+  "id": "I843",
+  "title": "Skip query context catching in DataFrame methods"
+ },
+ {
+  "id": "I844",
+  "title": "Support configurable intermediate storage levels in Word2Vec"
+ },
+ {
+  "id": "I845",
+  "title": "Implement group filtering for WriteDelta row level operations"
+ },
+ {
+  "id": "I846",
+  "title": "Ensure test module names are unique"
+ },
+ {
+  "id": "I847",
+  "title": "Read bom version from pom in SBT"
+ },
+ {
+  "id": "I848",
+  "title": "Support native GBTClassifier training and prediction"
+ },
+ {
+  "id": "I849",
+  "title": "Use the public array_to_vector helper in Rust ML test fixtures"
+ },
+ {
+  "id": "I850",
+  "title": "Document how to use Admission Control in PySpark custom streaming data sources   "
+ },
+ {
+  "id": "I851",
+  "title": "Remove ApplyCharTypePadding rule"
+ },
+ {
+  "id": "I852",
+  "title": "Add Support for Tuple/Theta Set Operations"
+ },
+ {
+  "id": "I853",
+  "title": "Addition of a partitions function in datalake V1 tables"
+ },
+ {
+  "id": "I854",
+  "title": "Linear algebra: clarify light vs heavy constructors and accessors"
+ },
+ {
+  "id": "I855",
+  "title": "Extract the batch export of the in-process Python UDF evaluator into InProcessArrowBatchExporter"
+ },
+ {
+  "id": "I856",
+  "title": "Dynamically keep `outputOrdering` when grouping storage partitions"
+ },
+ {
+  "id": "I857",
+  "title": "Tighten nullability of Divide, Remainder, IntegralDivide, and Pmod under ANSI mode"
+ },
+ {
+  "id": "I858",
+  "title": "Remove synchronization of Hive Native commands"
+ },
+ {
+  "id": "I859",
+  "title": "Cancel build during a PR when a new commit is pushed"
+ },
+ {
+  "id": "I860",
+  "title": "Handle a non-existent error class"
+ },
+ {
+  "id": "I861",
+  "title": "Move sparkR deprecation warning to package attach time"
+ },
+ {
+  "id": "I862",
+  "title": "Avoid throw NullPointerException if driver plugin fails to initialize"
+ },
+ {
+  "id": "I863",
+  "title": "Throw Spark error for invalid input values as upper/lower bound of JDBC DS partitioning"
+ },
+ {
+  "id": "I864",
+  "title": "Remove redundant function parameters from LiteralValueProtoConverter"
+ },
+ {
+  "id": "I865",
+  "title": "Update json gem version to 2.21.1"
+ },
+ {
+  "id": "I866",
+  "title": "Write the columnar batches of a query to native data sources without converting them to rows"
+ },
+ {
+  "id": "I867",
+  "title": "Introduce an initial implementation of the single-pass Analyzer"
+ },
+ {
+  "id": "I868",
+  "title": "Add validation for wkb geo element count"
+ },
+ {
+  "id": "I869",
+  "title": "Remove the ANSI config suggestion in INVALID_URL"
+ },
+ {
+  "id": "I870",
+  "title": "Remove the ANSI config suggestion in CAST_INVALID_INPUT and CAST_OVERFLOW"
+ },
+ {
+  "id": "I871",
+  "title": "Improve IsolatedClientLoader"
+ },
+ {
+  "id": "I872",
+  "title": "Extend block-chunked segment-tree window frame to shrinking frames (UNBOUNDED FOLLOWING)"
+ },
+ {
+  "id": "I873",
+  "title": "Improve type annotation for LooseVersion"
+ },
+ {
+  "id": "I874",
+  "title": "Avoid per-call regex Matcher allocation in SparkDateTimeUtils.getZoneId"
+ },
+ {
+  "id": "I875",
+  "title": "Code clarity improvements for INSERT INTO parsing codes in AstBuilder.scala"
+ },
+ {
+  "id": "I876",
+  "title": "Make `_parse_datatype_string` compatible with Spark Connect"
+ },
+ {
+  "id": "I877",
+  "title": "Revert converting collated strings to regular strings when writing to hive metastore"
+ },
+ {
+  "id": "I878",
+  "title": "Rewrite top-level single-column NOT IN subqueries to expose equi anti joins"
+ },
+ {
+  "id": "I879",
+  "title": "Skip the parameter mode check in Call command"
+ },
+ {
+  "id": "I880",
+  "title": "Improve merge_spark_pr.py by emphasising input and error"
+ },
+ {
+  "id": "I881",
+  "title": "Renaming ResolveDDLCommandStringTypes to ApplyDefaultCollationToStringType"
+ },
+ {
+  "id": "I882",
+  "title": "Resolve functions bottom-up"
+ },
+ {
+  "id": "I883",
+  "title": "Improve type annotation for SparkConnectGrpcException"
+ },
+ {
+  "id": "I884",
+  "title": "TransportClientFactory.createClient may NPE cause FetchFailedException"
+ },
+ {
+  "id": "I885",
+  "title": "Fix GroupPartitions textual representation"
+ },
+ {
+  "id": "I886",
+  "title": "Improve JDBC data sources"
+ },
+ {
+  "id": "I887",
+  "title": "Use Arrow columns for supported pandas date input in Spark Connect Rust"
+ },
+ {
+  "id": "I888",
+  "title": "Trim alises from ListAgg expression subtree"
+ },
+ {
+  "id": "I889",
+  "title": "Update `ap-loader` to 3.0-9"
+ },
+ {
+  "id": "I890",
+  "title": "Coalesce per-response ReleaseExecute RPCs to cut per-statement round-trip overhead"
+ },
+ {
+  "id": "I891",
+  "title": "EC2 cluster creation on VPC"
+ },
+ {
+  "id": "I892",
+  "title": "[SPARK-46753][PYTHON][TESTS] Fix pypy3 python test"
+ },
+ {
+  "id": "I893",
+  "title": "Add option to not persist state stores on executors"
+ },
+ {
+  "id": "I894",
+  "title": "Support Spark Connect in the spark-sql CLI (spark-sql --remote)"
+ },
+ {
+  "id": "I895",
+  "title": "Replace Timer with single thread scheduled executor"
+ },
+ {
+  "id": "I896",
+  "title": "Improve code readability of rule ApplyColumnarRulesAndInsertTransitions"
+ },
+ {
+  "id": "I897",
+  "title": "Enable tail-recursion wherever possible"
+ },
+ {
+  "id": "I898",
+  "title": "Avoid building per-row argument tuples when evaluating Arrow-optimized Python UDFs"
+ },
+ {
+  "id": "I899",
+  "title": "Normalize relations in NormalizePlan"
+ },
+ {
+  "id": "I900",
+  "title": "Support Spark Connect in new API `transformWithState` in PySpark"
+ },
+ {
+  "id": "I901",
+  "title": "Group Rust ML regression implementations by algorithm"
+ },
+ {
+  "id": "I902",
+  "title": "Remove the ANSI config suggestion in DATETIME_FIELD_OUT_OF_BOUNDS"
+ },
+ {
+  "id": "I903",
+  "title": "Skip the placeholder search of the plans built in Python when their bytes do not hold the type URL of a placeholder"
+ },
+ {
+  "id": "I904",
+  "title": "Binary Support for CSV datasource"
+ },
+ {
+  "id": "I905",
+  "title": "Create common interface for expressions which produce default string type"
+ },
+ {
+  "id": "I906",
+  "title": "Increase max backoff for connect tests"
+ },
+ {
+  "id": "I907",
+  "title": "Built-in functions for Zstd compression and decompression"
+ },
+ {
+  "id": "I908",
+  "title": "Enable direct credential providers on standalone clusters"
+ },
+ {
+  "id": "I909",
+  "title": "Executor memory related initialization should happen after custom DriverPlugin"
+ },
+ {
+  "id": "I910",
+  "title": "Remove .expr/.typedExpr explicits from Connect"
+ },
+ {
+  "id": "I911",
+  "title": "Support native LinearSVC training and prediction in the Rust client"
+ },
+ {
+  "id": "I912",
+  "title": "Extract DROP VIEW lowering and V1 command extractors from ResolveSessionCatalog"
+ },
+ {
+  "id": "I913",
+  "title": "Handle collation type coercion of complex data types properly"
+ },
+ {
+  "id": "I914",
+  "title": "Improve the put/merge operation in ListState when t here are multiple values"
+ },
+ {
+  "id": "I915",
+  "title": "Avoid redundant null-bit tracking on a vectorized column's byte-data child"
+ },
+ {
+  "id": "I916",
+  "title": "fix typo in new streaming query listener explanation"
+ },
+ {
+  "id": "I917",
+  "title": "Plan change logging level is not preserved for views"
+ },
+ {
+  "id": "I918",
+  "title": "Add PySpark's Pipeline and PipelineModel to the native ML classes, of PySpark's persistence format"
+ },
+ {
+  "id": "I919",
+  "title": "Process malformed kafka timestamp records"
+ },
+ {
+  "id": "I920",
+  "title": "Enable runtime Bloom filters for safely materialized cached join inputs"
+ },
+ {
+  "id": "I921",
+  "title": "Support converting insert for unpartitioned Hive table"
+ },
+ {
+  "id": "I922",
+  "title": "Split a wide projection's outputs into methods under whole-stage codegen"
+ },
+ {
+  "id": "I923",
+  "title": "Fix change comment for char/varchar columns"
+ },
+ {
+  "id": "I924",
+  "title": "Make addArtifact retrying on errors"
+ },
+ {
+  "id": "I925",
+  "title": "Add the members, class methods, save and load of the native feature models, as PySpark 4.3.0 has them over Spark Connect"
+ },
+ {
+  "id": "I926",
+  "title": "Maintenance thread pool error should not cause the entire executor to crash"
+ },
+ {
+  "id": "I927",
+  "title": "Pin GitHub Actions to specific SHA versions in CI workflows"
+ },
+ {
+  "id": "I928",
+  "title": "Support topic-level earliest/latest values in the Kafka source startingOffsets/endingOffsets JSON"
+ },
+ {
+  "id": "I929",
+  "title": "Collation benchmarking"
+ },
+ {
+  "id": "I930",
+  "title": "Upgrade scala-parser-combinators to 2.4"
+ },
+ {
+  "id": "I931",
+  "title": "[Core]If a stage contains ExpandExec,  the CoalesceShufflePartitions rule will not be adjusted during the AQE phase"
+ },
+ {
+  "id": "I932",
+  "title": "make `shuffle` specify the datatype of `seed`"
+ },
+ {
+  "id": "I933",
+  "title": "Create conversions Column API to Connect protos"
+ },
+ {
+  "id": "I934",
+  "title": "Fix npm vulnerabilities in dev and ui-test"
+ },
+ {
+  "id": "I935",
+  "title": "Support configurable aggregation level for the Python UDF sampling profiler"
+ },
+ {
+  "id": "I936",
+  "title": "Rust Client - Setup Spark 4.0 Protobuf"
+ },
+ {
+  "id": "I937",
+  "title": "Support analysis inside Declarative Pipelines query functions"
+ },
+ {
+  "id": "I938",
+  "title": "Upgrade `zstd-jni` to 1.5.6-4"
+ },
+ {
+  "id": "I939",
+  "title": "Avoid row materialization for Arrow-backed pandas string input in Spark Connect Rust"
+ },
+ {
+  "id": "I940",
+  "title": "Add the shared classification, summary and tree traits and the ml_params! macro of the native ML models in the Rust clie"
+ },
+ {
+  "id": "I941",
+  "title": "Add spark.sql.ml.maxNumFeatures to bound feature counts read from data"
+ },
+ {
+  "id": "I942",
+  "title": "Skip bad workers when re-launching executors"
+ },
+ {
+  "id": "I943",
+  "title": "Support Python UDFs in RTM"
+ },
+ {
+  "id": "I944",
+  "title": "make \"limit n\" in spark connect use executeCollect"
+ },
+ {
+  "id": "I945",
+  "title": "Upgrade PyArrow to 18.0"
+ },
+ {
+  "id": "I946",
+  "title": "Allow disabling SSL certificate validation for Pyspark Cassandra connection"
+ },
+ {
+  "id": "I947",
+  "title": "Flexible configuration of javaoptions."
+ },
+ {
+  "id": "I948",
+  "title": "Replace `reverse.find` with `findLast`"
+ },
+ {
+  "id": "I949",
+  "title": "Include `collationName` to `sql()` of `Collate`"
+ },
+ {
+  "id": "I950",
+  "title": "Disable `maven local cache` on GA's step `MIMA test`"
+ },
+ {
+  "id": "I951",
+  "title": "Get rid of unnecessary executions list in SessionHolder"
+ },
+ {
+  "id": "I952",
+  "title": "Add instructions for running Docker integration tests"
+ },
+ {
+  "id": "I953",
+  "title": "Add shared SQLContext interface"
+ },
+ {
+  "id": "I954",
+  "title": "Add switch to control if spark streaming enable checkpoint file checksum"
+ },
+ {
+  "id": "I955",
+  "title": "Update labeler.yml for module common/sketch and common/variant"
+ },
+ {
+  "id": "I956",
+  "title": "Preserve context for typed Scala UDF unpacking failures"
+ },
+ {
+  "id": "I957",
+  "title": "Use Math.abs to get positive numbers"
+ },
+ {
+  "id": "I958",
+  "title": "Improve accumulator V2 error message"
+ },
+ {
+  "id": "I959",
+  "title": "Support UserDefinedAggregateFunction in Connect"
+ },
+ {
+  "id": "I960",
+  "title": "Add utility to check wrongly used errorClass in Python"
+ },
+ {
+  "id": "I961",
+  "title": "Allow lossless widening cast in ExprUtils.canEvaluateUnconditionally"
+ },
+ {
+  "id": "I962",
+  "title": "Adding new 'Silent' ExplainMode"
+ },
+ {
+  "id": "I963",
+  "title": "Rust core Spark Connect client with a drop-in Python (pyspark) wrapper"
+ },
+ {
+  "id": "I964",
+  "title": "Keep the Types Framework ops and UDF worker packages out of the published API"
+ },
+ {
+  "id": "I965",
+  "title": "Don't hard-code hash codes in ProtobufCatalystDataConversionSuite (followup)"
+ },
+ {
+  "id": "I966",
+  "title": "ZSTD Buffer Pool Support For AVRO datasource"
+ },
+ {
+  "id": "I967",
+  "title": "Add hashCode and equals to file formats"
+ },
+ {
+  "id": "I968",
+  "title": "Send Spark Connect operation ID in gRPC metadata"
+ },
+ {
+  "id": "I969",
+  "title": "Remove the protobuf requirement of the Python drop-in"
+ },
+ {
+  "id": "I970",
+  "title": "Use structured Catalog/Namespace/Table rows in DESCRIBE TABLE EXTENDED for v2 tables and views"
+ },
+ {
+  "id": "I971",
+  "title": "Add additional tests for JDBC data source join pushdown"
+ },
+ {
+  "id": "I972",
+  "title": "Make some inheritances of RuntimeReplaceable override replacement to lazy val"
+ },
+ {
+  "id": "I973",
+  "title": "Remove timestamp_ntz_to_long from PythonSQLUtils"
+ },
+ {
+  "id": "I974",
+  "title": "Implement pipe operator syntax in Spark SQL"
+ },
+ {
+  "id": "I975",
+  "title": "Add task assignment strategy to support binpack/balance task scheduling"
+ },
+ {
+  "id": "I976",
+  "title": "Collect reference cycles through the plans and expressions that several objects share, as PySpark collects them, in the "
+ },
+ {
+  "id": "I977",
+  "title": "Normalize `InheritAnalysisRules` nodes"
+ },
+ {
+  "id": "I978",
+  "title": "Skip git preflight for simple questions in AGENTS.md"
+ },
+ {
+  "id": "I979",
+  "title": "Break apart the Structured Streaming Programming Guide"
+ },
+ {
+  "id": "I980",
+  "title": "spark planing is too slow when LocalRelation has a lot of data"
+ },
+ {
+  "id": "I981",
+  "title": "SPIP: Client-Side Metadata Caching for Spark Connect"
+ },
+ {
+  "id": "I982",
+  "title": "Clarify type hints of spark connect dataframe and column"
+ },
+ {
+  "id": "I983",
+  "title": "Update OracleDatabaseOnDocker Docker Image Tag to oracle-free:23.7-slim"
+ },
+ {
+  "id": "I984",
+  "title": "Support recursive reference of Avro schema"
+ },
+ {
+  "id": "I985",
+  "title": "Remove unused `private implicit def arrayToArrayWritable` from `SparkContext`"
+ },
+ {
+  "id": "I986",
+  "title": "Add python/docs to docs module"
+ },
+ {
+  "id": "I987",
+  "title": "Cleanup deprecated api usage related to commons-compress"
+ },
+ {
+  "id": "I988",
+  "title": "Checkpoint and localCheckpoint in Scala Spark Connect client"
+ },
+ {
+  "id": "I989",
+  "title": "Only convert to ParquetFileScan for normal Hive Parquet table"
+ },
+ {
+  "id": "I990",
+  "title": "Spark should treat writable as serializable for keys"
+ },
+ {
+  "id": "I991",
+  "title": "HadoopRDD#getPartitions fetches FileSystem Delegation Token for every partition"
+ },
+ {
+  "id": "I992",
+  "title": "Supply caller stackstrace for checkAndGlobPathIfNecessary AnalysisException"
+ },
+ {
+  "id": "I993",
+  "title": "Scala Spark Test Utils/Framework"
+ },
+ {
+  "id": "I994",
+  "title": "Reuse schema resolution connection to read JDBC database metadata"
+ },
+ {
+  "id": "I995",
+  "title": "ProtoUtils.abbreviate avoid unnecessary setField"
+ },
+ {
+  "id": "I996",
+  "title": "Fix UDTF test with collations"
+ },
+ {
+  "id": "I997",
+  "title": "Skip redundant normalization for canonical explicit int64 Arrow input in Spark Connect Rust"
+ },
+ {
+  "id": "I998",
+  "title": "Improve type annotation for pandas-on-Spark datetime callbacks"
+ },
+ {
+  "id": "I999",
+  "title": "Add option to use venv in PySpark docs"
+ },
+ {
+  "id": "I1000",
+  "title": "Allow trailing comma in column definition list"
+ },
+ {
+  "id": "I1001",
+  "title": "Spread NULL outer join keys across shuffle partitions"
+ },
+ {
+  "id": "I1002",
+  "title": "Report out-of-range dictionary ids in the vectorized Parquet reader"
+ },
+ {
+  "id": "I1003",
+  "title": "Group arrow function related tests"
+ },
+ {
+  "id": "I1004",
+  "title": "Try to remove as much of the implicit .expr/.named implicits from classic"
+ },
+ {
+  "id": "I1005",
+  "title": "Replace 'InternalRow.fromSeq' with 'new GenericInternalRow' to save collection conversion"
+ },
+ {
+  "id": "I1006",
+  "title": "Coalesce input Python test files for new DF golden file suite"
+ },
+ {
+  "id": "I1007",
+  "title": "Improve History Server loading times by leveraging AppStatus precomputed state"
+ },
+ {
+  "id": "I1008",
+  "title": " Convert `_LEGACY_ERROR_TEMP_2102 ` to `UNSUPPORTED_DATATYPE`"
+ },
+ {
+  "id": "I1009",
+  "title": "Report driver-side grouping metrics for GroupPartitionsExec"
+ },
+ {
+  "id": "I1010",
+  "title": "Add Observed metrics test in PySpark StreamingQueryListeners"
+ },
+ {
+  "id": "I1011",
+  "title": "Emit a common expression's definition once per scope under whole-stage codegen"
+ },
+ {
+  "id": "I1012",
+  "title": "Unify the JSON-format schema handling in Connect Server"
+ },
+ {
+  "id": "I1013",
+  "title": "Improve errors in SparkConnectPlanner"
+ },
+ {
+  "id": "I1014",
+  "title": "Cleanup shuffle dependencies for Spark Connect SQL executions"
+ },
+ {
+  "id": "I1015",
+  "title": "Add MetadataOnlyTable and CREATE/ALTER VIEW support for DS v2 catalogs"
+ },
+ {
+  "id": "I1016",
+  "title": "Upgrade to use `org.scalatestplus:mockito-5`"
+ },
+ {
+  "id": "I1017",
+  "title": "Remove the parse rule of First, Last and Any_value"
+ },
+ {
+  "id": "I1018",
+  "title": "Drop a closed fast hash map's buckets and key offsets"
+ },
+ {
+  "id": "I1019",
+  "title": "Make sure using the current running Spark Session"
+ },
+ {
+  "id": "I1020",
+  "title": "Remove the ANSI config suggestion in DIVIDE_BY_ZERO"
+ },
+ {
+  "id": "I1021",
+  "title": "Cooperative memory management"
+ },
+ {
+  "id": "I1022",
+  "title": "Add SortMap function"
+ },
+ {
+  "id": "I1023",
+  "title": "Syntax error when pushing CAST to DOUBLE via MariaDB"
+ },
+ {
+  "id": "I1024",
+  "title": "Update the packages name removed in building the spark docker image"
+ },
+ {
+  "id": "I1025",
+  "title": "Push down filters that compare date_trunc() or trunc() with a literal"
+ },
+ {
+  "id": "I1026",
+  "title": "Remove unused `private lazy val mapValueContainsNull` from `ElementAt`"
+ },
+ {
+  "id": "I1027",
+  "title": "Vector validation in checkNonNanVectors is slow on JVMs that do not inline virtual calls"
+ },
+ {
+  "id": "I1028",
+  "title": "Add bitmap scalar set operation functions"
+ },
+ {
+  "id": "I1029",
+  "title": "Send a (value, DataType) argument of the native ML calls as the literal of that type, as PySpark does"
+ },
+ {
+  "id": "I1030",
+  "title": "Popupate callSite in all DF action methods"
+ },
+ {
+  "id": "I1031",
+  "title": "Introduce TVF all_collations()"
+ },
+ {
+  "id": "I1032",
+  "title": "Set appProtocol on spark-connect service port"
+ },
+ {
+  "id": "I1033",
+  "title": "Create OperatorStateMetadataV2 for the TransformWithStateExec operator"
+ },
+ {
+  "id": "I1034",
+  "title": "JsonProtocol's accumulableExcludeList should also be applied in TaskEndReason and ExecutorMetricsUpdate events"
+ },
+ {
+  "id": "I1035",
+  "title": "Extend SparkConnect AnalyzePlanResponse with extension point "
+ },
+ {
+  "id": "I1036",
+  "title": "Upgrade scala-maven-plugin to 4.9.1"
+ },
+ {
+  "id": "I1037",
+  "title": "Add fast path for date_trunc WEEK/MONTH/QUARTER/YEAR"
+ },
+ {
+  "id": "I1038",
+  "title": "SPJ: Support runtime partition filtering for more join types"
+ },
+ {
+  "id": "I1039",
+  "title": "`build/mvn` should check project local install Maven ahead"
+ },
+ {
+  "id": "I1040",
+  "title": "Map TPC-DS Identifier columns to BIGINT in TPCDSSchema"
+ },
+ {
+  "id": "I1041",
+  "title": "Avoid rendering unrequired column code in evaluateRequiredVariables"
+ },
+ {
+  "id": "I1042",
+  "title": "Add `collect_union` aggregate function"
+ },
+ {
+  "id": "I1043",
+  "title": "Allow driver ownership for resources created by executor feature steps"
+ },
+ {
+  "id": "I1044",
+  "title": "Improve Syntax error detection for MySQL"
+ },
+ {
+  "id": "I1045",
+  "title": "Support interruptTag and interruptAll in streaming queries"
+ },
+ {
+  "id": "I1046",
+  "title": "Use FailureSafeParser in from_json"
+ },
+ {
+  "id": "I1047",
+  "title": "Add VectorizedRleValuesReaderBenchmark"
+ },
+ {
+  "id": "I1048",
+  "title": "ChecksumCheckpointFileManager spawns 800 threads by default in streaming jobs"
+ },
+ {
+  "id": "I1049",
+  "title": "Add Batch Support for TransformWithState Operator"
+ },
+ {
+  "id": "I1050",
+  "title": "Upgrade maven plugin to latest version"
+ },
+ {
+  "id": "I1051",
+  "title": "ArrayIndexOutOfBoundsException in CartesianRDD getPartitions"
+ },
+ {
+  "id": "I1052",
+  "title": "Decide whether the chained stateful operator check should cover operators that re-emit rows without an event time timeou"
+ },
+ {
+  "id": "I1053",
+  "title": "Some warn messages should actually use logger instead of the warnings module"
+ },
+ {
+  "id": "I1054",
+  "title": "Reorganize pyspark tests to empty a slot"
+ },
+ {
+  "id": "I1055",
+  "title": "Support BHJ to shuffle join fallback in AQE"
+ },
+ {
+  "id": "I1056",
+  "title": "Update pyspark-errors test module to include missing tests"
+ },
+ {
+  "id": "I1057",
+  "title": "Improve cancellatio for server-side Maven artifact resolution"
+ },
+ {
+  "id": "I1058",
+  "title": "Let a SQL ASOF JOIN USING and a DataFrame as-of join on column names share a cache"
+ },
+ {
+  "id": "I1059",
+  "title": "Check streaming source names against the checkpoint before creating sources"
+ },
+ {
+  "id": "I1060",
+  "title": "Push the domains of filtered columns down to native data sources"
+ },
+ {
+  "id": "I1061",
+  "title": "SQL identifiers must not start with digit"
+ },
+ {
+  "id": "I1062",
+  "title": "Throw appropriate Exception for type mismatch between ColumnType and data type in some rows"
+ },
+ {
+  "id": "I1063",
+  "title": "Improve the error message when index is out of bounds when calling GetColumnByOrdinal"
+ },
+ {
+  "id": "I1064",
+  "title": "Rename splitSemiColonWithIndex to splitSemiColon in StringUtils"
+ },
+ {
+  "id": "I1065",
+  "title": "Add RUNTIME_FILTER join hint"
+ },
+ {
+  "id": "I1066",
+  "title": "Avoid unnecessary py4j call in `listFunctions`"
+ },
+ {
+  "id": "I1067",
+  "title": "Validate the UDT jvm_class is a UserDefinedType before instantiating it in Spark Connect"
+ },
+ {
+  "id": "I1068",
+  "title": "Make executor JVM options -XX:OnOutOfMemoryError configurable on YARN"
+ },
+ {
+  "id": "I1069",
+  "title": "Canonicalize error condition CANNOT_MODIFY_STATIC_CONFIG"
+ },
+ {
+  "id": "I1070",
+  "title": "Session level collation should not impact DDL queries"
+ },
+ {
+  "id": "I1071",
+  "title": "Allow hints for Aggregate nodes"
+ },
+ {
+  "id": "I1072",
+  "title": "Print stacktrace message when RootAllocator fails to close"
+ },
+ {
+  "id": "I1073",
+  "title": "Remove ThreadLocal for fallbackConf"
+ },
+ {
+  "id": "I1074",
+  "title": "Allow Spark Connect Server Script to wait"
+ },
+ {
+  "id": "I1075",
+  "title": "Simplify AvroCompressionCodec by removing defaultCompressionLevel"
+ },
+ {
+  "id": "I1076",
+  "title": "Upgrade icu4j to 75.1"
+ },
+ {
+  "id": "I1077",
+  "title": "Use modeled DSv2 expressions for generated column writes"
+ },
+ {
+  "id": "I1078",
+  "title": "Test that the native classification objects are of their public classes, and copy the models of a OneVsRestModel's copy"
+ },
+ {
+  "id": "I1079",
+  "title": "Remove unnecessary inheritance from PlanTestBase, ExpressionEvalHelper and PlanTest"
+ },
+ {
+  "id": "I1080",
+  "title": "Support user statistics visitor"
+ },
+ {
+  "id": "I1081",
+  "title": "Derive stream-stream join state cutoffs through unix_seconds, unix_millis, unix_micros and unix_timestamp"
+ },
+ {
+  "id": "I1082",
+  "title": "Deduplicate nulls-buffer creation in columnar decompressors"
+ },
+ {
+  "id": "I1083",
+  "title": "Log a warning when KVStoreProtobufSerializer falls back to JSON SerDe"
+ },
+ {
+  "id": "I1084",
+  "title": "Preserve the cause when StreamingPythonRunner initialization fails"
+ },
+ {
+  "id": "I1085",
+  "title": "Improve assertions of observation (pyspark.sql.observation)"
+ },
+ {
+  "id": "I1086",
+  "title": "Introduce `SHOW VARIABLES LIKE ... ` SQL syntax to get variables"
+ },
+ {
+  "id": "I1087",
+  "title": "Upgrade commons-cli to 1.9.0"
+ },
+ {
+  "id": "I1088",
+  "title": "Remove redundant `headOption`"
+ },
+ {
+  "id": "I1089",
+  "title": "Report the available snapshot versions when a RocksDB state snapshot load fails"
+ },
+ {
+  "id": "I1090",
+  "title": "Remove deprecated `setDaemon` method call of `Thread` in `log_communication.py`"
+ },
+ {
+  "id": "I1091",
+  "title": "Merge the batched-UDF mapper into an explicit SQL_BATCHED_UDF branch in read_udfs"
+ },
+ {
+  "id": "I1092",
+  "title": "Deadlock when SparkContext.stop is called in Utils.tryOrStopSparkContext"
+ },
+ {
+  "id": "I1093",
+  "title": "safeMapToJValue should consider when map is null"
+ },
+ {
+  "id": "I1094",
+  "title": "Refine the string representation of timedelta"
+ },
+ {
+  "id": "I1095",
+  "title": "Support nested column pruning through UNNEST"
+ },
+ {
+  "id": "I1096",
+  "title": "Remove unuseable link in spark-3.2.0's doc"
+ },
+ {
+  "id": "I1097",
+  "title": "Run PCA covariance decomposition on an executor"
+ },
+ {
+  "id": "I1098",
+  "title": "SparkSessionExtensions requires support for DSV2 based extensions which require the classic SparkSession"
+ },
+ {
+  "id": "I1099",
+  "title": "Support end DeveloperAPI provided AgnosticEncoders based on ExpressionEncoders to allow migration"
+ },
+ {
+  "id": "I1100",
+  "title": "Document the wildcard import in 4.0"
+ },
+ {
+  "id": "I1101",
+  "title": "Improve concurrency performance for FunctionRegistry"
+ },
+ {
+  "id": "I1102",
+  "title": "Unify string trimming semantics for CAST from STRING across target types"
+ },
+ {
+  "id": "I1103",
+  "title": "Add sql and normalize functionality to ColumnNode"
+ },
+ {
+  "id": "I1104",
+  "title": "simplify and unify toString of Invoke and StaticInvoke"
+ },
+ {
+  "id": "I1105",
+  "title": "Collapse inner Cast from DecimalType to DecimalType"
+ },
+ {
+  "id": "I1106",
+  "title": "Metric view Composability"
+ },
+ {
+  "id": "I1107",
+  "title": "Consolidate VALUE_NOT_ANY_OR_ALL into VALUE_NOT_ALLOWED"
+ },
+ {
+  "id": "I1108",
+  "title": "Reuse expressions in WindowSpecDefinition"
+ },
+ {
+  "id": "I1109",
+  "title": "Mark UDT.DataType optional"
+ },
+ {
+  "id": "I1110",
+  "title": "Support interruptOperation in streaming queries"
+ },
+ {
+  "id": "I1111",
+  "title": "Reuse canonicalization width helpers in VariantBuilder encoders"
+ },
+ {
+  "id": "I1112",
+  "title": "Add docs for temporal clause"
+ },
+ {
+  "id": "I1113",
+  "title": "Remove ArraySortLike trait"
+ },
+ {
+  "id": "I1114",
+  "title": "Use named containsNull argument in KLL sketch ArrayType results"
+ },
+ {
+  "id": "I1115",
+  "title": " Extensible predicate pushdown for DataSource V2"
+ },
+ {
+  "id": "I1116",
+  "title": "Improve See Also cross-references in pyspark.sql.functions"
+ },
+ {
+  "id": "I1117",
+  "title": "Infer returnType from type annotation for Python UDF"
+ },
+ {
+  "id": "I1118",
+  "title": "Avoid serializing the child plan into every task from SortAggregateExec and ObjectHashAggregateExec"
+ },
+ {
+  "id": "I1119",
+  "title": "Analyze long withColumns chains in one pass and remove the eager analysis in Spark Connect"
+ },
+ {
+  "id": "I1120",
+  "title": "Reduce hash clustering for Float/Double keys in constant maps"
+ },
+ {
+  "id": "I1121",
+  "title": "Use ThreadUtils.shutdown to close thread pools"
+ },
+ {
+  "id": "I1122",
+  "title": "Name isPartiallyPushed methods differently in DSv2 scan builder interfaces"
+ },
+ {
+  "id": "I1123",
+  "title": "Fetch globalTempDatabase name directly without invoking initialization of GlobalaTempViewManager"
+ },
+ {
+  "id": "I1124",
+  "title": "Support dynamic table options for DELETE"
+ },
+ {
+  "id": "I1125",
+  "title": "SpecialLimits strategy doesn't work when return the content of the Dataset as a Dataset of JSON strings"
+ },
+ {
+  "id": "I1126",
+  "title": "Assign specific exit code for executors killed by TaskReaper"
+ },
+ {
+  "id": "I1127",
+  "title": "Always specify messages in ExecutorRunner.killProcess"
+ },
+ {
+  "id": "I1128",
+  "title": "Write json() of plain data types from one lowering and keep parsed singleton type names"
+ },
+ {
+  "id": "I1129",
+  "title": "Extend Spark XSD parser into PySpark"
+ },
+ {
+  "id": "I1130",
+  "title": "Python TransformWithState stateful processor serialization: remove unnecessary row construction"
+ },
+ {
+  "id": "I1131",
+  "title": "Explain why a stream-stream outer or semi join with a repeated time column is rejected"
+ },
+ {
+  "id": "I1132",
+  "title": "Keep GroupedPartitionCoalescer's groups out of tasks and improve its location choice"
+ },
+ {
+  "id": "I1133",
+  "title": "Reclaim optional execution memory before active query allocations"
+ },
+ {
+  "id": "I1134",
+  "title": "Verify and unify the code between `In/InSet` and binary comparison"
+ },
+ {
+  "id": "I1135",
+  "title": "Add ORDER BY alias golden files"
+ },
+ {
+  "id": "I1136",
+  "title": "Improve fillDefaultValue by exec the foldable default expression."
+ },
+ {
+  "id": "I1137",
+  "title": "Stop polling in the pipelined UDF input reader"
+ },
+ {
+  "id": "I1138",
+  "title": "Optimize skewed joins per join instead of all-or-nothing"
+ },
+ {
+  "id": "I1139",
+  "title": "Use vectorized Arrays.compare for ComparableByteArray.compareTo"
+ },
+ {
+  "id": "I1140",
+  "title": "Delegate standard LDA operations to Rust"
+ },
+ {
+  "id": "I1141",
+  "title": "Add default java opt for YARN AM"
+ },
+ {
+  "id": "I1142",
+  "title": "DSv2 expressions in Alter table Alter column"
+ },
+ {
+  "id": "I1143",
+  "title": "Add unit tests for ReadLimitRegistry"
+ },
+ {
+  "id": "I1144",
+  "title": "Enhance AGENTS.md to use Github Template when creating PRs"
+ },
+ {
+  "id": "I1145",
+  "title": "Remove stale reference to black"
+ },
+ {
+  "id": "I1146",
+  "title": "Avoid creating temporary collections in toCatalystArray/toCatalystMap"
+ },
+ {
+  "id": "I1147",
+  "title": "Upgrade to supported Netty & ZK in 3.5"
+ },
+ {
+  "id": "I1148",
+  "title": "Python Data Sources columnar read"
+ },
+ {
+  "id": "I1149",
+  "title": "Extend ListAgg distinct + order by ambiguity check to other cases"
+ },
+ {
+  "id": "I1150",
+  "title": "Move `GetJsonObjectEvaluator` to `JsonExpressionEvalUtils`"
+ },
+ {
+  "id": "I1151",
+  "title": "Overload type hints of drop of dataframe is incorrect"
+ },
+ {
+  "id": "I1152",
+  "title": "Support Two-Argument IF Expression"
+ },
+ {
+  "id": "I1153",
+  "title": "Configurable allow native BLAS"
+ },
+ {
+  "id": "I1154",
+  "title": "Update offline tests for the reference __module__ on catalog classes and PythonEvalType (follow-up of SPARK-59117)"
+ },
+ {
+  "id": "I1155",
+  "title": "Short circuit && operation for JoinSelectionHelper"
+ },
+ {
+  "id": "I1156",
+  "title": "Refactor runtime partition filtering into a helper method"
+ },
+ {
+  "id": "I1157",
+  "title": "Remove Spark version drop down to the PySpark doc site"
+ },
+ {
+  "id": "I1158",
+  "title": "Describe As JSON v2 Table Support"
+ },
+ {
+  "id": "I1159",
+  "title": "Make org.apache.spark.sql.pipelines internal package and make EstimatorUtils private"
+ },
+ {
+  "id": "I1160",
+  "title": "Construct, fit and copy a Python subclass of the native ML classes as a subclass of PySpark's classes"
+ },
+ {
+  "id": "I1161",
+  "title": "Basic admission control over the number of concurrent executions"
+ },
+ {
+  "id": "I1162",
+  "title": "Fix O(n^2) partition index access in ShufflePartitionsUtil.coalescePartitionsWithSkew"
+ },
+ {
+  "id": "I1163",
+  "title": "Avoid materializing DecimalTuple for exact Python Decimal input conversion"
+ },
+ {
+  "id": "I1164",
+  "title": "Add gson version override to SBT build to align with Maven"
+ },
+ {
+  "id": "I1165",
+  "title": "Process all sent-over artifacts rather than failing early for modification attempts"
+ },
+ {
+  "id": "I1166",
+  "title": "Add the server-side ML objects to the Rust client: fetch, summaries, save and load"
+ },
+ {
+  "id": "I1167",
+  "title": "Optimize test `ApplyInArrowTests.test_arrow_batch_slicing`"
+ },
+ {
+  "id": "I1168",
+  "title": "JavaOptions Injection Issue"
+ },
+ {
+  "id": "I1169",
+  "title": "Union of with non-determinstic expression should be non-deterministic"
+ },
+ {
+  "id": "I1170",
+  "title": "Improve the readability by split the variable of jars and configs for SparkConnectServerUtils."
+ },
+ {
+  "id": "I1171",
+  "title": "Propagate metadata columns through projections to address ApplyCharTypePadding incompatibility in streaming"
+ },
+ {
+  "id": "I1172",
+  "title": "Move SpecializedArray handling to connect-common"
+ },
+ {
+  "id": "I1173",
+  "title": "Remove unused check for datetime.date when it can only be that"
+ },
+ {
+  "id": "I1174",
+  "title": "Run master post-merge builds every ten commits"
+ },
+ {
+  "id": "I1175",
+  "title": "Add source data type to connector.Cast expression"
+ },
+ {
+  "id": "I1176",
+  "title": "Wrap AccessDeniedException in InMemoryFileIndex with error class"
+ },
+ {
+  "id": "I1177",
+  "title": "Add OneTime trigger executor"
+ },
+ {
+  "id": "I1178",
+  "title": "Refactor ResolveBinaryArithmetic to separate single-node transformation"
+ },
+ {
+  "id": "I1179",
+  "title": "\tAdd admission control support to Python DataSource streaming API"
+ },
+ {
+  "id": "I1180",
+  "title": "Simplify the creation of ephemeral volumes for spark operator"
+ },
+ {
+  "id": "I1181",
+  "title": "Add API to remove the existing ResourceProfile from ResourceProfileManager"
+ },
+ {
+  "id": "I1182",
+  "title": "Avoid a potential NullPointerException in   IndexShuffleBlockResolver.getChecksums when the checksum file cannot be open"
+ },
+ {
+  "id": "I1183",
+  "title": "PySpark workers dying in daemon mode idle queue fail query"
+ },
+ {
+  "id": "I1184",
+  "title": "Make test_repartitionByRange_dataframe reusable"
+ },
+ {
+  "id": "I1185",
+  "title": "Exclude tests from Python distribution"
+ },
+ {
+  "id": "I1186",
+  "title": "Post a merge summary on Spark Connect Rust pull requests"
+ },
+ {
+  "id": "I1187",
+  "title": "Filters that compare a multi-branch CASE WHEN with a literal are not pushed down to data sources"
+ },
+ {
+  "id": "I1188",
+  "title": "Stop JVM by calling SparkSession.stop from PySpark"
+ },
+ {
+  "id": "I1189",
+  "title": "Fix flaky pyspark.sql.dataframe.DataFrame.writeStream doctest by stopping streaming query"
+ },
+ {
+  "id": "I1190",
+  "title": "Input metrics should show up for InputFormats that return CombineFileSplits"
+ },
+ {
+  "id": "I1191",
+  "title": "Share field names across pandas input rows in Spark Connect Rust"
+ },
+ {
+  "id": "I1192",
+  "title": "Add PySpark's Pipeline, CrossValidator, TrainValidationSplit and their models to the Rust API"
+ },
+ {
+  "id": "I1193",
+  "title": "Refactor ParameterizedQuery arguments validation"
+ },
+ {
+  "id": "I1194",
+  "title": "Inject Runtime Filter for multi-level join with function condition"
+ },
+ {
+  "id": "I1195",
+  "title": "Exit executors faster if they get into a cycle of heavy GC"
+ },
+ {
+  "id": "I1196",
+  "title": "Add RTM trigger to python and tests"
+ },
+ {
+  "id": "I1197",
+  "title": "Spark Automated Integrity Validation (AIV) Gate"
+ },
+ {
+  "id": "I1198",
+  "title": "Optimize StatefulProcessorApiClient._serialize_to_bytes"
+ },
+ {
+  "id": "I1199",
+  "title": "Unwrap SparkThrowable in UncheckedExecutionException thrown by tableRelationCache"
+ },
+ {
+  "id": "I1200",
+  "title": "Default PickleSerializer pickle protocol doesn't handle > 4GB objects"
+ },
+ {
+  "id": "I1201",
+  "title": "Add Implict cast for default value expression passed to DSV2"
+ },
+ {
+  "id": "I1202",
+  "title": "SPIP: Pluggable Row-Filter and Column-Mask Enforcement in Catalyst"
+ },
+ {
+  "id": "I1203",
+  "title": "Enable messageTemplate propagation to SparkThrowable "
+ },
+ {
+  "id": "I1204",
+  "title": "Enable single-pass analyzer tentative mode by default instead of dual runs"
+ },
+ {
+  "id": "I1205",
+  "title": "StateStoreChangelogReader should read state store version from the changelog"
+ },
+ {
+  "id": "I1206",
+  "title": "Use identity equality for memory consumers"
+ },
+ {
+  "id": "I1207",
+  "title": "Rename misleading approx_top_k terminology to approx_frequent_items"
+ },
+ {
+  "id": "I1208",
+  "title": "Separate unresolved Rust client expression payloads from structural inputs"
+ },
+ {
+  "id": "I1209",
+  "title": "Remove type: ignore[var-annotated] in pyspark.sql"
+ },
+ {
+  "id": "I1210",
+  "title": "Implement filter pushdown support for collation per file source"
+ },
+ {
+  "id": "I1211",
+  "title": "Support SQL parameters in window frame clause"
+ },
+ {
+  "id": "I1212",
+  "title": "Simplify Arrow collect empty-batch handling"
+ },
+ {
+  "id": "I1213",
+  "title": "Add variant_array_length expression"
+ },
+ {
+  "id": "I1214",
+  "title": "Support push down CaseWhen filter to Hive metastore"
+ },
+ {
+  "id": "I1215",
+  "title": "Improve Cast SQL query context in to_timestamp and UNION"
+ },
+ {
+  "id": "I1216",
+  "title": "Add a test coverage for createTable method (partitioned-table) in CatalogSuite"
+ },
+ {
+  "id": "I1217",
+  "title": "Add UserDefinedType support to DataTypeUtils.canWrite"
+ },
+ {
+  "id": "I1218",
+  "title": "Delegate standard GBTRegressor operations to Rust"
+ },
+ {
+  "id": "I1219",
+  "title": "Cache numChars in UTF8String"
+ },
+ {
+  "id": "I1220",
+  "title": "Support PartialMerge mode in adaptive partial aggregation"
+ },
+ {
+  "id": "I1221",
+  "title": "Make function `count_min_sketch` accept number arguments"
+ },
+ {
+  "id": "I1222",
+  "title": "Add method for converting v2 identifier to table identifier"
+ },
+ {
+  "id": "I1223",
+  "title": "Do not push down predicate if non-cheap expression exceed reused limit"
+ },
+ {
+  "id": "I1224",
+  "title": "Truncate the message for logging"
+ },
+ {
+  "id": "I1225",
+  "title": "Make Kubernetes driver service domain configurable"
+ },
+ {
+  "id": "I1226",
+  "title": "inner Alias should be canonicalized"
+ },
+ {
+  "id": "I1227",
+  "title": "[SPIP] Capability Discovery and Negotiation for Spark Connect "
+ },
+ {
+  "id": "I1228",
+  "title": "Embedding spark-submit"
+ },
+ {
+  "id": "I1229",
+  "title": "Move DataSourceMetricsMixin from JDBC RDD to JDBC Relation"
+ },
+ {
+  "id": "I1230",
+  "title": "Type the join type and direction of the as-of join in the Rust client, and document which node a shared plan ID gives"
+ },
+ {
+  "id": "I1231",
+  "title": "[SparkConnect] Support url path in SparkConnect connection string"
+ },
+ {
+  "id": "I1232",
+  "title": "Integrate Basic ColumnNode API in Column"
+ },
+ {
+  "id": "I1233",
+  "title": "Document spark.sql.codegen.hugeMethodLimit as a tuning knob, or make it public"
+ },
+ {
+  "id": "I1234",
+  "title": "Add all native ML statistics"
+ },
+ {
+  "id": "I1235",
+  "title": "Remove legacy PYARROW_IGNORE_TIMEZONE"
+ },
+ {
+  "id": "I1236",
+  "title": "Fix UI display on weird custom log names"
+ },
+ {
+  "id": "I1237",
+  "title": "Canonicalize With expressions by re-assigning IDs"
+ },
+ {
+  "id": "I1238",
+  "title": "Remove obsolete workflow cancel_duplicate_workflow_runs"
+ },
+ {
+  "id": "I1239",
+  "title": "[BUILD] Upgrade scalapb-runtime from 0.11.17 to 0.11.20"
+ },
+ {
+  "id": "I1240",
+  "title": "[SQL] Support fallback resolver for unknown V2 catalog names"
+ },
+ {
+  "id": "I1241",
+  "title": "Move collations test to collations package"
+ },
+ {
+  "id": "I1242",
+  "title": "Enhance error message for invalid identifiers that need backticks"
+ },
+ {
+  "id": "I1243",
+  "title": "Log TID for scanned file in FileScanRDD"
+ },
+ {
+  "id": "I1244",
+  "title": "Server-side implementation of GetStatus API"
+ },
+ {
+  "id": "I1245",
+  "title": "Remove type: ignore by fixing type annotations in Spark Connect"
+ },
+ {
+  "id": "I1246",
+  "title": "Add ASOF JOIN analyzer resolution and match-condition type unit tests"
+ },
+ {
+  "id": "I1247",
+  "title": "Keep the build side's keyed partitioning in the dynamic partition pruning subquery"
+ },
+ {
+  "id": "I1248",
+  "title": "Custom metrics for V1FallbackWriters"
+ },
+ {
+  "id": "I1249",
+  "title": "should provid a tool for regenerating `StateMessage_pb2.py`  and `StateMessage_pb2.pyi`"
+ },
+ {
+  "id": "I1250",
+  "title": "Add id() to DSv2 Column to detect drop-and-re-add columns at refresh time"
+ },
+ {
+  "id": "I1251",
+  "title": "Replace Timer with single thread scheduled executor for ConsoleProgressBar"
+ },
+ {
+  "id": "I1252",
+  "title": "Upgrade Guava to 33.6.0-jre"
+ },
+ {
+  "id": "I1253",
+  "title": "Change Python Data Source's description to be pretty in explain"
+ },
+ {
+  "id": "I1254",
+  "title": "Make the number of rows per custom metrics update configurable"
+ },
+ {
+  "id": "I1255",
+  "title": "Avoid copying every candidate row in the AS-OF join best-match scan"
+ },
+ {
+  "id": "I1256",
+  "title": "DESCRIBE EXTENDED should be resilient to corrupt metadata"
+ },
+ {
+  "id": "I1257",
+  "title": "Remove unnecessary `ScalaReflectionLock` definition from `protobuf`"
+ },
+ {
+  "id": "I1258",
+  "title": "Do not register state store provider into coordinator in state data source - reader"
+ },
+ {
+  "id": "I1259",
+  "title": "Use isEmpty/nonEmpty for emptiness checks in ExternalAppendOnlyMap"
+ },
+ {
+  "id": "I1260",
+  "title": "Introduce subquery normalization to NormalizePlan"
+ },
+ {
+  "id": "I1261",
+  "title": "View simpleString not follow conf spark.sql.debug.maxToStringFields"
+ },
+ {
+  "id": "I1262",
+  "title": "Simplify extracting fields from DataSourceV2ScanRelation"
+ },
+ {
+  "id": "I1263",
+  "title": "Improve DESCRIBE FUNCTION for SQL UDF"
+ },
+ {
+  "id": "I1264",
+  "title": "Limit number of subdirectories that FallbackStorage creates per shuffle"
+ },
+ {
+  "id": "I1265",
+  "title": "Cleanup some redundant codes in `from_xml`"
+ },
+ {
+  "id": "I1266",
+  "title": "Add DataFrame.dataQuality API for column profiling in PySpark"
+ },
+ {
+  "id": "I1267",
+  "title": "Release Python UDF init message before processing rows"
+ },
+ {
+  "id": "I1268",
+  "title": "Patch executor pod without optimistic locking"
+ },
+ {
+  "id": "I1269",
+  "title": "Move DDL table and view lookup into RelationResolution"
+ },
+ {
+  "id": "I1270",
+  "title": "Stream-stream join derives no state cutoff through unix time functions such as unix_seconds"
+ },
+ {
+  "id": "I1271",
+  "title": "Add AccumulatorContext.getOrNull to avoid an Option per driver-side accumulator lookup"
+ },
+ {
+  "id": "I1272",
+  "title": "Add bitmap_contains function"
+ },
+ {
+  "id": "I1273",
+  "title": "Cleanup remaining global locks in Spark Connect Service"
+ },
+ {
+  "id": "I1274",
+  "title": "Expand RewriteAsOfJoin optimizer rule test coverage"
+ },
+ {
+  "id": "I1275",
+  "title": "from_protobuf and to_protobuf do not support proto2 extensions"
+ },
+ {
+  "id": "I1276",
+  "title": "Deprecate peakExecutionMemory metrics"
+ },
+ {
+  "id": "I1277",
+  "title": "Backward Compatibility and Test"
+ },
+ {
+  "id": "I1278",
+  "title": "Restore scipy installation in dockerfile"
+ },
+ {
+  "id": "I1279",
+  "title": "Cache classloaders generated by ArtifactManager"
+ },
+ {
+  "id": "I1280",
+  "title": "Remove type: ignore[union-attr] in pyspark.sql.worker.utils"
+ },
+ {
+  "id": "I1281",
+  "title": "Keep the parameters of the data types in their __dict__, as PySpark's types do, and raise PySpark's pickle error of a __"
+ },
+ {
+  "id": "I1282",
+  "title": "Add advanced JVM optimization parameters to tuning guide"
+ },
+ {
+  "id": "I1283",
+  "title": "Refactor Data[Frame|Stream]Reader to leverage the analyzer"
+ },
+ {
+  "id": "I1284",
+  "title": "Remove unnecessary inheritance from SQLConfHelper "
+ },
+ {
+  "id": "I1285",
+  "title": "Fail at start when a held-back stream-stream join output watermark reaches a later join, event-time timeout or aggregati"
+ },
+ {
+  "id": "I1286",
+  "title": "Let user specify locale in CSV parsing"
+ },
+ {
+  "id": "I1287",
+  "title": "SPIP: Add the UUID data type"
+ },
+ {
+  "id": "I1288",
+  "title": "Remove dead and broken AutoSerializer class"
+ },
+ {
+  "id": "I1289",
+  "title": "Cache immutable DataFrame schemas in Spark Connect Rust"
+ },
+ {
+  "id": "I1290",
+  "title": "split test_connect_session"
+ },
+ {
+  "id": "I1291",
+  "title": "Track preparation and AQE rule timing in QueryPlanningTracker"
+ },
+ {
+  "id": "I1292",
+  "title": "The description of `spark.yarn.shuffle.server.recovery.disabled` should be in chapter `Configuring the External Shuffle "
+ },
+ {
+  "id": "I1293",
+  "title": "Fetch StopWordsRemover's server defaults, and send the datasets of PrefixSpan and the ALS subsets and fetch the ALS rank"
+ },
+ {
+  "id": "I1294",
+  "title": "Optimize Py4J call for DDL parse method"
+ },
+ {
+  "id": "I1295",
+  "title": "Improve Spark Operator metrics"
+ },
+ {
+  "id": "I1296",
+  "title": "Extend nested column pruning to exists and forall over arrays of structs"
+ },
+ {
+  "id": "I1297",
+  "title": "Create a shared interface for SparkSession"
+ },
+ {
+  "id": "I1298",
+  "title": "Optimize sequential projections"
+ },
+ {
+  "id": "I1299",
+  "title": "Upgrade tink to 1.14.0"
+ },
+ {
+  "id": "I1300",
+  "title": "Improve error messages from the make_timestamp() function"
+ },
+ {
+  "id": "I1301",
+  "title": "Add InvalidInputErrors object to centralize errors in SparkConnectPlanner"
+ },
+ {
+  "id": "I1302",
+  "title": "Add dedicated class to keep column definition instead of StructField in Create/ReplaceTable command"
+ },
+ {
+  "id": "I1303",
+  "title": "Avoid intermediate java.lang.String when casting integral and boolean values to string"
+ },
+ {
+  "id": "I1304",
+  "title": "Add Scala initialization checks to build"
+ },
+ {
+  "id": "I1305",
+  "title": "Purge OperatorStateMetadataV2 files and StateSchemaV3 files"
+ },
+ {
+  "id": "I1306",
+  "title": "Compute the order of IS NOT NULL checks and conjuncts once for both FilterExec code generation paths"
+ },
+ {
+  "id": "I1307",
+  "title": "Provide configuration option to specify ConfigMap name for dynamic configs"
+ },
+ {
+  "id": "I1308",
+  "title": "Implement transform in column API"
+ },
+ {
+  "id": "I1309",
+  "title": "Avoid NoSuchElementException on missing keys in KVStore reads and writes"
+ },
+ {
+  "id": "I1310",
+  "title": "Add description for `spark.yarn.shuffle.server.recovery.disabled` in `running-on-yarn.md`"
+ },
+ {
+  "id": "I1311",
+  "title": "Avoid scanning healthy executor pods in ExecutorPodsLifecycleManager"
+ },
+ {
+  "id": "I1312",
+  "title": "Speed up build status update workflow"
+ },
+ {
+  "id": "I1313",
+  "title": "Bind the BIN BY bin width and origin as codegen references"
+ },
+ {
+  "id": "I1314",
+  "title": "Introduce a ColumnNode API"
+ },
+ {
+  "id": "I1315",
+  "title": "Refine the string representation of literal date and timestamp"
+ },
+ {
+  "id": "I1316",
+  "title": "Implement additional single-pass Analyzer functionality"
+ },
+ {
+  "id": "I1317",
+  "title": "Replace the PriorityQueue k-way spill merge with a loser tree and small-k linear scan"
+ },
+ {
+  "id": "I1318",
+  "title": "Fix PEP 8 naming convention issues in PySpark/SQL session.py"
+ },
+ {
+  "id": "I1319",
+  "title": "Add support of ALTER TABLE ... UNSET SERDEPROPERTIES"
+ },
+ {
+  "id": "I1320",
+  "title": "Add better error when encountering trailing comma in SELECT clause"
+ },
+ {
+  "id": "I1321",
+  "title": "Support day-time interval inputs in the Rust Spark Connect client"
+ },
+ {
+  "id": "I1322",
+  "title": "Migrate from legacy super(Class, cls) to super() globally (for python 3)"
+ },
+ {
+  "id": "I1323",
+  "title": "Native QueryExecution information for the dataframe"
+ },
+ {
+  "id": "I1324",
+  "title": "Collation casting and hierarchy rules"
+ },
+ {
+  "id": "I1325",
+  "title": "Correct DataFrame debugging configuration type narrowing"
+ },
+ {
+  "id": "I1326",
+  "title": "Provide spark docker images based on ubi-minimal"
+ },
+ {
+  "id": "I1327",
+  "title": "Add comprehensive shuffle migration statistics to MigrationInfo"
+ },
+ {
+  "id": "I1328",
+  "title": "Improve Spark shuffle server responsiveness to non-ChunkFetch requests"
+ },
+ {
+  "id": "I1329",
+  "title": "TransformWithState should prescribe RocksDB in its error message when HDFS is in use"
+ },
+ {
+  "id": "I1330",
+  "title": "test"
+ },
+ {
+  "id": "I1331",
+  "title": "Make FileFormatWriter customizable via SQL configuration"
+ },
+ {
+  "id": "I1332",
+  "title": "Use Option.when in LiveEntity"
+ },
+ {
+  "id": "I1333",
+  "title": "avoid unnecessary relation lookup when uncaching table/view"
+ },
+ {
+  "id": "I1334",
+  "title": "Create a shared interface for SQLImplicits"
+ },
+ {
+  "id": "I1335",
+  "title": "Spark 2.X does not support stored by clause"
+ },
+ {
+  "id": "I1336",
+  "title": "Push down LIMIT through UNION ALL to Data Source V2 scan"
+ },
+ {
+  "id": "I1337",
+  "title": "Remove a dead emptiness guard in CollectFrequentItems."
+ },
+ {
+  "id": "I1338",
+  "title": "Turn the root AGENTS.md into an index over .agents/ and add an agent docs lint"
+ },
+ {
+  "id": "I1339",
+  "title": "Bound StateSchemaV3 files by performing full rewrite with latest schema"
+ },
+ {
+  "id": "I1340",
+  "title": "Merge nested nullability of all values in UNPIVOT value columns"
+ },
+ {
+  "id": "I1341",
+  "title": "Remove unused inferTimestampNTZ in ParquetReadSupport"
+ },
+ {
+  "id": "I1342",
+  "title": "Delegate standard FPGrowth operations to Rust"
+ },
+ {
+  "id": "I1343",
+  "title": "Avoid unnecessary String conversion in UTF8String.splitSQL"
+ },
+ {
+  "id": "I1344",
+  "title": "Add an optional maximum nesting depth for XML parsing"
+ },
+ {
+  "id": "I1345",
+  "title": "Have a ResolveAllExpressionsUpWithPruning helper function"
+ },
+ {
+  "id": "I1346",
+  "title": "Highlight in Spark documentation that by default Spark does not delete its temporary files"
+ },
+ {
+  "id": "I1347",
+  "title": "Fast-path exact integer literals in Spark Connect Rust"
+ },
+ {
+  "id": "I1348",
+  "title": "Add configuration to determine whether to exclude hive statistics properties"
+ },
+ {
+  "id": "I1349",
+  "title": "Improve the OptimizeRepartition with Repartition"
+ },
+ {
+  "id": "I1350",
+  "title": "Add maxRecordsPerOutputBatch to limit the number of record of Arrow output batch"
+ },
+ {
+  "id": "I1351",
+  "title": "Read a cached DataFrame.schema without the import machinery"
+ },
+ {
+  "id": "I1352",
+  "title": "Enable health checking for Spark Connect"
+ },
+ {
+  "id": "I1353",
+  "title": "[spark-connect-rust] Support for Spark ML"
+ },
+ {
+  "id": "I1354",
+  "title": "Avoid exponential planning cost for nested dynamic pruning subqueries with AQE"
+ },
+ {
+  "id": "I1355",
+  "title": "Upgrade the minimum version of `numpy` to 2.0.0"
+ },
+ {
+  "id": "I1356",
+  "title": "Remove the Hive Index methods in HiveShim"
+ },
+ {
+  "id": "I1357",
+  "title": "Improve missingInput calculation"
+ },
+ {
+  "id": "I1358",
+  "title": "Uses hash key properly for SparkR build on Windows"
+ },
+ {
+  "id": "I1359",
+  "title": "Follow the event time through stateful and opaque operators in the stream-stream join output watermark check"
+ },
+ {
+  "id": "I1360",
+  "title": "Delegate standard FMClassifier operations to Rust"
+ },
+ {
+  "id": "I1361",
+  "title": "Extract a helper for the HashPartitioner array-key check in PairRDDFunctions"
+ },
+ {
+  "id": "I1362",
+  "title": "Add helper method for deriving Changelog DeduplicationMode"
+ },
+ {
+  "id": "I1363",
+  "title": "Evict stream-stream join state bounded only through a column cast to TIMESTAMP"
+ },
+ {
+  "id": "I1364",
+  "title": "Add the typed models of the clustering estimators to the native Rust ML API: their members, summaries and persistence"
+ },
+ {
+  "id": "I1365",
+  "title": "Add method to register Scala UDFs"
+ },
+ {
+  "id": "I1366",
+  "title": "Avoid generic detection for exact built-in numbers in Spark Connect Rust"
+ },
+ {
+  "id": "I1367",
+  "title": "Allow non-deterministic ranking expression for EXACT NEAREST BY"
+ },
+ {
+  "id": "I1368",
+  "title": "Make runtime filter eligibility path-aware"
+ },
+ {
+  "id": "I1369",
+  "title": "Fix inconsistencies and refactor primitive types in parser"
+ },
+ {
+  "id": "I1370",
+  "title": "support generating bloop files via sbt"
+ },
+ {
+  "id": "I1371",
+  "title": "Reduce overhead of creating deserializers in TransformWithStateExec"
+ },
+ {
+  "id": "I1372",
+  "title": "Add code point iterator to UTF8String"
+ },
+ {
+  "id": "I1373",
+  "title": "Push down shuffle exchange through union"
+ },
+ {
+  "id": "I1374",
+  "title": "Simplify the ContextCleaner|BlockManager by the exit operation only depend on interrupt thread"
+ },
+ {
+  "id": "I1375",
+  "title": "Add execution-metric test coverage for the ASOF JOIN sort-merge operator"
+ },
+ {
+  "id": "I1376",
+  "title": "Stop the threads that read a task's input on their own before its readers are closed"
+ },
+ {
+  "id": "I1377",
+  "title": "DAGScheduler exits due to RPC timeout to blockmanager in DAGScheduler loop"
+ },
+ {
+  "id": "I1378",
+  "title": "Consolidate Observation into a single class in sql/api"
+ },
+ {
+  "id": "I1379",
+  "title": "Remove hadoop-huaweicloud and its okhttp/okio dependencies"
+ },
+ {
+  "id": "I1380",
+  "title": "Add typed Rust forms of the optional arguments of PySpark's functions"
+ },
+ {
+  "id": "I1381",
+  "title": "Optimize VectorDotProduct for foldable inputs"
+ },
+ {
+  "id": "I1382",
+  "title": "Add option for lightweight plan validation which is enabled by default"
+ },
+ {
+  "id": "I1383",
+  "title": "Enable Spark SIMD JSON"
+ },
+ {
+  "id": "I1384",
+  "title": "Remove `getRecoveryPath` method from `YarnShuffleService.java`"
+ },
+ {
+  "id": "I1385",
+  "title": "Add more files that are irrelevant to build/test in dev/"
+ },
+ {
+  "id": "I1386",
+  "title": "Providing suggestion as part of error message when invalid collation name is given"
+ },
+ {
+  "id": "I1387",
+  "title": "Add ::: syntax as a shorthand for try_cast"
+ },
+ {
+  "id": "I1388",
+  "title": "Fix Predicate Pushdown for InMemoryTable for V2Filters"
+ },
+ {
+  "id": "I1389",
+  "title": "ObjectSerializerPruning keeps the whole serializer when a map is followed by a struct"
+ },
+ {
+  "id": "I1390",
+  "title": "Improve code towards productionizing the go library"
+ },
+ {
+  "id": "I1391",
+  "title": "Speed up LogicalPlanIntegrity.validateExprIdUniqueness for large query plans"
+ },
+ {
+  "id": "I1392",
+  "title": "Pass table state options while loading relations"
+ },
+ {
+  "id": "I1393",
+  "title": "Improve docs `sql-ref-syntax-qry-select.md`"
+ },
+ {
+  "id": "I1394",
+  "title": "Add ClassicOnly annotation for Classic only features"
+ },
+ {
+  "id": "I1395",
+  "title": "Further optimize skipping on writing secondary index in stream-stream join v4"
+ },
+ {
+  "id": "I1396",
+  "title": "Skip the redundant record comparator in the external-sort spill merge when the key prefix is a total order"
+ },
+ {
+  "id": "I1397",
+  "title": "Add INVALID_CONF_VALUE.subXXX error class to ConfigEntry errors"
+ },
+ {
+  "id": "I1398",
+  "title": "Print a nicer error message when incompatible Spark binaries try to talk"
+ },
+ {
+  "id": "I1399",
+  "title": "Add logs when the Python worker looks stuck."
+ },
+ {
+  "id": "I1400",
+  "title": "Eagerly resolve IDENTIFIER() with string literals at parse time"
+ },
+ {
+  "id": "I1401",
+  "title": "Collect and publish partition level metrics"
+ },
+ {
+  "id": "I1402",
+  "title": "Support higher dimensional array return values in predict_batch_udf beyond 1 or 2 dimensional arrays"
+ },
+ {
+  "id": "I1403",
+  "title": "Bound alias-projection candidate enumeration to prevent planner hangs"
+ },
+ {
+  "id": "I1404",
+  "title": "Store collation information in metadata and not in type for SER/DE"
+ },
+ {
+  "id": "I1405",
+  "title": "Support codegen for array_sort when it's comparator is default"
+ },
+ {
+  "id": "I1406",
+  "title": "Add current_path to PySpark functions"
+ },
+ {
+  "id": "I1407",
+  "title": "Use proto to represent client environment"
+ },
+ {
+  "id": "I1408",
+  "title": "Push column pruning into the Arrow cache read path"
+ },
+ {
+  "id": "I1409",
+  "title": "Allows non-determinism and correlation in VALUES clause"
+ },
+ {
+  "id": "I1410",
+  "title": "Implement transform in column API in PySpark"
+ },
+ {
+  "id": "I1411",
+  "title": "Reconcile JIRA components with the PR title in merge script"
+ },
+ {
+  "id": "I1412",
+  "title": "Create table with collation"
+ },
+ {
+  "id": "I1413",
+  "title": "ErrorClassesJsonReader complies template regex on every template resolution"
+ },
+ {
+  "id": "I1414",
+  "title": "Reject persisted native pipelined shuffle consumers"
+ },
+ {
+  "id": "I1415",
+  "title": "Spread NULL outer join keys across shuffle partitions"
+ },
+ {
+  "id": "I1416",
+  "title": "Inline redundant error_class parameter in worker.py verify helpers"
+ },
+ {
+  "id": "I1417",
+  "title": "Bound AQE shuffle-locality lookup for large shuffles"
+ },
+ {
+  "id": "I1418",
+  "title": "Improve errorContext asserts to produce better output"
+ },
+ {
+  "id": "I1419",
+  "title": "RocksDB V2 backward compatibility currently not suuported"
+ },
+ {
+  "id": "I1420",
+  "title": "Split merge_spark_pr.py into a prmerge library"
+ },
+ {
+  "id": "I1421",
+  "title": "Add python install extra for declarative pipeline"
+ },
+ {
+  "id": "I1422",
+  "title": "For the comparison of string type and int type, the result is unreasonable"
+ },
+ {
+  "id": "I1423",
+  "title": "Reduce driver heap waste when serializing large TorrentBroadcast pieces"
+ },
+ {
+  "id": "I1424",
+  "title": "Adding State Schema ID to State Rows to schema evolution"
+ },
+ {
+  "id": "I1425",
+  "title": "Spark Connect add property in ExecutePlanRequest for job description"
+ },
+ {
+  "id": "I1426",
+  "title": "executedPlan for Insert/Update query"
+ },
+ {
+  "id": "I1427",
+  "title": "Verify the linked JIRA matches the PR in merge_spark_pr.py"
+ },
+ {
+  "id": "I1428",
+  "title": "Emit granular UDF processing time metric"
+ },
+ {
+  "id": "I1429",
+  "title": "Make tests of INVALID_PARAMETER_VALUE.CHARSET deterministic"
+ },
+ {
+  "id": "I1430",
+  "title": "Remove unused transport from SparkSQLCLIDriver"
+ },
+ {
+  "id": "I1431",
+  "title": "Support configurable intermediate storage levels in MultilayerPerceptronClassifier"
+ },
+ {
+  "id": "I1432",
+  "title": "Optimize the log printing in `dev/check-protos.py`."
+ },
+ {
+  "id": "I1433",
+  "title": "Update cloudpickle to v2.2.0"
+ },
+ {
+  "id": "I1434",
+  "title": "Split large expressions other than CASE WHEN under whole-stage codegen"
+ },
+ {
+  "id": "I1435",
+  "title": "Integrating Open Policy Agent with Spark"
+ },
+ {
+  "id": "I1436",
+  "title": "Tech-Debt removal of Expression Path Encoder support"
+ },
+ {
+  "id": "I1437",
+  "title": "Better metadata inference"
+ },
+ {
+  "id": "I1438",
+  "title": "Refactor Window resolution in order to reuse it in single-pass analyzer"
+ },
+ {
+  "id": "I1439",
+  "title": "Add putNotNulls case to WritableColumnVectorBulkFillBenchmark"
+ },
+ {
+  "id": "I1440",
+  "title": "Integrate with RocksDB and RocksDBFileManager"
+ },
+ {
+  "id": "I1441",
+  "title": "Remove `DebugFilesystem` from `TPCDS(Collation)?QueryTestSuite`"
+ },
+ {
+  "id": "I1442",
+  "title": "Clean the ML cache of a session that is not stopped at exit, and release it there with SPARK_CONNECT_RELEASE_SESSION_ON_"
+ },
+ {
+  "id": "I1443",
+  "title": "Canonicalize JVM profiler results file name and layout on DFS"
+ },
+ {
+  "id": "I1444",
+  "title": "Convert pandas inputs through columnar Arrow in Spark Connect Rust"
+ },
+ {
+  "id": "I1445",
+  "title": "Delegate standard vector math feature transformers to Rust"
+ },
+ {
+  "id": "I1446",
+  "title": "Python foreachBatch streaming query cannot be stopped gracefully after pin thread mode is enabled and is running spark q"
+ },
+ {
+  "id": "I1447",
+  "title": "Disable generated columns on expressions with collations"
+ },
+ {
+  "id": "I1448",
+  "title": "Kafka source should allow \"enable.auto.commit\" setting"
+ },
+ {
+  "id": "I1449",
+  "title": "Move o.a.spark.sql.connect.dsl to test dir"
+ },
+ {
+  "id": "I1450",
+  "title": "Oracle: Read DATE and TIMESTAMP as TimestampNTZType"
+ },
+ {
+  "id": "I1451",
+  "title": "Filters that compare CASE WHEN or IF with a literal are not pushed down to data sources"
+ },
+ {
+  "id": "I1452",
+  "title": "migrate kafka consumer offset information in spark to new MSK cluster"
+ },
+ {
+  "id": "I1453",
+  "title": "Add an opt-in lossless Arrow struct representation for nanosecond timestamps"
+ },
+ {
+  "id": "I1454",
+  "title": "Polish POM for Hive dependencies"
+ },
+ {
+  "id": "I1455",
+  "title": "Add WrapUDT expression for zero-copy linalg conversion"
+ },
+ {
+  "id": "I1456",
+  "title": "Group Rust ML tuning implementations by validator"
+ },
+ {
+  "id": "I1457",
+  "title": "Dynamic pruning not being used with broadcast hash join"
+ },
+ {
+  "id": "I1458",
+  "title": "RoundRobin based coalesce in spark"
+ },
+ {
+  "id": "I1459",
+  "title": "Remove ThreadLocal due to SecureRandom is thread safe since JDK9"
+ },
+ {
+  "id": "I1460",
+  "title": "Memory footprint reduction in the fallback from hash aggregation to the sort"
+ },
+ {
+  "id": "I1461",
+  "title": "Add support for ephemeral-storage resource on driver/kubernetes pods"
+ },
+ {
+  "id": "I1462",
+  "title": "Add loging support for Spark dataset API show()"
+ },
+ {
+  "id": "I1463",
+  "title": "Cleanup Spark RDD Checkpoint directory at job completion"
+ },
+ {
+  "id": "I1464",
+  "title": "spark-submit documentation is incorrect"
+ },
+ {
+  "id": "I1465",
+  "title": "Ensure that RocksDBMemoryManager metrics reporting doesn't throw a NullPointerException"
+ },
+ {
+  "id": "I1466",
+  "title": "Enable schema level collations"
+ },
+ {
+  "id": "I1467",
+  "title": "Add support for column lists in the `INSERT REPLACE WHERE` statement"
+ },
+ {
+  "id": "I1468",
+  "title": "Delegate standard categorical encoding feature stages to Rust"
+ },
+ {
+  "id": "I1469",
+  "title": "Support spark.yarn.am.defaultJavaOptions"
+ },
+ {
+  "id": "I1470",
+  "title": "refactor V2 parquet datasource to simplify it's extension"
+ },
+ {
+  "id": "I1471",
+  "title": "Upgrade netty to 4.0.42.Final "
+ },
+ {
+  "id": "I1472",
+  "title": "Percentile estimation functions"
+ },
+ {
+  "id": "I1473",
+  "title": "Avoid produce duplicate non-cheap expressions when push down predicate"
+ },
+ {
+  "id": "I1474",
+  "title": "Serialize StatusUpdate manually (Externalizable) to avoid Enumeration/BigDecimal overhead"
+ },
+ {
+  "id": "I1475",
+  "title": "Need to inspect the jars of `sbt assembly` and `maven shaded`"
+ },
+ {
+  "id": "I1476",
+  "title": "Import the classes of five session properties once, not at each read"
+ },
+ {
+  "id": "I1477",
+  "title": "Skip ClassificationTestsOnConnect tests properly if dependences are not found"
+ },
+ {
+  "id": "I1478",
+  "title": "Support native CDC changelog sources as input to AutoCDC flows"
+ },
+ {
+  "id": "I1479",
+  "title": "Short-circuit identity conversion for string and binary in LocalDataToArrowConversion"
+ },
+ {
+  "id": "I1480",
+  "title": "Reuse MetricUtils constants in SQLMetrics instead of duplicating them"
+ },
+ {
+  "id": "I1481",
+  "title": "Replace pyspark-install with pyspark-scheduled and put some tests in it"
+ },
+ {
+  "id": "I1482",
+  "title": "Add `common/variant` and `connector/kinesis-asl` to maven daily test module list"
+ },
+ {
+  "id": "I1483",
+  "title": "Avoid redundant BlockId parsing in ShuffleBlockFetcherIterator"
+ },
+ {
+  "id": "I1484",
+  "title": "Avoid redundant per-element output conversion in Arrow-optimized Python UDF"
+ },
+ {
+  "id": "I1485",
+  "title": "Extract MariaDBDatabaseOnDocker and upgrade Mariadb docker image version"
+ },
+ {
+  "id": "I1486",
+  "title": "Throw an user-facing error when reading invalid schema from text DataSource"
+ },
+ {
+  "id": "I1487",
+  "title": "Support a transform argument as a join cluster key"
+ },
+ {
+  "id": "I1488",
+  "title": "Place a cogroup key stored like the layout's column by the column's own transform in the one-side shuffle"
+ },
+ {
+  "id": "I1489",
+  "title": "Improve SupportsRuntimeCatalystFiltering test coverage and reject nested filter attributes"
+ },
+ {
+  "id": "I1490",
+  "title": "Support all file source formats for collated data types"
+ },
+ {
+  "id": "I1491",
+  "title": "ArrowWriter.reset() zeroes Arrow vectors to their full capacity on every batch"
+ },
+ {
+  "id": "I1492",
+  "title": "Improve error message when DataFrame column is referenced from a wrong DataFrame"
+ },
+ {
+  "id": "I1493",
+  "title": "Use checkDatasetUnorderly in DeprecatedDatasetAggregatorSuite"
+ },
+ {
+  "id": "I1494",
+  "title": "Support external shuffle service enablement in local-cluster mode"
+ },
+ {
+  "id": "I1495",
+  "title": "Inline the common expression in With if used once"
+ },
+ {
+  "id": "I1496",
+  "title": "Treat the Collate passthrough as cheap in CollapseProject.isCheap"
+ },
+ {
+  "id": "I1497",
+  "title": "Escape executor ids in the event timeline"
+ },
+ {
+  "id": "I1498",
+  "title": "Make function `instr` accept Column `substring`"
+ },
+ {
+  "id": "I1499",
+  "title": "Improve ArrowTableToRowsConversion.convert performance"
+ },
+ {
+  "id": "I1500",
+  "title": "Simplify remove_unused_categories"
+ }
+]

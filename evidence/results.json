@@ -1,0 +1,5113 @@
+{
+ "model": {
+  "name": "bge-small-en-v1.5, 8-bit",
+  "onnxSha256": "6c9c6101a956d62dfb5e7190c538226c0c5bb9cb27b651234b6df063ee7dbfe4",
+  "vocabSha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+ },
+ "matcher": {
+  "params": {
+   "keywordWeight": 0.2,
+   "floor": 0.683,
+   "likelyMargin": 0.041,
+   "veryLikelyMargin": 0.099
+  },
+  "calibrationSha256": "7b93d41fe02e73b3490bcb6766a944b1bf97daa945e86001d6514f973140ba52",
+  "sourceSha256": "e84d1d332a680b938cd5a6464d60b43887649ea5e2c38f8af4e833cf51cd327b"
+ },
+ "sets": {
+  "hard-300": {
+   "about": "300 open Jira Cloud ideas, 60 closed requests whose idea is in the list.",
+   "tracker": "jira.atlassian.com",
+   "inputs": {
+    "answersSha256": "ff2473c68d8a6f95c98fa362e382776deeb6982b0fb229a95330722c8d3f63cd",
+    "asksSha256": "6b2287310bd45acf67ccbe17fc0756864a8d27a28f246547c7e0c3522f5099a1",
+    "ideasSha256": "b7929c807d1f07a9bad8f19e9d6607de05d4eb91aa94df77c89645da38697927"
+   },
+   "ideas": 300,
+   "texts": {
+    "total": 60,
+    "verified": 58,
+    "changedSinceTheSetWasMade": 2
+   },
+   "all": {
+    "requests": 60,
+    "withIdea": 60,
+    "withoutIdea": 0,
+    "firstPick": 58.3,
+    "top3": 78.3,
+    "firstPickCount": 35,
+    "top3Count": 47,
+    "keywordFirstPick": 31.7,
+    "keywordTop3": 45,
+    "refusedCorrectly": 0,
+    "refusedWrongly": 8,
+    "byConfidence": {
+     "very likely": {
+      "requests": 17,
+      "right": 17,
+      "precision": 100
+     },
+     "likely": {
+      "requests": 11,
+      "right": 7,
+      "precision": 63.6
+     },
+     "check": {
+      "requests": 24,
+      "right": 10,
+      "precision": 41.7
+     },
+     "no match": {
+      "requests": 8,
+      "right": 0,
+      "precision": 0
+     }
+    }
+   },
+   "semanticOnly": {
+    "firstPick": 56.7,
+    "top3": 76.7
+   },
+   "tuningHalf": {
+    "requests": 32,
+    "withIdea": 32,
+    "withoutIdea": 0,
+    "firstPick": 46.9,
+    "top3": 71.9,
+    "firstPickCount": 15,
+    "top3Count": 23,
+    "keywordFirstPick": 21.9,
+    "keywordTop3": 37.5,
+    "refusedCorrectly": 0,
+    "refusedWrongly": 6,
+    "byConfidence": {
+     "very likely": {
+      "requests": 8,
+      "right": 8,
+      "precision": 100
+     },
+     "likely": {
+      "requests": 3,
+      "right": 0,
+      "precision": 0
+     },
+     "check": {
+      "requests": 15,
+      "right": 7,
+      "precision": 46.7
+     },
+     "no match": {
+      "requests": 6,
+      "right": 0,
+      "precision": 0
+     }
+    }
+   },
+   "heldOutHalf": {
+    "requests": 28,
+    "withIdea": 28,
+    "withoutIdea": 0,
+    "firstPick": 71.4,
+    "top3": 85.7,
+    "firstPickCount": 20,
+    "top3Count": 24,
+    "keywordFirstPick": 42.9,
+    "keywordTop3": 53.6,
+    "refusedCorrectly": 0,
+    "refusedWrongly": 2,
+    "byConfidence": {
+     "very likely": {
+      "requests": 9,
+      "right": 9,
+      "precision": 100
+     },
+     "likely": {
+      "requests": 8,
+      "right": 7,
+      "precision": 87.5
+     },
+     "check": {
+      "requests": 9,
+      "right": 3,
+      "precision": 33.3
+     },
+     "no match": {
+      "requests": 2,
+      "right": 0,
+      "precision": 0
+     }
+    }
+   },
+   "predictions": [
+    {
+     "ask": "A1",
+     "answer": "I114",
+     "top3": [
+      "I114",
+      "I84",
+      "I287"
+     ],
+     "confidence": "very likely",
+     "score": 0.905,
+     "margin": 0.254,
+     "keywordTop3": [
+      "I114",
+      "I144",
+      "I287"
+     ]
+    },
+    {
+     "ask": "A2",
+     "answer": "I224",
+     "top3": [
+      "I224",
+      "I245",
+      "I92"
+     ],
+     "confidence": "very likely",
+     "score": 0.869,
+     "margin": 0.156,
+     "keywordTop3": [
+      "I224",
+      "I245",
+      "I235"
+     ]
+    },
+    {
+     "ask": "A3",
+     "answer": "I7",
+     "top3": [
+      "I7",
+      "I6",
+      "I220"
+     ],
+     "confidence": "likely",
+     "score": 0.812,
+     "margin": 0.068,
+     "keywordTop3": [
+      "I7",
+      "I6",
+      "I249"
+     ]
+    },
+    {
+     "ask": "A4",
+     "answer": "I37",
+     "top3": [
+      "I37",
+      "I82",
+      "I181"
+     ],
+     "confidence": "very likely",
+     "score": 0.795,
+     "margin": 0.124,
+     "keywordTop3": [
+      "I82",
+      "I60",
+      "I37"
+     ]
+    },
+    {
+     "ask": "A5",
+     "answer": "I286",
+     "top3": [
+      "I204",
+      "I286",
+      "I95"
+     ],
+     "confidence": "check",
+     "score": 0.698,
+     "margin": 0.014,
+     "keywordTop3": [
+      "I204",
+      "I17",
+      "I45"
+     ]
+    },
+    {
+     "ask": "A6",
+     "answer": "I166",
+     "top3": [
+      "I75",
+      "I108",
+      "I220"
+     ],
+     "confidence": "check",
+     "score": 0.793,
+     "margin": 0.037,
+     "keywordTop3": [
+      "I75",
+      "I220",
+      "I108"
+     ]
+    },
+    {
+     "ask": "A7",
+     "answer": "I34",
+     "top3": [
+      "I155",
+      "I102",
+      "I204"
+     ],
+     "confidence": "no match",
+     "score": 0.67,
+     "margin": 0.022,
+     "keywordTop3": [
+      "I204",
+      "I17",
+      "I45"
+     ]
+    },
+    {
+     "ask": "A8",
+     "answer": "I35",
+     "top3": [
+      "I35",
+      "I17",
+      "I290"
+     ],
+     "confidence": "very likely",
+     "score": 0.853,
+     "margin": 0.205,
+     "keywordTop3": [
+      "I35",
+      "I204",
+      "I17"
+     ]
+    },
+    {
+     "ask": "A9",
+     "answer": "I140",
+     "top3": [
+      "I140",
+      "I168",
+      "I299"
+     ],
+     "confidence": "check",
+     "score": 0.693,
+     "margin": 0.003,
+     "keywordTop3": [
+      "I251",
+      "I56",
+      "I168"
+     ]
+    },
+    {
+     "ask": "A10",
+     "answer": "I253",
+     "top3": [
+      "I253",
+      "I127",
+      "I278"
+     ],
+     "confidence": "likely",
+     "score": 0.753,
+     "margin": 0.053,
+     "keywordTop3": [
+      "I127",
+      "I24",
+      "I278"
+     ]
+    },
+    {
+     "ask": "A11",
+     "answer": "I155",
+     "top3": [
+      "I155",
+      "I188",
+      "I87"
+     ],
+     "confidence": "check",
+     "score": 0.684,
+     "margin": 0.036,
+     "keywordTop3": [
+      "I204",
+      "I17",
+      "I45"
+     ]
+    },
+    {
+     "ask": "A12",
+     "answer": "I250",
+     "top3": [
+      "I250",
+      "I217",
+      "I41"
+     ],
+     "confidence": "check",
+     "score": 0.742,
+     "margin": 0.029,
+     "keywordTop3": [
+      "I7",
+      "I262",
+      "I171"
+     ]
+    },
+    {
+     "ask": "A13",
+     "answer": "I291",
+     "top3": [
+      "I132",
+      "I259",
+      "I142"
+     ],
+     "confidence": "no match",
+     "score": 0.682,
+     "margin": 0.001,
+     "keywordTop3": [
+      "I31",
+      "I15",
+      "I291"
+     ]
+    },
+    {
+     "ask": "A14",
+     "answer": "I190",
+     "top3": [
+      "I190",
+      "I265",
+      "I25"
+     ],
+     "confidence": "very likely",
+     "score": 0.772,
+     "margin": 0.14,
+     "keywordTop3": [
+      "I190",
+      "I18",
+      "I247"
+     ]
+    },
+    {
+     "ask": "A15",
+     "answer": "I233",
+     "top3": [
+      "I154",
+      "I233",
+      "I295"
+     ],
+     "confidence": "no match",
+     "score": 0.66,
+     "margin": 0.009,
+     "keywordTop3": [
+      "I154",
+      "I158",
+      "I292"
+     ]
+    },
+    {
+     "ask": "A16",
+     "answer": "I64",
+     "top3": [
+      "I29",
+      "I278",
+      "I223"
+     ],
+     "confidence": "check",
+     "score": 0.712,
+     "margin": 0.04,
+     "keywordTop3": [
+      "I204",
+      "I17",
+      "I45"
+     ]
+    },
+    {
+     "ask": "A17",
+     "answer": "I296",
+     "top3": [
+      "I68",
+      "I296",
+      "I144"
+     ],
+     "confidence": "check",
+     "score": 0.703,
+     "margin": 0.032,
+     "keywordTop3": [
+      "I68",
+      "I117",
+      "I144"
+     ]
+    },
+    {
+     "ask": "A18",
+     "answer": "I237",
+     "top3": [
+      "I237",
+      "I184",
+      "I82"
+     ],
+     "confidence": "check",
+     "score": 0.687,
+     "margin": 0.036,
+     "keywordTop3": [
+      "I204",
+      "I17",
+      "I45"
+     ]
+    },
+    {
+     "ask": "A19",
+     "answer": "I194",
+     "top3": [
+      "I144",
+      "I37",
+      "I194"
+     ],
+     "confidence": "no match",
+     "score": 0.665,
+     "margin": 0.014,
+     "keywordTop3": [
+      "I204",
+      "I251",
+      "I17"
+     ]
+    },
+    {
+     "ask": "A20",
+     "answer": "I182",
+     "top3": [
+      "I182",
+      "I299",
+      "I78"
+     ],
+     "confidence": "very likely",
+     "score": 0.888,
+     "margin": 0.186,
+     "keywordTop3": [
+      "I204",
+      "I182",
+      "I17"
+     ]
+    },
+    {
+     "ask": "A21",
+     "answer": "I245",
+     "top3": [
+      "I245",
+      "I92",
+      "I235"
+     ],
+     "confidence": "check",
+     "score": 0.835,
+     "margin": 0.032,
+     "keywordTop3": [
+      "I92",
+      "I80",
+      "I245"
+     ]
+    },
+    {
+     "ask": "A22",
+     "answer": "I246",
+     "top3": [
+      "I204",
+      "I95",
+      "I17"
+     ],
+     "confidence": "check",
+     "score": 0.69,
+     "margin": 0.023,
+     "keywordTop3": [
+      "I204",
+      "I17",
+      "I45"
+     ]
+    },
+    {
+     "ask": "A23",
+     "answer": "I176",
+     "top3": [
+      "I176",
+      "I159",
+      "I17"
+     ],
+     "confidence": "likely",
+     "score": 0.743,
+     "margin": 0.066,
+     "keywordTop3": [
+      "I204",
+      "I17",
+      "I45"
+     ]
+    },
+    {
+     "ask": "A24",
+     "answer": "I96",
+     "top3": [
+      "I96",
+      "I83",
+      "I138"
+     ],
+     "confidence": "very likely",
+     "score": 0.839,
+     "margin": 0.204,
+     "keywordTop3": [
+      "I96",
+      "I139",
+      "I141"
+     ]
+    },
+    {
+     "ask": "A25",
+     "answer": "I234",
+     "top3": [
+      "I180",
+      "I234",
+      "I147"
+     ],
+     "confidence": "no match",
+     "score": 0.623,
+     "margin": 0.022,
+     "keywordTop3": [
+      "I204",
+      "I234",
+      "I17"
+     ]
+    },
+    {
+     "ask": "A26",
+     "answer": "I139",
+     "top3": [
+      "I139",
+      "I218",
+      "I191"
+     ],
+     "confidence": "very likely",
+     "score": 0.85,
+     "margin": 0.138,
+     "keywordTop3": [
+      "I139",
+      "I204",
+      "I256"
+     ]
+    },
+    {
+     "ask": "A27",
+     "answer": "I80",
+     "top3": [
+      "I129",
+      "I245",
+      "I22"
+     ],
+     "confidence": "check",
+     "score": 0.699,
+     "margin": 0.011,
+     "keywordTop3": [
+      "I17",
+      "I204",
+      "I45"
+     ]
+    },
+    {
+     "ask": "A28",
+     "answer": "I52",
+     "top3": [
+      "I112",
+      "I52",
+      "I267"
+     ],
+     "confidence": "likely",
+     "score": 0.746,
+     "margin": 0.088,
+     "keywordTop3": [
+      "I117",
+      "I87",
+      "I247"
+     ]
+    },
+    {
+     "ask": "A29",
+     "answer": "I80",
+     "top3": [
+      "I134",
+      "I258",
+      "I228"
+     ],
+     "confidence": "check",
+     "score": 0.733,
+     "margin": 0.017,
+     "keywordTop3": [
+      "I258",
+      "I228",
+      "I245"
+     ]
+    },
+    {
+     "ask": "A30",
+     "answer": "I291",
+     "top3": [
+      "I56",
+      "I252",
+      "I22"
+     ],
+     "confidence": "no match",
+     "score": 0.666,
+     "margin": 0.02,
+     "keywordTop3": [
+      "I227",
+      "I56",
+      "I252"
+     ]
+    },
+    {
+     "ask": "A31",
+     "answer": "I287",
+     "top3": [
+      "I287",
+      "I292",
+      "I168"
+     ],
+     "confidence": "no match",
+     "score": 0.679,
+     "margin": 0.071,
+     "keywordTop3": [
+      "I176",
+      "I169",
+      "I154"
+     ]
+    },
+    {
+     "ask": "A32",
+     "answer": "I135",
+     "top3": [
+      "I135",
+      "I150",
+      "I14"
+     ],
+     "confidence": "likely",
+     "score": 0.72,
+     "margin": 0.05,
+     "keywordTop3": [
+      "I204",
+      "I17",
+      "I45"
+     ]
+    },
+    {
+     "ask": "A33",
+     "answer": "I153",
+     "top3": [
+      "I153",
+      "I7",
+      "I131"
+     ],
+     "confidence": "very likely",
+     "score": 0.857,
+     "margin": 0.117,
+     "keywordTop3": [
+      "I153",
+      "I171",
+      "I119"
+     ]
+    },
+    {
+     "ask": "A34",
+     "answer": "I102",
+     "top3": [
+      "I102",
+      "I188",
+      "I155"
+     ],
+     "confidence": "very likely",
+     "score": 0.88,
+     "margin": 0.175,
+     "keywordTop3": [
+      "I102",
+      "I204",
+      "I17"
+     ]
+    },
+    {
+     "ask": "A35",
+     "answer": "I83",
+     "top3": [
+      "I83",
+      "I154",
+      "I95"
+     ],
+     "confidence": "very likely",
+     "score": 0.867,
+     "margin": 0.207,
+     "keywordTop3": [
+      "I83",
+      "I45",
+      "I113"
+     ]
+    },
+    {
+     "ask": "A36",
+     "answer": "I34",
+     "top3": [
+      "I34",
+      "I155",
+      "I184"
+     ],
+     "confidence": "check",
+     "score": 0.745,
+     "margin": 0.003,
+     "keywordTop3": [
+      "I292",
+      "I45",
+      "I36"
+     ]
+    },
+    {
+     "ask": "A37",
+     "answer": "I272",
+     "top3": [
+      "I278",
+      "I272",
+      "I129"
+     ],
+     "confidence": "check",
+     "score": 0.775,
+     "margin": 0.015,
+     "keywordTop3": [
+      "I272",
+      "I131",
+      "I54"
+     ]
+    },
+    {
+     "ask": "A38",
+     "answer": "I234",
+     "top3": [
+      "I234",
+      "I105",
+      "I39"
+     ],
+     "confidence": "likely",
+     "score": 0.712,
+     "margin": 0.072,
+     "keywordTop3": [
+      "I234",
+      "I45",
+      "I100"
+     ]
+    },
+    {
+     "ask": "A39",
+     "answer": "I44",
+     "top3": [
+      "I44",
+      "I188",
+      "I195"
+     ],
+     "confidence": "likely",
+     "score": 0.753,
+     "margin": 0.056,
+     "keywordTop3": [
+      "I44",
+      "I175",
+      "I41"
+     ]
+    },
+    {
+     "ask": "A40",
+     "answer": "I194",
+     "top3": [
+      "I260",
+      "I194",
+      "I219"
+     ],
+     "confidence": "check",
+     "score": 0.699,
+     "margin": 0.024,
+     "keywordTop3": [
+      "I204",
+      "I17",
+      "I45"
+     ]
+    },
+    {
+     "ask": "A41",
+     "answer": "I29",
+     "top3": [
+      "I15",
+      "I267",
+      "I38"
+     ],
+     "confidence": "check",
+     "score": 0.685,
+     "margin": 0.011,
+     "keywordTop3": [
+      "I146",
+      "I152",
+      "I36"
+     ]
+    },
+    {
+     "ask": "A42",
+     "answer": "I204",
+     "top3": [
+      "I204",
+      "I17",
+      "I218"
+     ],
+     "confidence": "very likely",
+     "score": 0.874,
+     "margin": 0.201,
+     "keywordTop3": [
+      "I204",
+      "I87",
+      "I182"
+     ]
+    },
+    {
+     "ask": "A43",
+     "answer": "I74",
+     "top3": [
+      "I74",
+      "I297",
+      "I246"
+     ],
+     "confidence": "check",
+     "score": 0.709,
+     "margin": 0.004,
+     "keywordTop3": [
+      "I246",
+      "I132",
+      "I55"
+     ]
+    },
+    {
+     "ask": "A44",
+     "answer": "I29",
+     "top3": [
+      "I29",
+      "I140",
+      "I33"
+     ],
+     "confidence": "check",
+     "score": 0.739,
+     "margin": 0.036,
+     "keywordTop3": [
+      "I29",
+      "I252",
+      "I253"
+     ]
+    },
+    {
+     "ask": "A45",
+     "answer": "I177",
+     "top3": [
+      "I177",
+      "I282",
+      "I233"
+     ],
+     "confidence": "check",
+     "score": 0.705,
+     "margin": 0.011,
+     "keywordTop3": [
+      "I282",
+      "I177",
+      "I60"
+     ]
+    },
+    {
+     "ask": "A46",
+     "answer": "I290",
+     "top3": [
+      "I290",
+      "I17",
+      "I58"
+     ],
+     "confidence": "very likely",
+     "score": 0.712,
+     "margin": 0.099,
+     "keywordTop3": [
+      "I290",
+      "I35",
+      "I148"
+     ]
+    },
+    {
+     "ask": "A47",
+     "answer": "I38",
+     "top3": [
+      "I7",
+      "I6",
+      "I43"
+     ],
+     "confidence": "likely",
+     "score": 0.754,
+     "margin": 0.068,
+     "keywordTop3": [
+      "I43",
+      "I119",
+      "I6"
+     ]
+    },
+    {
+     "ask": "A48",
+     "answer": "I297",
+     "top3": [
+      "I297",
+      "I129",
+      "I74"
+     ],
+     "confidence": "likely",
+     "score": 0.849,
+     "margin": 0.08,
+     "keywordTop3": [
+      "I17",
+      "I204",
+      "I297"
+     ]
+    },
+    {
+     "ask": "A49",
+     "answer": "I128",
+     "top3": [
+      "I96",
+      "I83",
+      "I128"
+     ],
+     "confidence": "likely",
+     "score": 0.74,
+     "margin": 0.092,
+     "keywordTop3": [
+      "I128",
+      "I141",
+      "I96"
+     ]
+    },
+    {
+     "ask": "A50",
+     "answer": "I11",
+     "top3": [
+      "I15",
+      "I262",
+      "I11"
+     ],
+     "confidence": "check",
+     "score": 0.718,
+     "margin": 0.002,
+     "keywordTop3": [
+      "I204",
+      "I17",
+      "I45"
+     ]
+    },
+    {
+     "ask": "A51",
+     "answer": "I265",
+     "top3": [
+      "I265",
+      "I178",
+      "I179"
+     ],
+     "confidence": "very likely",
+     "score": 0.747,
+     "margin": 0.115,
+     "keywordTop3": [
+      "I265",
+      "I50",
+      "I269"
+     ]
+    },
+    {
+     "ask": "A52",
+     "answer": "I260",
+     "top3": [
+      "I154",
+      "I58",
+      "I194"
+     ],
+     "confidence": "check",
+     "score": 0.714,
+     "margin": 0.033,
+     "keywordTop3": [
+      "I182",
+      "I199",
+      "I113"
+     ]
+    },
+    {
+     "ask": "A53",
+     "answer": "I216",
+     "top3": [
+      "I216",
+      "I7",
+      "I11"
+     ],
+     "confidence": "very likely",
+     "score": 0.876,
+     "margin": 0.165,
+     "keywordTop3": [
+      "I216",
+      "I170",
+      "I31"
+     ]
+    },
+    {
+     "ask": "A54",
+     "answer": "I25",
+     "top3": [
+      "I25",
+      "I179",
+      "I176"
+     ],
+     "confidence": "check",
+     "score": 0.697,
+     "margin": 0.032,
+     "keywordTop3": [
+      "I179",
+      "I91",
+      "I292"
+     ]
+    },
+    {
+     "ask": "A55",
+     "answer": "I269",
+     "top3": [
+      "I17",
+      "I269",
+      "I204"
+     ],
+     "confidence": "check",
+     "score": 0.698,
+     "margin": 0.022,
+     "keywordTop3": [
+      "I17",
+      "I204",
+      "I45"
+     ]
+    },
+    {
+     "ask": "A56",
+     "answer": "I88",
+     "top3": [
+      "I183",
+      "I218",
+      "I184"
+     ],
+     "confidence": "likely",
+     "score": 0.729,
+     "margin": 0.065,
+     "keywordTop3": [
+      "I183",
+      "I37",
+      "I237"
+     ]
+    },
+    {
+     "ask": "A57",
+     "answer": "I37",
+     "top3": [
+      "I37",
+      "I204",
+      "I17"
+     ],
+     "confidence": "very likely",
+     "score": 0.795,
+     "margin": 0.138,
+     "keywordTop3": [
+      "I45",
+      "I37",
+      "I204"
+     ]
+    },
+    {
+     "ask": "A58",
+     "answer": "I7",
+     "top3": [
+      "I24",
+      "I220",
+      "I7"
+     ],
+     "confidence": "check",
+     "score": 0.705,
+     "margin": 0.016,
+     "keywordTop3": [
+      "I204",
+      "I17",
+      "I171"
+     ]
+    },
+    {
+     "ask": "A59",
+     "answer": "I33",
+     "top3": [
+      "I110",
+      "I94",
+      "I120"
+     ],
+     "confidence": "no match",
+     "score": 0.646,
+     "margin": 0.018,
+     "keywordTop3": [
+      "I60",
+      "I236",
+      "I55"
+     ]
+    },
+    {
+     "ask": "A60",
+     "answer": "I67",
+     "top3": [
+      "I67",
+      "I199",
+      "I239"
+     ],
+     "confidence": "very likely",
+     "score": 0.849,
+     "margin": 0.126,
+     "keywordTop3": [
+      "I69",
+      "I204",
+      "I17"
+     ]
+    }
+   ]
+  },
+  "filed-2026": {
+   "about": "300 open ideas, 30 requests filed in 2026 (after any model was trained).",
+   "tracker": "jira.atlassian.com",
+   "inputs": {
+    "answersSha256": "678600ef24d18319d29ef9ed4c8b0745d4ae9f79d8b6ffc61db5cf19d4cecf35",
+    "asksSha256": "d48645516ef5b49e3ad607328a58cd5d8d3a7128ed053ecf7e2918f44621645a",
+    "ideasSha256": "0f6dbab0c3b607679f033f3b362d62b242856dce9e91b4012715a337452bfb4a"
+   },
+   "ideas": 300,
+   "texts": {
+    "total": 30,
+    "verified": 30,
+    "changedSinceTheSetWasMade": 0
+   },
+   "all": {
+    "requests": 30,
+    "withIdea": 30,
+    "withoutIdea": 0,
+    "firstPick": 83.3,
+    "top3": 90,
+    "firstPickCount": 25,
+    "top3Count": 27,
+    "keywordFirstPick": 70,
+    "keywordTop3": 76.7,
+    "refusedCorrectly": 0,
+    "refusedWrongly": 2,
+    "byConfidence": {
+     "very likely": {
+      "requests": 17,
+      "right": 17,
+      "precision": 100
+     },
+     "likely": {
+      "requests": 8,
+      "right": 6,
+      "precision": 75
+     },
+     "check": {
+      "requests": 3,
+      "right": 2,
+      "precision": 66.7
+     },
+     "no match": {
+      "requests": 2,
+      "right": 0,
+      "precision": 0
+     }
+    }
+   },
+   "semanticOnly": {
+    "firstPick": 83.3,
+    "top3": 90
+   },
+   "tuningHalf": {
+    "requests": 17,
+    "withIdea": 17,
+    "withoutIdea": 0,
+    "firstPick": 94.1,
+    "top3": 100,
+    "firstPickCount": 16,
+    "top3Count": 17,
+    "keywordFirstPick": 82.4,
+    "keywordTop3": 88.2,
+    "refusedCorrectly": 0,
+    "refusedWrongly": 0,
+    "byConfidence": {
+     "very likely": {
+      "requests": 11,
+      "right": 11,
+      "precision": 100
+     },
+     "likely": {
+      "requests": 4,
+      "right": 4,
+      "precision": 100
+     },
+     "check": {
+      "requests": 2,
+      "right": 1,
+      "precision": 50
+     },
+     "no match": {
+      "requests": 0,
+      "right": 0,
+      "precision": null
+     }
+    }
+   },
+   "heldOutHalf": {
+    "requests": 13,
+    "withIdea": 13,
+    "withoutIdea": 0,
+    "firstPick": 69.2,
+    "top3": 76.9,
+    "firstPickCount": 9,
+    "top3Count": 10,
+    "keywordFirstPick": 53.8,
+    "keywordTop3": 61.5,
+    "refusedCorrectly": 0,
+    "refusedWrongly": 2,
+    "byConfidence": {
+     "very likely": {
+      "requests": 6,
+      "right": 6,
+      "precision": 100
+     },
+     "likely": {
+      "requests": 4,
+      "right": 2,
+      "precision": 50
+     },
+     "check": {
+      "requests": 1,
+      "right": 1,
+      "precision": 100
+     },
+     "no match": {
+      "requests": 2,
+      "right": 0,
+      "precision": 0
+     }
+    }
+   },
+   "predictions": [
+    {
+     "ask": "A1",
+     "answer": "I87",
+     "top3": [
+      "I65",
+      "I87",
+      "I62"
+     ],
+     "confidence": "no match",
+     "score": 0.606,
+     "margin": 0.004,
+     "keywordTop3": [
+      "I60",
+      "I277",
+      "I62"
+     ]
+    },
+    {
+     "ask": "A2",
+     "answer": "I175",
+     "top3": [
+      "I175",
+      "I237",
+      "I190"
+     ],
+     "confidence": "likely",
+     "score": 0.773,
+     "margin": 0.089,
+     "keywordTop3": [
+      "I175",
+      "I237",
+      "I210"
+     ]
+    },
+    {
+     "ask": "A3",
+     "answer": "I165",
+     "top3": [
+      "I135",
+      "I208",
+      "I106"
+     ],
+     "confidence": "likely",
+     "score": 0.746,
+     "margin": 0.098,
+     "keywordTop3": [
+      "I96",
+      "I135",
+      "I106"
+     ]
+    },
+    {
+     "ask": "A4",
+     "answer": "I108",
+     "top3": [
+      "I108",
+      "I150",
+      "I218"
+     ],
+     "confidence": "very likely",
+     "score": 0.951,
+     "margin": 0.302,
+     "keywordTop3": [
+      "I108",
+      "I190",
+      "I150"
+     ]
+    },
+    {
+     "ask": "A5",
+     "answer": "I102",
+     "top3": [
+      "I102",
+      "I54",
+      "I182"
+     ],
+     "confidence": "very likely",
+     "score": 0.821,
+     "margin": 0.18,
+     "keywordTop3": [
+      "I102",
+      "I186",
+      "I60"
+     ]
+    },
+    {
+     "ask": "A6",
+     "answer": "I48",
+     "top3": [
+      "I48",
+      "I179",
+      "I226"
+     ],
+     "confidence": "very likely",
+     "score": 0.775,
+     "margin": 0.167,
+     "keywordTop3": [
+      "I209",
+      "I65",
+      "I226"
+     ]
+    },
+    {
+     "ask": "A7",
+     "answer": "I149",
+     "top3": [
+      "I149",
+      "I258",
+      "I161"
+     ],
+     "confidence": "very likely",
+     "score": 0.83,
+     "margin": 0.242,
+     "keywordTop3": [
+      "I149",
+      "I258",
+      "I5"
+     ]
+    },
+    {
+     "ask": "A8",
+     "answer": "I119",
+     "top3": [
+      "I218",
+      "I52",
+      "I241"
+     ],
+     "confidence": "likely",
+     "score": 0.71,
+     "margin": 0.053,
+     "keywordTop3": [
+      "I60",
+      "I277",
+      "I206"
+     ]
+    },
+    {
+     "ask": "A9",
+     "answer": "I227",
+     "top3": [
+      "I78",
+      "I299",
+      "I294"
+     ],
+     "confidence": "no match",
+     "score": 0.666,
+     "margin": 0.013,
+     "keywordTop3": [
+      "I146",
+      "I262",
+      "I119"
+     ]
+    },
+    {
+     "ask": "A10",
+     "answer": "I89",
+     "top3": [
+      "I89",
+      "I254",
+      "I95"
+     ],
+     "confidence": "very likely",
+     "score": 0.879,
+     "margin": 0.13,
+     "keywordTop3": [
+      "I89",
+      "I117",
+      "I201"
+     ]
+    },
+    {
+     "ask": "A11",
+     "answer": "I26",
+     "top3": [
+      "I26",
+      "I203",
+      "I78"
+     ],
+     "confidence": "likely",
+     "score": 0.789,
+     "margin": 0.075,
+     "keywordTop3": [
+      "I26",
+      "I203",
+      "I124"
+     ]
+    },
+    {
+     "ask": "A12",
+     "answer": "I194",
+     "top3": [
+      "I194",
+      "I15",
+      "I52"
+     ],
+     "confidence": "very likely",
+     "score": 0.85,
+     "margin": 0.178,
+     "keywordTop3": [
+      "I194",
+      "I241",
+      "I23"
+     ]
+    },
+    {
+     "ask": "A13",
+     "answer": "I190",
+     "top3": [
+      "I190",
+      "I108",
+      "I150"
+     ],
+     "confidence": "likely",
+     "score": 0.707,
+     "margin": 0.079,
+     "keywordTop3": [
+      "I108",
+      "I190",
+      "I25"
+     ]
+    },
+    {
+     "ask": "A14",
+     "answer": "I86",
+     "top3": [
+      "I194",
+      "I86",
+      "I15"
+     ],
+     "confidence": "check",
+     "score": 0.691,
+     "margin": 0.017,
+     "keywordTop3": [
+      "I86",
+      "I194",
+      "I187"
+     ]
+    },
+    {
+     "ask": "A15",
+     "answer": "I78",
+     "top3": [
+      "I78",
+      "I299",
+      "I214"
+     ],
+     "confidence": "likely",
+     "score": 0.769,
+     "margin": 0.074,
+     "keywordTop3": [
+      "I186",
+      "I214",
+      "I78"
+     ]
+    },
+    {
+     "ask": "A16",
+     "answer": "I65",
+     "top3": [
+      "I65",
+      "I251",
+      "I279"
+     ],
+     "confidence": "very likely",
+     "score": 0.907,
+     "margin": 0.276,
+     "keywordTop3": [
+      "I65",
+      "I199",
+      "I253"
+     ]
+    },
+    {
+     "ask": "A17",
+     "answer": "I137",
+     "top3": [
+      "I137",
+      "I160",
+      "I169"
+     ],
+     "confidence": "very likely",
+     "score": 0.787,
+     "margin": 0.105,
+     "keywordTop3": [
+      "I137",
+      "I222",
+      "I241"
+     ]
+    },
+    {
+     "ask": "A18",
+     "answer": "I90",
+     "top3": [
+      "I90",
+      "I293",
+      "I294"
+     ],
+     "confidence": "very likely",
+     "score": 0.874,
+     "margin": 0.213,
+     "keywordTop3": [
+      "I90",
+      "I293",
+      "I251"
+     ]
+    },
+    {
+     "ask": "A19",
+     "answer": "I154",
+     "top3": [
+      "I154",
+      "I168",
+      "I71"
+     ],
+     "confidence": "very likely",
+     "score": 0.82,
+     "margin": 0.199,
+     "keywordTop3": [
+      "I154",
+      "I28",
+      "I286"
+     ]
+    },
+    {
+     "ask": "A20",
+     "answer": "I10",
+     "top3": [
+      "I10",
+      "I72",
+      "I39"
+     ],
+     "confidence": "very likely",
+     "score": 0.904,
+     "margin": 0.277,
+     "keywordTop3": [
+      "I10",
+      "I72",
+      "I187"
+     ]
+    },
+    {
+     "ask": "A21",
+     "answer": "I237",
+     "top3": [
+      "I237",
+      "I251",
+      "I27"
+     ],
+     "confidence": "very likely",
+     "score": 0.8,
+     "margin": 0.192,
+     "keywordTop3": [
+      "I237",
+      "I228",
+      "I44"
+     ]
+    },
+    {
+     "ask": "A22",
+     "answer": "I51",
+     "top3": [
+      "I51",
+      "I62",
+      "I251"
+     ],
+     "confidence": "likely",
+     "score": 0.77,
+     "margin": 0.084,
+     "keywordTop3": [
+      "I51",
+      "I195",
+      "I74"
+     ]
+    },
+    {
+     "ask": "A23",
+     "answer": "I288",
+     "top3": [
+      "I288",
+      "I52",
+      "I229"
+     ],
+     "confidence": "check",
+     "score": 0.737,
+     "margin": 0.021,
+     "keywordTop3": [
+      "I164",
+      "I230",
+      "I21"
+     ]
+    },
+    {
+     "ask": "A24",
+     "answer": "I231",
+     "top3": [
+      "I231",
+      "I151",
+      "I149"
+     ],
+     "confidence": "likely",
+     "score": 0.686,
+     "margin": 0.082,
+     "keywordTop3": [
+      "I231",
+      "I151",
+      "I114"
+     ]
+    },
+    {
+     "ask": "A25",
+     "answer": "I285",
+     "top3": [
+      "I285",
+      "I86",
+      "I121"
+     ],
+     "confidence": "very likely",
+     "score": 0.771,
+     "margin": 0.101,
+     "keywordTop3": [
+      "I285",
+      "I120",
+      "I88"
+     ]
+    },
+    {
+     "ask": "A26",
+     "answer": "I49",
+     "top3": [
+      "I49",
+      "I92",
+      "I279"
+     ],
+     "confidence": "very likely",
+     "score": 0.822,
+     "margin": 0.184,
+     "keywordTop3": [
+      "I49",
+      "I96",
+      "I135"
+     ]
+    },
+    {
+     "ask": "A27",
+     "answer": "I178",
+     "top3": [
+      "I178",
+      "I143",
+      "I118"
+     ],
+     "confidence": "check",
+     "score": 0.7,
+     "margin": 0.008,
+     "keywordTop3": [
+      "I143",
+      "I28",
+      "I115"
+     ]
+    },
+    {
+     "ask": "A28",
+     "answer": "I39",
+     "top3": [
+      "I39",
+      "I175",
+      "I187"
+     ],
+     "confidence": "very likely",
+     "score": 0.803,
+     "margin": 0.15,
+     "keywordTop3": [
+      "I39",
+      "I187",
+      "I96"
+     ]
+    },
+    {
+     "ask": "A29",
+     "answer": "I115",
+     "top3": [
+      "I115",
+      "I252",
+      "I154"
+     ],
+     "confidence": "very likely",
+     "score": 0.877,
+     "margin": 0.205,
+     "keywordTop3": [
+      "I115",
+      "I279",
+      "I74"
+     ]
+    },
+    {
+     "ask": "A30",
+     "answer": "I77",
+     "top3": [
+      "I77",
+      "I34",
+      "I28"
+     ],
+     "confidence": "very likely",
+     "score": 0.757,
+     "margin": 0.145,
+     "keywordTop3": [
+      "I77",
+      "I82",
+      "I280"
+     ]
+    }
+   ]
+  },
+  "ideas-1500": {
+   "about": "1,500 most-voted open ideas, 90 requests (60 with a matching idea, 30 with none).",
+   "tracker": "jira.atlassian.com",
+   "inputs": {
+    "answersSha256": "da1a33f0bf754c4e8f5794bfc8fcd2a56291f22393a6c0e97cbde0f4aefac01e",
+    "asksSha256": "f7c3f5cf37c5748916066ac0ba4606e454fc043a1d8cf695b470805d3a3dc022",
+    "ideasSha256": "0812b91840a8e321d8fcb25dc764f9489d7c4d313a801c69488573bc11ec06e7"
+   },
+   "ideas": 1500,
+   "texts": {
+    "total": 1583,
+    "verified": 1511,
+    "changedSinceTheSetWasMade": 72
+   },
+   "all": {
+    "requests": 90,
+    "withIdea": 60,
+    "withoutIdea": 30,
+    "firstPick": 61.7,
+    "top3": 73.3,
+    "firstPickCount": 37,
+    "top3Count": 44,
+    "keywordFirstPick": 26.7,
+    "keywordTop3": 43.3,
+    "refusedCorrectly": 0,
+    "refusedWrongly": 1,
+    "byConfidence": {
+     "very likely": {
+      "requests": 12,
+      "right": 12,
+      "precision": 100
+     },
+     "likely": {
+      "requests": 16,
+      "right": 10,
+      "precision": 62.5
+     },
+     "check": {
+      "requests": 61,
+      "right": 15,
+      "precision": 24.6
+     },
+     "no match": {
+      "requests": 1,
+      "right": 0,
+      "precision": 0
+     }
+    }
+   },
+   "semanticOnly": {
+    "firstPick": 60,
+    "top3": 73.3
+   },
+   "tuningHalf": {
+    "requests": 47,
+    "withIdea": 33,
+    "withoutIdea": 14,
+    "firstPick": 51.5,
+    "top3": 60.6,
+    "firstPickCount": 17,
+    "top3Count": 20,
+    "keywordFirstPick": 24.2,
+    "keywordTop3": 39.4,
+    "refusedCorrectly": 0,
+    "refusedWrongly": 1,
+    "byConfidence": {
+     "very likely": {
+      "requests": 6,
+      "right": 6,
+      "precision": 100
+     },
+     "likely": {
+      "requests": 6,
+      "right": 6,
+      "precision": 100
+     },
+     "check": {
+      "requests": 34,
+      "right": 5,
+      "precision": 14.7
+     },
+     "no match": {
+      "requests": 1,
+      "right": 0,
+      "precision": 0
+     }
+    }
+   },
+   "heldOutHalf": {
+    "requests": 43,
+    "withIdea": 27,
+    "withoutIdea": 16,
+    "firstPick": 74.1,
+    "top3": 88.9,
+    "firstPickCount": 20,
+    "top3Count": 24,
+    "keywordFirstPick": 29.6,
+    "keywordTop3": 48.1,
+    "refusedCorrectly": 0,
+    "refusedWrongly": 0,
+    "byConfidence": {
+     "very likely": {
+      "requests": 6,
+      "right": 6,
+      "precision": 100
+     },
+     "likely": {
+      "requests": 10,
+      "right": 4,
+      "precision": 40
+     },
+     "check": {
+      "requests": 27,
+      "right": 10,
+      "precision": 37
+     },
+     "no match": {
+      "requests": 0,
+      "right": 0,
+      "precision": null
+     }
+    }
+   },
+   "predictions": [
+    {
+     "ask": "A1",
+     "answer": "NONE",
+     "top3": [
+      "I371",
+      "I1144",
+      "I451"
+     ],
+     "confidence": "check",
+     "score": 0.758,
+     "margin": 0.015,
+     "keywordTop3": [
+      "I743",
+      "I173",
+      "I410"
+     ]
+    },
+    {
+     "ask": "A2",
+     "answer": "I308",
+     "top3": [
+      "I308",
+      "I1092",
+      "I249"
+     ],
+     "confidence": "likely",
+     "score": 0.905,
+     "margin": 0.043,
+     "keywordTop3": [
+      "I234",
+      "I308",
+      "I553"
+     ]
+    },
+    {
+     "ask": "A3",
+     "answer": "NONE",
+     "top3": [
+      "I225",
+      "I621",
+      "I1497"
+     ],
+     "confidence": "check",
+     "score": 0.869,
+     "margin": 0.014,
+     "keywordTop3": [
+      "I553",
+      "I11",
+      "I162"
+     ]
+    },
+    {
+     "ask": "A4",
+     "answer": "NONE",
+     "top3": [
+      "I999",
+      "I87",
+      "I637"
+     ],
+     "confidence": "check",
+     "score": 0.729,
+     "margin": 0.005,
+     "keywordTop3": [
+      "I46",
+      "I314",
+      "I999"
+     ]
+    },
+    {
+     "ask": "A5",
+     "answer": "I194",
+     "top3": [
+      "I194",
+      "I915",
+      "I694"
+     ],
+     "confidence": "check",
+     "score": 0.788,
+     "margin": 0.027,
+     "keywordTop3": [
+      "I798",
+      "I1140",
+      "I194"
+     ]
+    },
+    {
+     "ask": "A6",
+     "answer": "I690",
+     "top3": [
+      "I690",
+      "I1460",
+      "I64"
+     ],
+     "confidence": "very likely",
+     "score": 0.889,
+     "margin": 0.155,
+     "keywordTop3": [
+      "I64",
+      "I690",
+      "I914"
+     ]
+    },
+    {
+     "ask": "A7",
+     "answer": "I1065",
+     "top3": [
+      "I1065",
+      "I1066",
+      "I1330"
+     ],
+     "confidence": "likely",
+     "score": 0.849,
+     "margin": 0.046,
+     "keywordTop3": [
+      "I1330",
+      "I1275",
+      "I553"
+     ]
+    },
+    {
+     "ask": "A8",
+     "answer": "NONE",
+     "top3": [
+      "I1317",
+      "I1190",
+      "I265"
+     ],
+     "confidence": "check",
+     "score": 0.77,
+     "margin": 0.007,
+     "keywordTop3": [
+      "I1148",
+      "I1450",
+      "I158"
+     ]
+    },
+    {
+     "ask": "A9",
+     "answer": "I458",
+     "top3": [
+      "I458",
+      "I413",
+      "I1328"
+     ],
+     "confidence": "very likely",
+     "score": 1.032,
+     "margin": 0.253,
+     "keywordTop3": [
+      "I458",
+      "I1060",
+      "I984"
+     ]
+    },
+    {
+     "ask": "A10",
+     "answer": "I1372",
+     "top3": [
+      "I1372",
+      "I1438",
+      "I434"
+     ],
+     "confidence": "likely",
+     "score": 0.831,
+     "margin": 0.07,
+     "keywordTop3": [
+      "I177",
+      "I1372",
+      "I774"
+     ]
+    },
+    {
+     "ask": "A11",
+     "answer": "NONE",
+     "top3": [
+      "I69",
+      "I1132",
+      "I1375"
+     ],
+     "confidence": "check",
+     "score": 0.81,
+     "margin": 0.003,
+     "keywordTop3": [
+      "I227",
+      "I553",
+      "I11"
+     ]
+    },
+    {
+     "ask": "A12",
+     "answer": "NONE",
+     "top3": [
+      "I130",
+      "I444",
+      "I1008"
+     ],
+     "confidence": "check",
+     "score": 0.807,
+     "margin": 0.023,
+     "keywordTop3": [
+      "I553",
+      "I821",
+      "I11"
+     ]
+    },
+    {
+     "ask": "A13",
+     "answer": "I1455",
+     "top3": [
+      "I1455",
+      "I1340",
+      "I46"
+     ],
+     "confidence": "very likely",
+     "score": 0.868,
+     "margin": 0.174,
+     "keywordTop3": [
+      "I686",
+      "I1455",
+      "I434"
+     ]
+    },
+    {
+     "ask": "A14",
+     "answer": "I979",
+     "top3": [
+      "I59",
+      "I979",
+      "I1197"
+     ],
+     "confidence": "check",
+     "score": 0.804,
+     "margin": 0.014,
+     "keywordTop3": [
+      "I979",
+      "I1012",
+      "I1059"
+     ]
+    },
+    {
+     "ask": "A15",
+     "answer": "I1468",
+     "top3": [
+      "I900",
+      "I59",
+      "I510"
+     ],
+     "confidence": "check",
+     "score": 0.752,
+     "margin": 0.008,
+     "keywordTop3": [
+      "I646",
+      "I1415",
+      "I900"
+     ]
+    },
+    {
+     "ask": "A16",
+     "answer": "I948",
+     "top3": [
+      "I361",
+      "I1219",
+      "I754"
+     ],
+     "confidence": "check",
+     "score": 0.701,
+     "margin": 0.01,
+     "keywordTop3": [
+      "I793",
+      "I1288",
+      "I972"
+     ]
+    },
+    {
+     "ask": "A17",
+     "answer": "NONE",
+     "top3": [
+      "I711",
+      "I1395",
+      "I1479"
+     ],
+     "confidence": "check",
+     "score": 0.751,
+     "margin": 0.014,
+     "keywordTop3": [
+      "I11",
+      "I553",
+      "I162"
+     ]
+    },
+    {
+     "ask": "A18",
+     "answer": "I575",
+     "top3": [
+      "I575",
+      "I1361",
+      "I617"
+     ],
+     "confidence": "likely",
+     "score": 0.854,
+     "margin": 0.069,
+     "keywordTop3": [
+      "I575",
+      "I1186",
+      "I1361"
+     ]
+    },
+    {
+     "ask": "A19",
+     "answer": "I996",
+     "top3": [
+      "I996",
+      "I457",
+      "I1095"
+     ],
+     "confidence": "check",
+     "score": 0.764,
+     "margin": 0.04,
+     "keywordTop3": [
+      "I1437",
+      "I134",
+      "I564"
+     ]
+    },
+    {
+     "ask": "A20",
+     "answer": "NONE",
+     "top3": [
+      "I1197",
+      "I233",
+      "I670"
+     ],
+     "confidence": "check",
+     "score": 0.739,
+     "margin": 0.009,
+     "keywordTop3": [
+      "I1063",
+      "I233",
+      "I1197"
+     ]
+    },
+    {
+     "ask": "A21",
+     "answer": "I452",
+     "top3": [
+      "I434",
+      "I177",
+      "I452"
+     ],
+     "confidence": "check",
+     "score": 0.835,
+     "margin": 0.006,
+     "keywordTop3": [
+      "I553",
+      "I11",
+      "I162"
+     ]
+    },
+    {
+     "ask": "A22",
+     "answer": "I156",
+     "top3": [
+      "I1495",
+      "I1434",
+      "I1257"
+     ],
+     "confidence": "check",
+     "score": 0.798,
+     "margin": 0.038,
+     "keywordTop3": [
+      "I465",
+      "I1495",
+      "I671"
+     ]
+    },
+    {
+     "ask": "A23",
+     "answer": "I993",
+     "top3": [
+      "I993",
+      "I456",
+      "I1029"
+     ],
+     "confidence": "check",
+     "score": 0.796,
+     "margin": 0.01,
+     "keywordTop3": [
+      "I671",
+      "I1175",
+      "I685"
+     ]
+    },
+    {
+     "ask": "A24",
+     "answer": "NONE",
+     "top3": [
+      "I1490",
+      "I880",
+      "I501"
+     ],
+     "confidence": "check",
+     "score": 0.851,
+     "margin": 0.027,
+     "keywordTop3": [
+      "I1490",
+      "I768",
+      "I1071"
+     ]
+    },
+    {
+     "ask": "A25",
+     "answer": "NONE",
+     "top3": [
+      "I478",
+      "I877",
+      "I1231"
+     ],
+     "confidence": "likely",
+     "score": 0.867,
+     "margin": 0.044,
+     "keywordTop3": [
+      "I877",
+      "I623",
+      "I478"
+     ]
+    },
+    {
+     "ask": "A26",
+     "answer": "I231",
+     "top3": [
+      "I826",
+      "I1373",
+      "I324"
+     ],
+     "confidence": "check",
+     "score": 0.788,
+     "margin": 0.006,
+     "keywordTop3": [
+      "I950",
+      "I694",
+      "I1395"
+     ]
+    },
+    {
+     "ask": "A27",
+     "answer": "NONE",
+     "top3": [
+      "I265",
+      "I855",
+      "I419"
+     ],
+     "confidence": "check",
+     "score": 0.862,
+     "margin": 0.012,
+     "keywordTop3": [
+      "I553",
+      "I11",
+      "I1121"
+     ]
+    },
+    {
+     "ask": "A28",
+     "answer": "I405",
+     "top3": [
+      "I405",
+      "I894",
+      "I144"
+     ],
+     "confidence": "check",
+     "score": 0.819,
+     "margin": 0.023,
+     "keywordTop3": [
+      "I461",
+      "I868",
+      "I905"
+     ]
+    },
+    {
+     "ask": "A29",
+     "answer": "I878",
+     "top3": [
+      "I1303",
+      "I831",
+      "I786"
+     ],
+     "confidence": "check",
+     "score": 0.813,
+     "margin": 0.007,
+     "keywordTop3": [
+      "I798",
+      "I244",
+      "I1288"
+     ]
+    },
+    {
+     "ask": "A30",
+     "answer": "I149",
+     "top3": [
+      "I962",
+      "I149",
+      "I468"
+     ],
+     "confidence": "check",
+     "score": 0.771,
+     "margin": 0.041,
+     "keywordTop3": [
+      "I1463",
+      "I266",
+      "I478"
+     ]
+    },
+    {
+     "ask": "A31",
+     "answer": "I951",
+     "top3": [
+      "I352",
+      "I31",
+      "I1260"
+     ],
+     "confidence": "no match",
+     "score": 0.635,
+     "margin": 0.017,
+     "keywordTop3": [
+      "I1",
+      "I2",
+      "I3"
+     ]
+    },
+    {
+     "ask": "A32",
+     "answer": "I533",
+     "top3": [
+      "I533",
+      "I21",
+      "I238"
+     ],
+     "confidence": "likely",
+     "score": 0.79,
+     "margin": 0.065,
+     "keywordTop3": [
+      "I728",
+      "I186",
+      "I316"
+     ]
+    },
+    {
+     "ask": "A33",
+     "answer": "NONE",
+     "top3": [
+      "I879",
+      "I94",
+      "I333"
+     ],
+     "confidence": "check",
+     "score": 0.818,
+     "margin": 0.016,
+     "keywordTop3": [
+      "I96",
+      "I1367",
+      "I649"
+     ]
+    },
+    {
+     "ask": "A34",
+     "answer": "I1018",
+     "top3": [
+      "I1018",
+      "I919",
+      "I300"
+     ],
+     "confidence": "likely",
+     "score": 0.845,
+     "margin": 0.073,
+     "keywordTop3": [
+      "I868",
+      "I553",
+      "I11"
+     ]
+    },
+    {
+     "ask": "A35",
+     "answer": "I1315",
+     "top3": [
+      "I1315",
+      "I1009",
+      "I1459"
+     ],
+     "confidence": "check",
+     "score": 0.716,
+     "margin": 0.014,
+     "keywordTop3": [
+      "I1459",
+      "I285",
+      "I1340"
+     ]
+    },
+    {
+     "ask": "A36",
+     "answer": "I369",
+     "top3": [
+      "I369",
+      "I319",
+      "I1403"
+     ],
+     "confidence": "likely",
+     "score": 0.913,
+     "margin": 0.097,
+     "keywordTop3": [
+      "I369",
+      "I553",
+      "I11"
+     ]
+    },
+    {
+     "ask": "A37",
+     "answer": "NONE",
+     "top3": [
+      "I952",
+      "I516",
+      "I533"
+     ],
+     "confidence": "check",
+     "score": 0.797,
+     "margin": 0.011,
+     "keywordTop3": [
+      "I952",
+      "I1097",
+      "I516"
+     ]
+    },
+    {
+     "ask": "A38",
+     "answer": "NONE",
+     "top3": [
+      "I255",
+      "I654",
+      "I640"
+     ],
+     "confidence": "check",
+     "score": 0.761,
+     "margin": 0.012,
+     "keywordTop3": [
+      "I1360",
+      "I823",
+      "I1298"
+     ]
+    },
+    {
+     "ask": "A39",
+     "answer": "NONE",
+     "top3": [
+      "I982",
+      "I221",
+      "I85"
+     ],
+     "confidence": "check",
+     "score": 0.759,
+     "margin": 0.003,
+     "keywordTop3": [
+      "I428",
+      "I221",
+      "I332"
+     ]
+    },
+    {
+     "ask": "A40",
+     "answer": "I369",
+     "top3": [
+      "I369",
+      "I330",
+      "I1403"
+     ],
+     "confidence": "check",
+     "score": 0.78,
+     "margin": 0.029,
+     "keywordTop3": [
+      "I1403",
+      "I369",
+      "I431"
+     ]
+    },
+    {
+     "ask": "A41",
+     "answer": "I644",
+     "top3": [
+      "I644",
+      "I684",
+      "I821"
+     ],
+     "confidence": "check",
+     "score": 0.818,
+     "margin": 0.015,
+     "keywordTop3": [
+      "I644",
+      "I1367",
+      "I553"
+     ]
+    },
+    {
+     "ask": "A42",
+     "answer": "I670",
+     "top3": [
+      "I489",
+      "I598",
+      "I1020"
+     ],
+     "confidence": "check",
+     "score": 0.741,
+     "margin": 0.001,
+     "keywordTop3": [
+      "I955",
+      "I1411",
+      "I1286"
+     ]
+    },
+    {
+     "ask": "A43",
+     "answer": "I306",
+     "top3": [
+      "I306",
+      "I323",
+      "I445"
+     ],
+     "confidence": "very likely",
+     "score": 1.024,
+     "margin": 0.168,
+     "keywordTop3": [
+      "I306",
+      "I445",
+      "I553"
+     ]
+    },
+    {
+     "ask": "A44",
+     "answer": "NONE",
+     "top3": [
+      "I1330",
+      "I817",
+      "I846"
+     ],
+     "confidence": "likely",
+     "score": 0.799,
+     "margin": 0.073,
+     "keywordTop3": [
+      "I553",
+      "I11",
+      "I173"
+     ]
+    },
+    {
+     "ask": "A45",
+     "answer": "NONE",
+     "top3": [
+      "I1049",
+      "I704",
+      "I650"
+     ],
+     "confidence": "check",
+     "score": 0.728,
+     "margin": 0.001,
+     "keywordTop3": [
+      "I513",
+      "I791",
+      "I491"
+     ]
+    },
+    {
+     "ask": "A46",
+     "answer": "I1420",
+     "top3": [
+      "I518",
+      "I1192",
+      "I85"
+     ],
+     "confidence": "check",
+     "score": 0.753,
+     "margin": 0.002,
+     "keywordTop3": [
+      "I849",
+      "I180",
+      "I823"
+     ]
+    },
+    {
+     "ask": "A47",
+     "answer": "I434",
+     "top3": [
+      "I434",
+      "I177",
+      "I163"
+     ],
+     "confidence": "very likely",
+     "score": 0.992,
+     "margin": 0.183,
+     "keywordTop3": [
+      "I434",
+      "I999",
+      "I177"
+     ]
+    },
+    {
+     "ask": "A48",
+     "answer": "I1143",
+     "top3": [
+      "I726",
+      "I996",
+      "I1311"
+     ],
+     "confidence": "check",
+     "score": 0.713,
+     "margin": 0.01,
+     "keywordTop3": [
+      "I996",
+      "I1311",
+      "I726"
+     ]
+    },
+    {
+     "ask": "A49",
+     "answer": "I1470",
+     "top3": [
+      "I1470",
+      "I823",
+      "I1049"
+     ],
+     "confidence": "very likely",
+     "score": 0.913,
+     "margin": 0.164,
+     "keywordTop3": [
+      "I1470",
+      "I81",
+      "I117"
+     ]
+    },
+    {
+     "ask": "A50",
+     "answer": "NONE",
+     "top3": [
+      "I521",
+      "I1421",
+      "I1196"
+     ],
+     "confidence": "likely",
+     "score": 0.779,
+     "margin": 0.045,
+     "keywordTop3": [
+      "I766",
+      "I1029",
+      "I596"
+     ]
+    },
+    {
+     "ask": "A51",
+     "answer": "I1306",
+     "top3": [
+      "I1306",
+      "I876",
+      "I541"
+     ],
+     "confidence": "check",
+     "score": 0.721,
+     "margin": 0.012,
+     "keywordTop3": [
+      "I577",
+      "I541",
+      "I475"
+     ]
+    },
+    {
+     "ask": "A52",
+     "answer": "I31",
+     "top3": [
+      "I31",
+      "I349",
+      "I394"
+     ],
+     "confidence": "check",
+     "score": 0.79,
+     "margin": 0.005,
+     "keywordTop3": [
+      "I829",
+      "I349",
+      "I843"
+     ]
+    },
+    {
+     "ask": "A53",
+     "answer": "I931",
+     "top3": [
+      "I500",
+      "I139",
+      "I687"
+     ],
+     "confidence": "check",
+     "score": 0.949,
+     "margin": 0.014,
+     "keywordTop3": [
+      "I553",
+      "I11",
+      "I162"
+     ]
+    },
+    {
+     "ask": "A54",
+     "answer": "I1300",
+     "top3": [
+      "I1300",
+      "I596",
+      "I629"
+     ],
+     "confidence": "very likely",
+     "score": 1.076,
+     "margin": 0.324,
+     "keywordTop3": [
+      "I1300",
+      "I596",
+      "I125"
+     ]
+    },
+    {
+     "ask": "A55",
+     "answer": "I513",
+     "top3": [
+      "I145",
+      "I513",
+      "I227"
+     ],
+     "confidence": "check",
+     "score": 0.897,
+     "margin": 0.006,
+     "keywordTop3": [
+      "I1275",
+      "I227",
+      "I553"
+     ]
+    },
+    {
+     "ask": "A56",
+     "answer": "NONE",
+     "top3": [
+      "I753",
+      "I1348",
+      "I563"
+     ],
+     "confidence": "check",
+     "score": 0.864,
+     "margin": 0.023,
+     "keywordTop3": [
+      "I922",
+      "I209",
+      "I1095"
+     ]
+    },
+    {
+     "ask": "A57",
+     "answer": "I617",
+     "top3": [
+      "I617",
+      "I202",
+      "I1451"
+     ],
+     "confidence": "check",
+     "score": 0.823,
+     "margin": 0.011,
+     "keywordTop3": [
+      "I617",
+      "I1451",
+      "I202"
+     ]
+    },
+    {
+     "ask": "A58",
+     "answer": "I475",
+     "top3": [
+      "I727",
+      "I419",
+      "I969"
+     ],
+     "confidence": "likely",
+     "score": 0.804,
+     "margin": 0.042,
+     "keywordTop3": [
+      "I1062",
+      "I1401",
+      "I149"
+     ]
+    },
+    {
+     "ask": "A59",
+     "answer": "NONE",
+     "top3": [
+      "I694",
+      "I781",
+      "I1359"
+     ],
+     "confidence": "check",
+     "score": 0.798,
+     "margin": 0.011,
+     "keywordTop3": [
+      "I215",
+      "I489",
+      "I781"
+     ]
+    },
+    {
+     "ask": "A60",
+     "answer": "I429",
+     "top3": [
+      "I429",
+      "I1351",
+      "I1405"
+     ],
+     "confidence": "very likely",
+     "score": 1.091,
+     "margin": 0.408,
+     "keywordTop3": [
+      "I429",
+      "I1351",
+      "I199"
+     ]
+    },
+    {
+     "ask": "A61",
+     "answer": "NONE",
+     "top3": [
+      "I996",
+      "I1301",
+      "I977"
+     ],
+     "confidence": "check",
+     "score": 0.863,
+     "margin": 0.016,
+     "keywordTop3": [
+      "I1301",
+      "I553",
+      "I415"
+     ]
+    },
+    {
+     "ask": "A62",
+     "answer": "NONE",
+     "top3": [
+      "I1492",
+      "I1288",
+      "I1117"
+     ],
+     "confidence": "check",
+     "score": 0.824,
+     "margin": 0.029,
+     "keywordTop3": [
+      "I496",
+      "I865",
+      "I112"
+     ]
+    },
+    {
+     "ask": "A63",
+     "answer": "I1236",
+     "top3": [
+      "I1236",
+      "I39",
+      "I1120"
+     ],
+     "confidence": "very likely",
+     "score": 0.821,
+     "margin": 0.118,
+     "keywordTop3": [
+      "I199",
+      "I1307",
+      "I189"
+     ]
+    },
+    {
+     "ask": "A64",
+     "answer": "I443",
+     "top3": [
+      "I443",
+      "I952",
+      "I100"
+     ],
+     "confidence": "very likely",
+     "score": 0.846,
+     "margin": 0.099,
+     "keywordTop3": [
+      "I443",
+      "I339",
+      "I1468"
+     ]
+    },
+    {
+     "ask": "A65",
+     "answer": "I547",
+     "top3": [
+      "I347",
+      "I547",
+      "I1441"
+     ],
+     "confidence": "check",
+     "score": 0.798,
+     "margin": 0.036,
+     "keywordTop3": [
+      "I347",
+      "I1385",
+      "I955"
+     ]
+    },
+    {
+     "ask": "A66",
+     "answer": "I732",
+     "top3": [
+      "I732",
+      "I1198",
+      "I1414"
+     ],
+     "confidence": "very likely",
+     "score": 0.954,
+     "margin": 0.143,
+     "keywordTop3": [
+      "I553",
+      "I11",
+      "I162"
+     ]
+    },
+    {
+     "ask": "A67",
+     "answer": "I222",
+     "top3": [
+      "I158",
+      "I222",
+      "I1224"
+     ],
+     "confidence": "check",
+     "score": 0.82,
+     "margin": 0.024,
+     "keywordTop3": [
+      "I553",
+      "I11",
+      "I222"
+     ]
+    },
+    {
+     "ask": "A68",
+     "answer": "NONE",
+     "top3": [
+      "I519",
+      "I272",
+      "I786"
+     ],
+     "confidence": "likely",
+     "score": 0.912,
+     "margin": 0.041,
+     "keywordTop3": [
+      "I553",
+      "I11",
+      "I1082"
+     ]
+    },
+    {
+     "ask": "A69",
+     "answer": "NONE",
+     "top3": [
+      "I199",
+      "I1443",
+      "I555"
+     ],
+     "confidence": "check",
+     "score": 0.686,
+     "margin": 0.014,
+     "keywordTop3": [
+      "I1108",
+      "I344",
+      "I337"
+     ]
+    },
+    {
+     "ask": "A70",
+     "answer": "I808",
+     "top3": [
+      "I563",
+      "I753",
+      "I1440"
+     ],
+     "confidence": "check",
+     "score": 0.88,
+     "margin": 0.04,
+     "keywordTop3": [
+      "I839",
+      "I808",
+      "I345"
+     ]
+    },
+    {
+     "ask": "A71",
+     "answer": "I194",
+     "top3": [
+      "I915",
+      "I587",
+      "I436"
+     ],
+     "confidence": "check",
+     "score": 0.77,
+     "margin": 0.011,
+     "keywordTop3": [
+      "I1168",
+      "I692",
+      "I503"
+     ]
+    },
+    {
+     "ask": "A72",
+     "answer": "NONE",
+     "top3": [
+      "I1137",
+      "I1487",
+      "I986"
+     ],
+     "confidence": "likely",
+     "score": 0.849,
+     "margin": 0.053,
+     "keywordTop3": [
+      "I1137",
+      "I96",
+      "I1367"
+     ]
+    },
+    {
+     "ask": "A73",
+     "answer": "NONE",
+     "top3": [
+      "I532",
+      "I1139",
+      "I250"
+     ],
+     "confidence": "check",
+     "score": 0.811,
+     "margin": 0.017,
+     "keywordTop3": [
+      "I785",
+      "I553",
+      "I11"
+     ]
+    },
+    {
+     "ask": "A74",
+     "answer": "I1094",
+     "top3": [
+      "I1094",
+      "I314",
+      "I987"
+     ],
+     "confidence": "very likely",
+     "score": 0.898,
+     "margin": 0.136,
+     "keywordTop3": [
+      "I1094",
+      "I234",
+      "I945"
+     ]
+    },
+    {
+     "ask": "A75",
+     "answer": "I1000",
+     "top3": [
+      "I159",
+      "I362",
+      "I1092"
+     ],
+     "confidence": "check",
+     "score": 0.817,
+     "margin": 0.015,
+     "keywordTop3": [
+      "I1360",
+      "I553",
+      "I11"
+     ]
+    },
+    {
+     "ask": "A76",
+     "answer": "I619",
+     "top3": [
+      "I619",
+      "I906",
+      "I687"
+     ],
+     "confidence": "likely",
+     "score": 0.875,
+     "margin": 0.079,
+     "keywordTop3": [
+      "I619",
+      "I687",
+      "I1189"
+     ]
+    },
+    {
+     "ask": "A77",
+     "answer": "I970",
+     "top3": [
+      "I970",
+      "I638",
+      "I1336"
+     ],
+     "confidence": "likely",
+     "score": 0.794,
+     "margin": 0.055,
+     "keywordTop3": [
+      "I638",
+      "I970",
+      "I955"
+     ]
+    },
+    {
+     "ask": "A78",
+     "answer": "I300",
+     "top3": [
+      "I300",
+      "I1253",
+      "I525"
+     ],
+     "confidence": "check",
+     "score": 0.891,
+     "margin": 0.039,
+     "keywordTop3": [
+      "I1275",
+      "I553",
+      "I11"
+     ]
+    },
+    {
+     "ask": "A79",
+     "answer": "NONE",
+     "top3": [
+      "I226",
+      "I930",
+      "I1287"
+     ],
+     "confidence": "check",
+     "score": 0.687,
+     "margin": 0.039,
+     "keywordTop3": [
+      "I955",
+      "I1111",
+      "I1452"
+     ]
+    },
+    {
+     "ask": "A80",
+     "answer": "I588",
+     "top3": [
+      "I244",
+      "I1105",
+      "I1092"
+     ],
+     "confidence": "check",
+     "score": 0.76,
+     "margin": 0.001,
+     "keywordTop3": [
+      "I553",
+      "I11",
+      "I988"
+     ]
+    },
+    {
+     "ask": "A81",
+     "answer": "I1445",
+     "top3": [
+      "I1445",
+      "I1064",
+      "I1036"
+     ],
+     "confidence": "likely",
+     "score": 0.861,
+     "margin": 0.091,
+     "keywordTop3": [
+      "I1445",
+      "I1064",
+      "I1117"
+     ]
+    },
+    {
+     "ask": "A82",
+     "answer": "I665",
+     "top3": [
+      "I665",
+      "I593",
+      "I1340"
+     ],
+     "confidence": "check",
+     "score": 0.823,
+     "margin": 0.003,
+     "keywordTop3": [
+      "I553",
+      "I11",
+      "I1336"
+     ]
+    },
+    {
+     "ask": "A83",
+     "answer": "I489",
+     "top3": [
+      "I489",
+      "I898",
+      "I32"
+     ],
+     "confidence": "check",
+     "score": 0.871,
+     "margin": 0.025,
+     "keywordTop3": [
+      "I502",
+      "I688",
+      "I32"
+     ]
+    },
+    {
+     "ask": "A84",
+     "answer": "I1441",
+     "top3": [
+      "I324",
+      "I826",
+      "I1289"
+     ],
+     "confidence": "check",
+     "score": 0.757,
+     "margin": 0.009,
+     "keywordTop3": [
+      "I1441",
+      "I175",
+      "I1395"
+     ]
+    },
+    {
+     "ask": "A85",
+     "answer": "NONE",
+     "top3": [
+      "I260",
+      "I47",
+      "I323"
+     ],
+     "confidence": "check",
+     "score": 0.784,
+     "margin": 0.041,
+     "keywordTop3": [
+      "I1054",
+      "I260",
+      "I11"
+     ]
+    },
+    {
+     "ask": "A86",
+     "answer": "I422",
+     "top3": [
+      "I448",
+      "I422",
+      "I187"
+     ],
+     "confidence": "check",
+     "score": 0.875,
+     "margin": 0.002,
+     "keywordTop3": [
+      "I553",
+      "I11",
+      "I162"
+     ]
+    },
+    {
+     "ask": "A87",
+     "answer": "NONE",
+     "top3": [
+      "I252",
+      "I1485",
+      "I53"
+     ],
+     "confidence": "check",
+     "score": 0.738,
+     "margin": 0.031,
+     "keywordTop3": [
+      "I149",
+      "I194",
+      "I250"
+     ]
+    },
+    {
+     "ask": "A88",
+     "answer": "NONE",
+     "top3": [
+      "I1160",
+      "I579",
+      "I130"
+     ],
+     "confidence": "check",
+     "score": 0.767,
+     "margin": 0.008,
+     "keywordTop3": [
+      "I227",
+      "I553",
+      "I11"
+     ]
+    },
+    {
+     "ask": "A89",
+     "answer": "I545",
+     "top3": [
+      "I545",
+      "I1407",
+      "I1237"
+     ],
+     "confidence": "check",
+     "score": 0.81,
+     "margin": 0.038,
+     "keywordTop3": [
+      "I553",
+      "I11",
+      "I162"
+     ]
+    },
+    {
+     "ask": "A90",
+     "answer": "I36",
+     "top3": [
+      "I36",
+      "I1159",
+      "I150"
+     ],
+     "confidence": "check",
+     "score": 0.744,
+     "margin": 0.008,
+     "keywordTop3": [
+      "I1110",
+      "I1159",
+      "I36"
+     ]
+    }
+   ]
+  },
+  "apache-spark": {
+   "about": "1,500 Apache Spark issues, 90 duplicate reports (60 with a matching issue, 30 with none).",
+   "tracker": "issues.apache.org",
+   "inputs": {
+    "answersSha256": "f7916123720b3fff9c7c584aa40df732b70ca06d46e21c41b29074f0c93bb585",
+    "asksSha256": "f07497ce744445d2c9853cfd622389e2fc13733af35fe34859fad62a699c8284",
+    "ideasSha256": "3ba986f8bb36c860f6ca6703c02aa4e68d340a76080ce8b3855c965fbf22a444"
+   },
+   "ideas": 1500,
+   "texts": {
+    "total": 90,
+    "verified": 89,
+    "changedSinceTheSetWasMade": 1
+   },
+   "all": {
+    "requests": 90,
+    "withIdea": 60,
+    "withoutIdea": 30,
+    "firstPick": 43.3,
+    "top3": 55,
+    "firstPickCount": 26,
+    "top3Count": 33,
+    "keywordFirstPick": 40,
+    "keywordTop3": 41.7,
+    "refusedCorrectly": 7,
+    "refusedWrongly": 6,
+    "byConfidence": {
+     "very likely": {
+      "requests": 9,
+      "right": 8,
+      "precision": 88.9
+     },
+     "likely": {
+      "requests": 16,
+      "right": 8,
+      "precision": 50
+     },
+     "check": {
+      "requests": 52,
+      "right": 10,
+      "precision": 19.2
+     },
+     "no match": {
+      "requests": 13,
+      "right": 7,
+      "precision": 53.8
+     }
+    }
+   },
+   "semanticOnly": {
+    "firstPick": 43.3,
+    "top3": 55
+   },
+   "tuningHalf": {
+    "requests": 43,
+    "withIdea": 30,
+    "withoutIdea": 13,
+    "firstPick": 43.3,
+    "top3": 53.3,
+    "firstPickCount": 13,
+    "top3Count": 16,
+    "keywordFirstPick": 40,
+    "keywordTop3": 40,
+    "refusedCorrectly": 3,
+    "refusedWrongly": 2,
+    "byConfidence": {
+     "very likely": {
+      "requests": 4,
+      "right": 3,
+      "precision": 75
+     },
+     "likely": {
+      "requests": 9,
+      "right": 4,
+      "precision": 44.4
+     },
+     "check": {
+      "requests": 25,
+      "right": 6,
+      "precision": 24
+     },
+     "no match": {
+      "requests": 5,
+      "right": 3,
+      "precision": 60
+     }
+    }
+   },
+   "heldOutHalf": {
+    "requests": 47,
+    "withIdea": 30,
+    "withoutIdea": 17,
+    "firstPick": 43.3,
+    "top3": 56.7,
+    "firstPickCount": 13,
+    "top3Count": 17,
+    "keywordFirstPick": 40,
+    "keywordTop3": 43.3,
+    "refusedCorrectly": 4,
+    "refusedWrongly": 4,
+    "byConfidence": {
+     "very likely": {
+      "requests": 5,
+      "right": 5,
+      "precision": 100
+     },
+     "likely": {
+      "requests": 7,
+      "right": 4,
+      "precision": 57.1
+     },
+     "check": {
+      "requests": 27,
+      "right": 4,
+      "precision": 14.8
+     },
+     "no match": {
+      "requests": 8,
+      "right": 4,
+      "precision": 50
+     }
+    }
+   },
+   "predictions": [
+    {
+     "ask": "A1",
+     "answer": "I596",
+     "top3": [
+      "I1451",
+      "I1142",
+      "I1187"
+     ],
+     "confidence": "check",
+     "score": 0.718,
+     "margin": 0.02,
+     "keywordTop3": [
+      "I1142",
+      "I755",
+      "I26"
+     ]
+    },
+    {
+     "ask": "A2",
+     "answer": "I1031",
+     "top3": [
+      "I680",
+      "I169",
+      "I178"
+     ],
+     "confidence": "check",
+     "score": 0.775,
+     "margin": 0.002,
+     "keywordTop3": [
+      "I169",
+      "I227",
+      "I108"
+     ]
+    },
+    {
+     "ask": "A3",
+     "answer": "I358",
+     "top3": [
+      "I1464",
+      "I607",
+      "I1228"
+     ],
+     "confidence": "likely",
+     "score": 0.74,
+     "margin": 0.078,
+     "keywordTop3": [
+      "I358",
+      "I755",
+      "I879"
+     ]
+    },
+    {
+     "ask": "A4",
+     "answer": "NONE",
+     "top3": [
+      "I1096",
+      "I234",
+      "I649"
+     ],
+     "confidence": "check",
+     "score": 0.71,
+     "margin": 0.005,
+     "keywordTop3": [
+      "I1096",
+      "I1490",
+      "I448"
+     ]
+    },
+    {
+     "ask": "A5",
+     "answer": "NONE",
+     "top3": [
+      "I48",
+      "I1343",
+      "I330"
+     ],
+     "confidence": "check",
+     "score": 0.759,
+     "margin": 0.011,
+     "keywordTop3": [
+      "I1219",
+      "I902",
+      "I1063"
+     ]
+    },
+    {
+     "ask": "A6",
+     "answer": "I891",
+     "top3": [
+      "I891",
+      "I55",
+      "I141"
+     ],
+     "confidence": "very likely",
+     "score": 0.836,
+     "margin": 0.195,
+     "keywordTop3": [
+      "I891",
+      "I348",
+      "I306"
+     ]
+    },
+    {
+     "ask": "A7",
+     "answer": "NONE",
+     "top3": [
+      "I808",
+      "I918",
+      "I1433"
+     ],
+     "confidence": "check",
+     "score": 0.702,
+     "margin": 0.001,
+     "keywordTop3": [
+      "I663",
+      "I808",
+      "I1433"
+     ]
+    },
+    {
+     "ask": "A8",
+     "answer": "I390",
+     "top3": [
+      "I390",
+      "I954",
+      "I336"
+     ],
+     "confidence": "very likely",
+     "score": 0.789,
+     "margin": 0.105,
+     "keywordTop3": [
+      "I390",
+      "I735",
+      "I988"
+     ]
+    },
+    {
+     "ask": "A9",
+     "answer": "NONE",
+     "top3": [
+      "I1231",
+      "I472",
+      "I234"
+     ],
+     "confidence": "check",
+     "score": 0.72,
+     "margin": 0.026,
+     "keywordTop3": [
+      "I735",
+      "I699",
+      "I1461"
+     ]
+    },
+    {
+     "ask": "A10",
+     "answer": "NONE",
+     "top3": [
+      "I1189",
+      "I632",
+      "I1446"
+     ],
+     "confidence": "likely",
+     "score": 0.765,
+     "margin": 0.061,
+     "keywordTop3": [
+      "I1189",
+      "I103",
+      "I12"
+     ]
+    },
+    {
+     "ask": "A11",
+     "answer": "I792",
+     "top3": [
+      "I792",
+      "I657",
+      "I137"
+     ],
+     "confidence": "likely",
+     "score": 0.84,
+     "margin": 0.086,
+     "keywordTop3": [
+      "I792",
+      "I1002",
+      "I1492"
+     ]
+    },
+    {
+     "ask": "A12",
+     "answer": "I1190",
+     "top3": [
+      "I1190",
+      "I1464",
+      "I1295"
+     ],
+     "confidence": "very likely",
+     "score": 0.833,
+     "margin": 0.168,
+     "keywordTop3": [
+      "I1190",
+      "I607",
+      "I533"
+     ]
+    },
+    {
+     "ask": "A13",
+     "answer": "I854",
+     "top3": [
+      "I997",
+      "I747",
+      "I23"
+     ],
+     "confidence": "no match",
+     "score": 0.628,
+     "margin": 0.002,
+     "keywordTop3": [
+      "I1159",
+      "I649",
+      "I1153"
+     ]
+    },
+    {
+     "ask": "A14",
+     "answer": "I235",
+     "top3": [
+      "I235",
+      "I356",
+      "I1062"
+     ],
+     "confidence": "very likely",
+     "score": 0.888,
+     "margin": 0.193,
+     "keywordTop3": [
+      "I235",
+      "I1107",
+      "I862"
+     ]
+    },
+    {
+     "ask": "A15",
+     "answer": "I990",
+     "top3": [
+      "I990",
+      "I146",
+      "I1474"
+     ],
+     "confidence": "likely",
+     "score": 0.751,
+     "margin": 0.078,
+     "keywordTop3": [
+      "I77",
+      "I1159",
+      "I471"
+     ]
+    },
+    {
+     "ask": "A16",
+     "answer": "I1298",
+     "top3": [
+      "I60",
+      "I1091",
+      "I592"
+     ],
+     "confidence": "likely",
+     "score": 0.813,
+     "margin": 0.079,
+     "keywordTop3": [
+      "I1265",
+      "I649",
+      "I1159"
+     ]
+    },
+    {
+     "ask": "A17",
+     "answer": "I292",
+     "top3": [
+      "I721",
+      "I1335",
+      "I607"
+     ],
+     "confidence": "check",
+     "score": 0.693,
+     "margin": 0.01,
+     "keywordTop3": [
+      "I503",
+      "I1053",
+      "I1123"
+     ]
+    },
+    {
+     "ask": "A18",
+     "answer": "NONE",
+     "top3": [
+      "I215",
+      "I450",
+      "I148"
+     ],
+     "confidence": "very likely",
+     "score": 0.811,
+     "margin": 0.105,
+     "keywordTop3": [
+      "I215",
+      "I323",
+      "I398"
+     ]
+    },
+    {
+     "ask": "A19",
+     "answer": "I1471",
+     "top3": [
+      "I626",
+      "I374",
+      "I525"
+     ],
+     "confidence": "likely",
+     "score": 0.73,
+     "margin": 0.05,
+     "keywordTop3": [
+      "I1477",
+      "I913",
+      "I168"
+     ]
+    },
+    {
+     "ask": "A20",
+     "answer": "I412",
+     "top3": [
+      "I659",
+      "I158",
+      "I176"
+     ],
+     "confidence": "check",
+     "score": 0.723,
+     "margin": 0.015,
+     "keywordTop3": [
+      "I151",
+      "I176",
+      "I802"
+     ]
+    },
+    {
+     "ask": "A21",
+     "answer": "I749",
+     "top3": [
+      "I749",
+      "I876",
+      "I921"
+     ],
+     "confidence": "very likely",
+     "score": 0.852,
+     "margin": 0.112,
+     "keywordTop3": [
+      "I749",
+      "I1008",
+      "I649"
+     ]
+    },
+    {
+     "ask": "A22",
+     "answer": "NONE",
+     "top3": [
+      "I1211",
+      "I338",
+      "I58"
+     ],
+     "confidence": "check",
+     "score": 0.692,
+     "margin": 0.007,
+     "keywordTop3": [
+      "I971",
+      "I1490",
+      "I652"
+     ]
+    },
+    {
+     "ask": "A23",
+     "answer": "I89",
+     "top3": [
+      "I89",
+      "I749",
+      "I738"
+     ],
+     "confidence": "likely",
+     "score": 0.761,
+     "margin": 0.051,
+     "keywordTop3": [
+      "I89",
+      "I663",
+      "I328"
+     ]
+    },
+    {
+     "ask": "A24",
+     "answer": "I570",
+     "top3": [
+      "I488",
+      "I570",
+      "I61"
+     ],
+     "confidence": "check",
+     "score": 0.688,
+     "margin": 0.012,
+     "keywordTop3": [
+      "I488",
+      "I570",
+      "I644"
+     ]
+    },
+    {
+     "ask": "A25",
+     "answer": "I1198",
+     "top3": [
+      "I1130",
+      "I1198",
+      "I312"
+     ],
+     "confidence": "check",
+     "score": 0.727,
+     "margin": 0.031,
+     "keywordTop3": [
+      "I1130",
+      "I1179",
+      "I500"
+     ]
+    },
+    {
+     "ask": "A26",
+     "answer": "NONE",
+     "top3": [
+      "I721",
+      "I626",
+      "I1092"
+     ],
+     "confidence": "check",
+     "score": 0.707,
+     "margin": 0.008,
+     "keywordTop3": [
+      "I1062",
+      "I1459",
+      "I728"
+     ]
+    },
+    {
+     "ask": "A27",
+     "answer": "NONE",
+     "top3": [
+      "I1034",
+      "I1465",
+      "I1176"
+     ],
+     "confidence": "no match",
+     "score": 0.671,
+     "margin": 0.006,
+     "keywordTop3": [
+      "I420",
+      "I771",
+      "I255"
+     ]
+    },
+    {
+     "ask": "A28",
+     "answer": "I626",
+     "top3": [
+      "I626",
+      "I954",
+      "I336"
+     ],
+     "confidence": "very likely",
+     "score": 0.833,
+     "margin": 0.146,
+     "keywordTop3": [
+      "I626",
+      "I624",
+      "I1451"
+     ]
+    },
+    {
+     "ask": "A29",
+     "answer": "I1433",
+     "top3": [
+      "I215",
+      "I148",
+      "I1281"
+     ],
+     "confidence": "check",
+     "score": 0.726,
+     "margin": 0.024,
+     "keywordTop3": [
+      "I1143",
+      "I585",
+      "I1246"
+     ]
+    },
+    {
+     "ask": "A30",
+     "answer": "I334",
+     "top3": [
+      "I1340",
+      "I334",
+      "I617"
+     ],
+     "confidence": "check",
+     "score": 0.731,
+     "margin": 0.004,
+     "keywordTop3": [
+      "I617",
+      "I1230",
+      "I752"
+     ]
+    },
+    {
+     "ask": "A31",
+     "answer": "NONE",
+     "top3": [
+      "I607",
+      "I759",
+      "I407"
+     ],
+     "confidence": "check",
+     "score": 0.707,
+     "margin": 0.028,
+     "keywordTop3": [
+      "I10",
+      "I407",
+      "I1043"
+     ]
+    },
+    {
+     "ask": "A32",
+     "answer": "I279",
+     "top3": [
+      "I279",
+      "I885",
+      "I203"
+     ],
+     "confidence": "likely",
+     "score": 0.751,
+     "margin": 0.06,
+     "keywordTop3": [
+      "I279",
+      "I467",
+      "I718"
+     ]
+    },
+    {
+     "ask": "A33",
+     "answer": "I1464",
+     "top3": [
+      "I735",
+      "I112",
+      "I649"
+     ],
+     "confidence": "likely",
+     "score": 0.689,
+     "margin": 0.048,
+     "keywordTop3": [
+      "I85",
+      "I1416",
+      "I1152"
+     ]
+    },
+    {
+     "ask": "A34",
+     "answer": "I1200",
+     "top3": [
+      "I1129",
+      "I312",
+      "I1029"
+     ],
+     "confidence": "no match",
+     "score": 0.673,
+     "margin": 0.001,
+     "keywordTop3": [
+      "I1200",
+      "I1281",
+      "I663"
+     ]
+    },
+    {
+     "ask": "A35",
+     "answer": "NONE",
+     "top3": [
+      "I876",
+      "I1129",
+      "I749"
+     ],
+     "confidence": "check",
+     "score": 0.736,
+     "margin": 0.023,
+     "keywordTop3": [
+      "I323",
+      "I215",
+      "I79"
+     ]
+    },
+    {
+     "ask": "A36",
+     "answer": "I781",
+     "top3": [
+      "I781",
+      "I792",
+      "I550"
+     ],
+     "confidence": "check",
+     "score": 0.769,
+     "margin": 0.013,
+     "keywordTop3": [
+      "I426",
+      "I460",
+      "I1486"
+     ]
+    },
+    {
+     "ask": "A37",
+     "answer": "I1398",
+     "top3": [
+      "I411",
+      "I487",
+      "I1398"
+     ],
+     "confidence": "check",
+     "score": 0.762,
+     "margin": 0.005,
+     "keywordTop3": [
+      "I1398",
+      "I646",
+      "I31"
+     ]
+    },
+    {
+     "ask": "A38",
+     "answer": "NONE",
+     "top3": [
+      "I1067",
+      "I60",
+      "I510"
+     ],
+     "confidence": "check",
+     "score": 0.711,
+     "margin": 0.003,
+     "keywordTop3": [
+      "I390",
+      "I10",
+      "I510"
+     ]
+    },
+    {
+     "ask": "A39",
+     "answer": "I213",
+     "top3": [
+      "I607",
+      "I1383",
+      "I1353"
+     ],
+     "confidence": "check",
+     "score": 0.698,
+     "margin": 0.013,
+     "keywordTop3": [
+      "I213",
+      "I343",
+      "I138"
+     ]
+    },
+    {
+     "ask": "A40",
+     "answer": "NONE",
+     "top3": [
+      "I907",
+      "I703",
+      "I657"
+     ],
+     "confidence": "check",
+     "score": 0.729,
+     "margin": 0.025,
+     "keywordTop3": [
+      "I907",
+      "I703",
+      "I1460"
+     ]
+    },
+    {
+     "ask": "A41",
+     "answer": "I365",
+     "top3": [
+      "I365",
+      "I257",
+      "I1406"
+     ],
+     "confidence": "likely",
+     "score": 0.756,
+     "margin": 0.066,
+     "keywordTop3": [
+      "I365",
+      "I575",
+      "I1313"
+     ]
+    },
+    {
+     "ask": "A42",
+     "answer": "I489",
+     "top3": [
+      "I749",
+      "I974",
+      "I815"
+     ],
+     "confidence": "check",
+     "score": 0.711,
+     "margin": 0.029,
+     "keywordTop3": [
+      "I489",
+      "I872",
+      "I1061"
+     ]
+    },
+    {
+     "ask": "A43",
+     "answer": "I1046",
+     "top3": [
+      "I1046",
+      "I115",
+      "I608"
+     ],
+     "confidence": "likely",
+     "score": 0.747,
+     "margin": 0.071,
+     "keywordTop3": [
+      "I10",
+      "I1204",
+      "I119"
+     ]
+    },
+    {
+     "ask": "A44",
+     "answer": "I183",
+     "top3": [
+      "I183",
+      "I749",
+      "I894"
+     ],
+     "confidence": "check",
+     "score": 0.718,
+     "margin": 0.016,
+     "keywordTop3": [
+      "I1043",
+      "I941",
+      "I1148"
+     ]
+    },
+    {
+     "ask": "A45",
+     "answer": "I1108",
+     "top3": [
+      "I1119",
+      "I1295",
+      "I690"
+     ],
+     "confidence": "check",
+     "score": 0.694,
+     "margin": 0.003,
+     "keywordTop3": [
+      "I375",
+      "I33",
+      "I64"
+     ]
+    },
+    {
+     "ask": "A46",
+     "answer": "NONE",
+     "top3": [
+      "I607",
+      "I1092",
+      "I742"
+     ],
+     "confidence": "likely",
+     "score": 0.744,
+     "margin": 0.05,
+     "keywordTop3": [
+      "I196",
+      "I926",
+      "I407"
+     ]
+    },
+    {
+     "ask": "A47",
+     "answer": "NONE",
+     "top3": [
+      "I1335",
+      "I1458",
+      "I863"
+     ],
+     "confidence": "no match",
+     "score": 0.669,
+     "margin": 0.006,
+     "keywordTop3": [
+      "I54",
+      "I375",
+      "I1458"
+     ]
+    },
+    {
+     "ask": "A48",
+     "answer": "NONE",
+     "top3": [
+      "I4",
+      "I115",
+      "I1068"
+     ],
+     "confidence": "check",
+     "score": 0.718,
+     "margin": 0.001,
+     "keywordTop3": [
+      "I115",
+      "I895",
+      "I407"
+     ]
+    },
+    {
+     "ask": "A49",
+     "answer": "I486",
+     "top3": [
+      "I731",
+      "I452",
+      "I270"
+     ],
+     "confidence": "no match",
+     "score": 0.681,
+     "margin": 0.003,
+     "keywordTop3": [
+      "I27",
+      "I246",
+      "I566"
+     ]
+    },
+    {
+     "ask": "A50",
+     "answer": "I63",
+     "top3": [
+      "I115",
+      "I63",
+      "I4"
+     ],
+     "confidence": "check",
+     "score": 0.729,
+     "margin": 0.016,
+     "keywordTop3": [
+      "I63",
+      "I115",
+      "I426"
+     ]
+    },
+    {
+     "ask": "A51",
+     "answer": "I346",
+     "top3": [
+      "I234",
+      "I1475",
+      "I495"
+     ],
+     "confidence": "likely",
+     "score": 0.734,
+     "margin": 0.046,
+     "keywordTop3": [
+      "I1475",
+      "I495",
+      "I755"
+     ]
+    },
+    {
+     "ask": "A52",
+     "answer": "I1335",
+     "top3": [
+      "I1335",
+      "I974",
+      "I527"
+     ],
+     "confidence": "check",
+     "score": 0.729,
+     "margin": 0.021,
+     "keywordTop3": [
+      "I610",
+      "I1412",
+      "I4"
+     ]
+    },
+    {
+     "ask": "A53",
+     "answer": "I882",
+     "top3": [
+      "I882",
+      "I731",
+      "I41"
+     ],
+     "confidence": "check",
+     "score": 0.751,
+     "margin": 0.025,
+     "keywordTop3": [
+      "I511",
+      "I486",
+      "I647"
+     ]
+    },
+    {
+     "ask": "A54",
+     "answer": "I527",
+     "top3": [
+      "I527",
+      "I352",
+      "I1469"
+     ],
+     "confidence": "likely",
+     "score": 0.799,
+     "margin": 0.093,
+     "keywordTop3": [
+      "I527",
+      "I1452",
+      "I859"
+     ]
+    },
+    {
+     "ask": "A55",
+     "answer": "I266",
+     "top3": [
+      "I1007",
+      "I721",
+      "I1249"
+     ],
+     "confidence": "no match",
+     "score": 0.65,
+     "margin": 0.05,
+     "keywordTop3": [
+      "I721",
+      "I711",
+      "I1285"
+     ]
+    },
+    {
+     "ask": "A56",
+     "answer": "I318",
+     "top3": [
+      "I1494",
+      "I115",
+      "I1292"
+     ],
+     "confidence": "check",
+     "score": 0.706,
+     "margin": 0.002,
+     "keywordTop3": [
+      "I115",
+      "I1494",
+      "I452"
+     ]
+    },
+    {
+     "ask": "A57",
+     "answer": "I561",
+     "top3": [
+      "I480",
+      "I447",
+      "I1209"
+     ],
+     "confidence": "check",
+     "score": 0.704,
+     "margin": 0.004,
+     "keywordTop3": [
+      "I735",
+      "I649",
+      "I1490"
+     ]
+    },
+    {
+     "ask": "A58",
+     "answer": "NONE",
+     "top3": [
+      "I794",
+      "I749",
+      "I610"
+     ],
+     "confidence": "check",
+     "score": 0.716,
+     "margin": 0.03,
+     "keywordTop3": [
+      "I989",
+      "I1412",
+      "I830"
+     ]
+    },
+    {
+     "ask": "A59",
+     "answer": "I1286",
+     "top3": [
+      "I1286",
+      "I503",
+      "I111"
+     ],
+     "confidence": "check",
+     "score": 0.736,
+     "margin": 0.02,
+     "keywordTop3": [
+      "I1286",
+      "I569",
+      "I503"
+     ]
+    },
+    {
+     "ask": "A60",
+     "answer": "I1288",
+     "top3": [
+      "I1288",
+      "I1337",
+      "I386"
+     ],
+     "confidence": "very likely",
+     "score": 1.036,
+     "margin": 0.389,
+     "keywordTop3": [
+      "I1288",
+      "I1337",
+      "I448"
+     ]
+    },
+    {
+     "ask": "A61",
+     "answer": "NONE",
+     "top3": [
+      "I963",
+      "I1029",
+      "I312"
+     ],
+     "confidence": "check",
+     "score": 0.755,
+     "margin": 0.02,
+     "keywordTop3": [
+      "I1029",
+      "I22",
+      "I810"
+     ]
+    },
+    {
+     "ask": "A62",
+     "answer": "I765",
+     "top3": [
+      "I765",
+      "I611",
+      "I1014"
+     ],
+     "confidence": "likely",
+     "score": 0.751,
+     "margin": 0.082,
+     "keywordTop3": [
+      "I765",
+      "I285",
+      "I1412"
+     ]
+    },
+    {
+     "ask": "A63",
+     "answer": "I1433",
+     "top3": [
+      "I290",
+      "I19",
+      "I526"
+     ],
+     "confidence": "no match",
+     "score": 0.676,
+     "margin": 0.023,
+     "keywordTop3": [
+      "I631",
+      "I80",
+      "I371"
+     ]
+    },
+    {
+     "ask": "A64",
+     "answer": "I1237",
+     "top3": [
+      "I1058",
+      "I548",
+      "I1333"
+     ],
+     "confidence": "no match",
+     "score": 0.665,
+     "margin": 0.001,
+     "keywordTop3": [
+      "I1467",
+      "I518",
+      "I252"
+     ]
+    },
+    {
+     "ask": "A65",
+     "answer": "NONE",
+     "top3": [
+      "I946",
+      "I141",
+      "I876"
+     ],
+     "confidence": "check",
+     "score": 0.728,
+     "margin": 0.028,
+     "keywordTop3": [
+      "I285",
+      "I1486",
+      "I626"
+     ]
+    },
+    {
+     "ask": "A66",
+     "answer": "NONE",
+     "top3": [
+      "I358",
+      "I1487",
+      "I1364"
+     ],
+     "confidence": "no match",
+     "score": 0.667,
+     "margin": 0.001,
+     "keywordTop3": [
+      "I358",
+      "I891",
+      "I445"
+     ]
+    },
+    {
+     "ask": "A67",
+     "answer": "I1328",
+     "top3": [
+      "I1494",
+      "I4",
+      "I662"
+     ],
+     "confidence": "check",
+     "score": 0.744,
+     "margin": 0.015,
+     "keywordTop3": [
+      "I662",
+      "I1494",
+      "I331"
+     ]
+    },
+    {
+     "ask": "A68",
+     "answer": "NONE",
+     "top3": [
+      "I921",
+      "I1335",
+      "I521"
+     ],
+     "confidence": "check",
+     "score": 0.691,
+     "margin": 0.016,
+     "keywordTop3": [
+      "I51",
+      "I782",
+      "I1412"
+     ]
+    },
+    {
+     "ask": "A69",
+     "answer": "NONE",
+     "top3": [
+      "I1169",
+      "I1280",
+      "I1340"
+     ],
+     "confidence": "check",
+     "score": 0.699,
+     "margin": 0.038,
+     "keywordTop3": [
+      "I1169",
+      "I765",
+      "I280"
+     ]
+    },
+    {
+     "ask": "A70",
+     "answer": "I942",
+     "top3": [
+      "I942",
+      "I1195",
+      "I1311"
+     ],
+     "confidence": "check",
+     "score": 0.702,
+     "margin": 0.033,
+     "keywordTop3": [
+      "I942",
+      "I358",
+      "I1418"
+     ]
+    },
+    {
+     "ask": "A71",
+     "answer": "NONE",
+     "top3": [
+      "I749",
+      "I1335",
+      "I1062"
+     ],
+     "confidence": "check",
+     "score": 0.728,
+     "margin": 0.014,
+     "keywordTop3": [
+      "I1467",
+      "I1335",
+      "I86"
+     ]
+    },
+    {
+     "ask": "A72",
+     "answer": "I1177",
+     "top3": [
+      "I626",
+      "I161",
+      "I602"
+     ],
+     "confidence": "check",
+     "score": 0.725,
+     "margin": 0.012,
+     "keywordTop3": [
+      "I602",
+      "I1267",
+      "I161"
+     ]
+    },
+    {
+     "ask": "A73",
+     "answer": "NONE",
+     "top3": [
+      "I1092",
+      "I926",
+      "I742"
+     ],
+     "confidence": "no match",
+     "score": 0.682,
+     "margin": 0.027,
+     "keywordTop3": [
+      "I1126",
+      "I1178",
+      "I774"
+     ]
+    },
+    {
+     "ask": "A74",
+     "answer": "I1096",
+     "top3": [
+      "I649",
+      "I1096",
+      "I894"
+     ],
+     "confidence": "check",
+     "score": 0.745,
+     "margin": 0.007,
+     "keywordTop3": [
+      "I1393",
+      "I735",
+      "I649"
+     ]
+    },
+    {
+     "ask": "A75",
+     "answer": "NONE",
+     "top3": [
+      "I377",
+      "I154",
+      "I708"
+     ],
+     "confidence": "check",
+     "score": 0.703,
+     "margin": 0.027,
+     "keywordTop3": [
+      "I62",
+      "I154",
+      "I377"
+     ]
+    },
+    {
+     "ask": "A76",
+     "answer": "NONE",
+     "top3": [
+      "I418",
+      "I13",
+      "I904"
+     ],
+     "confidence": "check",
+     "score": 0.717,
+     "margin": 0.014,
+     "keywordTop3": [
+      "I68",
+      "I1216",
+      "I921"
+     ]
+    },
+    {
+     "ask": "A77",
+     "answer": "I1346",
+     "top3": [
+      "I602",
+      "I4",
+      "I625"
+     ],
+     "confidence": "likely",
+     "score": 0.771,
+     "margin": 0.056,
+     "keywordTop3": [
+      "I1346",
+      "I602",
+      "I1328"
+     ]
+    },
+    {
+     "ask": "A78",
+     "answer": "I438",
+     "top3": [
+      "I438",
+      "I480",
+      "I781"
+     ],
+     "confidence": "very likely",
+     "score": 0.943,
+     "margin": 0.2,
+     "keywordTop3": [
+      "I438",
+      "I1459",
+      "I733"
+     ]
+    },
+    {
+     "ask": "A79",
+     "answer": "I86",
+     "top3": [
+      "I86",
+      "I921",
+      "I749"
+     ],
+     "confidence": "check",
+     "score": 0.754,
+     "margin": 0,
+     "keywordTop3": [
+      "I86",
+      "I1467",
+      "I921"
+     ]
+    },
+    {
+     "ask": "A80",
+     "answer": "NONE",
+     "top3": [
+      "I515",
+      "I55",
+      "I104"
+     ],
+     "confidence": "check",
+     "score": 0.689,
+     "margin": 0.001,
+     "keywordTop3": [
+      "I306",
+      "I1419",
+      "I1497"
+     ]
+    },
+    {
+     "ask": "A81",
+     "answer": "NONE",
+     "top3": [
+      "I1473",
+      "I1223",
+      "I676"
+     ],
+     "confidence": "no match",
+     "score": 0.66,
+     "margin": 0.013,
+     "keywordTop3": [
+      "I1439",
+      "I780",
+      "I818"
+     ]
+    },
+    {
+     "ask": "A82",
+     "answer": "I1092",
+     "top3": [
+      "I1092",
+      "I607",
+      "I1096"
+     ],
+     "confidence": "check",
+     "score": 0.702,
+     "margin": 0.034,
+     "keywordTop3": [
+      "I1159",
+      "I735",
+      "I649"
+     ]
+    },
+    {
+     "ask": "A83",
+     "answer": "I15",
+     "top3": [
+      "I158",
+      "I980",
+      "I690"
+     ],
+     "confidence": "check",
+     "score": 0.684,
+     "margin": 0.012,
+     "keywordTop3": [
+      "I914",
+      "I12",
+      "I779"
+     ]
+    },
+    {
+     "ask": "A84",
+     "answer": "I858",
+     "top3": [
+      "I527",
+      "I1289",
+      "I858"
+     ],
+     "confidence": "check",
+     "score": 0.699,
+     "margin": 0.019,
+     "keywordTop3": [
+      "I884",
+      "I1459",
+      "I926"
+     ]
+    },
+    {
+     "ask": "A85",
+     "answer": "I1195",
+     "top3": [
+      "I1195",
+      "I942",
+      "I4"
+     ],
+     "confidence": "check",
+     "score": 0.686,
+     "margin": 0.005,
+     "keywordTop3": [
+      "I909",
+      "I1399",
+      "I1019"
+     ]
+    },
+    {
+     "ask": "A86",
+     "answer": "NONE",
+     "top3": [
+      "I61",
+      "I516",
+      "I503"
+     ],
+     "confidence": "no match",
+     "score": 0.668,
+     "margin": 0.002,
+     "keywordTop3": [
+      "I252",
+      "I416",
+      "I594"
+     ]
+    },
+    {
+     "ask": "A87",
+     "answer": "I991",
+     "top3": [
+      "I991",
+      "I506",
+      "I19"
+     ],
+     "confidence": "check",
+     "score": 0.683,
+     "margin": 0.015,
+     "keywordTop3": [
+      "I1446",
+      "I358",
+      "I891"
+     ]
+    },
+    {
+     "ask": "A88",
+     "answer": "I1021",
+     "top3": [
+      "I397",
+      "I742",
+      "I861"
+     ],
+     "confidence": "check",
+     "score": 0.724,
+     "margin": 0.02,
+     "keywordTop3": [
+      "I103",
+      "I1159",
+      "I1005"
+     ]
+    },
+    {
+     "ask": "A89",
+     "answer": "I1346",
+     "top3": [
+      "I1014",
+      "I1328",
+      "I47"
+     ],
+     "confidence": "check",
+     "score": 0.734,
+     "margin": 0.004,
+     "keywordTop3": [
+      "I661",
+      "I1446",
+      "I1494"
+     ]
+    },
+    {
+     "ask": "A90",
+     "answer": "NONE",
+     "top3": [
+      "I982",
+      "I1335",
+      "I749"
+     ],
+     "confidence": "no match",
+     "score": 0.671,
+     "margin": 0,
+     "keywordTop3": [
+      "I1384",
+      "I143",
+      "I882"
+     ]
+    }
+   ]
+  }
+ }
+}

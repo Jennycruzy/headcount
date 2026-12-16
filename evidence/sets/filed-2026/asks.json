@@ -1,0 +1,182 @@
+[
+ {
+  "id": "A1",
+  "key": "CONFSERVER-102202",
+  "title": "Failed to flush index queue LuceneContentIndexFlusher",
+  "textSha256": "9319c5f2286b2a4236defe4063c9e0f284de3b9e158aad3015238086e63520fa"
+ },
+ {
+  "id": "A2",
+  "key": "ECO-1256",
+  "title": "Request to whitelist assets-media.atlassian.com in Forge RoA.",
+  "textSha256": "0b6818802aa6ba7eb7c30169c657774785e3038e30c4f19ed7912539366c6e76"
+ },
+ {
+  "id": "A3",
+  "key": "CONFCLOUD-84111",
+  "title": "Please implement a public REST API for Calendar",
+  "textSha256": "dabb6f0b9fcb78020f8bcac92d68d6a41a68ed138d3d4cc26bc961e48a27dfb2"
+ },
+ {
+  "id": "A4",
+  "key": "JSDSERVER-16535",
+  "title": "Add CPE Data Support to Jira Assets NVD Import",
+  "textSha256": "c670dc361b4f6872c175c98a0428f0fd11ac456768f363bc5c3295c6bc4d73fe"
+ },
+ {
+  "id": "A5",
+  "key": "CLOUD-12827",
+  "title": "Configuration‑only copy from production to sandbox (no issues/work items)",
+  "textSha256": "fbf96593ea9f2f8e5433e0d22c78c4496babfef056fdf9839649068a20d6ce2c"
+ },
+ {
+  "id": "A6",
+  "key": "MIG-2598",
+  "title": "JCMA should not migrate global/default project role members during migration.",
+  "textSha256": "ee1397f6c376c24b099a9bb515c697bb465c177f2b3a7d06a9e7bf832e78faad"
+ },
+ {
+  "id": "A7",
+  "key": "ROVO-653",
+  "title": "Ability to hide/remove the Rovo button",
+  "textSha256": "a162251c5e698923162a96d66486af661360ae7b52abb1605f032a378c44c82d"
+ },
+ {
+  "id": "A8",
+  "key": "AUTO-2599",
+  "title": "The Jira Automation audit log should provide specific details for template rendering failures (e.g., invalid smart value syntax) instead of the misleading generic error: \"Error retrieving the issue type fields for project/typeId - XXX/YYY\".",
+  "textSha256": "55d736b86bcb1c1455ed8431ba5cb284faae9c15233e7bf5434e299a6252dd04"
+ },
+ {
+  "id": "A9",
+  "key": "JRASERVER-79461",
+  "title": "Allow Jira to Automatically Retry ",
+  "textSha256": "902749ab31b38cd4769bd64f13a6f592153fa828dcac08b4ecb67a630d67f5db"
+ },
+ {
+  "id": "A10",
+  "key": "JRACLOUD-98790",
+  "title": "Add in-product notification toggle for \"Other work item events (including status transitions)\" separate from email",
+  "textSha256": "cf8964cb2b2bee28c563d6ba639ab2e15731c6c3ca9549d710665842a59b0a88"
+ },
+ {
+  "id": "A11",
+  "key": "MIG-2606",
+  "title": "Link fixing should allow to update Links on Confluence/Jira cloud after only one app is copied",
+  "textSha256": "b4d30bf66d094e5896187ba614651d031b0a6a4687fba8a592e04542434ec0a1"
+ },
+ {
+  "id": "A12",
+  "key": "JSDCLOUD-18746",
+  "title": "Allow Automation Rules to Update >50 Assets Objects in Assets Custom Field",
+  "textSha256": "4cb4e8c807ad89b310d045360658b8a50d7f8d808f9367e90300c085cf1e9c14"
+ },
+ {
+  "id": "A13",
+  "key": "JSDCLOUD-19983",
+  "title": "More secure ways for CSV assets import ",
+  "textSha256": "a0685c427abbf3ab3de6d5b76451632fec6ba00a1d389ed6e3985c351861d3eb"
+ },
+ {
+  "id": "A14",
+  "key": "AUTO-2190",
+  "title": "Increase Lookup work items automation action limit",
+  "textSha256": "9a112cd210770da9d3e341848d919d251c2eb697cc7e9fea53eb76590c2ae9dc"
+ },
+ {
+  "id": "A15",
+  "key": "JRACLOUD-98937",
+  "title": "Support commit tags or comments as triggers to synchronize commits to Jira work items.",
+  "textSha256": "fd5bf33689237b6878e9fee9303d3b6546245cf3a68b5e699d3fb9de8638f482"
+ },
+ {
+  "id": "A16",
+  "key": "CONFCLOUD-83891",
+  "title": "Set Standard Density as Default for New Confluence Pages (Space-Level Configuration)",
+  "textSha256": "e8829964315e750c466887bfb7381f59d3f52d16f64b01b04e41fe738a4ceda3"
+ },
+ {
+  "id": "A17",
+  "key": "JSDCLOUD-18663",
+  "title": "Add the ability to reorder priority groups in queues",
+  "textSha256": "c637b26b6742240c56fef9d9549c47bb68a3f932e2c3ac5455737de65ba7848c"
+ },
+ {
+  "id": "A18",
+  "key": "JSDCLOUD-18251",
+  "title": "Jira Service Management for Splunk add on update",
+  "textSha256": "cd201180323bf6d17e922da216b67b281899c615aaea3fba8bc07b98a94c1abc"
+ },
+ {
+  "id": "A19",
+  "key": "CSM-247",
+  "title": "Programmatic Export and Automated Analysis of Conversation Reviews in CSM",
+  "textSha256": "caa5987b0c32782e980169cfc4b0c48570205f48683664842633969897a52aa3"
+ },
+ {
+  "id": "A20",
+  "key": "ACCESS-2832",
+  "title": "\"Stop syncing account\" UI option cause deactivation of unmanaged accounts by source IdP",
+  "textSha256": "ea61b89ea5f9a9a163b1a3f89783a27aa7962f566e6bf2c56622da7ff88ba434"
+ },
+ {
+  "id": "A21",
+  "key": "ECO-1353",
+  "title": "Option to change the Forge WebTrigger URL to custom URL",
+  "textSha256": "1e5510cf1eb797b442f178d9d8f3f7defa5b30b8ea92add54d8af9d5194e6647"
+ },
+ {
+  "id": "A22",
+  "key": "CONFCLOUD-83561",
+  "title": "Add ability for unknown bodied macros to display its body contents so customer could still access it ",
+  "textSha256": "13ff063e827e27bf14612412c35886cf26bc97911fde5e390481f443f2ab63ee"
+ },
+ {
+  "id": "A23",
+  "key": "JRACLOUD-98080",
+  "title": "Allow version to be released only when all approvers have approved it.",
+  "textSha256": "4b0f57be0b5b693481f7adf492bc4764e2b07180352a7d84447f21bc2b272477"
+ },
+ {
+  "id": "A24",
+  "key": "TRELLO-1722",
+  "title": "Trello iOS: Remove Inbox section from Boards tab to maximize board visibility",
+  "textSha256": "f587f3cb15bee1f4da387b74118c7d8705d1591ffb73461985c763627fbc9b07"
+ },
+ {
+  "id": "A25",
+  "key": "JSDCLOUD-18581",
+  "title": "Request Type restriction must not affect JQL search for users not added to the restriction",
+  "textSha256": "b818a9e63edb45503e0a7cf15f4c99aaabca2357da60f7c4d7815ef090b4f348"
+ },
+ {
+  "id": "A26",
+  "key": "JRACLOUD-98816",
+  "title": "Use the highest available resolution icon for Space miniatures consistently.",
+  "textSha256": "666223480b911e541bd29b01cbf858f4f70f506092cd3aab1e95b63065b27560"
+ },
+ {
+  "id": "A27",
+  "key": "AI-1326",
+  "title": "Ability to fully disable third‑party (3P) connectors end‑to‑end, not just hide promotional banners",
+  "textSha256": "f0e0483d53236233e37fe76d4a5deecb6e9a50be49bd8396c32a3540a74fde7d"
+ },
+ {
+  "id": "A28",
+  "key": "AX-1908",
+  "title": "Create an API endpoint to Claim/Unclaim accounts",
+  "textSha256": "c2ce29cbb7d86f65979ca4fa75169cfd83b30060e50e7a5c557c000f2e867c4a"
+ },
+ {
+  "id": "A29",
+  "key": "LOOM-917",
+  "title": "Hebrew Transcription Support",
+  "textSha256": "c922bb94d86f5d81d8b9c1156c49c5b6192b88b7e3dbc06985cb05a10e3e2ad7"
+ },
+ {
+  "id": "A30",
+  "key": "JSDCLOUD-18586",
+  "title": "Request for making Jira’s relative timestamps more accurate across month boundaries",
+  "textSha256": "05fd7eb9961c85eb79c662ea71c21f50660700677a216886031f86282fd9d187"
+ }
+]

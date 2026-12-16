@@ -1,0 +1,542 @@
+[
+ {
+  "id": "A1",
+  "key": "CONFCLOUD-72224",
+  "title": "Support trash functionality for spaces",
+  "textSha256": "b738d67d6a531fbede7538c635f3c0b3f6d726e06c0467c0f4659ef9d4c24632"
+ },
+ {
+  "id": "A2",
+  "key": "CONFCLOUD-44292",
+  "title": "Provide the ability to select the assignee of a jira issue ticket when creating from Confluence",
+  "textSha256": "f6d0cb4f80bc52626874413d83c9e8ef1acabda47ca17a576ac2749482794c65"
+ },
+ {
+  "id": "A3",
+  "key": "CONFCLOUD-37165",
+  "title": "Support OpenOffice 4.x",
+  "textSha256": "793b6ec8322840dd02185e23998cdb8df0ee4c32cd2f05710189a7012cdc6b45"
+ },
+ {
+  "id": "A4",
+  "key": "JRACLOUD-77438",
+  "title": "Hide internal comments in ticket",
+  "textSha256": "9f68c01090fbe449ab2243cb1695db6ddb33125f5f055e49db617ddb5b2e80ca"
+ },
+ {
+  "id": "A5",
+  "key": "JSWCLOUD-8002",
+  "title": "Stories swimlane does not respect rank",
+  "textSha256": "9f5159d461343978c8b144d8ce0d4ae9e781c204f3d9cf8430f8266aa2a602db"
+ },
+ {
+  "id": "A6",
+  "key": "JRACLOUD-72306",
+  "title": "Increase MaxResult value from 1000 to 5000 via rest api without pagination",
+  "textSha256": "b4652c1464d0b3db67888fa436e36b5c292003fa54fc884002f035eaec5c5a66"
+ },
+ {
+  "id": "A7",
+  "key": "JRACLOUD-60916",
+  "title": "Import / Export (backup) individual projects",
+  "textSha256": "6f31669fbd1f9fa658426a74831ffd61730a5ae5083ad77a18d345a61e5dfe61"
+ },
+ {
+  "id": "A8",
+  "key": "JSWCLOUD-14565",
+  "title": "Add facility to change what is displayed in the 'Issues in Epic' panel",
+  "textSha256": "7d206118db21445ba5aa86096919a2168b5451c5b8af72329e54bea687253f15"
+ },
+ {
+  "id": "A9",
+  "key": "JSWCLOUD-15604",
+  "title": "Making a board publicly available",
+  "textSha256": "c27d27c522ff23db296d8a89d65c7a263f1486537b0a405aa64a012be22e8664"
+ },
+ {
+  "id": "A10",
+  "key": "JRACLOUD-79337",
+  "title": "Ability to enable email notifications for when an emoji response is added to a comment",
+  "textSha256": "a71731a44e96a92382d86af0d966b855c4b3f3759faad45e26e7cfbc89f47d33"
+ },
+ {
+  "id": "A11",
+  "key": "JRACLOUD-35924",
+  "title": "Upgrade JIRA Timesheet Plugin to version 2.6 or later for OnDemand",
+  "textSha256": "639cc77b8a6009329983edda97bdbcd7eb2d5395f445eb46bd765f36c85f7dbf"
+ },
+ {
+  "id": "A12",
+  "key": "JSDCLOUD-1343",
+  "title": "Assignee: From Unassigned should not be a condition for SLAs",
+  "textSha256": "7241186379c658242e2e104888ade1ad438e6e58d6789fb05e1e1040ce3e8ce6"
+ },
+ {
+  "id": "A13",
+  "key": "JRACLOUD-66758",
+  "title": "As a user, I would like to specify if a comment is public or internal in the export/import process via CSV.",
+  "textSha256": "e91900526de23f581d748ccbed94742c0688d068f259120bd6b381a3b9103726"
+ },
+ {
+  "id": "A14",
+  "key": "JSWCLOUD-12647",
+  "title": "More than 3 custom fields on kanban card ",
+  "textSha256": "410175b0e417779e18d7f30cfc9ce4d69f399f9a62db40d66489934e512fd65e"
+ },
+ {
+  "id": "A15",
+  "key": "JRACLOUD-96158",
+  "title": "Ability to configure Issue view screen under Kanban board when Open work items in sidebar\" is enabled.",
+  "textSha256": "1752de8b9ded3479ce1b1bd78fd5078eb2467a7223570fe5d4ab2ef1d602c051"
+ },
+ {
+  "id": "A16",
+  "key": "JRACLOUD-76898",
+  "title": "Availability to auto-refresh Filters created and default filters",
+  "textSha256": "5854f3459a14beb5afebbc9a7758559756c7edefd03b266913ab3df7941628c3"
+ },
+ {
+  "id": "A17",
+  "key": "JRACLOUD-45930",
+  "title": "Configure scrolling behaviour when moving tasks in sprints",
+  "textSha256": "b85ce6c3bf9d13206985f2e83806dfa5b7fa9b190fbbc450e068884c983b960f"
+ },
+ {
+  "id": "A18",
+  "key": "JSWSERVER-15308",
+  "title": "It will be great to have \"Pull Request Approved\" trigger in JIRA workflow",
+  "textSha256": "2af272047d0833a769b561ed901614358ccc2e7663bde852093629ecce3b9013"
+ },
+ {
+  "id": "A19",
+  "key": "JRACLOUD-77151",
+  "title": "Seeing when someone else is working",
+  "textSha256": "5319b818891dd32ee9b65872fcb99284fd751d9fef82abf0ebc5ab8582153bdb"
+ },
+ {
+  "id": "A20",
+  "key": "JSWSERVER-11707",
+  "title": "Add search field on \"Work\" mode for Kanban board",
+  "textSha256": "a5024118b0b669ce099bf8dbbb1787a74ec2354a012f907873ca94d15b7811e6"
+ },
+ {
+  "id": "A21",
+  "key": "JRACLOUD-32917",
+  "title": "add @comment feature for GROUPS ",
+  "textSha256": "d1ff6fa0ac7cd4712b19e9e1f0de7f0724b6fc8b053658749ae7a5c76ad29825"
+ },
+ {
+  "id": "A22",
+  "key": "JSDCLOUD-9195",
+  "title": "Show request details by default in customer portal view",
+  "textSha256": "3c5bca1f509ceb5435bf3031e59d54612391fc11db66a7f7fe42efeb44974745"
+ },
+ {
+  "id": "A23",
+  "key": "JRACLOUD-78194",
+  "title": "Show suggestions for all user picker fields on Jira to achieve uniformity",
+  "textSha256": "f3d51f5b9a3defc90ad609fce6c94bf75327c4c4c7ef641b7f21bb23c8e5963d"
+ },
+ {
+  "id": "A24",
+  "key": "CONFCLOUD-80471",
+  "title": "Allow Page Content Capture via Smart Value in Confluence Automation",
+  "textSha256": "2f1bbb31a1b5b82de02ef27f2b370738ff1ef34263bf145082f34307a3dbd0bb"
+ },
+ {
+  "id": "A25",
+  "key": "JRACLOUD-90226",
+  "title": "Add Feature to Calculate Sum up Time Estimate for Epic",
+  "textSha256": "cdb4ee2aea69cc6a83331bbe96dc2caa9a299d21329efb0336fc02a82e1839a8"
+ },
+ {
+  "id": "A26",
+  "key": "JRACLOUD-72771",
+  "title": "As a user I would like to filter for any Epics with no issues in this epic",
+  "textSha256": "d41c5494789d6473639f361fe426bc95f3b7a36d5ca598cb2be71f8a9ba6fc7b"
+ },
+ {
+  "id": "A27",
+  "key": "JRACLOUD-60111",
+  "title": "Column Search Issue Navigator",
+  "textSha256": "bc23bafdcc1e4338e066f54a58c5ee0e6e4fcd58cb50e043331387fdc9ae33ff"
+ },
+ {
+  "id": "A28",
+  "key": "CONFCLOUD-25675",
+  "title": "Ability to show only users that are members of confluence-users in the People Directory",
+  "textSha256": "e83771c12a30e51f600892e5d85f22cb65541dbbf88b379be8c48f1226f8e2ed"
+ },
+ {
+  "id": "A29",
+  "key": "JRACLOUD-78046",
+  "title": "Allow full create issue screen for sub-tasks",
+  "textSha256": "53d1e10359a63bdfc84165890583404b567a5b3f39735b1d0c9966e59b8aaf48"
+ },
+ {
+  "id": "A30",
+  "key": "JRACLOUD-76225",
+  "title": "Dashboard gadget for Story Points.",
+  "textSha256": "6222e726e0c553871afec1e4331b9653147c4c41e3b92d4f91cd1ed888f06e2c"
+ },
+ {
+  "id": "A31",
+  "key": null,
+  "title": "Can't \"Unresolve\" an issue",
+  "textSha256": "c302322f080667566a5cbbd7dcc64bb848ba5a6d8651ef8006395265cb597e0d"
+ },
+ {
+  "id": "A32",
+  "key": "JRACLOUD-75876",
+  "title": "Bulk deletion of attachments",
+  "textSha256": "cdf17336c1156c131e2070540bd9e10c6306b31eac6e38f3e43326b2c11ed118"
+ },
+ {
+  "id": "A33",
+  "key": "JSDCLOUD-2360",
+  "title": "As a customer , would like object/image attached from email auto displayed in issue description",
+  "textSha256": "510fdade4cf36aa2d0ebf5fb00d8aa9b95cbaa0d8e1c9abc4605e76b7e6f21ff"
+ },
+ {
+  "id": "A34",
+  "key": "CONFCLOUD-25458",
+  "title": "larger photos in the people directory",
+  "textSha256": "062a1f888e2f1dae8f0aa1611e06489f1c3df8139e8dca4952d94606fc8b4c25"
+ },
+ {
+  "id": "A35",
+  "key": "JSDCLOUD-11227",
+  "title": "Default value for object attributes",
+  "textSha256": "529aac1f4c0589a7d6a65b2c82ea56d94e3ca23167054e5f11cf7c27506cd6e2"
+ },
+ {
+  "id": "A36",
+  "key": "CONFCLOUD-36101",
+  "title": "Allow configuration of autocomplete date format ",
+  "textSha256": "31b29c6686cfeb793b74909182b16e27e8198f2f1e659a27fceeda2929d4c72f"
+ },
+ {
+  "id": "A37",
+  "key": "JSWCLOUD-5783",
+  "title": "Add feature to delete attachment from Board view",
+  "textSha256": "dbb09d6c07849a5b48a368d617800e6289640bc21dc4fa007d1169e92e1d0d22"
+ },
+ {
+  "id": "A38",
+  "key": "JRACLOUD-30062",
+  "title": "Bring back the cross-application quick search bar in Atlassian OnDemand",
+  "textSha256": "fe8aa6d80958d5e6192e5fac396bd3392ba6b7daa914619c0451ee5b6a65abfb"
+ },
+ {
+  "id": "A39",
+  "key": "JRACLOUD-75302",
+  "title": "Closed Issues should be also shown as suggestion to link issues",
+  "textSha256": "0b3db0cd841ec30b7abbf404696d0eb98703a3f23f955afda994262ce0e8beb9"
+ },
+ {
+  "id": "A40",
+  "key": "CONFCLOUD-65042",
+  "title": "Make the date format for the date picker \"//\" shortcut configurable",
+  "textSha256": "52cbf570a72fbe2fc6268b22dd14c131b6b416f516ad7835ab6aa1b4a2093e9e"
+ },
+ {
+  "id": "A41",
+  "key": "JSDCLOUD-3561",
+  "title": "Receiving requests by email: specify folder other than inbox",
+  "textSha256": "4eb695c0a4a48a8433eba7642bde1fba1759059cd143061288f746194bfe220d"
+ },
+ {
+  "id": "A42",
+  "key": "JSWCLOUD-11928",
+  "title": "Ability to view an Agile board with many columns",
+  "textSha256": "aefc52cf52ad160cc75e1442b414a64abb953b870569174e2558e8984326f004"
+ },
+ {
+  "id": "A43",
+  "key": "JRACLOUD-38367",
+  "title": "Pie Chart color code is inconsistent.",
+  "textSha256": "71ef3821bb2a0e0d01afa3da889c831140e712a44020fe26739b3103755443e7"
+ },
+ {
+  "id": "A44",
+  "key": "JRACLOUD-42956",
+  "title": "Provide functionality to upload backups from external location.",
+  "textSha256": "06be9e9c7e5881872724e3ebfe2408ead3bf67189fdd4b4ea026194fd8cdec84"
+ },
+ {
+  "id": "A45",
+  "key": null,
+  "title": "Ability to set and check an instance's Confluence maintenance window",
+  "textSha256": "bbd05f45bc1f9db3224f501c14983fd1e108a5d2996265d97949d4b0bf18fc4f"
+ },
+ {
+  "id": "A46",
+  "key": "JRACLOUD-85308",
+  "title": "Ability to turn off the Issue Link grouping in the New Search ",
+  "textSha256": "2a0dfb9d809218eebf7eb070a83179c2cbabdf1c162499bbd72a950f68eeedcc"
+ },
+ {
+  "id": "A47",
+  "key": "JSDCLOUD-3498",
+  "title": "Comment via email by agent automatically added as Internal Comment",
+  "textSha256": "4556fc67ee31826820ba38efc9d86160e82330c7ac416ed56339346b6c35669d"
+ },
+ {
+  "id": "A48",
+  "key": "JRACLOUD-67770",
+  "title": "Improve behavior when multiple users edit same issue at same time",
+  "textSha256": "e720ed12cf21af52fa3566abaf45e267ffb366d9de7541d011a45a9984e0db08"
+ },
+ {
+  "id": "A49",
+  "key": "CONFCLOUD-69685",
+  "title": "Previous/Next buttons",
+  "textSha256": "d6a7d1ffbda22614db43977ebe46ac02527f9206fc607b698edab708abe0c5ff"
+ },
+ {
+  "id": "A50",
+  "key": "CONFCLOUD-77548",
+  "title": "Auto delete the Personal Space of the inactive users",
+  "textSha256": "d527b97bb57b6b1ffa04264215f9f9875cbe109a58d6512a41ba51fe7787942e"
+ },
+ {
+  "id": "A51",
+  "key": "JRACLOUD-92751",
+  "title": "Allow users to download attachments when trey try to export issues in Word format",
+  "textSha256": "a6e02b4f4f5668c4c06194d721042be72126085be109842b8fa0c301cd1ceb22"
+ },
+ {
+  "id": "A52",
+  "key": "JRACLOUD-77826",
+  "title": "Restrict Export feature as part of roles/permissions",
+  "textSha256": "10e540e3012be1fbca56babb6fd85fb4f9c05da6cc83586eb6f272f6f2621de9"
+ },
+ {
+  "id": "A53",
+  "key": "JRACLOUD-59540",
+  "title": "Make Clone Issue Configurable",
+  "textSha256": "1f10891f6671d47491deb0b41a75a288e84acb8ebd3567f7510019a262736db9"
+ },
+ {
+  "id": "A54",
+  "key": "JSWSERVER-11847",
+  "title": "Days in column indicator dots should respect non-working days for the board",
+  "textSha256": "fbf75bbff02e41cb277e37902571d601ba683eecd7f2b1f4e922bd723d350221"
+ },
+ {
+  "id": "A55",
+  "key": "CONFCLOUD-25839",
+  "title": "Attachment Checkout Plugin",
+  "textSha256": "7855923b53aac369f1a46208d3403bdcf979c1feb1bfd794a2ed45f13439c469"
+ },
+ {
+  "id": "A56",
+  "key": "JSDCLOUD-8581",
+  "title": "Inline edit issues in queue",
+  "textSha256": "7993a7853daa0e788b2ebf251d33aa03f51318597327f0bcfded602b7c992f35"
+ },
+ {
+  "id": "A57",
+  "key": "JRACLOUD-79145",
+  "title": "Approvals on statuses in JWM workflows",
+  "textSha256": "fc9d608e3c5d0878c993b8ab5ae5db7c9d653d2be7cfb2b716e5453226d917df"
+ },
+ {
+  "id": "A58",
+  "key": "JRACLOUD-80592",
+  "title": "Ability to make any required issue field unique",
+  "textSha256": "808632118b563d8cc3713ab104309a04e877e3bc4976188006ad8b5f472e1b2e"
+ },
+ {
+  "id": "A59",
+  "key": "JSWCLOUD-13059",
+  "title": "Fastlane on the Scrum Sprint Board",
+  "textSha256": "a1361fbbaca462456febfb8f81c291d761b037ee0ff9fb5bb17415403a0a09a7"
+ },
+ {
+  "id": "A60",
+  "key": "JSWSERVER-15444",
+  "title": " Display human-readable the rank on the card in the backlog.",
+  "textSha256": "62a6303cb4f489507be2c793f471cc6c8c419298ab4d8544d5f11dbeee4576cc"
+ },
+ {
+  "id": "A61",
+  "key": "JRACLOUD-35509",
+  "title": "Allow multiple users to edit shared dashboards",
+  "textSha256": "db2555703143b3d302cfc0742fe5e77180e009b4121ab33bbec405591e58da1a"
+ },
+ {
+  "id": "A62",
+  "key": null,
+  "title": "Ability to set CC'ed users as a watcher and get notification",
+  "textSha256": "98d17699ad690a65468d9f5af8e68837cfa216f677ad14d6d76c4b931f8f79e4"
+ },
+ {
+  "id": "A63",
+  "key": "JRACLOUD-85785",
+  "title": "Ability to customize the number of users appearing on the Assignee Filter avatars on top of a board",
+  "textSha256": "9a2982924a81ee93762e1bda328181aa707d936ea46e28e505c221646d81b3e0"
+ },
+ {
+  "id": "A64",
+  "key": "JRACLOUD-92645",
+  "title": "Ability to copy an attachment link address missing in the new issue view",
+  "textSha256": "8203927dac8632c0576088cfa34401a01120e05b3c504556118460baeaa499fb"
+ },
+ {
+  "id": "A65",
+  "key": "JSWSERVER-11462",
+  "title": "Sprint workflows",
+  "textSha256": "b7f60005f31c9107f7505e2ca8ef11dd5c59d4f2c2a2073f4653d56781f00b95"
+ },
+ {
+  "id": "A66",
+  "key": "CONFCLOUD-51236",
+  "title": "Allow ability to merge .ics files into a single Calendar",
+  "textSha256": "c33ff7ebfb31f5da4cf392c3ec73732672ec7f08e15aa24ecdabcb72cb5a777a"
+ },
+ {
+  "id": "A67",
+  "key": "JRACLOUD-38077",
+  "title": "Ability to customize/expand status lozenges colour",
+  "textSha256": "9035c9b0ab441667e29383f818744f6af1abea28d1135cc443f6b50aca7f65a6"
+ },
+ {
+  "id": "A68",
+  "key": "JRACLOUD-35391",
+  "title": "Notification Schemes per Issue Type per Project",
+  "textSha256": "a80726e2783e53be25c63c3ada8eaaa5200a1bc9f52d66ba897131a2c643dc71"
+ },
+ {
+  "id": "A69",
+  "key": "CONFCLOUD-78910",
+  "title": "Ability to resize smartlinks card and embed view on whiteboards",
+  "textSha256": "97de7b2dad30d3fc4cdc18f45cfc11767c08022281714eca20d8955d9d734c54"
+ },
+ {
+  "id": "A70",
+  "key": "JSDCLOUD-5868",
+  "title": "Button Link for FAQ - Customer Portal",
+  "textSha256": "30113cbb795c0951a8ee66fb544a8b6b012b6a32cb53f22a62cc7e62ef7e03e0"
+ },
+ {
+  "id": "A71",
+  "key": "JSWCLOUD-5996",
+  "title": "Display issues with subtasks according to priority",
+  "textSha256": "16501f415495e98773d4394805ba9c6726de4833b13dd02a9ed1068b657c69ec"
+ },
+ {
+  "id": "A72",
+  "key": "JSDCLOUD-4910",
+  "title": "Prevent the 'create account' email sent to individuals",
+  "textSha256": "b578f3d06072cc7f8c61d7c410ecaf489bc138713f78030f4466c891788f310c"
+ },
+ {
+  "id": "A73",
+  "key": "JRACLOUD-63213",
+  "title": "User can add any user from JIRA as reporter",
+  "textSha256": "10a1c025b36012a98c6acea9562802686ee310b03fa1dee2f797802a2eb44678"
+ },
+ {
+  "id": "A74",
+  "key": "JRACLOUD-61141",
+  "title": "Keep HTML/Rich Text formatting when receiving comments through e-mail",
+  "textSha256": "ed43df2fc6b834061400ad38bbc09bbf59c0dc582da0b746e7339e1947c7e4ad"
+ },
+ {
+  "id": "A75",
+  "key": "CONFCLOUD-34306",
+  "title": "Backup Confluence Question Separately",
+  "textSha256": "ac99ce208e507cc0e8563b0d47434e2763d77ebdb4aa742f81b076aa633908a4"
+ },
+ {
+  "id": "A76",
+  "key": "JSWCLOUD-18946",
+  "title": "Ability to clone the project settings in Jira Cloud",
+  "textSha256": "b705f1b7b2c69c2f9b2eb6c983adea6ed274159b0689b1e8b1784eca9a4e3195"
+ },
+ {
+  "id": "A77",
+  "key": "JRACLOUD-77400",
+  "title": "Confirmation of the cancel event before it has been committed when creating comment.",
+  "textSha256": "f89d994d22b85a61806cd6196eeab98d2a29bef8a6fe840b2177adcaccf50ad3"
+ },
+ {
+  "id": "A78",
+  "key": "CONFCLOUD-31143",
+  "title": "Allow admins to edit user avatars",
+  "textSha256": "4bb4664121ba9fab5889a30199956d32fe7c7da703b217fa986112738744d7e9"
+ },
+ {
+  "id": "A79",
+  "key": "CONFCLOUD-63932",
+  "title": "Unconditional Fixed Headers on Tables",
+  "textSha256": "732b7f3f978b88a67c10f87248dd1f999f693625fa2600b524604c86e4a995e9"
+ },
+ {
+  "id": "A80",
+  "key": "JRACLOUD-35331",
+  "title": "Create API resource that exposes development tools data.",
+  "textSha256": "7936b0524ea30af9987e5bd9a94f32b3d039c046e33de9ead8b370ed2476e342"
+ },
+ {
+  "id": "A81",
+  "key": "CONFCLOUD-59180",
+  "title": "enable users to change \"notify watchers\" default setting",
+  "textSha256": "460414050abcfea7588811eba21463f1e4503e88c57995d86ddb28ec4895e97b"
+ },
+ {
+  "id": "A82",
+  "key": "JRACLOUD-35396",
+  "title": "Allow Disabling of the Collapsible Comment or Choice to Select the Number of Comments to Show",
+  "textSha256": "bb0b61263f0fe3440f50067e2a3925e7ecff22ff8d4a8300f8636cd00b544ba5"
+ },
+ {
+  "id": "A83",
+  "key": "JSWCLOUD-10440",
+  "title": "Allow for Project Templates to be available in JIRA Agile",
+  "textSha256": "bea7ead4813c023b4c3e63ad4ec26e92c61c511b8010175c16b3dfea6b7794e7"
+ },
+ {
+  "id": "A84",
+  "key": "JSWCLOUD-10837",
+  "title": "As a JIRA Agile user I would like to filter the cards displayed in the Backlog by component so that I have at least as much functionality as I have on the Classic Boards",
+  "textSha256": "0ef020da98d4031add973f048dfa6ba596eae54ee1625b89093b31d974b1f4a0"
+ },
+ {
+  "id": "A85",
+  "key": "JRACLOUD-92981",
+  "title": "Have the ability to see the average velocity bar in the Velocity chart report for Jira cloud.",
+  "textSha256": "e4e9161f5fc0f5bd312798a56c327b343603e77f2d629865d69223801165eaf1"
+ },
+ {
+  "id": "A86",
+  "key": "CONFCLOUD-29927",
+  "title": "Add multiple mentions to 1 task",
+  "textSha256": "bff202ebac15469134d20739333b71197fd81d3bc16ede061f629dc97cd2f500"
+ },
+ {
+  "id": "A87",
+  "key": "JRACLOUD-69582",
+  "title": "Allow the ability to have math operations in fields",
+  "textSha256": "5c4d8853a80818272e5190804967f19e2b75352605c813dbb23deaa1d9639277"
+ },
+ {
+  "id": "A88",
+  "key": "JRACLOUD-31920",
+  "title": "Add changeset to existing review",
+  "textSha256": "cb04ee6c2f14dab8f0e9921d883909283e09d3e279219269b2002e3326933660"
+ },
+ {
+  "id": "A89",
+  "key": "JRACLOUD-89643",
+  "title": "Support iPad / Mobile devices",
+  "textSha256": "db59de98c7d5d81d5a44a8c7674d21aa7715222cdc678ae145ce5c621444dbae"
+ },
+ {
+  "id": "A90",
+  "key": "JSDCLOUD-15844",
+  "title": " Enhance Virtual Agent Escalation Flow to Include Request Form Link and JSM Form",
+  "textSha256": "a3418e4b5253705cbecf552b86bcf4d87034b702a41097131866e78018a4c444"
+ }
+]

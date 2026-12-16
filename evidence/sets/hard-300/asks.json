@@ -1,0 +1,362 @@
+[
+ {
+  "id": "A1",
+  "key": "JRACLOUD-68499",
+  "title": "Wallboard public sharing link",
+  "textSha256": "a92b544532ca793e7641f1a5d2954b620a9e4766dcc8028386a914ff7b320743"
+ },
+ {
+  "id": "A2",
+  "key": "JRACLOUD-89102",
+  "title": "Team field not supported for sorting or gadgets",
+  "textSha256": "5ef474c67b8340e540eaa65ef3e7b83c11d7b47b9623aa18c9031a37e2a90d0c"
+ },
+ {
+  "id": "A3",
+  "key": "JRACLOUD-79943",
+  "title": "Ability to reorder / sort subtasks when viewing the (non-epic) parent task on company-managed projects",
+  "textSha256": "46c09235a8c3e65f850e158ee433ab52db2b20162af3a20509b660795fb5c987"
+ },
+ {
+  "id": "A4",
+  "key": "JRACLOUD-93047",
+  "title": "Provide the option to edit the permission scheme or customize the project roles and their default members during the project creation process",
+  "textSha256": "9bfab442f08d37312e4b157d927f511bcf312fd434db7a4b24e011a96ec08dea"
+ },
+ {
+  "id": "A5",
+  "key": "JSDCLOUD-1588",
+  "title": "JIRA Service Desk have standalone Base URL different with JIRA",
+  "textSha256": "41a8b4207288ee88db9e136955f822a4fc750dd6d7a9100ca0e565774201bd7c"
+ },
+ {
+  "id": "A6",
+  "key": "JRACLOUD-85776",
+  "title": "Team-managed (formerly next-gen) - Create Board of multiple projects based on Filter",
+  "textSha256": "e877934c302dff5bbbc8a87e4339d95069768e7a8060e3616aa64d4f1787c500"
+ },
+ {
+  "id": "A7",
+  "key": "JRACLOUD-41401",
+  "title": "Clone permission",
+  "textSha256": "10beb67f212f54fa4705784fb078a52be91408bd711f65c7d2165b1658ebf01d"
+ },
+ {
+  "id": "A8",
+  "key": "JSDCLOUD-4902",
+  "title": "Ability to Export tickets to CSV or some other format for Customers and Servicedesk agents",
+  "textSha256": "21ccd762db1bf1caf85dafa0615cc3dac0f900a3c0d24acba1b3b087f8252267"
+ },
+ {
+  "id": "A9",
+  "key": "JSDCLOUD-10531",
+  "title": "Allow users to hide Insight fields from Portal",
+  "textSha256": "95f648cacb62418f50ca6bd012693ebcaef44ceba013334fdfa8041d586283d6"
+ },
+ {
+  "id": "A10",
+  "key": "JRACLOUD-92703",
+  "title": "Ability to change color of status categories",
+  "textSha256": "a65ab2da1021d5f873a8d18308cfe7d7365b1f5ed02475b07d7d2b7d71d7d18e"
+ },
+ {
+  "id": "A11",
+  "key": "JRACLOUD-65004",
+  "title": "Provide the option to change the reporter when cloning issue",
+  "textSha256": "f74bf2d396fd8a90f2a21ae87006b634fc426851573d9a9f17cf5ef7880f8f09"
+ },
+ {
+  "id": "A12",
+  "key": "JRACLOUD-91377",
+  "title": "Need ability to define different types of SubTasks",
+  "textSha256": "0fdd74ebf7aae570340c3a7def0d2f1af15780557903816f2cd84fbe6622b382"
+ },
+ {
+  "id": "A13",
+  "key": "JRACLOUD-82242",
+  "title": "Restrict custom field values based on user group or role",
+  "textSha256": "381203ded8befb10686448cec1ad908ab09f8b565b41ff062c95e8a96ea033a9"
+ },
+ {
+  "id": "A14",
+  "key": "JRACLOUD-78858",
+  "title": "Disable automatic emoji insertion",
+  "textSha256": "76dc5f20275418f31061f8453b175ed33c7cd400c1cb5f0c16c217f1fdb59db9"
+ },
+ {
+  "id": "A15",
+  "key": "JSDCLOUD-8590",
+  "title": "Add option to sort comment.",
+  "textSha256": "1291b22bc9575c76ed9ba2218f36cff0fd087e2e053d568944c2a19f5e0d106b"
+ },
+ {
+  "id": "A16",
+  "key": "JRACLOUD-43145",
+  "title": "Display certain value in field based on other field value ",
+  "textSha256": "de948ddace4b89afc64dd1f7d70ce3a101bed544adf5b69a707d707c133df84d"
+ },
+ {
+  "id": "A17",
+  "key": "JRACLOUD-74798",
+  "title": "Project status - archive project",
+  "textSha256": "8348e6b56cd1363f8349f47d787372bbcf98dd871cd050953378b0d4f2af4921"
+ },
+ {
+  "id": "A18",
+  "key": "JRACLOUD-45415",
+  "title": "Separate Administrator Role and Project Management",
+  "textSha256": "0072f5dbe38e8ac52ffccbfa182943fd376097a53f1301f51c80b6f6e34573a9"
+ },
+ {
+  "id": "A19",
+  "key": "JRACLOUD-61702",
+  "title": "Ability to change the default project view",
+  "textSha256": "e86028cebdf479302e8155f306068adf889d3c6666870b5f65a71d0543546538"
+ },
+ {
+  "id": "A20",
+  "key": "CONFCLOUD-41296",
+  "title": "As an administrator, I want to be able to set default values for user Email settings",
+  "textSha256": "d2fcc89f6c0e89ba4485760cf7c5a1ab31f22af8d57eeeaf746c09d798b55fd1"
+ },
+ {
+  "id": "A21",
+  "key": "JSDCLOUD-13247",
+  "title": "Add \"Organization\" field for \"Two Dimensional Filter Statistics\" gadget",
+  "textSha256": "3c8043c15b0330a81376ca2336313b60e73e9b425477fb1ad8ddb53ab8e160a4"
+ },
+ {
+  "id": "A22",
+  "key": "JSDCLOUD-2433",
+  "title": "Nfeed or similar for Jira On Demand",
+  "textSha256": "add752755c1f956f7a51f95803e7fa3663638b06f2c47f3b4fd27e9b4f6fb926"
+ },
+ {
+  "id": "A23",
+  "key": "JRACLOUD-45063",
+  "title": "Allow rename ability for the new attach screenshot in JIRA 7",
+  "textSha256": "a9c76b0fadf099e1500ede550f6c9e52c1a64ba530a60c0a9746753a9fc05b33"
+ },
+ {
+  "id": "A24",
+  "key": "CONFCLOUD-77670",
+  "title": "Confluence Database beta API",
+  "textSha256": "9bde94325f2b2d85b03a91fac16a25627b1b4c2e9d409f236ee47e7c3aa63ff1"
+ },
+ {
+  "id": "A25",
+  "key": "JRACLOUD-43208",
+  "title": "Configure Relative Date Display Preferences",
+  "textSha256": "c2b12a86c8de5e5b1e1269f087b721c11e3cdc52ee3811dd8d2153637f73e8ba"
+ },
+ {
+  "id": "A26",
+  "key": "JSDCLOUD-10528",
+  "title": "Allow user groups to be added into Service Desk organization ",
+  "textSha256": "94fa08aa55aba3f9b032f6b558b1f94a822ada7570eeb6aedd53477760075ad1"
+ },
+ {
+  "id": "A27",
+  "key": "JRACLOUD-42249",
+  "title": "Allow custom field under Pie Chart Statistic Field",
+  "textSha256": "a9de43cc52ebce29c98220a150909622c1317601da27727e3905e8978704cf30"
+ },
+ {
+  "id": "A28",
+  "key": "JRACLOUD-77509",
+  "title": "Include a \"soft-delete\" in Jira, to mark issues as deleted but not delete them entirely from the database",
+  "textSha256": "85111865381035e58d8188043335eb26c4f0ff96d7323b71723f1610de87ffc9"
+ },
+ {
+  "id": "A29",
+  "key": "JRACLOUD-74620",
+  "title": "Include Story point statistic for Workload pie chart",
+  "textSha256": "ddf06c50f62680eca28be63e4603c4877cf6b95b0b0631afaf536f2c9a1a486d"
+ },
+ {
+  "id": "A30",
+  "key": "JRACLOUD-82719",
+  "title": "Ability to lock certain custom field value",
+  "textSha256": "6ad4905955427b1f80741cad8677137cb94b92d63ebfacd105ee73654c8e945e"
+ },
+ {
+  "id": "A31",
+  "key": "JRACLOUD-87658",
+  "title": "Allow sharing plans with unlicensed users",
+  "textSha256": "8e5169d2536624806c38e4ca088a3694f3e69da9912a79fe9c945e96936bbc67"
+ },
+ {
+  "id": "A32",
+  "key": "JRACLOUD-62156",
+  "title": "The Approve feature is requested in JIRA SOFTWARE while user is creating any workflow. If approver is selected then the system will prompt the respective approver for their approval when a task reaches that status in the workflow.",
+  "textSha256": "7342bc641ee093b82b779369527df9d4fea74913694e15b1c8dc362d2d0a681b"
+ },
+ {
+  "id": "A33",
+  "key": "JRACLOUD-90623",
+  "title": "Remember the 'Order by' preference for the 'Issues in this epic' task list on Epics, or add a way to set the default order.",
+  "textSha256": "b1b3ff615a9130c329c72ff7896d416f7de4ff3c0176a79d62d6b92be11c2b6c"
+ },
+ {
+  "id": "A34",
+  "key": "JRACLOUD-71423",
+  "title": "Add cloning as a bulk operation",
+  "textSha256": "885f0565f126353dd1436b577d468c77e7f4772b11849c29307dcbeef460938c"
+ },
+ {
+  "id": "A35",
+  "key": "CONFCLOUD-68149",
+  "title": "Native MacOS app for Confluence ",
+  "textSha256": "a3d9c690b611358cd9d4ac436c0e96bee80ff4a69d527c2ed42c804f5971d654"
+ },
+ {
+  "id": "A36",
+  "key": "JRACLOUD-71542",
+  "title": "Allow JIRA administrators to disable the clone feature.",
+  "textSha256": "449b8c05ce1989100a490bda4d159ce0656157f6b4db17b382460860a99f2421"
+ },
+ {
+  "id": "A37",
+  "key": "JRACLOUD-90600",
+  "title": "Add option to add custom colors to Epic labels",
+  "textSha256": "ca5b98484558ba492a1f7bdc10af6014118dd2a3ec3010603d500c35e6ec0e66"
+ },
+ {
+  "id": "A38",
+  "key": "JRACLOUD-82860",
+  "title": "Allow users to determine their preferred Date / Time format at account level but decouple from Language",
+  "textSha256": "a2604011e49a021596328e51ba2e1ec38b86f3540a5e2a4c656500b390db3c6c"
+ },
+ {
+  "id": "A39",
+  "key": "JSDCLOUD-13768",
+  "title": "Ability to move request types between two projects",
+  "textSha256": "b4ddd7fdcd2da1cd2b77693ae31125df1ddca9d6f9a1f692fef82071e7abd713"
+ },
+ {
+  "id": "A40",
+  "key": "JRACLOUD-44993",
+  "title": "Option to make Activity/Statistic page the default page for a project.",
+  "textSha256": "f9836dc0bf4d9ecfa59c5f7ee181f8124a3d920032d6bf9611475c8314c047ac"
+ },
+ {
+  "id": "A41",
+  "key": "JRACLOUD-82998",
+  "title": "Add a conditional field to your project while creating an issue in Jira Software",
+  "textSha256": "4a53e824a3140a08ece2c69a4897bc1eb81333c7e3e9b44f2113a0b76b6568f6"
+ },
+ {
+  "id": "A42",
+  "key": "JRACLOUD-72558",
+  "title": "Support SMTP protocol for incoming email in Jira cloud",
+  "textSha256": "12b2be6eb5997568d59028899733cc39349711b5f1bb4ee5dfb21ddad7f81518"
+ },
+ {
+  "id": "A43",
+  "key": "JSWSERVER-25293",
+  "title": "Support for the Insight Custom fields",
+  "textSha256": "97dbd533cac42cc44c30953b5c0b2448bf5bc4bc08714d4324a1c5db8ff43ea3"
+ },
+ {
+  "id": "A44",
+  "key": "JRACLOUD-74789",
+  "title": "Hide/unhide custom fields based on the status",
+  "textSha256": "cb421de755f151008e027fd5eb269aec7f0c5a146268649d8a1478c52ff7fdb7"
+ },
+ {
+  "id": "A45",
+  "key": "JRACLOUD-75769",
+  "title": "Add your option to select whether you want your team to use internal OR public comment as default",
+  "textSha256": "9270aa729d21dbd05f09c5bee1de96640d7aa565ae7484e6a40a42e6204c1c83"
+ },
+ {
+  "id": "A46",
+  "key": "JRACLOUD-81363",
+  "title": "Export feature could consider the decimal separator preferences",
+  "textSha256": "4b773ab9bbb0cd2a5817712b944a914fa36f24fbd599bbf034a4db6f0c16b39c"
+ },
+ {
+  "id": "A47",
+  "key": null,
+  "title": "Identify issues based on their Epic's Parent Link or other attribute (sub-queries ideally)",
+  "textSha256": "b6ff2b321b574210d8b8ace5782f2d7f78737d68a884caf2a929e0c49a6f396b"
+ },
+ {
+  "id": "A48",
+  "key": "JRACLOUD-63810",
+  "title": "Custom fields for Projects",
+  "textSha256": "44a038fcd4a44eeec24655e3b92f26b2b61ae1d1ade2155f7bf6ee47afdc8876"
+ },
+ {
+  "id": "A49",
+  "key": "CONFCLOUD-84111",
+  "title": "Please implement a public REST API for Calendar",
+  "textSha256": "dabb6f0b9fcb78020f8bcac92d68d6a41a68ed138d3d4cc26bc961e48a27dfb2"
+ },
+ {
+  "id": "A50",
+  "key": "JRACLOUD-59123",
+  "title": " Ability To Restrict The 'Issue Link' Field",
+  "textSha256": "c5a073ac4badd4645d8c7c1f3e4d79c57723b91746b3fba3eb69b36f3e08a2ca"
+ },
+ {
+  "id": "A51",
+  "key": null,
+  "title": "Include reaction type (e.g. thumbs-up) in sidebar and email notifications",
+  "textSha256": "0a4eb23be759379cf4d027a16f1c56c6843daff895a10643f8ca3b2b0618cc98"
+ },
+ {
+  "id": "A52",
+  "key": "JRACLOUD-66923",
+  "title": "Unable to configure Application landing page",
+  "textSha256": "b7d04a50f0b49ff81f5318b48c0287790f879454e4cd2041ed0a9dafdc8a554a"
+ },
+ {
+  "id": "A53",
+  "key": "JRACLOUD-69241",
+  "title": "Missing ability to link issues by bulk change  ",
+  "textSha256": "8ff13cd852ccd0efbe88872a1d5f7a2b1932dfe5e66d96f33461da7db565fb04"
+ },
+ {
+  "id": "A54",
+  "key": "JRACLOUD-82314",
+  "title": "Prevent duplicate/unwanted images (like signatures, logos, etc.) from being inserted as attachments on issues",
+  "textSha256": "871bdc7d190a6a8971dda0facf8ba6b22e10931b82a1832f7ed9489081d6f93f"
+ },
+ {
+  "id": "A55",
+  "key": "JRACLOUD-64912",
+  "title": "Provide the user with the ability to edit e-mail templates via GUI",
+  "textSha256": "1db7c0078a590dc4f94a5e295c51f61a95271ee962563ec3357bbb262856170e"
+ },
+ {
+  "id": "A56",
+  "key": "JRACLOUD-77635",
+  "title": "Report containing Group association with roles and projects",
+  "textSha256": "8526908c53a4a1836e13e65e30d2202dc30865bddf097ec11cb914608f46a4af"
+ },
+ {
+  "id": "A57",
+  "key": "JRACLOUD-46878",
+  "title": "Allow all Projects in JIRA 7 to use Default Permission Scheme",
+  "textSha256": "d87979cb79476d07b5c468116a1eb4b00622ce10dd9d49d8c3459219e1ce46f1"
+ },
+ {
+  "id": "A58",
+  "key": "JRACLOUD-42231",
+  "title": "Easier ordering of subtasks",
+  "textSha256": "0e111c55e7b16614955abf0053d9eab631fb426baade2242a39399045b6e1223"
+ },
+ {
+  "id": "A59",
+  "key": "JRACLOUD-92397",
+  "title": "Need a feature to manage the plugins shown on the issue view",
+  "textSha256": "6f997a3f3655c9add79c0973ea1ceae40c21a9c32f6b1ad0108bd158c093741d"
+ },
+ {
+  "id": "A60",
+  "key": "JSDCLOUD-1986",
+  "title": "As an Administrator, I want to be able to hide agent usernames from customers",
+  "textSha256": "be7b6d42bed6e7702639bce551feb1041fa340b6ab887b615e79f1c10ee25a0b"
+ }
+]
