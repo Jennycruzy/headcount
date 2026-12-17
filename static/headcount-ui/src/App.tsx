@@ -123,6 +123,7 @@ function Page({ project, initialTab }: { project: string; initialTab: Tab | null
         </div>
       </div>
       {error && <div className="banner error" role="alert"><div className="grow"><strong>{error}</strong></div><button className="btn" onClick={() => { setError(null); refresh(); }}>Retry</button></div>}
+      {!sampleMode && counts?.notes?.people && <div className="banner" role="status"><div className="grow"><strong>{counts.notes.people}</strong></div></div>}
       {!sampleMode && counts?.notes?.ranking && <div className="banner" role="status"><div className="grow"><strong>{counts.notes.ranking}</strong>Add ideas, or change which issue types count as ideas in Settings.</div></div>}
       {load && load.state === 'done' && (load.errorCount ?? 0) > 0 && <div className="banner error" role="alert"><div className="grow"><strong>{load.errorCount} sample issues were not written.</strong>{load.errors?.[0]?.message} Press Load sample backlog again; it skips what exists.</div><button className="btn" onClick={startSample}>Load sample backlog</button></div>}
       <div className="tabs" role="tablist" aria-label="Headcount">

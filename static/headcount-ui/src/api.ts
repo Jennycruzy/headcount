@@ -17,7 +17,7 @@ export type LoadStatus = {
 };
 export type Workspace = { project: string; mode: 'sample' | 'own' | null; load: Result<LoadStatus> };
 export type CountRow = { key: string; source: string | null; people: number; own: number; votes: number; votesNotCounted: number; closed: number; linked: number };
-export type Counts = { mode: string | null; config?: { ideaTypes: string[]; requestTypes: string[]; linkTypes: string[] } | null; notes?: { ranking: string | null; selftest: string | null }; ideas: CountRow[]; lastRecover: null | { id: string; ideas: number; requestsAdded: number; peopleAdded: number; deadEnds: unknown[] | number; propertyFailures: unknown[] } };
+export type Counts = { mode: string | null; config?: { ideaTypes: string[]; requestTypes: string[]; linkTypes: string[] } | null; notes?: { ranking: string | null; selftest: string | null; people?: string | null }; ideas: CountRow[]; lastRecover: null | { id: string; ideas: number; requestsAdded: number; peopleAdded: number; deadEnds: unknown[] | number; propertyFailures: unknown[] } };
 export type Job<R = unknown> = { id: string; kind: string; state: 'queued' | 'running' | 'done' | 'failed'; progress: unknown; result: R | null; error: Failure | null };
 export type Card = {
   request: string; title: string; text: string; project: string; sourceUrl: string | null; created: string; votes: number; people: number;

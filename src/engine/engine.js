@@ -321,6 +321,10 @@ function createEngine(deps) {
       const last = lastId ? await store.get('recover_run', lastId) : null;
       const own = settings.mode === 'own';
       const small = own ? smallProject({ ideas: rows.length, links: rows.reduce((a, r) => a + r.closedRequests + r.linkedRequests, 0) }, { minIdeas: MIN_IDEAS_RUN, minLinks: MIN_LINKS_RUN }) : { ranking: null, selftest: null };
+      // Everything filed by one account: the count is real but each idea shows one person, and the screen says why.
+      const everyone = new Set(rows.flatMap((r) => r.people));
+      const requestsSeen = rows.reduce((a, r) => a + r.closedRequests + r.linkedRequests, 0);
+      small.people = own && rows.length && requestsSeen >= 2 && everyone.size <= 1 ? 'Every idea and request was filed by the same person, so each idea counts one person. Headcount counts the people who file or comment, and cannot tell people apart when one account files everything.' : null;
       return {
         ok: true, mode: settings.mode || null, config: own ? settings.config || null : null, notes: small,
         ideas: rows.map((r) => ({ key: r.idea, source: keyMap.get(r.idea) || null, people: r.people.length, own: r.ownPeople, votes: r.votes, votesNotCounted: r.votesOnClosed + r.votesOnLinked, closed: r.closedRequests, linked: r.linkedRequests })),
