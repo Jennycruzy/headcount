@@ -8,13 +8,21 @@ type Any = any; // eslint-disable-line
 const params = new URLSearchParams(location.search);
 const LOAD_MS = 9000; // the pretend load takes 9 s, so the streaming can be watched
 const weekly: { space: string; last: null | { week: string; state: string; title: string; space: string } } = { space: '', last: null };
-const state = { mode: (params.get('state') === 'first' ? null : 'sample') as null | 'sample', loadStart: params.get('state') === 'running' ? performance.now() : -1, recovered: params.get('recovered') === '1', approved: 0 };
+const small = params.get('small') === '1'; // a project of 3 ideas and 1 link
+const state = { mode: (params.get('state') === 'first' ? null : small ? 'own' : 'sample') as null | 'sample' | 'own', loadStart: params.get('state') === 'running' ? performance.now() : -1, recovered: params.get('recovered') === '1', approved: 0 };
 const summary = { decided: 0, matchedPublic: 0 };
 let cards: Any[] = (out.queue as Any[]).slice();
 const total = 940;
 const undo: Record<string, Any> = {};
 
+const smallIdeas = [{ k: 'ZEN-1', t: 'Dark theme for the customer portal', x: -0.4, y: 0.2, c: 0, people: 2 }, { k: 'ZEN-2', t: 'Export reports to a spreadsheet', x: 0.3, y: -0.3, c: 1, people: 1 }, { k: 'ZEN-3', t: 'Remind customers before an invoice is late', x: 0.5, y: 0.4, c: 2, people: 1 }];
 function counts() {
+  if (small) return {
+    ok: true, mode: 'own', config: { ideaTypes: ['Epic'], requestTypes: ['Story', 'Bug'], linkTypes: ['Duplicate', 'Relates'] },
+    notes: { ranking: 'Only 3 ideas. Headcount needs at least 10 to rank.', selftest: 'Only 1 link. Self-test needs at least 20.' },
+    ideas: smallIdeas.map((i) => ({ key: i.k, source: null, people: i.people, own: 1, votes: 0, votesNotCounted: 0, closed: 0, linked: i.people - 1 })),
+    lastRecover: { id: 'r1', ideas: 3, requestsAdded: 1, peopleAdded: 1, deadEnds: [], propertyFailures: [] },
+  };
   if (!state.recovered) return { ok: true, mode: state.mode, ideas: [], lastRecover: null };
   return {
     ok: true, mode: state.mode,
@@ -43,6 +51,7 @@ function evidence(key: string) {
 }
 
 const handlers: Record<string, (p: Any) => Any> = {
+  layout: () => ({ ok: true, points: smallIdeas.map((i) => ({ key: i.k, title: i.t, x: i.x, y: i.y, c: i.c })), clusters: smallIdeas.map((i) => ({ id: i.c, label: i.t.split(' ').slice(0, 2).join(' '), x: i.x, y: i.y, r: 0.2, n: 1 })) }),
   workspace: () => ({ ok: true, project: 'DEMO', mode: state.mode, load: handlers.loadStatus({}) }),
   loadStatus: () => {
     if (!state.mode) return { ok: true, state: 'none', total };
@@ -55,7 +64,7 @@ const handlers: Record<string, (p: Any) => Any> = {
   jobStatus: (p) => ({ ok: true, job: { id: p.id, state: 'done', result: { code: null }, progress: null, error: null } }),
   counts,
   startQueue: () => ({ ok: true, job: { id: 'job-queue', kind: 'queue', state: 'done' } }),
-  queueList: () => ({ ok: true, cards, summary: { ...summary } }),
+  queueList: () => ({ ok: true, cards, summary: { ...summary }, note: small ? 'Only 3 ideas. Headcount needs at least 10 to rank.' : null }),
   approve: (p) => {
     const card = cards.find((c) => c.request === p.request)!;
     const idea = sample.ideas.find((i) => i.k === p.idea)!;
@@ -79,7 +88,7 @@ const handlers: Record<string, (p: Any) => Any> = {
   draftTitle: (p) => ({ ok: true, title: String(p.summary).replace(/[.!?\s]+$/, '') }),
   createIdea: () => ({ ok: true, idea: 'DEMO-9000', people: 1 }),
   startSelfTest: () => ({ ok: true, job: { id: 'job-self', kind: 'selftest', state: 'done', result: out.selftest } }),
-  lastSelfTest: () => ({ ok: true, result: params.get('selftest') === 'none' ? null : out.selftest }),
+  lastSelfTest: () => ({ ok: true, result: small ? { n: 1, tooFew: true, needed: 20, message: 'Only 1 link. Self-test needs at least 20.', misses: [], rows: [] } : params.get('selftest') === 'none' ? null : out.selftest }),
   getSettings: () => ({ ok: true, project: 'DEMO', weeklySpace: weekly.space, lastWeekly: weekly.last, graphConnected: params.get('graph') === '1' }),
   saveSettings: (p) => { weekly.space = String(p.weeklySpace || '').trim(); return { ok: true, project: 'DEMO', weeklySpace: weekly.space, lastWeekly: weekly.last }; },
   writeWeekly: () => { weekly.last = { week: '2026-W51', state: 'written', title: 'Demand this week in DEMO, week of 2026-12-14', space: weekly.space }; return { ok: true, title: weekly.last.title }; },
