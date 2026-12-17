@@ -247,7 +247,7 @@ describe('codes', () => {
     expect(CODES.H001).toBe("HEADCOUNT can't read this project. Ask a Jira admin to give the app access, then press Retry.");
     expect(CODES.H002).toBe('The matcher took too long on this request. It will try again in the next run.');
     expect(CODES.H003).toBe("This idea's count field didn't save. We kept the count in HEADCOUNT; press Retry to write it again.");
-    expect(CODES.H004).toBe('No ideas found in the chosen projects. Pick the project where your ideas live.');
+    expect(CODES.H004).toBe('No ideas found in the chosen projects. Pick the project where your ideas live, or change which issue types count as ideas.');
     expect(CODES.H005).toBe('This link was undone. Counts are back to what they were.');
   });
 });

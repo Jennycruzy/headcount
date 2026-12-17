@@ -5,7 +5,7 @@ const CODES = {
   H001: "HEADCOUNT can't read this project. Ask a Jira admin to give the app access, then press Retry.",
   H002: 'The matcher took too long on this request. It will try again in the next run.',
   H003: "This idea's count field didn't save. We kept the count in HEADCOUNT; press Retry to write it again.",
-  H004: 'No ideas found in the chosen projects. Pick the project where your ideas live.',
+  H004: 'No ideas found in the chosen projects. Pick the project where your ideas live, or change which issue types count as ideas.',
   H005: 'This link was undone. Counts are back to what they were.',
 };
 

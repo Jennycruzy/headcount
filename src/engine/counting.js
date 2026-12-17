@@ -6,14 +6,20 @@
 //  - Votes on requests are a separate number: a vote does not say who voted, so votes never add to people.
 
 const { parseComment } = require('./graph');
+const { compile } = require('./config');
 
 const SOURCE_PROPERTY = 'headcount-source';
 const IDEA_LABEL = 'headcount-idea';
 const IDEA_TYPES = /^(idea|suggestion)$/i;
 const LINK_TYPES = /^(duplicate|is evidence for|evidence)$/i;
 
-/** Reads what Headcount needs from one issue as the Jira search returns it. */
-function toIssue(raw, { ideaTypes = IDEA_TYPES } = {}) {
+/**
+ * Reads what Headcount needs from one issue as the Jira search returns it.
+ * `config` ({ ideaTypes, requestTypes, linkTypes }, see config.js) says which types are ideas and requests and which links count;
+ * without it, Idea and Suggestion are ideas, every other issue is a request, and the Duplicate and evidence links count.
+ */
+function toIssue(raw, { config = null } = {}) {
+  const rules = compile(config);
   const f = raw.fields || {};
   const source = raw.properties && raw.properties[SOURCE_PROPERTY];
   const labels = f.labels || [];
@@ -23,17 +29,25 @@ function toIssue(raw, { ideaTypes = IDEA_TYPES } = {}) {
   const reporterId = source ? source.reporterHash || null : reporter;
   const commenters = source ? (source.commenterHashes || []).filter(Boolean) : authors.filter((a) => a !== reporter);
   const people = [reporterId, ...commenters].filter(Boolean);
-  const links = (f.issuelinks || []).map((l) => ({
+  const links = (f.issuelinks || []).filter((l) => l && (l.outwardIssue || l.inwardIssue)).map((l) => ({
     id: l.id,
     type: l.type && l.type.name,
+    // "relates to" reads the same from both ends: it has no direction that says which issue is the request.
+    symmetric: !!(l.type && l.type.inward && l.type.inward === l.type.outward),
     direction: l.outwardIssue ? 'outward' : 'inward',
     key: (l.outwardIssue || l.inwardIssue).key,
   }));
+  const typeName = f.issuetype && f.issuetype.name;
+  const isIdea = labels.includes(IDEA_LABEL) || (rules ? rules.isIdeaType(typeName) : !!(typeName && IDEA_TYPES.test(typeName)));
   const done = !!(f.status && f.status.statusCategory && f.status.statusCategory.key === 'done');
   return {
     key: raw.key,
     summary: f.summary || '',
-    isIdea: labels.includes(IDEA_LABEL) || !!(f.issuetype && ideaTypes.test(f.issuetype.name)),
+    type: typeName || null,
+    isIdea,
+    // A request is any issue that is not an idea, of a type the project counts as requests (sub-tasks never are).
+    isRequest: !isIdea && !(f.issuetype && f.issuetype.subtask) && (rules ? rules.isRequestType(typeName) : true),
+    linkType: rules ? rules.isLinkType : null,
     done,
     resolution: (f.resolution && f.resolution.name) || null,
     labels,
@@ -48,8 +62,14 @@ function toIssue(raw, { ideaTypes = IDEA_TYPES } = {}) {
   };
 }
 
-/** The issues a request says it duplicates (or is evidence for): outward links of the right type. */
-const parentsOf = (issue) => issue.links.filter((l) => LINK_TYPES.test(l.type || '') && l.direction === 'outward').map((l) => l.key);
+const counts = (issue, l) => (issue.linkType ? issue.linkType(l.type) : LINK_TYPES.test(l.type || ''));
+
+/**
+ * The links that tie an issue up to what it asks for: outward links of a counted type ("duplicates", "is evidence for"), and
+ * links such as "relates to" that read the same from both ends. Those can only lead to an idea, never along a chain.
+ */
+const parentLinks = (issue) => issue.links.filter((l) => counts(issue, l) && (l.symmetric || l.direction === 'outward')).map((l) => ({ key: l.key, symmetric: l.symmetric }));
+const parentsOf = (issue) => parentLinks(issue).map((l) => l.key);
 
 /**
  * Follows the links from one request up to the ideas it leads to. Each issue is visited once, so a loop ends the walk.
@@ -65,11 +85,12 @@ function walkToIdeas(startKey, issues) {
     for (const k of frontier) {
       const issue = issues.get(k);
       if (!issue) continue;
-      for (const p of parentsOf(issue)) {
+      for (const { key: p, symmetric } of parentLinks(issue)) {
         if (visited.has(p)) continue;
-        visited.add(p);
         const parent = issues.get(p);
-        if (parent && parent.isIdea && !parent.done) ideas.push(p);
+        if (symmetric && !(parent && parent.isIdea && !parent.done && !parent.merged)) continue;
+        visited.add(p);
+        if (parent && parent.isIdea && !parent.done && !parent.merged) ideas.push(p);
         else if (parent) next.push(p);
       }
     }
@@ -85,18 +106,29 @@ function walkToIdeas(startKey, issues) {
  * @returns {{ byIdea: Map<string, object>, deadEnds: string[], chainsWalked: number }}
  */
 function countIdeas(issues) {
+  // An open idea that "duplicates" another open idea has been merged into it: its people count under the other one.
+  for (const issue of issues.values()) {
+    issue.merged = false;
+    if (!issue.isIdea || issue.done) continue;
+    const target = issue.links.find((l) => l.direction === 'outward' && !l.symmetric && /duplicate/i.test(l.type || '') && issues.has(l.key) && issues.get(l.key).isIdea && !issues.get(l.key).done);
+    if (!target) continue;
+    // Two ideas that duplicate each other are not merged: nothing could be counted.
+    const back = issues.get(target.key).links.some((l) => l.direction === 'outward' && l.key === issue.key && /duplicate/i.test(l.type || ''));
+    issue.merged = !back;
+  }
   const byIdea = new Map();
   for (const issue of issues.values()) {
-    if (issue.isIdea && !issue.done) {
+    if (issue.isIdea && !issue.done && !issue.merged) {
       byIdea.set(issue.key, { idea: issue.key, own: new Set(issue.people), people: new Set(issue.people), votes: issue.votes, votesOnClosed: 0, votesOnLinked: 0, requests: [], closed: 0, linkedOpen: 0 });
     }
   }
   const deadEnds = [];
   let chainsWalked = 0;
   for (const issue of issues.values()) {
-    if (issue.isIdea) continue;
-    // A request counts when it links up to something, or when it was closed as a duplicate of something.
-    if (!parentsOf(issue).length && !(issue.done && issue.resolution === 'Duplicate')) continue;
+    if (!issue.isRequest && !issue.merged) continue;
+    // A request counts when it links up to something. A closed request that says it was a duplicate but links nowhere is a dead end.
+    const linked = parentsOf(issue).length > 0;
+    if (!linked && !(issue.done && /duplicate/i.test(issue.resolution || ''))) continue;
     const walk = walkToIdeas(issue.key, issues);
     chainsWalked += 1;
     if (walk.deadEnd) { if (issue.done) deadEnds.push(issue.key); continue; }
@@ -158,4 +190,4 @@ function rank(records, unit = 'people') {
   return [...records].sort((a, b) => value(b) - value(a) || a.idea.localeCompare(b.idea)).map((r, i) => ({ idea: r.idea, rank: i + 1, value: value(r) }));
 }
 
-module.exports = { SOURCE_PROPERTY, IDEA_LABEL, toIssue, parentsOf, walkToIdeas, countIdeas, toRecord, toProperty, addRequest, rank };
+module.exports = { SOURCE_PROPERTY, IDEA_LABEL, toIssue, parentsOf, parentLinks, walkToIdeas, countIdeas, toRecord, toProperty, addRequest, rank };

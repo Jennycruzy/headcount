@@ -19,6 +19,7 @@ The Demand Map is a night map of ideas: each idea is a lamp, sized by the people
 - **Teamwork Graph**: Recover and every approval publish each idea and the requests counted toward it, tied to the Jira issues, so other Atlassian tools can read who asked for what.
 - **Weekly page**: "Demand this week" in the Confluence space you pick in Settings, in plain text.
 - **How we know**: the measured tables below, plus a box where you can try your own request.
+- **Your own backlog**: press Use my backlog and Headcount shows which issue types it takes as ideas and which as requests, chosen from your project (Idea, Suggestion or Epic for ideas; every other type except sub-tasks for requests). Change the choice and which link types tie a request to an idea (including "relates to") in the same place and later in Settings. Requests closed as Done, Won't Do or any custom resolution are counted when they link to an idea. A project too small to rank or to test says so in one sentence: "Only 3 ideas. Headcount needs at least 10 to rank." or "No links yet. Self-test needs at least 20."
 - **Sample backlog**: load 302 real public ideas with their closed requests into a project you own, and see all of the above on real data.
 
 ## How well it matches

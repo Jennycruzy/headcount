@@ -5,14 +5,14 @@ const { chunks } = require('./pool');
 
 const looksLikeHash = (id) => /^[0-9a-f]{12}$/.test(id);
 
-async function getEvidence({ jira, store, ideaKey, withNames = true }) {
+async function getEvidence({ jira, store, ideaKey, config = null, withNames = true }) {
   const record = await store.get('idea_count', ideaKey);
   if (!record) return { ok: true, counted: false, idea: ideaKey };
   const keys = [ideaKey, ...record.requests];
   const issues = new Map();
   for (const part of chunks(keys, 50)) {
     const { issues: raw } = await jira.search({ jql: `key in (${part.map((k) => `"${k}"`).join(',')})`, fields: ['summary', 'status', 'labels', 'issuelinks', 'issuetype', 'reporter', 'votes', 'comment', 'created', 'resolutiondate'], properties: [SOURCE_PROPERTY] });
-    for (const r of raw) issues.set(r.key, { ...toIssue(r), statusName: r.fields.status && r.fields.status.name });
+    for (const r of raw) issues.set(r.key, { ...toIssue(r, { config }), statusName: r.fields.status && r.fields.status.name });
   }
   const idea = issues.get(ideaKey);
   const people = new Map();

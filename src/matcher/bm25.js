@@ -5,8 +5,8 @@ const STOP = new Set('the and for with ability allow issue issues jira confluenc
 const K1 = 1.2;
 const B = 0.75;
 
-/** Lower-case words of three or more letters, without filler words. */
-const words = (s) => (String(s || '').toLowerCase().match(/[a-z]{3,}/g) || []).filter((w) => !STOP.has(w));
+/** Lower-case words of three or more letters in any alphabet, without filler words. */
+const words = (s) => (String(s || '').toLowerCase().match(/\p{L}{3,}/gu) || []).filter((w) => !STOP.has(w));
 
 /** @param {string[][]} docs word lists, one per idea */
 function createBm25(docs) {

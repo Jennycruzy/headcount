@@ -7,6 +7,7 @@ const { createIndex, matchRequest, requestEmbeddingText, keywordRank } = require
 const { SOURCE_PROPERTY, toIssue, walkToIdeas } = require('./counting');
 const { readIssues, FIELDS } = require('./recover');
 const { requestText } = require('./text');
+const { MIN_LINKS, smallProject } = require('./config');
 
 const MAX_REQUESTS = 100;
 
@@ -80,22 +81,24 @@ const tally = (a, b, total) => ({ firstPick: pct(a, total), top3: pct(b, total),
  * Requests come from the links on the site: every closed or linked request that leads to an open idea.
  * @param {{ jira: object, embedder: {embed: Function}, index: object, projects: string[] }} args
  */
-async function selfTest({ jira, embedder, index, projects, max = MAX_REQUESTS, onProgress = async () => {} }) {
-  const { issues } = await readIssues({ jira, projects });
+async function selfTest({ jira, embedder, index, projects, config = null, minLinks = MIN_LINKS, max = MAX_REQUESTS, onProgress = async () => {} }) {
+  const { issues } = await readIssues({ jira, projects, config });
   const known = new Set(index.docs.map((d) => d.key));
   const publicOf = new Map(index.docs.map((d) => [d.key, d.source || d.key]));
   const ideaPublic = (k) => publicOf.get(k) || k;
   const createdOf = new Map();
-  for (const issue of issues.values()) if (!issue.isIdea && issue.created) createdOf.set(publicKey(issue), issue.created);
+  for (const issue of issues.values()) if (issue.isRequest && issue.created) createdOf.set(publicKey(issue), issue.created);
   const cases = [];
   for (const issue of issues.values()) {
-    if (issue.isIdea) continue;
+    if (!issue.isRequest) continue;
     const walk = walkToIdeas(issue.key, issues);
     // A request can lead to several ideas; each is a right answer. Their order on a site depends on the order links were made in,
     // so they are put in a fixed order (by the idea's public key) and the first of them is the one shown for a miss.
     const ideas = walk.ideas.filter((k) => known.has(k)).sort((a, b) => ideaPublic(a).localeCompare(ideaPublic(b)));
     if (ideas.length && issue.created) cases.push({ request: issue, ideas });
   }
+  // Too few links to test anything: say so, and do not run.
+  if (cases.length < minLinks) return { n: cases.length, tooFew: true, needed: minLinks, message: smallProject({ links: cases.length }, { minLinks }).selftest, misses: [], rows: [] };
   // The 100 are picked by a fixed rule, then replayed in the order they were filed.
   const chosen = chooseCases(cases, max).sort((a, b) => Date.parse(a.request.created) - Date.parse(b.request.created) || publicKey(a.request).localeCompare(publicKey(b.request)));
   const ideaTitles = index.docs.map((d) => d.title);

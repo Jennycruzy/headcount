@@ -7,7 +7,8 @@ const { packVector, unpackVector } = require('../matcher/vectors');
 const { buildSampleIndex } = require('../sample');
 const { HeadcountError } = require('./codes');
 const { adfText } = require('./text');
-const { IDEA_LABEL, SOURCE_PROPERTY } = require('./counting');
+const { SOURCE_PROPERTY } = require('./counting');
+const { ideaJql, compile } = require('./config');
 
 const SAMPLE_LABEL = 'sample';
 
@@ -66,15 +67,18 @@ function docFromEntry(e) {
  * Reads the ideas of a real project, embeds them and stores their vectors. Safe to run again: it embeds only
  * ideas whose text changed. Returns how many ideas are indexed.
  */
-async function indexIdeas({ jira, store, embedder, project, now = () => Date.now(), budgetMs = 200000 }) {
+async function indexIdeas({ jira, store, embedder, project, config = null, now = () => Date.now(), budgetMs = 200000 }) {
   const started = now();
-  const jql = `project = "${project}" AND statusCategory != Done AND (labels = "${IDEA_LABEL}" OR issuetype in ("Idea", "Suggestion"))`;
+  const jql = `project = "${project}" AND statusCategory != Done AND ${ideaJql(config)}`;
+  const rules = compile(config);
+  const evidence = (l) => (rules ? rules.isLinkType(l.type.name) : /duplicate|evidence/i.test(l.type.name));
   const { issues } = await jira.search({ jql, fields: ['summary', 'description', 'issuelinks', 'labels'], properties: [SOURCE_PROPERTY] });
   if (!issues.length) throw new HeadcountError('H004', project);
   const ideas = issues.map((i) => ({
     id: i.key, key: i.key, title: i.fields.summary,
     description: adfText(i.fields.description),
-    linked: (i.fields.issuelinks || []).filter((l) => l.inwardIssue && /duplicate|evidence/i.test(l.type.name) && l.inwardIssue.fields).map((l) => ({ key: l.inwardIssue.key, title: l.inwardIssue.fields.summary })),
+    // A request that "duplicates" the idea shows up on the idea as the inward issue; "relates to" shows on either side.
+    linked: (i.fields.issuelinks || []).filter((l) => l && l.type && evidence(l)).map((l) => ({ l, other: l.inwardIssue || (l.type.inward === l.type.outward ? l.outwardIssue : null) })).filter((x) => x.other && x.other.fields).map((x) => ({ key: x.other.key, title: x.other.fields.summary })),
   }));
   let done = 0;
   for (let s = 0; s < ideas.length; s += 40) {

@@ -20,11 +20,13 @@ export function Queue({ sample, ideaTitle }: { sample: boolean; ideaTitle: (key:
   const [summary, setSummary] = useState<QueueSummary>({ decided: 0, matchedPublic: 0 });
   const [newIdea, setNewIdea] = useState<string | null>(null);
   const [building, setBuilding] = useState(false);
+  const [note, setNote] = useState<string | null>(null);
   const input = useRef<HTMLInputElement>(null);
 
   const refresh = useCallback(async () => {
-    const r = await call<{ cards: Card[]; summary: QueueSummary }>('queueList');
+    const r = await call<{ cards: Card[]; summary: QueueSummary; note: string | null }>('queueList');
     if (!r.ok) { setError(r.message); return null; }
+    setNote(r.note);
     setCards(r.cards);
     setSummary(r.summary);
     return r.cards;
@@ -132,6 +134,7 @@ export function Queue({ sample, ideaTitle }: { sample: boolean; ideaTitle: (key:
         <p className="muted" style={{ margin: '4px 0 8px' }}>Each card is a request nobody has linked to an idea. Headcount proposes the idea; nothing is linked until you approve.</p>
         {sample && <p className="sample-tag" style={{ marginBottom: 12 }}><span className="lozenge info">Sample</span> Real requests from the public tracker, held back so you can match them yourself.</p>}
         {error && <div className="banner error" role="alert"><div className="grow"><strong>{error}</strong></div><button className="btn" onClick={() => { setError(null); build(); }}>Retry</button></div>}
+        {note && <div className="banner" role="status"><div className="grow"><strong>{note}</strong>Matches are rough with so few ideas to choose from.</div></div>}
         {done && (
           <div className="banner success" role="status">
             <div className="grow"><strong>{done.request} counted toward {done.idea}.</strong>
@@ -147,7 +150,7 @@ export function Queue({ sample, ideaTitle }: { sample: boolean; ideaTitle: (key:
               <span className={`lozenge ${WORD[card.confidence].cls}`}>{WORD[card.confidence].label}</span>
               {sample && <span className="lozenge info">Sample</span>}
               {sample && card.publicStatus && <span className="lozenge">{card.publicStatus === 'closed' ? 'Closed on the public tracker' : 'Open on the public tracker'}</span>}
-              <a href={card.sourceUrl ?? SOURCE + card.request} target="_blank" rel="noreferrer">{card.request}</a>
+              {sample || card.sourceUrl ? <a href={card.sourceUrl ?? SOURCE + card.request} target="_blank" rel="noreferrer">{card.request}</a> : <b>{card.request}</b>}
               <span>{card.votes} votes</span><span>{card.created.slice(0, 10)}</span>
             </div>
             <blockquote>{card.title}</blockquote>
@@ -158,7 +161,7 @@ export function Queue({ sample, ideaTitle }: { sample: boolean; ideaTitle: (key:
               {card.proposals.map((p, i) => (
                 <button key={p.key} className="proposal" aria-pressed={pick === i} onClick={() => setPick(i)}>
                   <span className="n">{i + 1}</span>
-                  <span><a href={SOURCE + p.key} onClick={(e) => e.stopPropagation()} target="_blank" rel="noreferrer">{p.key}</a> {ideaTitle(p.key) || p.title}</span>
+                  <span>{sample ? <a href={SOURCE + p.key} onClick={(e) => e.stopPropagation()} target="_blank" rel="noreferrer">{p.key}</a> : <b>{p.key}</b>} {ideaTitle(p.key) || p.title}</span>
                   <span className="muted num">{p.score.toFixed(2)}</span>
                 </button>
               ))}

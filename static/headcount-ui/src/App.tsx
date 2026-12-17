@@ -8,6 +8,7 @@ import { Queue } from './Queue';
 import { SelfTest } from './SelfTest';
 import { Settings } from './Settings';
 import { Cluster, Dataset, SAMPLE } from './model';
+import { Config } from './TypePicker';
 
 type Tab = 'map' | 'queue' | 'selftest' | 'how' | 'settings';
 type Context = { extension?: { type?: string; issue?: { key?: string }; project?: { key?: string } } };
@@ -75,9 +76,9 @@ function Page({ project, initialTab }: { project: string; initialTab: Tab | null
     if (!r.ok) { setError(r.message); return; }
     await refresh();
   };
-  const startOwn = async (projects: string[]) => {
+  const startOwn = async (projects: string[], config: Config | null) => {
     setBusy(true); setError(null);
-    const r = await call<{ job: Job }>('useMyBacklog', { projects });
+    const r = await call<{ job: Job }>('useMyBacklog', { projects, config });
     if (!r.ok) { setBusy(false); setError(r.message); return; }
     const job = await waitFor(r.job.id);
     setBusy(false);
@@ -121,6 +122,7 @@ function Page({ project, initialTab }: { project: string; initialTab: Tab | null
         </div>
       </div>
       {error && <div className="banner error" role="alert"><div className="grow"><strong>{error}</strong></div><button className="btn" onClick={() => { setError(null); refresh(); }}>Retry</button></div>}
+      {!sampleMode && counts?.notes?.ranking && <div className="banner" role="status"><div className="grow"><strong>{counts.notes.ranking}</strong>Add ideas, or change which issue types count as ideas in Settings.</div></div>}
       {load && load.state === 'done' && (load.errorCount ?? 0) > 0 && <div className="banner error" role="alert"><div className="grow"><strong>{load.errorCount} sample issues were not written.</strong>{load.errors?.[0]?.message} Press Load sample backlog again; it skips what exists.</div><button className="btn" onClick={startSample}>Load sample backlog</button></div>}
       <div className="tabs" role="tablist" aria-label="Headcount">
         {TABS.map(([id, label]) => <button key={id} role="tab" id={`tab-${id}`} aria-selected={tab === id} aria-controls="view" className="tab" onClick={() => setTab(id)}>{label}</button>)}
@@ -130,9 +132,9 @@ function Page({ project, initialTab }: { project: string; initialTab: Tab | null
           ? <MapScreen data={sampleMode ? SAMPLE : own!} load={sampleMode ? load : null} counts={counts} jiraKey={keyOf} onOpenQueue={() => setTab('queue')} initialRecovered={!sampleMode} />
           : <div className="card"><h2>Count your ideas</h2><p className="muted" style={{ margin: '4px 0 12px' }}>Headcount has read your ideas. Press Count to find the people behind each one. It takes a minute on a large backlog.</p><button className="btn primary" onClick={countOwn} disabled={counting}>{counting ? 'Counting…' : 'Count my backlog'}</button></div>)}
         {tab === 'queue' && <Queue sample={!!sampleMode} ideaTitle={titleOf} />}
-        {tab === 'selftest' && <SelfTest sample={!!sampleMode} />}
+        {tab === 'selftest' && <SelfTest sample={!!sampleMode} note={counts?.notes?.selftest ?? null} />}
         {tab === 'how' && <HowWeKnow />}
-        {tab === 'settings' && <Settings />}
+        {tab === 'settings' && <Settings own={!sampleMode} project={ws.project} config={counts?.config ?? null} />}
       </div>
     </main>
   );

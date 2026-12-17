@@ -209,3 +209,11 @@ table.data th { font-weight: 600; color: var(--ds-text-subtle, #44546f); font-si
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
 }
+
+/* Which types count: three short groups of checkboxes. */
+.picker { display: grid; gap: 8px; }
+.picks { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.pick { border: 1px solid var(--ds-border, #dcdfe4); border-radius: 3px; padding: 8px 12px 10px; margin: 0; min-width: 0; }
+.pick legend { font-weight: 600; padding: 0 4px; }
+.pick p { margin: 0 0 6px; font-size: 12px; }
+.check { display: flex; gap: 6px; align-items: center; padding: 2px 0; }

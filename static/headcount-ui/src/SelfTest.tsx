@@ -12,7 +12,7 @@ function Bar({ label, value, kw, note }: { label: string; value: number; kw?: bo
   );
 }
 
-export function SelfTest({ sample }: { sample: boolean }) {
+export function SelfTest({ sample, note }: { sample: boolean; note: string | null }) {
   const [res, setRes] = useState<Result | null>(null);
   const [state, setState] = useState<'loading' | 'idle' | 'running'>('loading');
   const [error, setError] = useState<string | null>(null);
@@ -42,7 +42,9 @@ export function SelfTest({ sample }: { sample: boolean }) {
       {error && <div className="banner error" role="alert"><div className="grow"><strong>{error}</strong></div></div>}
       {state === 'loading' && <div className="skeleton" style={{ width: '40%' }} />}
       {!res && state === 'idle' && <div className="card"><h3>No test has run on this project yet.</h3><p className="muted" style={{ margin: '4px 0 12px' }}>The test uses up to 100 requests that already have an idea, picked by a fixed rule. Press Run the test; it takes under a minute.</p></div>}
-      {res && (
+      {!sample && note && !res && <div className="banner" role="status"><div className="grow"><strong>{note}</strong>The test replays requests that already have an idea, so it needs some to start from.</div></div>}
+      {res && res.tooFew && <div className="card"><h3>{res.message}</h3><p className="muted" style={{ margin: '4px 0 0' }}>The test replays requests that already have an idea. Link more requests to ideas, then run it again.</p></div>}
+      {res && !res.tooFew && (
         <>
           <div className="card">
             <h3>First pick, {res.n} requests</h3>
@@ -68,9 +70,9 @@ export function SelfTest({ sample }: { sample: boolean }) {
               <tbody>
                 {res.misses.map((m) => (
                   <tr key={m.request}>
-                    <td><a href={m.url ?? SOURCE + m.request} target="_blank" rel="noreferrer">{m.request}</a><div>{m.title}</div></td>
-                    <td>{m.picked ? <><a href={SOURCE + m.picked.key} target="_blank" rel="noreferrer">{m.picked.key}</a><div>{m.picked.title}</div></> : <span className="muted">No match</span>} {m.inTop3 && <span className="lozenge success">In top 3</span>}</td>
-                    <td><a href={SOURCE + m.truth.key} target="_blank" rel="noreferrer">{m.truth.key}</a><div>{m.truth.title}</div></td>
+                    <td>{sample ? <a href={m.url ?? SOURCE + m.request} target="_blank" rel="noreferrer">{m.request}</a> : <b>{m.request}</b>}<div>{m.title}</div></td>
+                    <td>{m.picked ? <>{sample ? <a href={SOURCE + m.picked.key} target="_blank" rel="noreferrer">{m.picked.key}</a> : <b>{m.picked.key}</b>}<div>{m.picked.title}</div></> : <span className="muted">No match</span>} {m.inTop3 && <span className="lozenge success">In top 3</span>}</td>
+                    <td>{sample ? <a href={SOURCE + m.truth.key} target="_blank" rel="noreferrer">{m.truth.key}</a> : <b>{m.truth.key}</b>}<div>{m.truth.title}</div></td>
                   </tr>
                 ))}
               </tbody>

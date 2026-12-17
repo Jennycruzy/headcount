@@ -1,13 +1,23 @@
 'use strict';
 // Small text helpers.
 
-/** Plain text of an Atlassian Document Format body (or a string). */
+const INLINE = new Set(['text', 'mention', 'emoji', 'inlineCard', 'status', 'date', 'hardBreak']);
+
+/**
+ * Plain text of an Atlassian Document Format body (or a string, which older projects return). Paragraphs, list items and table cells
+ * are kept apart by a space, so words from two lines never run together. Empty, missing or malformed bodies give ''.
+ */
 function adfText(node) {
   if (!node) return '';
   if (typeof node === 'string') return node;
+  if (typeof node !== 'object') return '';
   if (node.type === 'text') return node.text || '';
-  const inner = (node.content || []).map(adfText).join(node.type === 'doc' ? '\n' : '');
-  return inner;
+  if (node.type === 'hardBreak') return ' ';
+  if (node.type === 'mention' || node.type === 'emoji' || node.type === 'status') return (node.attrs && (node.attrs.text || node.attrs.shortName)) || '';
+  if (node.type === 'inlineCard') return (node.attrs && node.attrs.url) || '';
+  const parts = (Array.isArray(node.content) ? node.content : []).map(adfText);
+  const inline = (Array.isArray(node.content) ? node.content : []).every((c) => c && INLINE.has(c.type));
+  return parts.join(inline ? '' : ' ');
 }
 
 /** The text a request is matched on: its summary and a trimmed description. Sample pointers are not text. */

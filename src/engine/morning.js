@@ -16,7 +16,7 @@ const MATCH_TIMEOUT_MS = 20000;
 const proposalOf = (m) => ({ key: m.key, title: m.title, score: Math.round(m.score * 1000) / 1000 });
 
 /** Open requests that have no link to an idea and no card yet. */
-async function findCandidates({ jira, store, project }) {
+async function findCandidates({ jira, store, project, config = null }) {
   const { issues } = await jira.search({
     jql: `project = "${project}" AND statusCategory != Done`,
     fields: ['summary', 'description', 'status', 'labels', 'issuelinks', 'issuetype', 'reporter', 'votes', 'comment', 'created'],
@@ -25,8 +25,8 @@ async function findCandidates({ jira, store, project }) {
   const have = new Set((await store.list('match')).map((m) => m.id));
   const out = [];
   for (const raw of issues) {
-    const issue = toIssue(raw);
-    if (issue.isIdea || parentsOf(issue).length || have.has(issue.key)) continue;
+    const issue = toIssue(raw, { config });
+    if (!issue.isRequest || parentsOf(issue).length || have.has(issue.key)) continue;
     out.push({ issue, description: raw.fields.description });
   }
   return out;
@@ -36,9 +36,9 @@ async function findCandidates({ jira, store, project }) {
  * Matches the requests that have no card yet and stores one card each.
  * A request that takes the matcher too long is left for the next run (H002).
  */
-async function buildQueue({ jira, store, embedder, index, project, now = () => new Date().toISOString(), limit = 200, timeoutMs = MATCH_TIMEOUT_MS, answers = new Map() }) {
+async function buildQueue({ jira, store, embedder, index, project, config = null, now = () => new Date().toISOString(), limit = 200, timeoutMs = MATCH_TIMEOUT_MS, answers = new Map() }) {
   if (!index.docs.length) throw new HeadcountError('H004', project);
-  const candidates = (await findCandidates({ jira, store, project })).slice(0, limit);
+  const candidates = (await findCandidates({ jira, store, project, config })).slice(0, limit);
   const rejected = new Map((await store.list('rejected')).map((r) => [r.id, new Set(r.value)]));
   let matched = 0;
   let timedOut = 0;
@@ -78,10 +78,10 @@ async function queueSummary({ store, project }) {
 /** What a person learns after deciding on a card that has a public answer. */
 const answerFor = (card, ideaKey) => (card.answer ? { key: card.answer.idea, source: card.answer.source, title: card.answer.title, url: card.answer.url || null, matched: card.answer.idea === ideaKey } : null);
 
-async function loadRecord(store, jira, ideaKey, now) {
+async function loadRecord(store, jira, ideaKey, now, config = null) {
   const stored = await store.get('idea_count', ideaKey);
   if (stored) return stored;
-  const { issues } = await readIssues({ jira, projects: [ideaKey.split('-')[0]] });
+  const { issues } = await readIssues({ jira, projects: [ideaKey.split('-')[0]], config });
   const { records } = countProject(issues, now);
   const found = records.find((r) => r.idea === ideaKey);
   if (!found) throw new HeadcountError('H004', ideaKey);
@@ -99,15 +99,15 @@ async function writeCountProperty(jira, record) {
 }
 
 /** Approve: write the link as the person, add the request's people to the idea, remember how to undo it. */
-async function approve({ jira, userJira, store, requestKey, ideaKey, by, now = () => new Date().toISOString() }) {
+async function approve({ jira, userJira, store, requestKey, ideaKey, by, config = null, now = () => new Date().toISOString() }) {
   const card = await store.get('match', requestKey);
   if (!card) throw new Error(`No card for ${requestKey}`);
   if (card.state === 'approved' && card.idea === ideaKey) return { ok: true, already: true, idea: ideaKey, undoId: card.undoId, answer: answerFor(card, ideaKey) };
   const at = now();
-  const before = await loadRecord(store, jira, ideaKey, at);
+  const before = await loadRecord(store, jira, ideaKey, at, config);
   const link = await writeLink({ jira: userJira, requestKey, ideaKey, approval: { by, at, via: 'queue' } });
   const { issues } = await jira.search({ jql: `key = "${requestKey}"`, fields: ['summary', 'status', 'labels', 'issuelinks', 'issuetype', 'reporter', 'votes', 'comment', 'created'], properties: [SOURCE_PROPERTY] });
-  const request = toIssue(issues[0]);
+  const request = toIssue(issues[0], { config });
   const after = addRequest(before, request, at);
   const undoId = `${requestKey}>${ideaKey}@${at}`;
   await store.set('idea_count', ideaKey, after);
@@ -121,7 +121,7 @@ async function approve({ jira, userJira, store, requestKey, ideaKey, by, now = (
 }
 
 /** Undo: remove the link and put the counts back exactly as they were. */
-async function undo({ jira, userJira, store, undoId, now = () => new Date().toISOString() }) {
+async function undo({ jira, userJira, store, undoId, config = null, now = () => new Date().toISOString() }) {
   const u = await store.get('undo', undoId);
   if (!u) throw new Error('Nothing to undo');
   await removeLinks({ jira: userJira, requestKey: u.request, ideaKey: u.idea });
@@ -130,7 +130,7 @@ async function undo({ jira, userJira, store, undoId, now = () => new Date().toIS
   if (current && JSON.stringify(current) === JSON.stringify(u.after)) {
     restored = u.before;
   } else {
-    const { issues } = await readIssues({ jira, projects: [u.idea.split('-')[0]] });
+    const { issues } = await readIssues({ jira, projects: [u.idea.split('-')[0]], config });
     restored = countProject(issues, now()).records.find((r) => r.idea === u.idea) || u.before;
   }
   await store.set('idea_count', u.idea, restored);
@@ -158,7 +158,7 @@ async function reject({ store, index, requestKey, ideaKey }) {
 }
 
 /** "New idea": create the idea from the request, link the request to it, and count the request's people on it. */
-async function newIdea({ jira, userJira, store, embedder, requestKey, title, ideaType, by, now = () => new Date().toISOString() }) {
+async function newIdea({ jira, userJira, store, embedder, requestKey, title, ideaType, by, config = null, now = () => new Date().toISOString() }) {
   const card = await store.get('match', requestKey);
   if (!card) throw new Error(`No card for ${requestKey}`);
   const at = now();
@@ -167,7 +167,7 @@ async function newIdea({ jira, userJira, store, embedder, requestKey, title, ide
   await store.set('idea_extra', `${card.project}:${ideaKey}`, { key: ideaKey, title, vec: packVector(vec) });
   const link = await writeLink({ jira: userJira, requestKey, ideaKey, approval: { by, at, via: 'new idea' } });
   const { issues } = await jira.search({ jql: `key = "${requestKey}"`, fields: ['summary', 'status', 'labels', 'issuelinks', 'issuetype', 'reporter', 'votes', 'comment', 'created'], properties: [SOURCE_PROPERTY] });
-  const request = toIssue(issues[0]);
+  const request = toIssue(issues[0], { config });
   const empty = { idea: ideaKey, own: new Set(), people: new Set(), votes: 0, votesOnClosed: 0, votesOnLinked: 0, requests: [], closed: 0, linkedOpen: 0 };
   const record = addRequest(toRecord(empty, at), request, at);
   await store.set('idea_count', ideaKey, record);

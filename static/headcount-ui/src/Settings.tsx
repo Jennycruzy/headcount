@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 import { call } from './api';
+import { Config, WhatCounts } from './TypePicker';
 
 type SettingsState = { project: string; weeklySpace: string; lastWeekly: null | { week: string; state: string; title: string | null; space: string }; graphConnected: boolean };
 type Written = { title?: string; week?: string; already?: boolean; ideasMoved?: number };
 
-export function Settings() {
+export function Settings({ own, project, config }: { own: boolean; project: string; config: Config | null }) {
   const [s, setS] = useState<SettingsState | null>(null);
   const [space, setSpace] = useState('');
   const [note, setNote] = useState<{ kind: 'info' | 'error' | 'success'; text: string } | null>(null);
@@ -36,7 +37,8 @@ export function Settings() {
     <div>
       <div className="head"><div><h2>Settings</h2><p>Where Headcount writes its weekly page, and whether the Teamwork Graph is connected.</p></div></div>
       {note && <div className={`banner${note.kind === 'error' ? ' error' : ''}`} role={note.kind === 'error' ? 'alert' : 'status'}><div className="grow"><strong>{note.text}</strong></div></div>}
-      <div className="card">
+      {own && <WhatCounts project={project} config={config} />}
+      <div className="card" style={{ marginTop: 16 }}>
         <h3>Weekly page</h3>
         <p className="muted" style={{ margin: '4px 0 12px' }}>Once a week Headcount writes "Demand this week" to a Confluence space: the ideas that gained the most people, repeat ideas found, and the requests still unmatched. Plain text.</p>
         <label htmlFor="space" style={{ display: 'block', fontWeight: 600, marginBottom: 4 }}>Confluence space key</label>

@@ -7,11 +7,11 @@ const { SOURCE_PROPERTY, toIssue, countIdeas, toRecord, toProperty, rank } = req
 const FIELDS = ['summary', 'status', 'resolution', 'labels', 'issuelinks', 'issuetype', 'reporter', 'votes', 'comment', 'created'];
 
 /** Reads every issue of the projects the way counting needs them. */
-async function readIssues({ jira, projects }) {
+async function readIssues({ jira, projects, config = null }) {
   const jql = `project in (${projects.map((p) => `"${p}"`).join(',')})`;
   const { issues, truncated } = await jira.search({ jql, fields: FIELDS, properties: [SOURCE_PROPERTY] });
   const map = new Map();
-  for (const raw of issues) map.set(raw.key, toIssue(raw));
+  for (const raw of issues) map.set(raw.key, toIssue(raw, { config }));
   return { issues: map, truncated };
 }
 
@@ -34,9 +34,9 @@ function rankMoves(records) {
  * Recover for the chosen projects. Writes idea_count (storage) and the `headcount` property on each idea
  * (read back; a failed write keeps the count in storage and reports H003 for that idea).
  */
-async function recover({ jira, store, projects, now = () => new Date().toISOString(), onProgress = async () => {}, runId, writeProperties = true, afterCount = null }) {
+async function recover({ jira, store, projects, config = null, now = () => new Date().toISOString(), onProgress = async () => {}, runId, writeProperties = true, afterCount = null }) {
   const started = now();
-  const { issues, truncated } = await readIssues({ jira, projects });
+  const { issues, truncated } = await readIssues({ jira, projects, config });
   const { records, deadEnds, chainsWalked } = countProject(issues, started);
   if (!records.length) throw new HeadcountError('H004', projects.join(','));
   // The caller may publish what was counted (the Teamwork Graph) while the issues are still in hand.

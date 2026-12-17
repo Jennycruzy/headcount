@@ -94,6 +94,18 @@ function createJira(request, route, options = {}) {
       }
     },
 
+    /** How many issues match a JQL, from Jira's own count (one call, whatever the project's size). */
+    async count(jql) {
+      const res = await readJson(await post(route`/rest/api/3/search/approximate-count`, { jql }));
+      return (res && res.count) || 0;
+    },
+
+    /** The names of every issue link type on the site. */
+    async linkTypeNames() {
+      const res = await readJson(await call(route`/rest/api/3/issueLinkType`));
+      return (res.issueLinkTypes || []).map((t) => t.name);
+    },
+
     /** Creates up to 50 issues in one call; returns their keys in order. */
     async bulkCreate(project, issueType, items) {
       if (!items.length) return [];
@@ -209,6 +221,7 @@ function createJira(request, route, options = {}) {
 const mapLink = (l) => ({
   id: l.id,
   type: l.type && l.type.name,
+  symmetric: !!(l.type && l.type.inward && l.type.inward === l.type.outward),
   direction: l.outwardIssue ? 'outward' : 'inward',
   key: (l.outwardIssue || l.inwardIssue).key,
 });

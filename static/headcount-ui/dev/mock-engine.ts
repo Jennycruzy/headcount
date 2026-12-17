@@ -83,6 +83,12 @@ const handlers: Record<string, (p: Any) => Any> = {
   getSettings: () => ({ ok: true, project: 'DEMO', weeklySpace: weekly.space, lastWeekly: weekly.last, graphConnected: params.get('graph') === '1' }),
   saveSettings: (p) => { weekly.space = String(p.weeklySpace || '').trim(); return { ok: true, project: 'DEMO', weeklySpace: weekly.space, lastWeekly: weekly.last }; },
   writeWeekly: () => { weekly.last = { week: '2026-W51', state: 'written', title: 'Demand this week in DEMO, week of 2026-12-14', space: weekly.space }; return { ok: true, title: weekly.last.title }; },
+  projectShape: () => ({
+    ok: true, project: 'DEMO', minIdeas: 10, minLinks: 20, saved: null, linkTypes: ['Duplicate', 'Relates'],
+    types: [{ name: 'Epic', subtask: false, issues: 39 }, { name: 'Story', subtask: false, issues: 84 }, { name: 'Bug', subtask: false, issues: 36 }, { name: 'Task', subtask: false, issues: 0 }, { name: 'Subtask', subtask: true, issues: 0 }],
+    defaults: { ideaTypes: ['Epic'], requestTypes: ['Story', 'Bug', 'Task'], linkTypes: ['Duplicate', 'Relates'] },
+  }),
+  saveConfig: () => ({ ok: true, job: { id: 'job-index', state: 'done' } }),
   evidence: (p) => evidence(p.issue),
   match: (p) => ((out.demo as Any)[p.title] ?? { matches: [], confidence: 'no match', noMatch: true, ideas: 302, tookMs: 0 }),
 };

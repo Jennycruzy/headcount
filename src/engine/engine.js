@@ -17,6 +17,7 @@ const { layoutClusters } = require('./layout');
 const { unpackVector } = require('../matcher/vectors');
 const { commentText } = require('./graph');
 const { writeWeekly, NO_SPACE } = require('./weekly');
+const { chooseDefaults, normalize: normalizeConfig, quoteJql, smallProject, MIN_IDEAS, MIN_LINKS } = require('./config');
 const { whichIdea: findIdea, repeatIdeas: findRepeats, demandShift: shiftOf } = require('./demand');
 
 function createEngine(deps) {
@@ -24,6 +25,8 @@ function createEngine(deps) {
   // The bundled public data, split into the team's backlog and the requests held back for the morning queue.
   const prepared = prepareSample(deps.snapshot, deps.vectors, deps.split);
   const { snapshot, vectors } = prepared;
+  const MIN_IDEAS_RUN = deps.minIdeas === undefined ? MIN_IDEAS : deps.minIdeas;
+  const MIN_LINKS_RUN = deps.minLinks === undefined ? MIN_LINKS : deps.minLinks;
   const now = deps.now || (() => new Date().toISOString());
   const newId = deps.newId || (() => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`);
   let planCache = null;
@@ -141,6 +144,11 @@ function createEngine(deps) {
 
   // ---- recover, queue, self-test, index ----
   const projectsOf = async (p) => ((await store.get('settings', `project:${p}`)) || {}).projects || [p];
+  /** Which issue types are ideas and requests in a project the team brought: what the person picked, or null for the sample. */
+  const configOf = async (p) => {
+    const s = (await store.get('settings', `project:${p}`)) || {};
+    return s.mode === 'own' && s.config ? s.config : null;
+  };
 
   async function startRecover(payload, ctx) {
     return guard(async () => ({ ok: true, job: await startJob('recover', { project: project(ctx) }) }));
@@ -156,26 +164,57 @@ function createEngine(deps) {
         }));
         graphResult = await deps.graph.publish(items, { deadline: Date.now() + (JOB_SECONDS - 60) * 1000 });
       } : null;
-      const run = await recover({ jira, store, projects, now, runId: payload.jobId, afterCount, onProgress: (progress) => updateJob(payload.jobId, { progress }) });
+      const run = await recover({ jira, store, projects, config: await configOf(payload.project), now, runId: payload.jobId, afterCount, onProgress: (progress) => updateJob(payload.jobId, { progress }) });
       return { graph: graphResult && { ok: graphResult.ok, code: graphResult.code || null, written: graphResult.written, total: graphResult.total, partial: !!graphResult.partial }, run: run.id, ideas: run.ideas, chainsWalked: run.chainsWalked, requestsAdded: run.requestsAdded, peopleAdded: run.peopleAdded, votesOnClosed: run.votesOnClosed, deadEnds: run.deadEnds.length, propertyFailures: run.propertyFailures, moves: run.moves, truncated: run.truncated, code: run.propertyFailures.length ? 'H003' : null };
     });
   }
 
+  /**
+   * What a project looks like before anything is counted: its issue types with how many issues each has, the defaults chosen
+   * from them (which types are ideas, which are requests, which links count), and what was picked before.
+   * Reads counts only, so it is quick on a project of any size.
+   */
+  async function projectShape(payload, ctx) {
+    return guard(async () => {
+      const p = String((payload && payload.project) || project(ctx)).trim().toUpperCase();
+      const info = await jira.project(p);
+      const types = (info.issueTypes || []).filter((t) => t && t.name).map((t) => ({ name: t.name, subtask: !!t.subtask }));
+      const defaults = chooseDefaults(types);
+      const saved = (await store.get('settings', `project:${project(ctx)}`)) || {};
+      const withCounts = [];
+      for (const t of types.slice(0, 20)) withCounts.push({ ...t, issues: await jira.count(`project = ${quoteJql(p)} AND issuetype = ${quoteJql(t.name)}`) });
+      return { ok: true, project: p, types: withCounts, defaults, saved: saved.config || null, linkTypes: await jira.linkTypeNames().catch(() => defaults.linkTypes), minIdeas: MIN_IDEAS_RUN, minLinks: MIN_LINKS_RUN };
+    });
+  }
   async function useMyBacklog(payload, ctx) {
     return guard(async () => {
       const p = project(ctx);
-      await jira.project(p);
+      const info = await jira.project(p);
       const projects = (payload && payload.projects && payload.projects.length ? payload.projects : [p]).map(String).slice(0, 5);
-      await store.set('settings', `project:${p}`, { mode: 'own', project: p, projects });
-      return { ok: true, job: await startJob('index', { project: p }) };
+      const defaults = chooseDefaults((info.issueTypes || []).map((t) => ({ name: t.name, subtask: !!t.subtask })));
+      const config = normalizeConfig(payload && payload.config, defaults);
+      await store.set('settings', `project:${p}`, { mode: 'own', project: p, projects, config });
+      return { ok: true, config, job: await startJob('index', { project: p }) };
+    });
+  }
+  /** Changes which types count as ideas and requests and which links count, then reads the ideas again. */
+  async function saveConfig(payload, ctx) {
+    return guard(async () => {
+      const p = project(ctx);
+      const settings = (await store.get('settings', `project:${p}`)) || {};
+      if (settings.mode !== 'own') return { ok: false, code: 'sample-mode', message: 'The sample backlog uses fixed rules. Choose Use my backlog to pick your own.' };
+      const config = normalizeConfig(payload && payload.config, settings.config);
+      await store.set('settings', `project:${p}`, { ...settings, config });
+      return { ok: true, config, job: await startJob('index', { project: p }) };
     });
   }
   async function indexJob(payload, jira) {
     await runJob(payload, async () => {
       const projects = await projectsOf(payload.project);
       let indexed = 0;
-      for (const pr of projects) indexed += (await indexIdeas({ jira, store, embedder: await deps.embedder(), project: pr })).indexed;
-      return { indexed };
+      const config = await configOf(payload.project);
+      for (const pr of projects) indexed += (await indexIdeas({ jira, store, embedder: await deps.embedder(), project: pr, config })).indexed;
+      return { indexed, minIdeas: MIN_IDEAS, tooFew: indexed < MIN_IDEAS_RUN };
     });
   }
 
@@ -186,7 +225,8 @@ function createEngine(deps) {
     await runJob(payload, async () => {
       const p = payload.project;
       const index = await getIndex({ store, snapshot, vectors, project: p });
-      const r = await buildQueue({ jira, store, embedder: await deps.embedder(), index, project: p, now, answers: await heldAnswers(p) });
+      const r = await buildQueue({ jira, store, embedder: await deps.embedder(), index, project: p, config: await configOf(p), now, answers: await heldAnswers(p) });
+      await store.set('settings', `queue:${p}`, { ideas: index.docs.length, at: now() });
       return r;
     });
   }
@@ -202,11 +242,15 @@ function createEngine(deps) {
     return out;
   }
   async function queueList(payload, ctx) {
-    return guard(async () => ({ ok: true, cards: await listQueue({ store, project: project(ctx) }), summary: await queueSummary({ store, project: project(ctx) }) }));
+    return guard(async () => {
+      const p = project(ctx);
+      const meta = await store.get('settings', `queue:${p}`);
+      return { ok: true, cards: await listQueue({ store, project: p }), summary: await queueSummary({ store, project: p }), note: meta ? smallProject({ ideas: meta.ideas }, { minIdeas: MIN_IDEAS_RUN }).ranking : null };
+    });
   }
   async function approveCard(payload, ctx, { graphVia = 'direct' } = {}) {
     return guard(async () => {
-      const out = await approve({ jira, userJira: deps.userJira, store, requestKey: payload.request, ideaKey: payload.idea, by: accountId(ctx), now });
+      const out = await approve({ jira, userJira: deps.userJira, store, requestKey: payload.request, ideaKey: payload.idea, by: accountId(ctx), config: await configOf(project(ctx)), now });
       if (out.ok && !out.already && deps.graph) out.graph = await tellGraph({ request: payload.request, idea: payload.idea, people: out.people, via: graphVia });
       return out;
     });
@@ -223,8 +267,8 @@ function createEngine(deps) {
     const r = await deps.graph.publish([{ idea, title, people, requests: [{ key: request, title: card && card.title, url: card && card.sourceUrl, people: card && card.people }] }]);
     return { ok: r.ok, via: 'direct', code: r.code || null, message: r.message || null };
   }
-  async function undoCard(payload) {
-    return guard(() => undo({ jira, userJira: deps.userJira, store, undoId: payload.undoId, now }));
+  async function undoCard(payload, ctx) {
+    return guard(async () => undo({ jira, userJira: deps.userJira, store, undoId: payload.undoId, config: await configOf(project(ctx)), now }));
   }
   async function rejectCard(payload, ctx) {
     return guard(async () => reject({ store, index: await getIndex({ store, snapshot, vectors, project: project(ctx) }), requestKey: payload.request, ideaKey: payload.idea }));
@@ -234,7 +278,9 @@ function createEngine(deps) {
     return guard(async () => {
       const p = project(ctx);
       const info = await jira.project(p);
-      return newIdea({ jira, userJira: deps.userJira, store, embedder: await deps.embedder(), requestKey: payload.request, title: String(payload.title || '').slice(0, 200), ideaType: chooseTypes(info).idea, by: accountId(ctx), now });
+      const config = await configOf(p);
+      const ideaType = (config && config.ideaTypes[0]) || chooseTypes(info).idea;
+      return newIdea({ jira, userJira: deps.userJira, store, embedder: await deps.embedder(), requestKey: payload.request, title: String(payload.title || '').slice(0, 200), ideaType, config, by: accountId(ctx), now });
     });
   }
 
@@ -245,7 +291,7 @@ function createEngine(deps) {
     await runJob(payload, async () => {
       const p = payload.project;
       const index = await getIndex({ store, snapshot, vectors, project: p });
-      const result = await selfTest({ jira, embedder: await deps.embedder(), index, projects: await projectsOf(p), onProgress: (progress) => updateJob(payload.jobId, { progress }) });
+      const result = await selfTest({ jira, embedder: await deps.embedder(), index, projects: await projectsOf(p), config: await configOf(p), minLinks: MIN_LINKS_RUN, onProgress: (progress) => updateJob(payload.jobId, { progress }) });
       await store.set('selftest_run', payload.jobId, { id: payload.jobId, at: now(), ...result });
       await store.set('settings', `last_selftest:${p}`, payload.jobId);
       return { run: payload.jobId, ...result };
@@ -272,8 +318,10 @@ function createEngine(deps) {
       const rows = (await store.list('idea_count')).map((r) => r.value).filter((r) => keyMap.has(r.idea) || settings.mode === 'own');
       const lastId = await store.get('settings', `last_recover:${(settings.projects || [p]).join(',')}`);
       const last = lastId ? await store.get('recover_run', lastId) : null;
+      const own = settings.mode === 'own';
+      const small = own ? smallProject({ ideas: rows.length, links: rows.reduce((a, r) => a + r.closedRequests + r.linkedRequests, 0) }, { minIdeas: MIN_IDEAS_RUN, minLinks: MIN_LINKS_RUN }) : { ranking: null, selftest: null };
       return {
-        ok: true, mode: settings.mode || null,
+        ok: true, mode: settings.mode || null, config: own ? settings.config || null : null, notes: small,
         ideas: rows.map((r) => ({ key: r.idea, source: keyMap.get(r.idea) || null, people: r.people.length, own: r.ownPeople, votes: r.votes, votesNotCounted: r.votesOnClosed + r.votesOnLinked, closed: r.closedRequests, linked: r.linkedRequests })),
         lastRecover: last ? { id: last.id, finished: last.finished, ideas: last.ideas, requestsAdded: last.requestsAdded, peopleAdded: last.peopleAdded, deadEnds: last.deadEnds, propertyFailures: last.propertyFailures } : null,
       };
@@ -289,7 +337,7 @@ function createEngine(deps) {
   async function evidence(payload, ctx) {
     return guard(async () => {
       const key = payload.issue || (ctx && ctx.extension && ctx.extension.issue && ctx.extension.issue.key);
-      return getEvidence({ jira: deps.userJira || jira, store, ideaKey: key });
+      return getEvidence({ jira: deps.userJira || jira, store, ideaKey: key, config: await configOf(project(ctx)) });
     });
   }
 
@@ -428,7 +476,7 @@ function createEngine(deps) {
     return out;
   }
 
-  const resolvers = { getSettings, saveSettings, writeWeekly: writeWeeklyNow, layout, workspace, startSample, loadStatus, startRecover, useMyBacklog, startQueue, queueList, approve: approveCard, undo: undoCard, reject: rejectCard, draftTitle, createIdea, startSelfTest, lastSelfTest, jobStatus, counts, evidence };
+  const resolvers = { projectShape, saveConfig, getSettings, saveSettings, writeWeekly: writeWeeklyNow, layout, workspace, startSample, loadStatus, startRecover, useMyBacklog, startQueue, queueList, approve: approveCard, undo: undoCard, reject: rejectCard, draftTitle, createIdea, startSelfTest, lastSelfTest, jobStatus, counts, evidence };
 
   /** The queue consumer: one entry point for every job. */
   async function consume(event) {

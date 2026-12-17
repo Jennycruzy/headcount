@@ -40,7 +40,7 @@ function createFakeJira(options = {}) {
   function addIssue(project, fields, extra = {}) {
     const key = nextKey(project);
     const issue = {
-      key, project, props: {}, created: '2026-12-16T10:00:00.000+0000',
+      key, project, props: {}, created: extra.created || '2026-12-16T10:00:00.000+0000',
       fields: { summary: fields.summary, description: fields.description || null, labels: fields.labels || [], issuetype: typeof fields.issuetype === 'string' ? { name: fields.issuetype } : fields.issuetype, status: { name: NEW.name, statusCategory: { key: NEW.key } }, resolution: null, votes: { votes: 0 }, reporter: { accountId: 'app-1', accountType: 'app' }, comment: { comments: [] }, ...extra },
     };
     issues.set(key, issue);
@@ -72,13 +72,17 @@ function createFakeJira(options = {}) {
     const keyEq = /key = "([^"]+)"/.exec(jql);
     const label = /labels = "([^"]+)"\s*(?:$|\))/.exec(jql.replace(/ OR .*$/, ')'));
     const notDone = /statusCategory != Done/.test(jql);
-    const ideaClause = /issuetype in \("Idea", "Suggestion"\)/.test(jql);
+    const typeIn = /issuetype in \(([^)]*)\)/.exec(jql);
+    const typeNames = typeIn ? typeIn[1].split(',').map((x) => x.trim().replace(/^"|"$/g, '').replace(/\\(.)/g, '$1')) : null;
+    const typeEq = /issuetype = "((?:[^"\\]|\\.)*)"/.exec(jql);
+    const orLabel = /labels = "headcount-idea" OR issuetype in/.test(jql);
     return (issue) => {
       if (set && !set.includes(issue.project)) return false;
       if (keyIn && !keyIn[1].split(',').map((x) => x.trim().replace(/"/g, '')).includes(issue.key)) return false;
       if (keyEq && issue.key !== keyEq[1]) return false;
       if (notDone && issue.fields.status.statusCategory.key === 'done') return false;
-      if (ideaClause) { const hasLabel = issue.fields.labels.includes('headcount-idea'); return hasLabel || ['Idea', 'Suggestion'].includes(issue.fields.issuetype.name); }
+      if (typeEq && issue.fields.issuetype.name !== typeEq[1].replace(/\\(.)/g, '$1')) return false;
+      if (typeNames) { const hasLabel = orLabel && issue.fields.labels.includes('headcount-idea'); return hasLabel || typeNames.includes(issue.fields.issuetype.name); }
       if (label && !/ AND labels = "headcount-idea"/.test(jql) && !issue.fields.labels.includes(label[1])) return false;
       return true;
     };
@@ -108,6 +112,10 @@ function createFakeJira(options = {}) {
       });
       const end = start + size;
       return response(200, { issues: page, ...(end < all.length ? { nextPageToken: String(end) } : { isLast: true }) });
+    }
+    if (path === '/rest/api/3/search/approximate-count' && method === 'POST') {
+      const match = evaluate(body.jql);
+      return response(200, { count: [...issues.values()].filter(match).length });
     }
     if (path === '/rest/api/3/issue/bulk' && method === 'POST') {
       if (body.issueUpdates.length > maxBulk) return response(400, { errors: [{ message: 'too many' }] });
