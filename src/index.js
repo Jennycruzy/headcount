@@ -76,6 +76,7 @@ exports.demandShift = (payload, context) => engine.actions.demandShift(payload |
 exports.findRepeatIdeas = (payload, context) => engine.actions.findRepeatIdeas(payload || {}, context);
 exports.approveMatch = (payload, context) => engine.actions.approveMatch(payload || {}, context);
 exports.recoverDemand = (payload, context) => engine.actions.recoverDemand(payload || {}, context);
+exports.mergeIdeas = (payload, context) => engine.actions.mergeIdeas(payload || {}, context);
 exports.draftIdea = (payload, context) => engine.actions.draftIdea(payload || {}, context);
 
 // ---- Teamwork Graph ----

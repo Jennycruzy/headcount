@@ -109,7 +109,7 @@ function countIdeas(issues) {
   // An open idea that "duplicates" another open idea has been merged into it: its people count under the other one.
   for (const issue of issues.values()) {
     issue.merged = false;
-    if (!issue.isIdea || issue.done) continue;
+    if (!issue.isIdea) continue;
     const target = issue.links.find((l) => l.direction === 'outward' && !l.symmetric && /duplicate/i.test(l.type || '') && issues.has(l.key) && issues.get(l.key).isIdea && !issues.get(l.key).done);
     if (!target) continue;
     // Two ideas that duplicate each other are not merged: nothing could be counted.

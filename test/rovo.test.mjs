@@ -25,7 +25,7 @@ describe('the agent and its actions in the manifest', () => {
   const actions = manifest.modules.action;
   const agent = manifest.modules['rovo:agent'][0];
   it('makes every action a GET with every input optional, as the site requires', () => {
-    expect(actions.map((a) => a.key).sort()).toEqual(['approve-match', 'demand-shift', 'draft-idea', 'find-repeat-ideas', 'recover-demand', 'which-idea', 'who-is-asking']);
+    expect(actions.map((a) => a.key).sort()).toEqual(['approve-match', 'demand-shift', 'draft-idea', 'find-repeat-ideas', 'merge-ideas', 'recover-demand', 'which-idea', 'who-is-asking']);
     for (const a of actions) {
       expect(a.actionVerb, a.key).toBe('GET');
       expect(Object.keys(a.inputs).length, a.key).toBeGreaterThan(0);
@@ -45,12 +45,12 @@ describe('the agent and its actions in the manifest', () => {
     expect(agent.skills).toBeUndefined();
     expect(agent.prompt).toMatch(/Never name an idea, a key, a person or a count that an action did not return/);
     expect(agent.prompt).toMatch(/call which-idea first/);
-    for (const w of ['approve-match', 'recover-demand', 'draft-idea']) expect(agent.prompt).toContain(w);
+    for (const w of ['approve-match', 'merge-ideas', 'recover-demand', 'draft-idea']) expect(agent.prompt).toContain(w);
     expect(agent.prompt).toMatch(/Never set confirm yes on your own/);
     expect(agent.conversationStarters.length).toBeGreaterThan(1);
   });
   it('says in each write action\'s description that it needs the person\'s yes', () => {
-    for (const k of ['approve-match', 'recover-demand']) expect(actions.find((a) => a.key === k).description).toMatch(/confirm yes/);
+    for (const k of ['approve-match', 'merge-ideas', 'recover-demand']) expect(actions.find((a) => a.key === k).description).toMatch(/confirm yes/);
   });
   it('sets the Rovo tag for the app', () => {
     expect(manifest.app.rovo.tag).toBeTruthy();

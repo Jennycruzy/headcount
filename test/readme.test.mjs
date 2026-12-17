@@ -57,6 +57,6 @@ describe('README', () => {
     for (const scope of manifest.permissions.scopes) expect(readme).toContain(`\`${scope}\``);
     const table = readme.split('## Why it only works on Atlassian')[1].split('## How it works')[0];
     expect(table).toContain(`First pick ${selftest.replay.firstPick}% against ${selftest.keyword.firstPick}%`);
-    expect(table).toContain(`${manifest.modules.action.length === 7 ? 'Seven' : 'WRONG'} Forge actions`);
+    expect(table).toContain(`${manifest.modules.action.length === 8 ? 'Eight' : 'WRONG'} Forge actions`);
   });
 });

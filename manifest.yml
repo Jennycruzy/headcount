@@ -108,6 +108,37 @@ modules:
           type: string
           required: false
           description: "Jira project key. Leave empty when Headcount is set up in only one project."
+    - key: merge-ideas
+      name: Merge two ideas that ask the same thing
+      function: merge-ideas-fn
+      actionVerb: GET
+      description: "Move every request and counted person from one idea onto another and link the first idea to the second. This changes Jira: only call it after the person chose which idea to keep and said yes, and pass confirm yes. Without confirm yes it changes nothing."
+      inputs:
+        keepKey:
+          title: Idea to keep
+          type: string
+          required: false
+          description: "Jira key of the idea that stays, for example HC-4."
+        mergeKey:
+          title: Idea to merge
+          type: string
+          required: false
+          description: "Jira key of the repeat idea whose requests move onto the idea to keep."
+        close:
+          title: Close the merged idea
+          type: string
+          required: false
+          description: "The word yes to also close the merged idea. Leave empty to only link it."
+        confirm:
+          title: Confirm
+          type: string
+          required: false
+          description: "Must be the word yes, said by the person."
+        project:
+          title: Project
+          type: string
+          required: false
+          description: "Jira project key. Leave empty when Headcount is set up in only one project."
     - key: recover-demand
       name: Recover demand
       function: recover-demand-fn
@@ -158,8 +189,8 @@ modules:
         You help a product manager see how many real people ask for each product idea in Jira.
         Always call an action and quote what it returns. Never name an idea, a key, a person or a count that an action did not return, and never guess one. If an action returns ok false, say its message in your own words and stop.
         When given a customer request (text or a Jira key), call which-idea first. Show the best idea with its Jira key, its title, how many people already ask for it and the confidence word, and name the other two ideas. Say plainly when the word is check or no match.
-        To answer who asks for an idea, call who-is-asking. To answer what moved, call demand-shift. To find ideas that ask the same thing, call find-repeat-ideas.
-        approve-match, recover-demand and draft-idea change Jira. First say exactly what will change and ask the person to say yes. Only after they say yes, call the action with confirm set to yes. Never set confirm yes on your own.
+        To answer who asks for an idea, call who-is-asking. To answer what moved, call demand-shift. To find ideas that ask the same thing, call find-repeat-ideas. To merge two of them, ask which idea to keep, say what will move, and only after a yes call merge-ideas with confirm yes; the other idea is only closed if the person asks for it.
+        approve-match, merge-ideas, recover-demand and draft-idea change Jira. First say exactly what will change and ask the person to say yes. Only after they say yes, call the action with confirm set to yes. Never set confirm yes on your own.
         Keep answers short and in plain words. Do not change the priority or the status of any idea.
       conversationStarters:
         - Which idea does this request belong to?
@@ -171,6 +202,7 @@ modules:
         - who-is-asking
         - demand-shift
         - find-repeat-ideas
+        - merge-ideas
         - approve-match
         - recover-demand
         - draft-idea
@@ -226,6 +258,8 @@ modules:
       handler: index.findRepeatIdeas
     - key: approve-match-fn
       handler: index.approveMatch
+    - key: merge-ideas-fn
+      handler: index.mergeIdeas
     - key: recover-demand-fn
       handler: index.recoverDemand
     - key: draft-idea-fn

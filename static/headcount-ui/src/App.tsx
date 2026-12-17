@@ -5,14 +5,15 @@ import { HowWeKnow } from './HowWeKnow';
 import { MapScreen } from './MapScreen';
 import { Panel } from './Panel';
 import { Queue } from './Queue';
+import { Repeats } from './Repeats';
 import { SelfTest } from './SelfTest';
 import { Settings } from './Settings';
 import { Cluster, Dataset, SAMPLE } from './model';
 import { Config } from './TypePicker';
 
-type Tab = 'map' | 'queue' | 'selftest' | 'how' | 'settings';
+type Tab = 'map' | 'queue' | 'repeats' | 'selftest' | 'how' | 'settings';
 type Context = { extension?: { type?: string; issue?: { key?: string }; project?: { key?: string } } };
-const TABS: [Tab, string][] = [['map', 'Demand Map'], ['queue', 'Morning queue'], ['selftest', 'Self-test'], ['how', 'How we know'], ['settings', 'Settings']];
+const TABS: [Tab, string][] = [['map', 'Demand Map'], ['queue', 'Morning queue'], ['repeats', 'Repeat ideas'], ['selftest', 'Self-test'], ['how', 'How we know'], ['settings', 'Settings']];
 
 export function App({ context }: { context: Context }) {
   const ext = context.extension;
@@ -132,6 +133,7 @@ function Page({ project, initialTab }: { project: string; initialTab: Tab | null
           ? <MapScreen data={sampleMode ? SAMPLE : own!} load={sampleMode ? load : null} counts={counts} jiraKey={keyOf} onOpenQueue={() => setTab('queue')} initialRecovered={!sampleMode} />
           : <div className="card"><h2>Count your ideas</h2><p className="muted" style={{ margin: '4px 0 12px' }}>Headcount has read your ideas. Press Count to find the people behind each one. It takes a minute on a large backlog.</p><button className="btn primary" onClick={countOwn} disabled={counting}>{counting ? 'Counting…' : 'Count my backlog'}</button></div>)}
         {tab === 'queue' && <Queue sample={!!sampleMode} ideaTitle={titleOf} />}
+        {tab === 'repeats' && <Repeats sample={!!sampleMode} />}
         {tab === 'selftest' && <SelfTest sample={!!sampleMode} note={counts?.notes?.selftest ?? null} />}
         {tab === 'how' && <HowWeKnow />}
         {tab === 'settings' && <Settings own={!sampleMode} project={ws.project} config={counts?.config ?? null} />}

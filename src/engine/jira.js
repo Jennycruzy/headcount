@@ -184,6 +184,17 @@ function createJira(request, route, options = {}) {
       throw new JiraError('Every transition to done was refused', 409, null);
     },
 
+    /** Reopens a closed issue through a transition that leads out of the done category. Returns the transition used, or null when it is not closed. */
+    async reopen(issue) {
+      const res = await readJson(await call(route`/rest/api/3/issue/${issue}/transitions`));
+      const options = (res.transitions || []).filter((t) => t.to && t.to.statusCategory && t.to.statusCategory.key !== 'done');
+      if (!options.length) return null;
+      const rank = (t) => (/re-?open/i.test(t.name) ? 0 : /^(to do|open|backlog)$/i.test(t.name) ? 1 : 2);
+      options.sort((a, b) => rank(a) - rank(b));
+      await call(route`/rest/api/3/issue/${issue}/transitions`, { method: 'POST', headers: JSON_HEADERS, body: JSON.stringify({ transition: { id: options[0].id } }) });
+      return { id: options[0].id, name: options[0].name };
+    },
+
     /** The Duplicate link type, whatever it is called on this site. Read once and remembered for ten minutes. */
     async duplicateLinkType() {
       if (linkTypeCache && clock() - linkTypeCache.at < 600000) return linkTypeCache.type;

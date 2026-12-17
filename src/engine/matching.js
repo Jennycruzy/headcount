@@ -42,7 +42,9 @@ async function getIndex({ store, snapshot, vectors, project }) {
     doc.linkedMeta.push({ key: e.value.request, title: e.value.title });
     doc.words = [...doc.words, ...words(e.value.title)];
   }
-  return createIndex(index.docs);
+  // An idea merged into another is no longer proposed or listed.
+  const hidden = new Set((await store.list('merged', `${project}:`)).map((e) => e.value.idea));
+  return createIndex(hidden.size ? index.docs.filter((d) => !hidden.has(d.key)) : index.docs);
 }
 
 const entryOf = (doc, project) => ({

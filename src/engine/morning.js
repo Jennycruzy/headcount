@@ -176,4 +176,4 @@ async function newIdea({ jira, userJira, store, embedder, requestKey, title, ide
   return { ok: true, idea: ideaKey, people: record.people.length, answer: answerFor(card, ideaKey) };
 }
 
-module.exports = { buildQueue, listQueue, queueSummary, approve, undo, reject, newIdea, findCandidates, ORDER, MATCH_TIMEOUT_MS };
+module.exports = { loadRecord, writeCountProperty, buildQueue, listQueue, queueSummary, approve, undo, reject, newIdea, findCandidates, ORDER, MATCH_TIMEOUT_MS };

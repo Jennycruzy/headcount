@@ -16,6 +16,7 @@ const { draftIdeaTitle } = require('./text');
 const { layoutClusters } = require('./layout');
 const { unpackVector } = require('../matcher/vectors');
 const { commentText } = require('./graph');
+const { preview: previewMerge, merge: runMerge, undoMerge } = require('./merge');
 const { writeWeekly, NO_SPACE } = require('./weekly');
 const { chooseDefaults, normalize: normalizeConfig, quoteJql, smallProject, MIN_IDEAS, MIN_LINKS } = require('./config');
 const { whichIdea: findIdea, repeatIdeas: findRepeats, demandShift: shiftOf } = require('./demand');
@@ -419,6 +420,11 @@ function createEngine(deps) {
       return createIdea({ request: key, title }, ctx);
     }),
   };
+  const yes = (v) => /^(yes|true)$/i.test(String(v || '').trim());
+  actions.mergeIdeas = (payload, context) => act(payload, context, async (project, ctx) => {
+    if (!saidYes(payload)) return { ...NEEDS_YES, message: 'This merges two ideas in Jira. Ask the person which idea to keep and which to merge into it, show what will move, and ask them to say yes. Then call this again with confirm set to "yes". Without it, nothing changes.' };
+    return mergeNow({ keep: payload.keepKey, other: payload.mergeKey, close: yes(payload.close) }, ctx);
+  });
   async function repeatIdeasOf(project, payload) {
     const { index } = await titlesOf(project);
     return findRepeats({ index, limit: Math.min(20, Number(payload && payload.limit) || 10) });
@@ -476,7 +482,28 @@ function createEngine(deps) {
     return out;
   }
 
-  const resolvers = { projectShape, saveConfig, getSettings, saveSettings, writeWeekly: writeWeeklyNow, layout, workspace, startSample, loadStatus, startRecover, useMyBacklog, startQueue, queueList, approve: approveCard, undo: undoCard, reject: rejectCard, draftTitle, createIdea, startSelfTest, lastSelfTest, jobStatus, counts, evidence };
+  // ---- merging repeat ideas: the same functions serve the buttons and the Rovo action ----
+  async function repeatIdeas(payload, ctx) {
+    return guard(async () => {
+      const p = project(ctx);
+      const { index } = await titlesOf(p);
+      const found = findRepeats({ index, limit: Math.min(50, Number(payload && payload.limit) || 20) });
+      const counts = new Map((await store.list('idea_count')).map((r) => [r.id, r.value]));
+      const people = (k) => (counts.has(k) ? counts.get(k).people.length : null);
+      return { ...found, pairs: found.pairs.map((x) => ({ ...x, a: { ...x.a, people: people(x.a.key) }, b: { ...x.b, people: people(x.b.key) } })) };
+    });
+  }
+  async function mergePreview(payload, ctx) {
+    return guard(async () => previewMerge({ jira: deps.userJira || jira, store, keep: payload.keep, other: payload.other, config: await configOf(project(ctx)), now }));
+  }
+  async function mergeNow(payload, ctx) {
+    return guard(async () => runMerge({ jira, userJira: deps.userJira, store, keep: payload.keep, other: payload.other, close: !!payload.close, by: accountId(ctx), config: await configOf(project(ctx)), now }));
+  }
+  async function mergeUndoNow(payload, ctx) {
+    return guard(async () => undoMerge({ jira, userJira: deps.userJira, store, undoId: payload.undoId, config: await configOf(project(ctx)), now }));
+  }
+
+  const resolvers = { repeatIdeas, mergePreview, mergeIdeas: mergeNow, mergeUndo: mergeUndoNow, projectShape, saveConfig, getSettings, saveSettings, writeWeekly: writeWeeklyNow, layout, workspace, startSample, loadStatus, startRecover, useMyBacklog, startQueue, queueList, approve: approveCard, undo: undoCard, reject: rejectCard, draftTitle, createIdea, startSelfTest, lastSelfTest, jobStatus, counts, evidence };
 
   /** The queue consumer: one entry point for every job. */
   async function consume(event) {

@@ -89,6 +89,22 @@ const handlers: Record<string, (p: Any) => Any> = {
     defaults: { ideaTypes: ['Epic'], requestTypes: ['Story', 'Bug', 'Task'], linkTypes: ['Duplicate', 'Relates'] },
   }),
   saveConfig: () => ({ ok: true, job: { id: 'job-index', state: 'done' } }),
+  repeatIdeas: () => ({ ok: true, line: 0.9, found: 2, pairs: [
+    { a: { key: 'JRACLOUD-87269', title: sample.ideas.find((i) => i.k === 'JRACLOUD-87269')?.t ?? 'Search and filter issues', people: 42 }, b: { key: 'JRACLOUD-41460', title: 'Search and filter issues by a saved filter', people: 6 }, similarity: 0.94 },
+    { a: { key: 'JRACLOUD-82832', title: 'Export boards to PDF', people: 11 }, b: { key: 'JRACLOUD-60112', title: 'Export a board as a PDF file', people: 3 }, similarity: 0.91 },
+  ] }),
+  mergePreview: (p) => ({
+    ok: true, keep: { key: p.keep, title: 'Search and filter issues', people: p.keep === 'JRACLOUD-87269' ? 42 : 6 }, other: { key: p.other, title: 'Search and filter issues by a saved filter', people: p.keep === 'JRACLOUD-87269' ? 6 : 42 },
+    moves: [
+      { request: 'JRACLOUD-70231', title: 'Filter by saved filter name', type: 'Duplicate', alsoOnKeep: false, people: 2, closed: true },
+      { request: 'JRACLOUD-70388', title: 'Search the saved filters list', type: 'Duplicate', alsoOnKeep: false, people: 1, closed: true },
+      { request: 'JRACLOUD-71002', title: 'Find issues using last week\'s filter', type: 'Relates', alsoOnKeep: true, people: 1, closed: false },
+    ],
+    link: { from: p.other, to: p.keep, says: `${p.other} duplicates ${p.keep}` }, peopleBefore: 42, peopleAfter: 47, peopleGained: 5, requestsAfter: 31,
+    closeNote: `${p.other} stays open unless you tick "Close ${p.other}". It is hidden from the ranking and from matches either way.`,
+  }),
+  mergeIdeas: (p) => ({ ok: true, keep: p.keep, other: p.other, moved: 3, peopleBefore: 42, people: 47, closed: !!p.close, undoId: 'merge-1', failures: [] }),
+  mergeUndo: () => ({ ok: true }),
   evidence: (p) => evidence(p.issue),
   match: (p) => ((out.demo as Any)[p.title] ?? { matches: [], confidence: 'no match', noMatch: true, ideas: 302, tookMs: 0 }),
 };

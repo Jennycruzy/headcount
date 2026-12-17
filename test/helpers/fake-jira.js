@@ -151,6 +151,7 @@ function createFakeJira(options = {}) {
       }
       if (method === 'POST') {
         if (body.fields && body.fields.resolution && options.resolutionScreen === false) return response(400, { errors: { resolution: 'not on screen' } });
+        if (body.transition.id === '11') { issue.fields.status = { name: 'To Do', statusCategory: { key: 'new' } }; issue.fields.resolution = null; return response(204); }
         issue.fields.status = { name: 'Done', statusCategory: { key: 'done' } };
         issue.fields.resolution = body.fields && body.fields.resolution ? body.fields.resolution : null;
         return response(204);
