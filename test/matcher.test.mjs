@@ -96,6 +96,23 @@ describe('confidence words', () => {
     expect(confidenceWord(0.8, 0.0, 0.1, p)).toBe('check');
     expect(confidenceWord(0.8, 0.059, 0.1, p)).toBe('check');
   });
+  it('asks "likely" to have the keyword score agree, and never changes "very likely" or "no match"', () => {
+    const k = { ...p, likelyNeedsKeyword: true };
+    expect(confidenceWord(0.8, 0.06, 0.1, k, 0, true)).toBe('likely');
+    expect(confidenceWord(0.8, 0.06, 0.1, k, 0, false)).toBe('check');
+    expect(confidenceWord(0.9, 0.06, 0.1, k, 0, false)).toBe('very likely');
+    expect(confidenceWord(0.4, 0.06, 0.1, k, 0, false)).toBe('no match');
+    // the shipped settings turn the rule on
+    expect(require('../src/matcher/matcher.js').DEFAULTS.likelyNeedsKeyword).toBe(true);
+  });
+  it('reports whether the keyword score alone puts the same idea first', () => {
+    const idx = createIndex([
+      { id: 'a', key: 'a', title: 'pdf export', titleVec: Float32Array.from([1, 0]), titleDescriptionVec: null, linkedVecs: [], words: ['pdf', 'export'] },
+      { id: 'b', key: 'b', title: 'dark theme', titleVec: Float32Array.from([0, 1]), titleDescriptionVec: null, linkedVecs: [], words: ['dark', 'theme'] },
+    ]);
+    expect(matchRequest(idx, { title: 'pdf export please' }, Float32Array.from([1, 0])).keywordAgrees).toBe(true);
+    expect(matchRequest(idx, { title: 'pdf export please' }, Float32Array.from([0, 1])).keywordAgrees).toBe(false);
+  });
   it('needs both the gap and the top score for likely', () => {
     expect(confidenceWord(0.8, 0.06, 0.1, p)).toBe('likely');
     expect(confidenceWord(0.74, 0.2, 0.2, p)).toBe('check');

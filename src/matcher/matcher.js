@@ -74,12 +74,13 @@ function semanticScore(doc, q) {
  * "no match" needs a low top score or no standout, so a request with no idea in the list is refused even when it
  * resembles a few ideas. "very likely" and "likely" each need a wide enough gap AND a high enough top score.
  */
-function confidenceWord(score, margin, standout, params = DEFAULTS, closeness = 0) {
+function confidenceWord(score, margin, standout, params = DEFAULTS, closeness = 0, keywordAgrees = true) {
   if (score < params.floor || standout < params.standoutFloor) return 'no match';
   // When the first two ideas are alike on their own, "very likely" needs a wider gap: close sister ideas are easy to mix up.
   const veryGap = closeness >= params.closeIdeas ? Math.max(params.veryLikelyMargin, params.veryLikelyCloseMargin) : params.veryLikelyMargin;
   if (margin >= veryGap && score >= params.veryLikelyScore) return 'very likely';
-  if (margin >= params.likelyMargin && score >= params.likelyScore) return 'likely';
+  // "Likely" also needs the keyword score alone to put the same idea first: when meaning and keywords disagree, a person should check.
+  if (margin >= params.likelyMargin && score >= params.likelyScore && (keywordAgrees || !params.likelyNeedsKeyword)) return 'likely';
   return 'check';
 }
 
@@ -111,8 +112,11 @@ function matchRequest(index, request, qVec, options = {}) {
   const standout = next.length ? top - next.reduce((a, b) => a + b, 0) / next.length : top;
   // How alike the first two ideas are on their own (title against title). Close sister ideas are easy to mix up.
   const closeness = all.length > 1 ? dot(index.docs[all[0].i].titleVec, index.docs[all[1].i].titleVec) : 0;
-  const confidence = all.length ? confidenceWord(top, margin, standout, params, closeness) : 'no match';
-  return { matches, confidence, noMatch: confidence === 'no match', margin, standout, closeness };
+  // Does the keyword score alone also put this idea first? (BM25 over the idea's words and the request's words.)
+  const keywordFirst = all.length ? all.reduce((b, x) => (x.keyword > b.keyword ? x : b), all[0]) : null;
+  const keywordAgrees = !!(keywordFirst && keywordFirst.keyword > 0 && keywordFirst.i === all[0].i);
+  const confidence = all.length ? confidenceWord(top, margin, standout, params, closeness, keywordAgrees) : 'no match';
+  return { matches, confidence, noMatch: confidence === 'no match', margin, standout, closeness, keywordAgrees };
 }
 
 /** Keyword-only ranking over idea titles (the baseline a plain search would give). */

@@ -52,7 +52,7 @@ Replayed in the order the 100 requests were filed (2003-05-16 to 2026-07-22). Ea
 | Headcount, cold (every request taken off its idea) | 53% | 73% |
 | Keyword search, cold (idea titles only) | 48% | 66% |
 
-Right when each word is shown, as it would have happened: very likely 26 of 26, likely 11 of 14, check 24 of 50, no match 4 of 10. 35 misses, 20 of them with the right idea in the top 3.
+Right when each word is shown, as it would have happened: very likely 26 of 26, likely 6 of 8, check 29 of 56, no match 4 of 10. 35 misses, 20 of them with the right idea in the top 3.
 <!-- selftest:end -->
 
 ## Why it only works on Atlassian
@@ -71,7 +71,7 @@ Right when each word is shown, as it would have happened: very likely 26 of 26, 
 1. Every idea is scored against a request in two ways: a keyword score (BM25 over the idea title, its description and the titles of requests already linked to it) and a meaning score (the bge-small-en-v1.5 model, 8-bit, running inside the Forge function).
 2. The idea's meaning score is the best of three: its title, its title with description, and any request already linked to it.
 3. The two scores are added with a keyword weight that was chosen on a tuning half of the test requests. The held-out half was never used for tuning.
-4. The result carries a confidence word. "Very likely" and "likely" each need a wide gap between the first and second idea and a high top score. "No match" is said when the top score is low or the first idea does not stand out from the next four, and the request goes to "new idea".
+4. The result carries a confidence word. "Very likely" and "likely" each need a wide gap between the first and second idea and a high top score, and "likely" also needs the keyword score alone to put the same idea first. "No match" is said when the top score is low or the first idea does not stand out from the next four, and the request goes to "new idea".
 5. Nothing is linked without a person approving it.
 
 ## Run it

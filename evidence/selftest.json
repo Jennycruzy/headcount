@@ -34,12 +34,12 @@
    "right": 26
   },
   "likely": {
-   "n": 14,
-   "right": 11
+   "n": 8,
+   "right": 6
   },
   "check": {
-   "n": 50,
-   "right": 24
+   "n": 56,
+   "right": 29
   },
   "no match": {
    "n": 10,
@@ -52,12 +52,12 @@
    "right": 24
   },
   "likely": {
-   "n": 11,
-   "right": 8
+   "n": 4,
+   "right": 3
   },
   "check": {
-   "n": 50,
-   "right": 19
+   "n": 57,
+   "right": 24
   },
   "no match": {
    "n": 14,
@@ -199,7 +199,7 @@
     "title": "Page edit permissions should be inherited by pages, like view permissions are"
    },
    "inTop3": true,
-   "confidence": "likely"
+   "confidence": "check"
   },
   {
    "request": "JSWCLOUD-9555",
@@ -735,7 +735,7 @@
    "keyword": true,
    "cold": true,
    "coldTop3": true,
-   "coldWord": "likely"
+   "coldWord": "check"
   },
   {
    "request": "JRACLOUD-19811",
@@ -984,13 +984,13 @@
    "filed": "2013-06-24T13:53:38.000+0000",
    "replay": false,
    "replayTop3": true,
-   "word": "likely",
+   "word": "check",
    "margin": 0.097,
    "score": 0.835,
    "keyword": false,
    "cold": false,
    "coldTop3": false,
-   "coldWord": "likely"
+   "coldWord": "check"
   },
   {
    "request": "JSWCLOUD-9555",
@@ -1200,7 +1200,7 @@
    "keyword": false,
    "cold": false,
    "coldTop3": false,
-   "coldWord": "likely"
+   "coldWord": "check"
   },
   {
    "request": "JRACLOUD-39256",
@@ -1254,13 +1254,13 @@
    "filed": "2014-11-24T08:08:57.000+0000",
    "replay": true,
    "replayTop3": true,
-   "word": "likely",
+   "word": "check",
    "margin": 0.107,
    "score": 0.852,
    "keyword": false,
    "cold": true,
    "coldTop3": true,
-   "coldWord": "likely"
+   "coldWord": "check"
   },
   {
    "request": "JSWCLOUD-25672",
@@ -1269,13 +1269,13 @@
    "filed": "2015-01-14T19:07:16.000+0000",
    "replay": true,
    "replayTop3": true,
-   "word": "likely",
+   "word": "check",
    "margin": 0.146,
    "score": 0.842,
    "keyword": false,
    "cold": true,
    "coldTop3": true,
-   "coldWord": "likely"
+   "coldWord": "check"
   },
   {
    "request": "JRACLOUD-42158",
@@ -1464,7 +1464,7 @@
    "filed": "2016-12-05T18:26:28.000+0000",
    "replay": true,
    "replayTop3": true,
-   "word": "likely",
+   "word": "check",
    "margin": 0.088,
    "score": 0.857,
    "keyword": false,
@@ -1914,13 +1914,13 @@
    "filed": "2021-10-29T14:43:47.000+0000",
    "replay": true,
    "replayTop3": true,
-   "word": "likely",
+   "word": "check",
    "margin": 0.095,
    "score": 0.856,
    "keyword": false,
    "cold": true,
    "coldTop3": true,
-   "coldWord": "likely"
+   "coldWord": "check"
   },
   {
    "request": "JRACLOUD-78046",
@@ -2139,13 +2139,13 @@
    "filed": "2026-04-15T14:59:04.000+0000",
    "replay": true,
    "replayTop3": true,
-   "word": "likely",
+   "word": "check",
    "margin": 0.116,
    "score": 0.79,
    "keyword": false,
    "cold": true,
    "coldTop3": true,
-   "coldWord": "likely"
+   "coldWord": "check"
   },
   {
    "request": "JRACLOUD-98937",

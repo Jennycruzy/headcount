@@ -8,7 +8,8 @@
     "veryLikelyMargin": 0.055,
     "veryLikelyScore": 0.88,
     "closeIdeas": 0.68,
-    "veryLikelyCloseMargin": 0.1
+    "veryLikelyCloseMargin": 0.1,
+    "likelyNeedsKeyword": true
   },
   "tuning": {
     "how": "Each request in each set falls in the tuning half or the held-out half by the first byte of sha256(\"<set>/<request id>\"): below 128 is tuning. Only tuning requests were used here.",
@@ -104,6 +105,10 @@
       "veryLikely": "gap and top score both at or above their lines; at least 97% right on the tuning half over at least 15 requests",
       "closeIdeas": "when the first two ideas are alike (title against title, at or above the close line), very likely needs the wider gap; the line and the gap come from the tuning half only, from requests that nearly reach very likely",
       "likely": "same, among the requests that are not very likely: at least 87% right over at least 10 requests; the pair of rules that labels the most requests wins"
+    },
+    "likelyKeyword": {
+      "how": "Three ways to make \"likely\" right more often were each tuned on the tuning half only, then tested once on the held-out half: a higher top score line, the close-ideas gap applied to \"likely\", and requiring the keyword score to put the same idea first. Only the last kept \"likely\" at 85% or better on the held-out half without losing more than 5 points of coverage.",
+      "rule": "likely needs the gap and top score as before, and the keyword score alone must also rank the same idea first"
     }
   }
 }

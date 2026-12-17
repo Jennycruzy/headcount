@@ -14,10 +14,11 @@
    "veryLikelyMargin": 0.055,
    "veryLikelyScore": 0.88,
    "closeIdeas": 0.68,
-   "veryLikelyCloseMargin": 0.1
+   "veryLikelyCloseMargin": 0.1,
+   "likelyNeedsKeyword": true
   },
-  "calibrationSha256": "0fc5912a5b2a0c8aab828f0ed98d6e0fe05f3086651f09b2444c8c1606333959",
-  "sourceSha256": "39e58e43c36aea6df2c19823b17439ed1607efee448f37cb8484053cb0acddaa"
+  "calibrationSha256": "f24f926c74c64953369df0793aaf8dac2917490d3c5eceecac7e711910d253cc",
+  "sourceSha256": "4e256ebcb34e47604b506b766115304ff28ed7f0d53e21e883447e4a3a09b220"
  },
  "sets": {
   "hard-300": {
@@ -55,14 +56,14 @@
       "precision": 100
      },
      "likely": {
-      "requests": 6,
+      "requests": 5,
       "right": 5,
-      "precision": 83.3
+      "precision": 100
      },
      "check": {
-      "requests": 34,
+      "requests": 35,
       "right": 19,
-      "precision": 55.9
+      "precision": 54.3
      },
      "no match": {
       "requests": 8,
@@ -133,14 +134,14 @@
       "precision": 100
      },
      "likely": {
-      "requests": 3,
+      "requests": 2,
       "right": 2,
-      "precision": 66.7
+      "precision": 100
      },
      "check": {
-      "requests": 15,
+      "requests": 16,
       "right": 10,
-      "precision": 66.7
+      "precision": 62.5
      },
      "no match": {
       "requests": 2,
@@ -617,7 +618,7 @@
       "I52",
       "I267"
      ],
-     "confidence": "likely",
+     "confidence": "check",
      "score": 0.764,
      "margin": 0.106,
      "keywordTop3": [
@@ -1207,13 +1208,13 @@
       "precision": 100
      },
      "likely": {
-      "requests": 16,
-      "right": 15,
-      "precision": 93.8
+      "requests": 13,
+      "right": 13,
+      "precision": 100
      },
      "check": {
-      "requests": 6,
-      "right": 4,
+      "requests": 9,
+      "right": 6,
       "precision": 66.7
      },
      "no match": {
@@ -1248,14 +1249,14 @@
       "precision": 100
      },
      "likely": {
-      "requests": 11,
-      "right": 11,
+      "requests": 9,
+      "right": 9,
       "precision": 100
      },
      "check": {
-      "requests": 1,
-      "right": 0,
-      "precision": 0
+      "requests": 3,
+      "right": 2,
+      "precision": 66.7
      },
      "no match": {
       "requests": 1,
@@ -1285,14 +1286,14 @@
       "precision": 100
      },
      "likely": {
-      "requests": 5,
+      "requests": 4,
       "right": 4,
-      "precision": 80
+      "precision": 100
      },
      "check": {
-      "requests": 5,
+      "requests": 6,
       "right": 4,
-      "precision": 80
+      "precision": 66.7
      },
      "no match": {
       "requests": 1,
@@ -1344,7 +1345,7 @@
       "I106",
       "I165"
      ],
-     "confidence": "likely",
+     "confidence": "check",
      "score": 0.766,
      "margin": 0.106,
      "keywordTop3": [
@@ -1395,7 +1396,7 @@
       "I226",
       "I179"
      ],
-     "confidence": "likely",
+     "confidence": "check",
      "score": 0.792,
      "margin": 0.174,
      "keywordTop3": [
@@ -1548,7 +1549,7 @@
       "I299",
       "I186"
      ],
-     "confidence": "likely",
+     "confidence": "check",
      "score": 0.784,
      "margin": 0.076,
      "keywordTop3": [
@@ -1849,14 +1850,14 @@
       "precision": 100
      },
      "likely": {
-      "requests": 6,
-      "right": 5,
-      "precision": 83.3
+      "requests": 5,
+      "right": 4,
+      "precision": 80
      },
      "check": {
-      "requests": 41,
-      "right": 16,
-      "precision": 39
+      "requests": 42,
+      "right": 17,
+      "precision": 40.5
      },
      "no match": {
       "requests": 29,
@@ -1890,14 +1891,14 @@
       "precision": 100
      },
      "likely": {
-      "requests": 6,
-      "right": 5,
-      "precision": 83.3
+      "requests": 5,
+      "right": 4,
+      "precision": 80
      },
      "check": {
-      "requests": 18,
-      "right": 6,
-      "precision": 33.3
+      "requests": 19,
+      "right": 7,
+      "precision": 36.8
      },
      "no match": {
       "requests": 17,
@@ -2513,7 +2514,7 @@
       "I919",
       "I300"
      ],
-     "confidence": "likely",
+     "confidence": "check",
      "score": 0.856,
      "margin": 0.078,
      "keywordTop3": [
@@ -3511,14 +3512,14 @@
       "precision": 100
      },
      "likely": {
-      "requests": 13,
-      "right": 10,
-      "precision": 76.9
+      "requests": 9,
+      "right": 9,
+      "precision": 100
      },
      "check": {
-      "requests": 33,
-      "right": 9,
-      "precision": 27.3
+      "requests": 37,
+      "right": 10,
+      "precision": 27
      },
      "no match": {
       "requests": 40,
@@ -3552,14 +3553,14 @@
       "precision": 100
      },
      "likely": {
-      "requests": 6,
-      "right": 4,
-      "precision": 66.7
+      "requests": 3,
+      "right": 3,
+      "precision": 100
      },
      "check": {
-      "requests": 19,
-      "right": 7,
-      "precision": 36.8
+      "requests": 22,
+      "right": 8,
+      "precision": 36.4
      },
      "no match": {
       "requests": 17,
@@ -3589,14 +3590,14 @@
       "precision": 100
      },
      "likely": {
-      "requests": 7,
+      "requests": 6,
       "right": 6,
-      "precision": 85.7
+      "precision": 100
      },
      "check": {
-      "requests": 14,
+      "requests": 15,
       "right": 2,
-      "precision": 14.3
+      "precision": 13.3
      },
      "no match": {
       "requests": 23,
@@ -3648,7 +3649,7 @@
       "I1228",
       "I607"
      ],
-     "confidence": "likely",
+     "confidence": "check",
      "score": 0.761,
      "margin": 0.092,
      "keywordTop3": [
@@ -3801,7 +3802,7 @@
       "I548",
       "I1464"
      ],
-     "confidence": "likely",
+     "confidence": "check",
      "score": 0.824,
      "margin": 0.132,
      "keywordTop3": [
@@ -3869,7 +3870,7 @@
       "I1091",
       "I592"
      ],
-     "confidence": "likely",
+     "confidence": "check",
      "score": 0.835,
      "margin": 0.079,
      "keywordTop3": [
@@ -3903,7 +3904,7 @@
       "I148",
       "I939"
      ],
-     "confidence": "likely",
+     "confidence": "check",
      "score": 0.834,
      "margin": 0.094,
      "keywordTop3": [
