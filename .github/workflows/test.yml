@@ -1,0 +1,25 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Fetch the matcher model (checked by sha256, never committed)
+        run: npm run fetch-model
+      - run: npx vitest run
+      - name: Check the screens compile
+        run: |
+          node scripts/build-ui-data.mjs
+          cd static/headcount-ui
+          npm ci
+          npx tsc --noEmit
