@@ -34,3 +34,32 @@ export function adminLine(p: { mode: string; weeklySpace: string; lastWeekly: nu
   const last = p.lastWeekly ? (p.lastWeekly.state === 'written' ? `last page ${p.lastWeekly.week}` : `${p.lastWeekly.week} did not write`) : 'no page yet';
   return { counting, weekly: `Space ${p.weeklySpace}, ${last}` };
 }
+
+export type Confidence = 'very likely' | 'likely' | 'check' | 'no match';
+
+/** The word on a queue card and the colour of its lozenge. */
+export const CONFIDENCE_WORD: Record<Confidence, { label: string; cls: string }> = {
+  'very likely': { label: 'Very likely', cls: 'success' },
+  likely: { label: 'Likely', cls: 'info' },
+  check: { label: 'Check', cls: 'warn' },
+  'no match': { label: 'No match', cls: '' },
+};
+
+/** What a key press does on the morning queue: approve, not a match, a new idea, or pick one of the proposed ideas. */
+export function queueKey(e: { key: string; metaKey?: boolean; ctrlKey?: boolean; altKey?: boolean; targetTag?: string }, proposals: number): { do: 'approve' | 'reject' | 'new' | 'pick' | null; index?: number } {
+  if (e.metaKey || e.ctrlKey || e.altKey) return { do: null };
+  if (e.targetTag === 'INPUT' || e.targetTag === 'TEXTAREA') return { do: null };
+  const k = e.key.toLowerCase();
+  if (k === 'a') return { do: 'approve' };
+  if (k === 'n') return { do: 'reject' };
+  if (k === 'i') return { do: 'new' };
+  if (['1', '2', '3'].includes(k) && proposals >= Number(k)) return { do: 'pick', index: Number(k) - 1 };
+  return { do: null };
+}
+
+/** How many cards carry each confidence word, and what the queue header says about them. */
+export function queueCounts(cards: { confidence: Confidence }[]) {
+  const by = (w: Confidence) => cards.filter((c) => c.confidence === w).length;
+  const n = { 'very likely': by('very likely'), likely: by('likely'), check: by('check'), 'no match': by('no match') };
+  return { ...n, total: cards.length };
+}

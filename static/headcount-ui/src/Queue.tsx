@@ -1,13 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { call, Card, Job, PublicAnswer, QueueSummary } from './api';
 import { SOURCE } from './model';
+import { CONFIDENCE_WORD, queueKey } from './logic';
 
-const WORD: Record<Card['confidence'], { label: string; cls: string }> = {
-  'very likely': { label: 'Very likely', cls: 'success' },
-  likely: { label: 'Likely', cls: 'info' },
-  check: { label: 'Check', cls: 'warn' },
-  'no match': { label: 'No match', cls: '' },
-};
+const WORD = CONFIDENCE_WORD;
 
 type Done = { request: string; idea: string; people: number; before: number; undoId: string; answer: PublicAnswer | null; open: boolean };
 
@@ -108,14 +104,12 @@ export function Queue({ sample, ideaTitle }: { sample: boolean; ideaTitle: (key:
 
   useEffect(() => {
     const on = (e: KeyboardEvent) => {
-      if (e.metaKey || e.ctrlKey || e.altKey) return;
-      const t = e.target as HTMLElement;
-      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;
-      const k = e.key.toLowerCase();
-      if (k === 'a') { e.preventDefault(); approve(); }
-      else if (k === 'n') { e.preventDefault(); notMatch(); }
-      else if (k === 'i') { e.preventDefault(); openNewIdea(); }
-      else if (['1', '2', '3'].includes(k) && card && card.proposals[+k - 1]) setPick(+k - 1);
+      const t = e.target as HTMLElement | null;
+      const k = queueKey({ key: e.key, metaKey: e.metaKey, ctrlKey: e.ctrlKey, altKey: e.altKey, targetTag: t?.tagName }, card ? card.proposals.length : 0);
+      if (k.do === 'approve') { e.preventDefault(); approve(); }
+      else if (k.do === 'reject') { e.preventDefault(); notMatch(); }
+      else if (k.do === 'new') { e.preventDefault(); openNewIdea(); }
+      else if (k.do === 'pick') setPick(k.index!);
     };
     window.addEventListener('keydown', on);
     return () => window.removeEventListener('keydown', on);
