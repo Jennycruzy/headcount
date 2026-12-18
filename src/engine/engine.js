@@ -19,7 +19,11 @@ const { commentText } = require('./graph');
 const { preview: previewMerge, merge: runMerge, undoMerge } = require('./merge');
 const { writeWeekly, NO_SPACE } = require('./weekly');
 const { chooseDefaults, normalize: normalizeConfig, quoteJql, smallProject, MIN_IDEAS, MIN_LINKS } = require('./config');
-const { whichIdea: findIdea, repeatIdeas: findRepeats, demandShift: shiftOf } = require('./demand');
+const { whichIdea: findIdea, repeatIdeas: findRepeats, demandShift: shiftOf, splitRequest } = require('./demand');
+const { matchRequest, requestEmbeddingText } = require('../matcher/matcher');
+const { packVector } = require('../matcher/vectors');
+
+const REQUEST_LABEL = 'headcount-request';
 
 function createEngine(deps) {
   const { jira, store, queue } = deps;
@@ -385,6 +389,23 @@ function createEngine(deps) {
     const index = await getIndex({ store, snapshot, vectors, project });
     return { index, titleOf: (key) => { const d = index.docs.find((x) => x.key === key); return d ? d.title : null; } };
   };
+  /** A request typed in chat: create it in Jira as the person, give it a card, then link and count it like any other approval. */
+  async function approveTyped({ text, idea, project }, ctx) {
+    const req = splitRequest(text);
+    if (!req.title) return { ok: false, code: 'empty-request', message: 'Give the request text, with its title on the first line.' };
+    const { index } = await titlesOf(project);
+    if (!index.docs.some((d) => d.key === idea)) return { ok: false, code: 'unknown-idea', message: `${idea} is not an idea in ${project}. Name an idea that which-idea returned.` };
+    const info = await jira.project(project);
+    const config = await configOf(project);
+    const type = (config && config.requestTypes[0]) || chooseTypes(info).request;
+    const at = now();
+    const request = await (deps.userJira || jira).createIssue(project, type, { summary: req.title, description: [req.text, 'Created by Headcount from a request typed in chat.'].filter(Boolean).join('\n\n'), labels: [REQUEST_LABEL] });
+    const [q] = await (await deps.embedder()).embed([requestEmbeddingText(req)]);
+    const result = matchRequest(index, req, q, { top: 3 });
+    await store.set('match', request, { request, title: req.title, text: req.text, project, sourceUrl: null, created: at, votes: 0, people: 1, proposals: result.matches.map((m) => ({ key: m.key, title: m.title, score: Math.round(m.score * 1000) / 1000 })), confidence: result.confidence, noMatch: result.noMatch, draft: draftIdeaTitle(req.title), qvec: packVector(q), state: 'proposed', at, publicStatus: null, answer: null });
+    const out = await approveCard({ request, idea }, ctx, { graphVia: 'comment' });
+    return { ...out, request, created: true };
+  }
   const actions = {
     whichIdea: (payload, context) => act(payload, context, async (project) => {
       const { index } = await titlesOf(project);
@@ -407,11 +428,17 @@ function createEngine(deps) {
     }),
     findRepeatIdeas: (payload, context) => act(payload, context, async (project) => repeatIdeasOf(project, payload)),
     approveMatch: (payload, context) => act(payload, context, async (project, ctx) => {
-      if (!saidYes(payload)) return NEEDS_YES;
-      if (!payload.requestKey || !payload.ideaKey) return { ok: false, code: 'empty-request', message: 'Give the request key and the idea key to link.' };
-      const request = String(payload.requestKey).trim().toUpperCase();
-      if (!(await store.get('match', request))) return { ok: false, code: 'not-in-queue', message: `${request} is not in the morning queue yet. Create it as an issue in the project, open the Morning queue in Headcount so it is matched, then ask again. If no idea fits, use draft-idea.` };
-      return approveCard({ request, idea: String(payload.ideaKey).trim().toUpperCase() }, ctx, { graphVia: 'comment' });
+      if (!saidYes(payload)) return { ...NEEDS_YES, message: payload.requestKey ? NEEDS_YES.message : 'This creates a request in Jira from the words you were given and counts it toward the idea. Ask the person to say yes, then call this again with confirm set to "yes".' };
+      const idea = String(payload.ideaKey || '').trim().toUpperCase();
+      const typed = String(payload.requestText || '').trim();
+      if (!payload.requestKey && !typed) return { ok: false, code: 'empty-request', message: 'Give the request key, or the request text to create it in Jira, and the idea key to link.' };
+      if (!idea) return { ok: false, code: 'empty-idea', message: 'Give the key of the idea to count the request toward.' };
+      if (payload.requestKey) {
+        const request = String(payload.requestKey).trim().toUpperCase();
+        if (!(await store.get('match', request))) return { ok: false, code: 'not-in-queue', message: `${request} is not in the morning queue yet. Open the Morning queue in Headcount so it is matched, then ask again, or leave the key out and give the request text to create it.` };
+        return approveCard({ request, idea }, ctx, { graphVia: 'comment' });
+      }
+      return approveTyped({ text: typed, idea, project }, ctx);
     }),
     recoverDemand: (payload, context) => act(payload, context, async (project, ctx) => {
       if (!saidYes(payload)) return NEEDS_YES;

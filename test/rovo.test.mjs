@@ -154,7 +154,7 @@ describe('what the agent says next', () => {
     expect(prompt).toMatch(/On a yes, call approve-match with the request key, the idea key and confirm yes/);
   });
   it('tells a person with no request key how to get one, and offers draft-idea when nothing fits', () => {
-    expect(prompt).toMatch(/typed in chat and has no key.*create it as an issue.*Morning queue/s);
+    expect(prompt).toMatch(/typed in chat and has no key.*approve-match with requestText.*creates the request in Jira/s);
     expect(prompt).toMatch(/no match, offer draft-idea/);
   });
   it('never turns a total into a gain', () => {
@@ -249,7 +249,36 @@ describe('write actions ask for a yes first', () => {
     expect(await t.act('approveMatch', { confirm: 'yes' })).toMatchObject({ ok: false, code: 'empty-request' });
     const r = await t.act('approveMatch', { requestKey: 'HC-1', ideaKey: 'HC-2', confirm: 'yes' });
     expect(r).toMatchObject({ ok: false, code: 'not-in-queue', message: expect.stringContaining('HC-1 is not in the morning queue') });
-    expect(r.message).toMatch(/Create it as an issue.*Morning queue.*draft-idea/);
+    expect(r.message).toMatch(/Open the Morning queue.*give the request text/);
+  });
+  it('a request typed in chat with no key is created in Jira, then counted toward the idea, only after a yes', async () => {
+    const t = await ready();
+    const idea = t.bySource('PUB-1').key;
+    const words = 'Export my boards as a PDF file\nOur managers want a printable copy of every board.';
+    const issuesBefore = t.fake.issues.size;
+    const noYes = await t.act('approveMatch', { requestText: words, ideaKey: idea });
+    expect(noYes).toMatchObject({ ok: false, code: 'needs-confirm' });
+    expect(t.fake.issues.size).toBe(issuesBefore);
+    const before = (await t.call('counts')).ideas.find((i) => i.key === idea).people;
+    const r = await t.act('approveMatch', { requestText: words, ideaKey: idea, confirm: 'yes' });
+    expect(r).toMatchObject({ ok: true, created: true, idea, request: expect.stringMatching(/^HC-\d+$/) });
+    expect(t.fake.issues.size).toBe(issuesBefore + 1);
+    const made = t.fake.issues.get(r.request);
+    expect(made.fields.summary).toBe('Export my boards as a PDF file');
+    expect(made.fields.labels).toContain('headcount-request');
+    expect(r.people).toBeGreaterThan(before);
+    expect((await t.call('counts')).ideas.find((i) => i.key === idea).people).toBe(r.people);
+    expect(await t.store.get('match', r.request)).toMatchObject({ state: 'approved', idea });
+  });
+  it('a typed request needs words and a real idea, and creates nothing otherwise', async () => {
+    const t = await ready();
+    const idea = t.bySource('PUB-1').key;
+    const n = t.fake.issues.size;
+    expect(await t.act('approveMatch', { confirm: 'yes', ideaKey: idea })).toMatchObject({ ok: false, code: 'empty-request' });
+    expect(await t.act('approveMatch', { confirm: 'yes', requestText: 'Something' })).toMatchObject({ ok: false, code: 'empty-idea' });
+    expect(await t.act('approveMatch', { confirm: 'yes', requestText: 'Something', ideaKey: 'HC-99999' })).toMatchObject({ ok: false, code: 'unknown-idea' });
+    expect(await t.act('approveMatch', { confirm: 'yes', requestText: '   \n ', ideaKey: idea })).toMatchObject({ ok: false, code: 'empty-request' });
+    expect(t.fake.issues.size).toBe(n);
   });
   it('recover-demand starts nothing without confirm yes, and starts a Recover with it', async () => {
     const t = await ready();

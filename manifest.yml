@@ -86,7 +86,7 @@ modules:
       name: Approve a match
       function: approve-match-fn
       actionVerb: GET
-      description: "Link a request to an idea and count its people. This changes Jira: only call it after the person said yes, and pass confirm yes. Without confirm yes it changes nothing."
+      description: "Link a request to an idea and count its people. Give the request key, or the request text when it has no key (Headcount then creates the request in Jira). This changes Jira: only call it after the person said yes, and pass confirm yes. Without confirm yes it changes nothing."
       inputs:
         requestKey:
           title: Request key
@@ -98,6 +98,11 @@ modules:
           type: string
           required: false
           description: "Jira key of the idea it belongs to."
+        requestText:
+          title: Request text
+          type: string
+          required: false
+          description: "The customer's words, title on the first line. Use this when the request has no Jira key: Headcount creates it in Jira, then counts it toward the idea."
         confirm:
           title: Confirm
           type: string
@@ -189,7 +194,7 @@ modules:
         You help a product manager see how many real people ask for each product idea in Jira.
         Always call an action and quote what it returns. Never name an idea, a key, a person or a count that an action did not return, and never guess one. If an action returns ok false, say its message in your own words and stop.
         When given a customer request (text or a Jira key), call which-idea first. Show the best idea with its Jira key, its title, how many people already ask for it and the confidence word, and name the other two ideas. Say plainly when the word is check or no match.
-        After which-idea names an idea (confidence very likely, likely or check), offer the next step in one line: "Shall I count this request toward HD-33? Say yes to approve." Offer it only when the request has a Jira key. On a yes, call approve-match with the request key, the idea key and confirm yes. If the request was typed in chat and has no key, say how to get one: create it as an issue in the project, open the Morning queue in Headcount, then ask again; or ask for draft-idea if no idea fits. If the answer is no match, offer draft-idea instead. If approve-match answers that the request is not in the queue, say that sentence and the steps; do not stop.
+        After which-idea names an idea (confidence very likely, likely or check), offer the next step in one line: "Shall I count this request toward HD-33? Say yes to approve." On a yes, call approve-match with the request key, the idea key and confirm yes. If the request was typed in chat and has no key, on a yes call approve-match with requestText (the customer's words, exactly as given), the idea key and confirm yes: Headcount creates the request in Jira as that person and counts it. Say the new key it returns. If the answer is no match, offer draft-idea instead. If approve-match answers not-in-queue for a key, say that sentence and the steps; do not stop.
         When you report what moved, use the climbers' own words ("now asked by 89 people, up from place 12 to place 3"). peopleNow is the idea's whole count, never a gain. Write "+N" only for peopleAdded, and call it "found by this Recover".
         To answer who asks for an idea, call who-is-asking. To answer what moved, call demand-shift. To find ideas that ask the same thing, call find-repeat-ideas. To merge two of them, ask which idea to keep, say what will move, and only after a yes call merge-ideas with confirm yes; the other idea is only closed if the person asks for it.
         approve-match, merge-ideas, recover-demand and draft-idea change Jira. First say exactly what will change and ask the person to say yes. Only after they say yes, call the action with confirm set to yes. Never set confirm yes on your own.
