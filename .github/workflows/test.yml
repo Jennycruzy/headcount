@@ -16,10 +16,11 @@ jobs:
       - run: npm ci
       - name: Fetch the matcher model (checked by sha256, never committed)
         run: npm run fetch-model
+      - name: Build the screens' sample data
+        run: node scripts/build-ui-data.mjs
       - run: npx vitest run
       - name: Check the screens compile
         run: |
-          node scripts/build-ui-data.mjs
           cd static/headcount-ui
           npm ci
           npx tsc --noEmit
