@@ -1,6 +1,17 @@
 # Headcount
 
+[![tests](https://github.com/Jennycruzy/headcount/actions/workflows/test.yml/badge.svg)](https://github.com/Jennycruzy/headcount/actions/workflows/test.yml)
+
 Headcount shows how many people asked for each idea in your Jira backlog, including the people who asked in requests that were closed and forgotten.
+
+- **Category:** Apps for Software Teams
+- **Runs on Atlassian:** the manifest has no outside network access and no web trigger. The matcher model, the counts and the queue all run in Forge functions and Forge storage on your site, so no request text leaves it. Check it with `forge eligibility`.
+- **Bonus surfaces:** a Rovo agent with eight actions, a Rovo MCP server, a Teamwork Graph connector that publishes who asked for what, a weekly Confluence page, a Confluence macro, a Jira admin page, a searchable "People asking" field.
+- **Guides:** [JUDGES.md](JUDGES.md) walks through the app step by step with the result to expect at each step. [ARCHITECTURE.md](ARCHITECTURE.md) shows where each count lives.
+
+![JRACLOUD-87269 shows 130 votes. 112 more sit on four closed requests, and 29 distinct people asked.](docs/img/proof.png)
+
+![Recover reordering the ranked list while closed requests settle on their ideas](docs/img/recover.gif)
 
 ## The moment
 
@@ -19,9 +30,21 @@ The Demand Map is a night map of ideas: each idea is a lamp, sized by the people
 - **MCP server**: `which-idea`, `who-is-asking` and `demand-shift`, read only, for an IDE or another agent.
 - **Teamwork Graph**: Recover and every approval publish each idea and the requests counted toward it, tied to the Jira issues, so other Atlassian tools can read who asked for what.
 - **Weekly page**: "Demand this week" in the Confluence space you pick in Settings, in plain text.
+- **Search by demand**: Recover writes each idea's count where Jira can search it. `headcountPeople > 10 ORDER BY headcountPeople DESC` sorts any backlog by the people asking; Settings shows it with a Copy button. A read-only **People asking** field shows the same number on the issue and in list views.
+- **Top demand macro** for Confluence: a live table of the ideas with the most people asking, for the Jira project you choose in the macro settings.
+- **Admin page** in Jira administration: where Headcount is set up, whether the Teamwork Graph is connected, the weekly page of each project and the search help.
 - **How we know**: the measured tables below, plus a box where you can try your own request.
 - **Your own backlog**: press Use my backlog and Headcount shows which issue types it takes as ideas and which as requests, chosen from your project (Idea, Suggestion or Epic for ideas; every other type except sub-tasks for requests). Change the choice and which link types tie a request to an idea (including "relates to") in the same place and later in Settings. Requests closed as Done, Won't Do or any custom resolution are counted when they link to an idea. A project too small to rank or to test says so in one sentence: "Only 3 ideas. Headcount needs at least 10 to rank." or "No links yet. Self-test needs at least 20."
 - **Sample backlog**: load 302 real public ideas with their closed requests into a project you own, and see all of the above on real data.
+
+## Screens
+
+| | |
+|---|---|
+| ![The Demand Map before Recover](docs/img/map-before.png) **Demand Map.** Each lamp is an idea, sized by the people behind it. | ![The Demand Map after Recover, with the ranked list and the biggest climbs](docs/img/recover-result.png) **After Recover.** The list re-sorts and Biggest climbs shows what moved. |
+| ![The Morning queue with a proposed idea](docs/img/queue.png) **Morning queue.** One card per unlinked request, with the proposed idea and its confidence word. | ![The evidence drawer listing the people and their requests](docs/img/evidence.png) **Evidence.** The people behind a count, each with a link to its source. |
+| ![The self-test result next to keyword search](docs/img/self-test.png) **Self-test.** Replays past requests as they would have happened and lists every miss. | ![Merging two repeat ideas, with what will move](docs/img/merge.png) **Merge.** Shows what moves before anything changes. |
+| ![Settings with the weekly page, the JQL for searching by demand and the Teamwork Graph](docs/img/settings.png) **Settings.** The weekly page space, the JQL that sorts a backlog by demand, and the graph. | ![The Top demand macro, a table of the ideas with the most people](docs/img/top-demand-macro.png) **Top demand macro.** A live table for a Confluence page. |
 
 ## How well it matches
 
@@ -79,7 +102,7 @@ Right when each word is shown, as it would have happened: very likely 26 of 26, 
 ```
 npm install
 npm run fetch-model     # downloads the model and checks its sha256
-npm test                # tokenizer, vector, keyword, blend and confidence tests
+npm test                # the whole suite
 npm run evidence        # re-measures every number above
 ```
 

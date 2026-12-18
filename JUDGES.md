@@ -1,0 +1,83 @@
+# Judges' guide
+
+A walk through Headcount from a fresh site, about ten minutes. Every step says what you should see. The sample backlog is 302 real ideas and their closed requests from Atlassian's public tracker, so the numbers below are the same on every site.
+
+## Install
+
+1. Use the install link on the Devpost page. Choose a Jira site you can try things in.
+2. Install the app in **Jira** and in **Confluence** on the same site. Jira runs the project page, the issue panel, the Rovo agent and the MCP server. Confluence is needed for the weekly page and the Top demand macro.
+   *Expect:* the install finishes with no permission beyond the ones listed in the README.
+
+## The Demand Map
+
+3. In Jira, open any software project you own, then **Apps > Headcount** in the project sidebar.
+   *Expect:* a first screen with two choices, Load sample backlog and Use my backlog.
+4. Press **Load sample backlog**.
+   *Expect:* a progress line while issues are created in the project (about a minute and a half), then a Demand Map: a dark map of lamps, one per idea, with a ranked list on the right. The label SAMPLE shows. Nothing is counted from closed requests yet.
+5. Press the **Recover** button on the Map.
+   *Expect:* closed requests stream in from the left edge and settle on their ideas, and the ranked list re-sorts. When it ends: 605 requests added, 2,191 more people, 11,015 votes on closed requests kept apart from people, 47 requests reached through a chain. The Biggest climbs strip shows, for example, "Color code on the Pie Chart Gadget" moving up from #282 to #130.
+6. Press **See the example**.
+   *Expect:* JRACLOUD-87269 with 130 votes shown, 112 more votes on closed requests and 29 distinct people, each person with a link to the public issue they came from.
+
+## The Morning queue
+
+7. Open the **Morning queue** tab.
+   *Expect:* about 30 cards, each an open request nobody has linked to an idea, with up to three proposed ideas and a word: very likely, likely, check or no match. The queue reads "Matching open requests" for a few seconds the first time.
+8. Press `A` on a card.
+   *Expect:* the request is linked to the proposed idea, the count goes up, and a line says which idea the public tracker chose for that request, with an Undo button. Press **Undo**: the link goes away and the count goes back.
+
+## Other screens
+
+9. **Self-test** tab, press **Run the test**.
+   *Expect:* 100 past requests replayed in the order they were filed, each matched using only the links that existed before it. Headcount first pick 65% against 52% for keyword search, with every miss listed. It only reads.
+10. **Repeat ideas** tab, press Merge on a pair.
+    *Expect:* a confirm screen that lists every request that will move and the people before and after. Nothing changes until you confirm; Undo restores it.
+11. **Settings** tab.
+    *Expect:* the Confluence space for the weekly page, the JQL `headcountPeople > 10 ORDER BY headcountPeople DESC` with a Copy button, and the Teamwork Graph state.
+
+## Search by demand
+
+12. In Jira, open the issue search, switch to JQL, and paste the query from Settings.
+    *Expect:* the sample ideas, most people first. Add the **People asking** field to the list columns to see the number on each row.
+13. Open any sample idea as an issue.
+    *Expect:* a **Headcount** panel with the people behind the count and the requests they came through.
+
+## Confluence
+
+14. In Settings, type the key of a Confluence space (for example the space you use for notes) and press **Save**, then **Write this week's page now**.
+    *Expect:* a page "Demand this week in <project>, week of <Monday>" in that space, with the ideas that gained the most people, repeat ideas found, and requests still unmatched. Pressing the button again says the page already exists.
+15. Edit any Confluence page, type `/Top demand`, insert the macro, enter the Jira project key and save.
+    *Expect:* a table of the ten ideas with the most people asking, with their request counts.
+
+## Rovo
+
+16. Open Rovo chat, choose the agent **Headcount**, and ask: "In project <KEY>, what moved in demand this week?"
+    *Expect:* a short answer built from the last Recover: each idea named with "now asked by N people, up from place X to place Y". Nothing is described as a gain unless it is.
+17. Ask: "A customer says: let us pick the colour of each slice in the pie chart gadget. Which idea is this?"
+    *Expect:* the best idea with its key, title, how many people ask for it and a confidence word, plus two other ideas. Then the agent offers: "Shall I count this request toward <idea>? Say yes to approve."
+18. Reply **yes**.
+    *Expect:* Headcount creates the request in the project as you, links it to the idea and counts it, and the agent gives the new issue key and the new people count. Say no, or nothing, and Jira is unchanged.
+
+## Rovo Search and the Teamwork Graph
+
+19. A Jira admin opens Atlassian Administration > Connected apps and presses **Connect** for Headcount. Then press **Send all counts to the Teamwork Graph now** in Settings.
+    *Expect:* "Sent N of N items to the Teamwork Graph".
+20. In Rovo Search, filter the source to **Headcount demand** and search in plain words, for example "pie chart colours".
+    *Expect:* one conversation per counted idea, "Counted demand for <key>: <title>", and under it one message per request, each starting with the request key and title and saying how many people are on it. Search can take a few minutes to index new objects.
+
+## MCP
+
+21. Point an MCP client at the app's Rovo MCP server and call `which-idea` with a request text.
+    *Expect:* the same top three ideas, the confidence word and the people counts the agent gives. `who-is-asking` and `demand-shift` answer the same way. All three only read.
+
+## Admin page
+
+22. In Jira, open **Settings > Apps > Headcount** (the admin page).
+    *Expect:* whether the Teamwork Graph is connected, each project Headcount is set up in with its weekly page, and the JQL help.
+
+## Your own backlog
+
+23. Open Headcount in a project that has your own issues and press **Use my backlog**.
+    *Expect:* Headcount shows which issue types it takes as ideas and which as requests, chosen from your project, and lets you change them. A project too small to rank says so in one sentence, for example "Only 3 ideas. Headcount needs at least 10 to rank."
+
+If a step does not give the expected result, the sentence on screen says what to do next. Every message is plain words with a next step.
