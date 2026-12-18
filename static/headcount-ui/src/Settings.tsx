@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { call, Job } from './api';
 import { Config, WhatCounts } from './TypePicker';
+import { JqlCard } from './JqlCard';
 
-type SettingsState = { project: string; weeklySpace: string; lastWeekly: null | { week: string; state: string; title: string | null; space: string }; graphConnected: boolean };
+type SettingsState = { project: string; weeklySpace: string; lastWeekly: null | { week: string; state: string; title: string | null; space: string }; graphConnected: boolean; jql?: string };
 type Written = { title?: string; week?: string; already?: boolean; ideasMoved?: number };
 
 export function Settings({ own, project, config }: { own: boolean; project: string; config: Config | null }) {
@@ -70,6 +71,7 @@ export function Settings({ own, project, config }: { own: boolean; project: stri
         {!s?.weeklySpace && <p className="muted" style={{ marginTop: 8 }}>Type the key of the space (the short name in its address, for example PROD) and press Save.</p>}
         {s?.lastWeekly && <p className="muted" style={{ marginTop: 8 }}>{s.lastWeekly.state === 'written' ? `Last page: ${s.lastWeekly.title} in ${s.lastWeekly.space}.` : `The last try for ${s.lastWeekly.week} did not write. Press Write this week's page now to try again.`}</p>}
       </div>
+      {s?.jql && <JqlCard jql={s.jql} />}
       <div className="card" style={{ marginTop: 16 }}>
         <h3>Teamwork Graph</h3>
         {s === null ? <div className="skeleton" style={{ width: '40%' }} />

@@ -11,6 +11,7 @@ const { createJira } = require('./engine/jira');
 const { createStore } = require('./engine/store');
 const { createGraph } = require('./engine/graph');
 const { createConfluence } = require('./engine/weekly');
+const { peopleAskingValues } = require('./engine/field');
 const snapshot = require('../app/sample/snapshot.json');
 const vectors = require('../app/sample/vectors.json');
 
@@ -90,3 +91,9 @@ exports.onComment = (event) => teamworkGraph.fromComment(event, async (issueKey,
 
 // ---- The weekly page: "Demand this week", in the space an admin picks in Settings ----
 exports.weekly = () => engine.runWeekly();
+
+// ---- The "People asking" field: Jira asks for the values of the issues on screen, from the property Recover writes ----
+exports.peopleAsking = (arg) => peopleAskingValues(arg, async (issueId, name) => {
+  const res = await api.asApp().requestJira(route`/rest/api/3/issue/${issueId}/properties/${name}`);
+  return res.ok ? (await res.json()).value : null;
+});

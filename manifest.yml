@@ -12,6 +12,46 @@ modules:
       resolver:
         function: resolver-fn
       icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4ca.png
+  jira:entityProperty:
+    - key: headcount-people-index
+      entityType: issue
+      propertyKey: headcount
+      values:
+        - path: people
+          type: number
+          searchAlias: headcountPeople
+  jira:customField:
+    - key: people-asking
+      name: People asking
+      description: "How many people ask for this idea, as counted by Headcount. Read only."
+      type: number
+      readOnly: true
+      view:
+        experience:
+          - issue-view
+        value:
+          function: people-asking-fn
+  jira:adminPage:
+    - key: headcount-admin
+      title: Headcount
+      resource: main
+      resolver:
+        function: resolver-fn
+  macro:
+    - key: top-demand-macro
+      title: Top demand
+      description: "A live table of the ideas with the most people asking, for one Jira project."
+      resource: main
+      resolver:
+        function: resolver-fn
+      config:
+        resource: main
+        title: Top demand
+        parameters:
+          - identifier: project
+            type: string
+          - identifier: count
+            type: string
   action:
     - key: which-idea
       name: Which idea is this request?
@@ -278,6 +318,8 @@ modules:
       handler: index.onConnectionChange
     - key: on-comment-fn
       handler: index.onComment
+    - key: people-asking-fn
+      handler: index.peopleAsking
 resources:
   - key: main
     path: static/headcount-ui/build

@@ -8,16 +8,22 @@ import { Queue } from './Queue';
 import { Repeats } from './Repeats';
 import { SelfTest } from './SelfTest';
 import { Settings } from './Settings';
+import { Admin } from './Admin';
+import { TopDemand } from './TopDemand';
+import { screenFor, MacroContext } from './logic';
 import { Cluster, Dataset, SAMPLE } from './model';
 import { Config } from './TypePicker';
 
 type Tab = 'map' | 'queue' | 'repeats' | 'selftest' | 'how' | 'settings';
-type Context = { extension?: { type?: string; issue?: { key?: string }; project?: { key?: string } } };
+type Context = { extension?: { type?: string; issue?: { key?: string }; project?: { key?: string } } & MacroContext };
 const TABS: [Tab, string][] = [['map', 'Demand Map'], ['queue', 'Morning queue'], ['repeats', 'Repeat ideas'], ['selftest', 'Self-test'], ['how', 'How we know'], ['settings', 'Settings']];
 
 export function App({ context }: { context: Context }) {
   const ext = context.extension;
-  if (ext?.type === 'jira:issuePanel' && ext.issue?.key) return <div className="page" style={{ padding: 0 }}><Panel issueKey={ext.issue.key} /></div>;
+  const screen = screenFor(ext);
+  if (screen === 'panel' && ext?.issue?.key) return <div className="page" style={{ padding: 0 }}><Panel issueKey={ext.issue.key} /></div>;
+  if (screen === 'admin') return <Admin />;
+  if (screen === 'macro' && ext) return <TopDemand ext={ext} />;
   return <Page project={ext?.project?.key ?? 'this project'} initialTab={new URLSearchParams(location.search).get('tab') as Tab | null} />;
 }
 

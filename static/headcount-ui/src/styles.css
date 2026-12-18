@@ -220,3 +220,7 @@ table.data th { font-weight: 600; color: var(--ds-text-subtle, #44546f); font-si
 
 /* Merging repeat ideas */
 .merge .facts { margin: 12px 0; padding-left: 18px; display: grid; gap: 4px; }
+
+.demand-table { width: 100%; border-collapse: collapse; }
+.demand-table th, .demand-table td { padding: 6px 8px; border-bottom: 1px solid var(--ds-border, #dcdfe4); text-align: left; vertical-align: top; }
+.demand-table th { font-weight: 600; color: var(--ds-text-subtle, #44546f); }

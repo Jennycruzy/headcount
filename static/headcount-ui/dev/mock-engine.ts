@@ -89,7 +89,9 @@ const handlers: Record<string, (p: Any) => Any> = {
   createIdea: () => ({ ok: true, idea: 'DEMO-9000', people: 1 }),
   startSelfTest: () => ({ ok: true, job: { id: 'job-self', kind: 'selftest', state: 'done', result: out.selftest } }),
   lastSelfTest: () => ({ ok: true, result: small ? { n: 1, tooFew: true, needed: 20, message: 'Only 1 link. Self-test needs at least 20.', misses: [], rows: [] } : params.get('selftest') === 'none' ? null : out.selftest }),
-  getSettings: () => ({ ok: true, project: 'DEMO', weeklySpace: weekly.space, lastWeekly: weekly.last, graphConnected: params.get('graph') === '1' }),
+  getSettings: () => ({ ok: true, project: 'DEMO', weeklySpace: weekly.space, lastWeekly: weekly.last, graphConnected: params.get('graph') === '1', jql: 'headcountPeople > 10 ORDER BY headcountPeople DESC' }),
+  topDemand: (p) => ({ ok: true, project: p.project || 'DEMO', mode: 'sample', total: 302, rows: [...sample.ideas].sort((a, b) => b.people - a.people).slice(0, Number(p.limit) || 10).map((i) => ({ key: i.k, title: i.t, people: i.people, requests: i.closed })) }),
+  adminOverview: () => ({ ok: true, graphConnected: params.get('graph') === '1', jql: 'headcountPeople > 10 ORDER BY headcountPeople DESC', projects: [{ project: 'DEMO', mode: 'sample', weeklySpace: weekly.space, lastWeekly: weekly.last }, { project: 'SUP', mode: 'own', weeklySpace: '', lastWeekly: null }] }),
   saveSettings: (p) => { weekly.space = String(p.weeklySpace || '').trim(); return { ok: true, project: 'DEMO', weeklySpace: weekly.space, lastWeekly: weekly.last }; },
   writeWeekly: () => { weekly.last = { week: '2026-W51', state: 'written', title: 'Demand this week in DEMO, week of 2026-12-14', space: weekly.space }; return { ok: true, title: weekly.last.title }; },
   projectShape: () => ({

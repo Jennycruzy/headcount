@@ -23,6 +23,8 @@ const { whichIdea: findIdea, repeatIdeas: findRepeats, demandShift: shiftOf, spl
 const { matchRequest, requestEmbeddingText } = require('../matcher/matcher');
 const { packVector } = require('../matcher/vectors');
 
+const { DEMAND_JQL, rankTop } = require('./field');
+
 const REQUEST_LABEL = 'headcount-request';
 
 function createEngine(deps) {
@@ -473,7 +475,7 @@ function createEngine(deps) {
   async function getSettings(payload, ctx) {
     return guard(async () => {
       const p = project(ctx);
-      return { ok: true, ...(await settingsOf(p)), graphConnected: deps.graph ? await deps.graph.connected() : false };
+      return { ok: true, ...(await settingsOf(p)), graphConnected: deps.graph ? await deps.graph.connected() : false, jql: DEMAND_JQL };
     });
   }
   async function saveSettings(payload, ctx) {
@@ -515,6 +517,39 @@ function createEngine(deps) {
     return out;
   }
 
+
+  // ---- The Confluence macro and the admin page ----
+  /** The top ideas by people for a project: the table the macro draws. Works from any page, so the project comes in the payload. */
+  async function topDemand(payload) {
+    return guard(async () => {
+      let p;
+      try { p = await actionProject(payload); } catch (e) {
+        if (e && e.which) return { ok: false, code: 'which-project', message: `Headcount is set up in ${e.which.join(', ')}. Choose the project in the macro settings.`, projects: e.which };
+        throw e;
+      }
+      const settings = (await store.get('settings', `project:${p}`)) || {};
+      const { titleOf } = await titlesOf(p);
+      const records = (await store.list('idea_count')).map((r) => r.value);
+      const top = rankTop({ records, titleOf, project: p, limit: payload && payload.limit });
+      if (!top.total) return { ok: false, code: 'not-counted', message: `Nothing is counted in ${p} yet. Open Headcount in the project and press Recover.` };
+      return { ok: true, project: p, mode: settings.mode || null, ...top };
+    });
+  }
+  /** What a Jira admin sees: where Headcount is set up, the graph, the weekly pages and the JQL. */
+  async function adminOverview() {
+    return guard(async () => {
+      const set = (await store.list('settings', 'project:')).filter((e) => e.value && e.value.mode);
+      const projects = [];
+      for (const e of set) {
+        const p = e.value.project || e.id.replace(/^project:/, '');
+        const s = await settingsOf(p);
+        projects.push({ project: p, mode: e.value.mode, weeklySpace: s.weeklySpace, lastWeekly: s.lastWeekly });
+      }
+      projects.sort((a, b) => a.project.localeCompare(b.project));
+      return { ok: true, graphConnected: deps.graph ? await deps.graph.connected() : false, projects, jql: DEMAND_JQL };
+    });
+  }
+
   // ---- merging repeat ideas: the same functions serve the buttons and the Rovo action ----
   async function repeatIdeas(payload, ctx) {
     return guard(async () => {
@@ -536,7 +571,7 @@ function createEngine(deps) {
     return guard(async () => undoMerge({ jira, userJira: deps.userJira, store, undoId: payload.undoId, config: await configOf(project(ctx)), now }));
   }
 
-  const resolvers = { repeatIdeas, mergePreview, mergeIdeas: mergeNow, mergeUndo: mergeUndoNow, projectShape, saveConfig, getSettings, saveSettings, writeWeekly: writeWeeklyNow, layout, workspace, startSample, loadStatus, startRecover, useMyBacklog, startQueue, queueList, approve: approveCard, undo: undoCard, reject: rejectCard, draftTitle, createIdea, startSelfTest, lastSelfTest, jobStatus, counts, evidence };
+  const resolvers = { topDemand, adminOverview, repeatIdeas, mergePreview, mergeIdeas: mergeNow, mergeUndo: mergeUndoNow, projectShape, saveConfig, getSettings, saveSettings, writeWeekly: writeWeeklyNow, layout, workspace, startSample, loadStatus, startRecover, useMyBacklog, startQueue, queueList, approve: approveCard, undo: undoCard, reject: rejectCard, draftTitle, createIdea, startSelfTest, lastSelfTest, jobStatus, counts, evidence };
 
   /** The queue consumer: one entry point for every job. */
   async function consume(event) {
