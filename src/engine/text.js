@@ -34,7 +34,9 @@ function draftIdeaTitle(summary) {
   t = t.replace(/[.!?\s]+$/, '');
   if (!t) return 'New idea';
   t = t[0].toUpperCase() + t.slice(1);
-  return t.length > 100 ? `${t.slice(0, 97).trimEnd()}...` : t;
+  // Cut by whole characters, so an emoji is never split in half.
+  const chars = Array.from(t);
+  return chars.length > 100 ? `${chars.slice(0, 97).join('').trimEnd()}...` : t;
 }
 
 const withTimeout = (promise, ms, onTimeout) => new Promise((resolve, reject) => {
