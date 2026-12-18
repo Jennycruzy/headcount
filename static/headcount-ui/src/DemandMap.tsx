@@ -70,14 +70,22 @@ export function DemandMap(props: MapProps) {
   useEffect(() => {
     const el = host.current;
     if (!el) return;
-    let renderer: THREE.WebGLRenderer;
-    try { renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' }); } catch { setGl('none'); return; }
+    // WebGL first; when the browser refuses it (hardware acceleration off, blocklisted GPU, too many contexts),
+    // the same Map is drawn on a plain 2D canvas so every judge sees it.
+    let renderer: THREE.WebGLRenderer | null = null;
+    try { renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: false }); } catch { renderer = null; }
+    const forced2d = typeof location !== 'undefined' && /[?&]map=2d\b/.test(location.search);
+    if (renderer && forced2d) { renderer.dispose(); renderer = null; }
+    const c2d = renderer ? null : document.createElement('canvas');
+    const ctx2 = c2d ? c2d.getContext('2d') : null;
+    if (!renderer && !ctx2) { setGl('none'); return; }
     setGl('ok');
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    renderer.setPixelRatio(dpr);
-    renderer.setClearColor(0x0b0f17, 1);
-    renderer.domElement.setAttribute('aria-hidden', 'true');
-    el.prepend(renderer.domElement);
+    const canvasEl = renderer ? renderer.domElement : c2d!;
+    if (renderer) { renderer.setPixelRatio(dpr); renderer.setClearColor(0x0b0f17, 1); }
+    canvasEl.setAttribute('aria-hidden', 'true');
+    canvasEl.style.display = 'block';
+    el.prepend(canvasEl);
     const scene = new THREE.Scene();
     const cam = new THREE.OrthographicCamera(-WORLD_W / 2, WORLD_W / 2, 300, -300, -10, 10);
     const { ideas, dots } = propsRef.current;
@@ -151,7 +159,8 @@ export function DemandMap(props: MapProps) {
     let dirty = true; let last = 0; let unit = propsRef.current.unit === 'votes' ? 1 : 0; let raf = 0;
     const resize = () => {
       cssW = Math.max(1, el.clientWidth); cssH = Math.max(1, el.clientHeight);
-      renderer.setSize(cssW, cssH, false); renderer.domElement.style.width = '100%'; renderer.domElement.style.height = '100%';
+      if (renderer) renderer.setSize(cssW, cssH, false); else { c2d!.width = Math.round(cssW * dpr); c2d!.height = Math.round(cssH * dpr); }
+      canvasEl.style.width = '100%'; canvasEl.style.height = '100%';
       place(); dirty = true;
     };
     resize();
@@ -167,7 +176,55 @@ export function DemandMap(props: MapProps) {
       if (Math.abs(unit - target) > 0.001) { unit += (target - unit) * (p.reduced ? 1 : Math.min(1, dt * 7)); dirty = true; } else unit = target;
       shared.uUnit.value = unit; shared.uR.value = p.recover; shared.uNow.value = p.now; shared.uLoad.value = p.load; shared.uReduced.value = p.reduced ? 1 : 0;
       if (!p.reduced) { shared.uT.value = now / 1000; dirty = true; }
-      if (dirty && !document.hidden) { renderer.render(scene, cam); dirty = false; }
+      if (dirty && !document.hidden) { if (renderer) renderer.render(scene, cam); else draw2d(); dirty = false; }
+    };
+    // The 2D path: the same sizes, colours, motion and timing as the two shaders above, one soft sprite per point.
+    const sprite = (r: number, g: number, b: number) => {
+      const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d')!;
+      const grad = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+      grad.addColorStop(0, `rgba(${r},${g},${b},0.8)`); grad.addColorStop(1, `rgba(${r},${g},${b},0)`);
+      x.fillStyle = grad; x.fillRect(0, 0, 64, 64); return c;
+    };
+    const sIdea = ctx2 ? sprite(255, 209, 115) : null;
+    const sIncoming = ctx2 ? sprite(255, 143, 112) : null;
+    const sGrey = ctx2 ? sprite(107, 115, 133) : null;
+    const sDirect = ctx2 ? sprite(112, 184, 255) : null;
+    const sChain = ctx2 ? sprite(184, 166, 255) : null;
+    const smooth = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+    const draw2d = () => {
+      const g = ctx2!; const W = c2d!.width; const H = c2d!.height;
+      const sx = (wx: number) => (wx / WORLD_W + 0.5) * W; const sy = (wy: number) => (0.5 - wy / worldH) * H;
+      g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.fillStyle = '#0b0f17'; g.fillRect(0, 0, W, H);
+      g.globalCompositeOperation = 'lighter';
+      const uR = shared.uR.value; const uNow = shared.uNow.value; const uLoad = shared.uLoad.value; const uT = shared.uT.value; const red = shared.uReduced.value; const uU = shared.uUnit.value;
+      const put = (img: HTMLCanvasElement, x: number, y: number, size: number, a: number) => {
+        if (a <= 0 || size <= 0) return; g.globalAlpha = Math.min(1, a); const s = size * 1.25; g.drawImage(img, x - s / 2, y - s / 2, s, s);
+      };
+      for (let i = 0; i < nD; i++) {
+        const kind = dmeta[i * 4]; const arrive = dmeta[i * 4 + 1]; const seed = dmeta[i * 4 + 2]; const born = dmeta[i * 4 + 3]; const order = dorder[i];
+        if (born > uNow || order > uLoad) continue;
+        const incoming = kind > 0.5 && kind < 1.5;
+        const fresh = Math.min(1, Math.max(0, (uLoad - order) / 0.07)); const fe = fresh * fresh * (3 - 2 * fresh);
+        const startY = dpos[i * 3 + 1] + (seed - 0.5) * 30; const m = fe + (1 - fe) * red;
+        const hx = -512 + (dpos[i * 3] + 512) * m; const hy = startY + (dpos[i * 3 + 1] - startY) * m;
+        const f = incoming ? 0 : Math.min(1, Math.max(0, (uR - arrive * 0.55) / 0.45)); const e = f * f * (3 - 2 * f);
+        const ang = seed * 6.2831 + uT * 0.25 * (1 - red); const orb = 5 + seed * 9;
+        const px = hx + (ddst[i * 3] + Math.cos(ang) * orb - hx) * e;
+        const py = hy + (ddst[i * 3 + 1] + Math.sin(ang) * orb - hy) * e + Math.sin(f * Math.PI) * 70 * (seed - 0.5);
+        const a = (incoming ? 0.95 : 0.6 + 0.4 * e) * (1 + (1 - fresh) * 1.4 * (1 - red));
+        const size = (incoming ? 2.8 : 2 + 0.8 * e) * (1 + (1 - fresh) * 0.8) * dpr;
+        if (incoming) put(sIncoming!, sx(px), sy(py), size, a);
+        else { put(sGrey!, sx(px), sy(py), size, a * (1 - e)); put(kind > 1.5 ? sChain! : sDirect!, sx(px), sy(py), size, a * e); }
+      }
+      const s = smooth(0.55, 1, uR);
+      for (let i = 0; i < nI; i++) {
+        if (iborn[i] > uNow || iorder[i] > uLoad) continue;
+        const pv = (1 - s) * ipv[i * 4] + s * ipv[i * 4 + 1]; const vv = (1 - s) * ipv[i * 4 + 2] + s * ipv[i * 4 + 3];
+        const val = Math.max(0, pv + (vv - pv) * uU);
+        const size = Math.min(Math.max(4, 3 + Math.sqrt(val) * 0.9), 16) * (1 + 0.06 * Math.sin(uT * 2 + ipos[i * 3] * 0.05) * (1 - red)) * dpr;
+        put(sIdea!, sx(ipos[i * 3]), sy(ipos[i * 3 + 1]), size, 1);
+      }
+      g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
     };
     raf = requestAnimationFrame(frame);
     api.current = {
@@ -176,7 +233,7 @@ export function DemandMap(props: MapProps) {
       xy: (x: number, y: number) => [((LEFT + ((x + 1) / 2) * SPAN + 40) / WORLD_W + 0.5) * cssW, (0.5 + y * 0.4) * cssH],
       scale: () => [(SPAN / 2 / WORLD_W) * cssW, 0.4 * cssH],
     };
-    return () => { cancelAnimationFrame(raf); ro.disconnect(); renderer.dispose(); renderer.domElement.remove(); ig.dispose(); dg.dispose(); iMat.dispose(); dMat.dispose(); api.current = null; };
+    return () => { cancelAnimationFrame(raf); ro.disconnect(); renderer?.dispose(); canvasEl.remove(); ig.dispose(); dg.dispose(); iMat.dispose(); dMat.dispose(); api.current = null; };
   }, [sig]);
 
   useEffect(() => { api.current?.dirty(); }, [props.recover, props.now, props.load, props.unit, props.ideas]);
@@ -192,7 +249,7 @@ export function DemandMap(props: MapProps) {
     const [, sy] = api.current.scale();
     for (const c of props.clusters) {
       if (!c.label) continue;
-      const [x, y] = api.current.xy(c.x, c.y); const w = textWidth(c.label, 11); const bottom = y - (c.r + 0.045) * sy - 2;
+      const [x, y] = api.current.xy(c.x, c.y); const w = textWidth(c.label, 11); const bottom = Math.max(BAR_H + 16, y - (c.r + 0.045) * sy - 2);
       taken.push({ x0: x - w / 2 - 3, x1: x + w / 2 + 3, y0: bottom - 15, y1: bottom + 1 });
     }
     for (const l of props.lanes) {
@@ -244,7 +301,7 @@ export function DemandMap(props: MapProps) {
             <svg className="themes" width={size.w} height={size.h}>
               {props.clusters.map((c) => { const [x, y] = api.current ? api.current.xy(c.x, c.y) : [0, 0]; const [sx, sy] = api.current ? api.current.scale() : [0, 0]; return <ellipse key={c.id} cx={x} cy={y} rx={(c.r + 0.045) * sx} ry={(c.r + 0.045) * sy} />; })}
             </svg>
-            {props.clusters.map((c) => { const [x, y] = api.current ? api.current.xy(c.x, c.y) : [0, 0]; const [, sy] = api.current ? api.current.scale() : [0, 0]; return c.label ? <div key={c.id} className="theme-lbl" style={{ left: x, top: y - (c.r + 0.045) * sy - 2 }}>{c.label}</div> : null; })}
+            {props.clusters.map((c) => { const [x, y] = api.current ? api.current.xy(c.x, c.y) : [0, 0]; const [, sy] = api.current ? api.current.scale() : [0, 0]; return c.label ? <div key={c.id} className="theme-lbl" style={{ left: x, top: Math.max(BAR_H + 16, y - (c.r + 0.045) * sy - 2) }}>{c.label}</div> : null; })}
             {props.lanes.map((l) => { const [hi, lo] = laneOf(l.kind); return (
               <div key={l.kind} className="lane" style={{ top: `${(0.5 - hi) * 100}%`, height: `${(hi - lo) * 100}%`, ['--c' as string]: laneColor(l.kind) }}>
                 <i className="edge" /><span className="lane-lbl"><b>{l.label}</b>{l.count.toLocaleString('en-US')} {l.note}</span>
