@@ -26,11 +26,11 @@ function pageLines({ shift, repeats, project, week }) {
   L.push({ h2: 'Ideas that gained the most people' });
   const gained = shift.ideasGained || [];
   if (!gained.length) L.push({ p: 'No request was approved onto an idea this week.' });
-  else L.push({ ul: gained.slice(0, 5).map((g) => `${g.idea}${g.title ? ` ${g.title}` : ''}: ${plural(g.requests, 'request', 'requests')} approved${g.people != null ? `, ${plural(g.people, 'person asks', 'people ask')} for it now` : ''}`) });
+  else L.push({ ul: gained.slice(0, 5).map((g) => `${g.idea}${g.title ? ` ${g.title}` : ''}: ${plural(g.requests, 'request', 'requests')} approved${g.peopleNow != null ? `, ${plural(g.peopleNow, 'person asks', 'people ask')} for it now` : ''}`) });
   const recover = shift.lastRecover;
   if (recover) {
     L.push({ p: `The last Recover added ${plural(recover.requestsAdded, 'request', 'requests')} and ${plural(recover.peopleAdded, 'person', 'people')} to the counts.` });
-    if (recover.climbers.length) L.push({ ul: recover.climbers.map((c) => `${c.idea}${c.title ? ` ${c.title}` : ''}: up from place ${c.from} to place ${c.to}, ${plural(c.people, 'person', 'people')}`) });
+    if (recover.climbers.length) L.push({ ul: recover.climbers.map((c) => c.says) });
   }
   L.push({ h2: 'Repeat ideas found' });
   if (!repeats.pairs.length) L.push({ p: 'No two open ideas read almost the same.' });

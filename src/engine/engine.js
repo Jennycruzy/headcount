@@ -409,7 +409,9 @@ function createEngine(deps) {
     approveMatch: (payload, context) => act(payload, context, async (project, ctx) => {
       if (!saidYes(payload)) return NEEDS_YES;
       if (!payload.requestKey || !payload.ideaKey) return { ok: false, code: 'empty-request', message: 'Give the request key and the idea key to link.' };
-      return approveCard({ request: String(payload.requestKey).toUpperCase(), idea: String(payload.ideaKey).toUpperCase() }, ctx, { graphVia: 'comment' });
+      const request = String(payload.requestKey).trim().toUpperCase();
+      if (!(await store.get('match', request))) return { ok: false, code: 'not-in-queue', message: `${request} is not in the morning queue yet. Create it as an issue in the project, open the Morning queue in Headcount so it is matched, then ask again. If no idea fits, use draft-idea.` };
+      return approveCard({ request, idea: String(payload.ideaKey).trim().toUpperCase() }, ctx, { graphVia: 'comment' });
     }),
     recoverDemand: (payload, context) => act(payload, context, async (project, ctx) => {
       if (!saidYes(payload)) return NEEDS_YES;

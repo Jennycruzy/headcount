@@ -147,6 +147,22 @@ describe('who-is-asking', () => {
   });
 });
 
+describe('what the agent says next', () => {
+  const prompt = manifest.modules['rovo:agent'][0].prompt;
+  it('offers to count the request after naming an idea, and approves only after a yes', () => {
+    expect(prompt).toMatch(/Shall I count this request toward HD-33\? Say yes to approve\./);
+    expect(prompt).toMatch(/On a yes, call approve-match with the request key, the idea key and confirm yes/);
+  });
+  it('tells a person with no request key how to get one, and offers draft-idea when nothing fits', () => {
+    expect(prompt).toMatch(/typed in chat and has no key.*create it as an issue.*Morning queue/s);
+    expect(prompt).toMatch(/no match, offer draft-idea/);
+  });
+  it('never turns a total into a gain', () => {
+    expect(prompt).toMatch(/peopleNow is the idea's whole count, never a gain/);
+    expect(prompt).toMatch(/now asked by 89 people, up from place 12 to place 3/);
+  });
+});
+
 describe('demand-shift and find-repeat-ideas', () => {
   it('reports what was approved in the last days, the last Recover and what still waits', async () => {
     const t = await ready();
@@ -157,6 +173,29 @@ describe('demand-shift and find-repeat-ideas', () => {
     expect(r).toMatchObject({ ok: true, days: 7, approvedRequests: 1, stillUnmatched: 2 });
     expect(r.ideasGained[0]).toMatchObject({ idea: t.bySource('PUB-1').key, title: 'Export boards to PDF', requests: 1 });
     expect(r.lastRecover).toMatchObject({ finished: expect.any(String) });
+  });
+  it('gives each climber its whole count and its places, never a bare number that reads as a gain', async () => {
+    const t = await ready();
+    const r = await t.act('demandShift', {});
+    const climbers = r.lastRecover.climbers;
+    expect(climbers.length).toBeGreaterThan(0);
+    // an idea that fell or stayed is not a climber
+    expect(climbers.every((c) => c.placeFrom > c.placeTo)).toBe(true);
+    for (const c of climbers) {
+      expect(c).not.toHaveProperty('people');
+      expect(c.peopleNow).toBeGreaterThan(0);
+      expect(c.placeTo).toBeLessThan(c.placeFrom);
+      expect(c.says).toContain(`now asked by ${c.peopleNow} ${c.peopleNow === 1 ? 'person' : 'people'}, up from place ${c.placeFrom} to place ${c.placeTo}`);
+      // "+" never appears, and "found" appears only for the number this Recover added
+      expect(c.says).not.toMatch(/\+\d/);
+      if (c.peopleAdded) expect(c.says).toContain(`this Recover found ${c.peopleAdded} of them`);
+      expect(c.peopleAdded).toBeLessThanOrEqual(c.peopleNow);
+    }
+  });
+  it('words a climber with no increase as a place, not a gain', () => {
+    const { climber } = require('../src/engine/demand.js');
+    expect(climber({ idea: 'HC-1', from: 4, to: 4, peopleNow: 7, added: 0 }, 'T').says).toBe('HC-1 T: now asked by 7 people, now at place 4.');
+    expect(climber({ idea: 'HC-1', from: 4, to: 2, people: 1 }, null).says).toBe('HC-1: now asked by 1 person, up from place 4 to place 2.');
   });
   it('uses a week when no days are given, and caps absurd values', async () => {
     const t = await ready();
@@ -208,7 +247,9 @@ describe('write actions ask for a yes first', () => {
   it('approve-match asks for both keys, and says when the request has no card', async () => {
     const t = await ready();
     expect(await t.act('approveMatch', { confirm: 'yes' })).toMatchObject({ ok: false, code: 'empty-request' });
-    await expect(t.act('approveMatch', { requestKey: 'HC-1', ideaKey: 'HC-2', confirm: 'yes' })).rejects.toThrow();
+    const r = await t.act('approveMatch', { requestKey: 'HC-1', ideaKey: 'HC-2', confirm: 'yes' });
+    expect(r).toMatchObject({ ok: false, code: 'not-in-queue', message: expect.stringContaining('HC-1 is not in the morning queue') });
+    expect(r.message).toMatch(/Create it as an issue.*Morning queue.*draft-idea/);
   });
   it('recover-demand starts nothing without confirm yes, and starts a Recover with it', async () => {
     const t = await ready();

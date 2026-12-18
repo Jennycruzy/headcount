@@ -27,7 +27,7 @@ function ideaObject({ idea, title, people, now, sequence }) {
   return {
     schemaVersion: '2.0', id: ideaObjectId(idea), updateSequenceNumber: sequence,
     displayName: `Counted demand for ${idea}${title ? `: ${title}` : ''}`.slice(0, 250),
-    description: `${people} ${people === 1 ? 'person asks' : 'people ask'} for ${idea}, as counted by Headcount.`,
+    description: `${idea}${title ? ` ${title}` : ''}: ${people} ${people === 1 ? 'person asks' : 'people ask'} for it, as counted by Headcount.`.slice(0, 1000),
     url: `${BASE_URL}/${idea}`, createdAt: now, lastUpdatedAt: now,
     permissions: EVERYONE,
     associations: { lastUpdatedAt: now, updateSequenceNumber: sequence, set: [{ associationType: 'issueIdOrKeys', values: [idea] }] },
@@ -40,7 +40,7 @@ function requestObject({ idea, request, title, url, people, now, sequence }) {
   return {
     schemaVersion: '2.0', id: requestObjectId(idea, request), updateSequenceNumber: sequence,
     displayName: `Request ${request}${title ? `: ${title}` : ''}`.slice(0, 250),
-    description: `Counted toward ${idea} by Headcount. ${people} ${people === 1 ? 'person' : 'people'} on this request.`,
+    description: `${request}${title ? ` ${title}` : ''}: counted toward ${idea} by Headcount, ${people} ${people === 1 ? 'person' : 'people'}.`.slice(0, 1000),
     url: url || `${BASE_URL}/${idea}/${request}`, createdAt: now, lastUpdatedAt: now,
     containerKey: { type: 'atlassian:conversation', value: { entityId: ideaObjectId(idea) } },
     permissions: EVERYONE,

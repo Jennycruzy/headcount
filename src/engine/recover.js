@@ -27,7 +27,9 @@ function rankMoves(records) {
   const before = rank(records.map((r) => ({ ...r, people: new Array(r.ownPeople) })), 'people');
   const after = rank(records, 'people');
   const was = new Map(before.map((b) => [b.idea, b.rank]));
-  return after.map((a) => ({ idea: a.idea, from: was.get(a.idea), to: a.rank, people: a.value, change: was.get(a.idea) - a.rank }));
+  const own = new Map(records.map((r) => [r.idea, r.ownPeople]));
+  // `peopleNow` is the idea's whole count after this Recover; `added` is how many of them this Recover found.
+  return after.map((a) => ({ idea: a.idea, from: was.get(a.idea), to: a.rank, peopleNow: a.value, added: a.value - own.get(a.idea), change: was.get(a.idea) - a.rank }));
 }
 
 /**

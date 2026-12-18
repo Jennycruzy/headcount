@@ -1,12 +1,13 @@
 import { describe, it, expect } from 'vitest';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
+const { climber } = require('../src/engine/demand.js');
 const { weekOf, pageLines, toStorage, writeWeekly, createConfluence } = require('../src/engine/weekly.js');
 const { createMemoryStore } = require('../src/engine/store.js');
 const { tinySnapshot, tinyVectors, fakeEmbedder } = require('./helpers/fixtures.js');
 const { harness } = require('./helpers/harness.js');
 
-const shift = { ideasGained: [{ idea: 'HC-1', title: 'Export <boards>', requests: 2, people: 9 }], lastRecover: { requestsAdded: 4, peopleAdded: 1, climbers: [{ idea: 'HC-2', title: 'Dark mode', from: 9, to: 3, people: 12 }] }, stillUnmatched: 3 };
+const shift = { ideasGained: [{ idea: 'HC-1', title: 'Export <boards>', requests: 2, peopleNow: 9 }], lastRecover: { requestsAdded: 4, peopleAdded: 1, climbers: [climber({ idea: 'HC-2', from: 9, to: 3, peopleNow: 12, added: 5 }, 'Dark mode')] }, stillUnmatched: 3 };
 const repeats = { pairs: [{ a: { key: 'HC-1', title: 'A' }, b: { key: 'HC-7', title: 'B' } }] };
 
 function fakeConfluence({ spaces = { PROD: '77' }, fail = false } = {}) {
@@ -29,7 +30,7 @@ describe('the page text', () => {
     const text = JSON.stringify(lines);
     for (const part of ['Ideas that gained the most people', 'Repeat ideas found', 'Requests still unmatched']) expect(text).toContain(part);
     expect(text).toContain('HC-1 Export <boards>: 2 requests approved, 9 people ask for it now');
-    expect(text).toContain('up from place 9 to place 3, 12 people');
+    expect(text).toContain('HC-2 Dark mode: now asked by 12 people, up from place 9 to place 3; this Recover found 5 of them.');
     expect(text).toContain('3 requests wait in the morning queue.');
     expect(text).toContain('HC-1 A and HC-7 B');
   });

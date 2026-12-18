@@ -52,6 +52,17 @@ function repeatIdeas({ index, limit = 10, line = REPEAT_LINE }) {
   return { ok: true, line, found: pairs.length, pairs: pairs.slice(0, limit) };
 }
 
+const people = (n) => `${n} ${n === 1 ? 'person' : 'people'}`;
+
+/** One climber, with its words ready to quote. `peopleNow` is the whole count, never a gain; `peopleAdded` is the gain from the Recover. */
+function climber(m, title) {
+  const peopleNow = m.peopleNow != null ? m.peopleNow : m.people;
+  const peopleAdded = m.added != null ? m.added : null;
+  const place = m.from > m.to ? `up from place ${m.from} to place ${m.to}` : `now at place ${m.to}`;
+  const says = `${m.idea}${title ? ` ${title}` : ''}: now asked by ${people(peopleNow)}, ${place}${peopleAdded ? `; this Recover found ${peopleAdded} of them` : ''}.`;
+  return { idea: m.idea, title, placeFrom: m.from, placeTo: m.to, peopleNow, peopleAdded, says };
+}
+
 /**
  * What moved in the last `days` days: the requests people approved onto ideas, and the last Recover's biggest climbers.
  * Reads the stored cards and the stored run; nothing here asks Jira.
@@ -67,16 +78,16 @@ async function demandShift({ store, days = 7, now = () => new Date().toISOString
     by.set(m.idea, g);
   }
   const counts = new Map((await store.list('idea_count')).map((r) => [r.id, r.value]));
-  const gained = [...by.values()].map((g) => ({ ...g, title: titleOf(g.idea), people: counts.has(g.idea) ? counts.get(g.idea).people.length : null })).sort((x, y) => y.requests - x.requests || x.idea.localeCompare(y.idea));
+  const gained = [...by.values()].map((g) => ({ ...g, title: titleOf(g.idea), peopleNow: counts.has(g.idea) ? counts.get(g.idea).people.length : null })).sort((x, y) => y.requests - x.requests || x.idea.localeCompare(y.idea));
   const runs = (await store.list('recover_run')).map((r) => r.value).sort((x, y) => String(y.finished).localeCompare(String(x.finished)));
   const last = runs[0] || null;
   const recent = last && Date.parse(last.finished) >= since ? last : null;
   const unmatched = (await store.list('match')).map((m) => m.value).filter((m) => m.state === 'proposed').length;
   return {
     ok: true, days: span, approvedRequests: approved.length, ideasGained: gained.slice(0, 10),
-    lastRecover: recent ? { finished: recent.finished, requestsAdded: recent.requestsAdded, peopleAdded: recent.peopleAdded, climbers: (recent.moves || []).slice(0, 5).map((m) => ({ idea: m.idea, from: m.from, to: m.to, people: m.people, title: titleOf(m.idea) })) } : null,
+    lastRecover: recent ? { finished: recent.finished, requestsAdded: recent.requestsAdded, peopleAdded: recent.peopleAdded, climbers: (recent.moves || []).filter((m) => m.from > m.to).slice(0, 5).map((m) => climber(m, titleOf(m.idea))) } : null,
     stillUnmatched: unmatched,
   };
 }
 
-module.exports = { whichIdea, repeatIdeas, demandShift, splitRequest, REPEAT_LINE };
+module.exports = { climber, whichIdea, repeatIdeas, demandShift, splitRequest, REPEAT_LINE };

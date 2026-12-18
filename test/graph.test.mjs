@@ -32,7 +32,14 @@ describe('graph payloads', () => {
   it('puts each message inside its idea\'s conversation, and never lists a person', () => {
     expect(objs[1].containerKey).toEqual({ type: 'atlassian:conversation', value: { entityId: objs[0].id } });
     expect(JSON.stringify(objs)).not.toMatch(/accountId|reporter/);
-    expect(objs[0].description).toBe('5 people ask for HC-1, as counted by Headcount.');
+    expect(objs[0].description).toBe('HC-1 Idea HC-1: 5 people ask for it, as counted by Headcount.');
+  });
+  it('names the request and its title in the message text, because Rovo Search shows only the text', () => {
+    expect(objs[1].description).toBe('HC-1-R0 Request 0: counted toward HC-1 by Headcount, 1 person.');
+    const many = buildObjects([{ idea: 'HD-33', title: 'Color code is not consistent', people: 44, requests: [{ key: 'HD-170', title: 'Pie Chart color code is inconsistent', people: 44 }] }], 'now', 1);
+    expect(many[1].description).toBe('HD-170 Pie Chart color code is inconsistent: counted toward HD-33 by Headcount, 44 people.');
+    const untitled = buildObjects([{ idea: 'HD-33', title: null, people: 2, requests: [{ key: 'HD-9', title: null, people: 2 }] }], 'now', 1);
+    expect(untitled[1].description).toBe('HD-9: counted toward HD-33 by Headcount, 2 people.');
   });
   it('is stable: the same count gives the same object ids, so a second write replaces the first', () => {
     expect(buildObjects([item('HC-1', 2)], 'x', 9).map((o) => o.id)).toEqual(objs.map((o) => o.id));
