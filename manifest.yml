@@ -126,7 +126,7 @@ modules:
       name: Approve a match
       function: approve-match-fn
       actionVerb: GET
-      description: "Link a request to an idea and count its people. Give the request key, or the request text when it has no key (Headcount then creates the request in Jira). This changes Jira: only call it after the person said yes, and pass confirm yes. Without confirm yes it changes nothing."
+      description: "Link a request to an idea and count its people. Give the request key, or its text if it has no key (Headcount then creates it in Jira). Changes Jira: call only after the person said yes, with confirm yes; without it nothing changes."
       inputs:
         requestKey:
           title: Request key
