@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { call } from './api';
+import { call, Job } from './api';
 import { Config, WhatCounts } from './TypePicker';
 
 type SettingsState = { project: string; weeklySpace: string; lastWeekly: null | { week: string; state: string; title: string | null; space: string }; graphConnected: boolean };
@@ -33,6 +33,26 @@ export function Settings({ own, project, config }: { own: boolean; project: stri
     setBusy(false);
   };
 
+  // Sends every count to the Teamwork Graph now: runs Recover again, which writes who asked for what once the graph is connected.
+  // Needed when the graph is connected after Recover has already run.
+  const sendToGraph = async () => {
+    setBusy(true); setNote({ kind: 'info', text: 'Sending the counts to the Teamwork Graph…' });
+    const r = await call<{ job: Job }>('startRecover');
+    if (!r.ok) { setNote({ kind: 'error', text: r.message }); setBusy(false); return; }
+    let job = r.job;
+    for (let i = 0; i < 200 && job.state !== 'done' && job.state !== 'failed'; i++) {
+      await new Promise((ok) => setTimeout(ok, 1500));
+      const st = await call<{ job: Job }>('jobStatus', { id: job.id });
+      if (st.ok && st.job) job = st.job;
+    }
+    const g = (job.result as { graph?: { ok: boolean; written?: number; total?: number; partial?: boolean; code?: string | null } } | null)?.graph;
+    if (job.state === 'failed') setNote({ kind: 'error', text: job.error?.message || 'Sending stopped. Press the button again.' });
+    else if (!g) setNote({ kind: 'error', text: 'The counts were redone, but nothing was sent: the Teamwork Graph is not connected for this site.' });
+    else if (!g.ok) setNote({ kind: 'error', text: g.code === 'not-connected' ? 'The Teamwork Graph is not connected yet. Connect Headcount first, then press this again.' : 'The Teamwork Graph did not take the update. Counts are kept; press the button again.' });
+    else setNote({ kind: 'success', text: `Sent ${(g.written ?? 0).toLocaleString('en-US')} of ${(g.total ?? 0).toLocaleString('en-US')} items to the Teamwork Graph${g.partial ? ' so far; press again to send the rest' : ''}. Rovo Search and every agent on this site can now find who asked for each idea.` });
+    setBusy(false);
+  };
+
   return (
     <div>
       <div className="head"><div><h2>Settings</h2><p>Where Headcount writes its weekly page, and whether the Teamwork Graph is connected.</p></div></div>
@@ -54,7 +74,10 @@ export function Settings({ own, project, config }: { own: boolean; project: stri
         <h3>Teamwork Graph</h3>
         {s === null ? <div className="skeleton" style={{ width: '40%' }} />
           : s.graphConnected
-            ? <p><span className="lozenge success">Connected</span> Recover and every approval publish who asked for what, so other Atlassian tools can read it.</p>
+            ? <>
+                <p><span className="lozenge success">Connected</span> Recover and every approval publish who asked for what, so other Atlassian tools can read it.</p>
+                <button className="btn primary" style={{ marginTop: 12 }} onClick={sendToGraph} disabled={busy}>Send all counts to the Teamwork Graph now</button>
+              </>
             : <p><span className="lozenge">Not connected</span> A Jira admin presses Connect for Headcount in Atlassian Administration, under Connected apps. Counts are kept either way.</p>}
       </div>
     </div>

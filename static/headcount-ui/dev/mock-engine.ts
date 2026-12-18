@@ -61,7 +61,7 @@ const handlers: Record<string, (p: Any) => Any> = {
   },
   startSample: () => { state.mode = 'sample'; state.loadStart = performance.now(); return { ok: true, run: 'r', total }; },
   startRecover: () => { setTimeout(() => { state.recovered = true; }, 800); return { ok: true, job: { id: 'job-recover', kind: 'recover', state: 'running' } }; },
-  jobStatus: (p) => ({ ok: true, job: { id: p.id, state: 'done', result: { code: null }, progress: null, error: null } }),
+  jobStatus: (p) => ({ ok: true, job: { id: p.id, state: 'done', result: { code: null, graph: params.get('graph') === '1' ? { ok: true, written: 1204, total: 1204, partial: false, code: null } : null }, progress: null, error: null } }),
   counts,
   startQueue: () => ({ ok: true, job: { id: 'job-queue', kind: 'queue', state: 'done' } }),
   queueList: () => ({ ok: true, cards, summary: { ...summary }, note: small ? 'Only 3 ideas. Headcount needs at least 10 to rank.' : null }),
