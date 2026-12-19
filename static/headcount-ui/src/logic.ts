@@ -63,3 +63,6 @@ export function queueCounts(cards: { confidence: Confidence }[]) {
   const n = { 'very likely': by('very likely'), likely: by('likely'), check: by('check'), 'no match': by('no match') };
   return { ...n, total: cards.length };
 }
+
+/** What the number beside a proposed idea means, with the top of its scale. */
+export const scoreNote = (keywordWeight: number) => `The number is the match score, from 0 to ${1 + keywordWeight}: up to 1 for meaning, plus up to ${keywordWeight} for shared words.`;

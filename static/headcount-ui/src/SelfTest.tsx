@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { call, Job, SelfTest as Result } from './api';
 import { SOURCE } from './model';
+import evidence from './generated/evidence-ui.json';
 
 function Bar({ label, value, kw, note }: { label: string; value: number; kw?: boolean; note?: string }) {
   return (
@@ -61,8 +62,8 @@ export function SelfTest({ sample, note }: { sample: boolean; note: string | nul
               <Bar label="Headcount" value={res.replay.top3} note={`${res.replay.top3Count} of ${res.n}`} />
               <Bar label="Keyword search" value={res.keyword.top3} kw note={`${res.keyword.top3Count} of ${res.n}`} />
             </div>
-            <p className="muted">The harder cold run, with every request taken off its idea so each idea is known by its title alone: Headcount {res.cold.firstPick}% first pick and {res.cold.top3}% top 3; keyword search on titles {res.keywordCold.firstPick}% and {res.keywordCold.top3}%.</p>
-            <p className="muted">When Headcount says very likely it was right {res.byWord['very likely'].right} of {res.byWord['very likely'].n} times.</p>
+            <p className="muted">The harder run, with the past requests of the right idea hidden too, so it is known by its title alone: Headcount {res.cold.firstPick}% first pick and {res.cold.top3}% top 3; keyword search on titles {res.keywordCold.firstPick}% and {res.keywordCold.top3}%.</p>
+            <p className="muted">When Headcount says very likely it was right {res.byWord['very likely'].right} of {res.byWord['very likely'].n} times.{sample && ` Over all ${evidence.selftest.every.n} closed requests of the sample it was right ${evidence.selftest.every.byWord['very likely'].right} of ${evidence.selftest.every.byWord['very likely'].n} times.`}</p>
             {sample && <p className="sample-tag" style={{ marginTop: 8 }}><span className="lozenge info">Sample</span> Tested on closed requests from jira.atlassian.com that the sample loaded with their links.</p>}
           </div>
           <div className="group" style={{ marginTop: 24 }}>

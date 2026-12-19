@@ -52,7 +52,7 @@ A person counts once per idea. Votes are a separate number and never add people,
 
 ## Matcher
 
-Keyword score (BM25 over the idea title, description and the titles of its linked requests) plus a meaning score (cosine over embeddings; the idea's score is the best of its title, title with description, and any linked request). The blend weight was chosen on a tuning half of the test requests and checked on a held-out half. The confidence word needs both a gap to the second idea and a minimum top score. `evidence/RESULTS.md` holds every measured table.
+Keyword score (BM25 over the idea title, description and the titles of its linked requests) plus a meaning score (cosine over embeddings; the idea's score is the best of its title, title with description, and any linked request). The blend weight was chosen on a tuning half of the test requests and checked on the other half. The confidence word needs both a gap to the second idea and a minimum top score. `evidence/RESULTS.md` holds every measured table.
 
 ## Limits
 

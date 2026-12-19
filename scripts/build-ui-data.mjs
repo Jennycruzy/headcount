@@ -35,13 +35,20 @@ for (const h of prepared.heldBack) people[`held:${h.key}`] = { answer: h.answer,
 fs.mkdirSync(path.join(ROOT, 'static/headcount-ui/dev/generated'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'static/headcount-ui/dev/generated/sample-people.json'), JSON.stringify(people));
 
+// Each test links to its own requests on the public tracker, as one search. A request whose public key is not known is left out and counted.
+const TRACKER = { 'jira.atlassian.com': 'https://jira.atlassian.com', 'issues.apache.org': 'https://issues.apache.org/jira' };
+const requestsOf = (name, tracker) => {
+  const asks = read(`evidence/sets/${name}/asks.json`);
+  const keys = asks.map((a) => a.key).filter(Boolean);
+  return { url: `${TRACKER[tracker]}/issues/?jql=${encodeURIComponent(`key in (${keys.join(',')})`)}`, linked: keys.length, requests: asks.length };
+};
 const label = { 'hard-300': 'Hard set, 300 ideas', 'filed-2026': 'Requests filed in 2026, 300 ideas', 'ideas-1500': '1,500 ideas', 'apache-spark': 'Apache Spark, 1,500 issues' };
 const sets = Object.entries(results.sets).map(([name, s]) => ({
-  name, label: label[name], tracker: s.tracker, ideas: s.ideas, withIdea: s.all.withIdea, withoutIdea: s.all.withoutIdea,
+  name, label: label[name], tracker: s.tracker, source: requestsOf(name, s.tracker), ideas: s.ideas, withIdea: s.all.withIdea, withoutIdea: s.all.withoutIdea,
   firstPick: s.all.firstPick, top3: s.all.top3, keywordFirstPick: s.all.keywordFirstPick, keywordTop3: s.all.keywordTop3,
   byConfidence: s.all.byConfidence, refusedCorrectly: s.all.refusedCorrectly, tuning: s.tuningHalf, heldOut: s.heldOutHalf,
 }));
 const st = read('evidence/selftest.json');
-const selftest = { n: st.n, filedFrom: st.filedFrom, filedTo: st.filedTo, replay: st.replay, keyword: st.keyword, cold: st.cold, keywordCold: st.keywordCold, byWord: st.byWord, misses: st.misses.length, inTop3: st.misses.filter((m) => m.inTop3).length };
+const selftest = { n: st.n, filedFrom: st.filedFrom, filedTo: st.filedTo, replay: st.replay, keyword: st.keyword, cold: st.cold, keywordCold: st.keywordCold, byWord: st.byWord, every: st.every, queue: { n: st.queue.n, byWord: st.queue.byWord }, misses: st.misses.length, inTop3: st.misses.filter((m) => m.inTop3).length };
 fs.writeFileSync(path.join(out, 'evidence-ui.json'), JSON.stringify({ selftest, sets, tradeoff: results.noMatchTradeoff, matcher: results.matcher.params || null, model: results.model.name }));
 console.log('ui data', ideas.length, 'ideas', incoming.length, 'incoming', sets.length, 'sets');

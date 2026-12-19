@@ -59,11 +59,11 @@ The matcher runs inside the Forge app with no outside service. It was measured o
 | Apache Spark, 1,500 issues | 1,500 | 60 | 48.3% | 58.3% | 40% | 100% (4 of 4) |
 <!-- numbers:end -->
 
-Two numbers per test, side by side: the first-pick column is the hard number, the "very likely" column is how often the matcher is right when it is most sure (counted over all requests of the test, including those with no idea in the list). Both come from the same run. The full tables, with the requests that had no idea in the list and the split between tuning and held-out requests, are in [evidence/RESULTS.md](evidence/RESULTS.md).
+Two numbers per test, side by side: the first-pick column is the hard number, the "very likely" column is how often the matcher is right when it is most sure (counted over all requests of the test, including those with no idea in the list). Both come from the same run. The full tables, with the requests that had no idea in the list and the split between the requests used for tuning and the ones kept for checking, are in [evidence/RESULTS.md](evidence/RESULTS.md).
 
 ## Self-test on the sample
 
-The self-test runs on the sample's closed requests as it would have happened: the requests are replayed in the order they were filed, and each one is matched using only the links that existed before it was filed. The 100 requests are the first 100 by the sha256 of the public key, a fixed rule that does not look at results. The cold lines are the harder run, with every request taken off its idea so each idea is known by its title alone. The numbers are written by `npm run selftest-sample` into `evidence/selftest.json`, offline, with the same engine and matcher the app runs.
+The self-test runs on the sample's closed requests as it would have happened: the requests are replayed in the order they were filed, and each one is matched using only the links that existed before it was filed. The 100 requests are the first 100 by the sha256 of the public key, a fixed rule that does not look at results. In the harder run the past requests of the right idea are hidden too, so it is known by its title alone. The numbers are written by `npm run selftest-sample` into `evidence/selftest.json`, offline, with the same engine and matcher the app runs.
 
 <!-- selftest:start -->
 Replayed in the order the 100 requests were filed (2003-05-16 to 2026-07-22). Each request is matched using only the links that existed before it was filed: earlier requests of the same idea count, later ones and the request itself are hidden. Keyword search gets the same text.
@@ -72,10 +72,12 @@ Replayed in the order the 100 requests were filed (2003-05-16 to 2026-07-22). Ea
 |---|---|---|
 | Headcount, as it would have happened | 65% | 85% |
 | Keyword search, same text | 52% | 66% |
-| Headcount, cold (every request taken off its idea) | 53% | 73% |
-| Keyword search, cold (idea titles only) | 48% | 66% |
+| Headcount, harder run (the idea's past requests hidden) | 53% | 73% |
+| Keyword search, harder run (idea titles only) | 48% | 66% |
 
 Right when each word is shown, as it would have happened: very likely 26 of 26, likely 6 of 8, check 29 of 56, no match 4 of 10. 35 misses, 20 of them with the right idea in the top 3.
+
+The same replay over all 605 closed requests of the sample gives the steadier number: "very likely" was right 134 of 140 times (95.7%), "likely" 84 of 101 (83.2%). First pick 65.5% against 48.9% for keyword search. On the 25 Morning queue cards that have a public answer, "very likely" was right 6 of 7 times. Every wrong "very likely" is listed in `evidence/selftest.json`.
 <!-- selftest:end -->
 
 ## Why it only works on Atlassian
@@ -93,8 +95,8 @@ Right when each word is shown, as it would have happened: very likely 26 of 26, 
 
 1. Every idea is scored against a request in two ways: a keyword score (BM25 over the idea title, its description and the titles of requests already linked to it) and a meaning score (the bge-small-en-v1.5 model, 8-bit, running inside the Forge function).
 2. The idea's meaning score is the best of three: its title, its title with description, and any request already linked to it.
-3. The two scores are added with a keyword weight that was chosen on a tuning half of the test requests. The held-out half was never used for tuning.
-4. The result carries a confidence word. "Very likely" and "likely" each need a wide gap between the first and second idea and a high top score, and "likely" also needs the keyword score alone to put the same idea first. "No match" is said when the top score is low or the first idea does not stand out from the next four, and the request goes to "new idea".
+3. The two scores are added with a keyword weight that was chosen on a tuning half of the test requests. The other half was only used to check the result.
+4. The result carries a confidence word. "Very likely" and "likely" each need a wide gap between the first and second idea and a high top score, and "likely" also needs the keyword score alone to put the same idea first. "No match" is said when the top score is low or the first idea barely leads the next four, and the request goes to "new idea".
 5. Nothing is linked without a person approving it.
 
 ## Run it

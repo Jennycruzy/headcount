@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { call, Card, Job, PublicAnswer, QueueSummary } from './api';
 import { SOURCE } from './model';
-import { CONFIDENCE_WORD, queueKey } from './logic';
+import { CONFIDENCE_WORD, queueKey, scoreNote } from './logic';
+import evidence from './generated/evidence-ui.json';
 
 const WORD = CONFIDENCE_WORD;
 
@@ -169,6 +170,7 @@ export function Queue({ sample, ideaTitle }: { sample: boolean; ideaTitle: (key:
                   <span className="muted num">{p.score.toFixed(2)}</span>
                 </button>
               ))}
+              <p className="muted" style={{ fontSize: 12 }}>{scoreNote(evidence.matcher.keywordWeight)}</p>
             </div>
             {newIdea !== null ? (
               <div className="field">
@@ -198,7 +200,7 @@ export function Queue({ sample, ideaTitle }: { sample: boolean; ideaTitle: (key:
             {summary.decided ? <p><b className="num">{summary.matchedPublic} of {summary.decided}</b> approvals matched the idea the public tracker closed the request into.</p> : <p className="muted">Approve a card to see whether your choice matches the idea the public tracker closed the request into.</p>}
           </div>
         )}
-        <p className="muted" style={{ marginTop: 12 }}>Very likely is the best matches first. The words come from measured accuracy; see How we know.</p>
+        <p className="muted" style={{ marginTop: 12 }}>Best matches come first. {sample ? `On this sample's ${evidence.selftest.every.n} closed requests, very likely was right ${evidence.selftest.every.byWord['very likely'].right} of ${evidence.selftest.every.byWord['very likely'].n} times, so a few cards will disagree with the public answer.` : 'The words come from measured accuracy.'} See How we know.</p>
       </aside>
     </div>
   );

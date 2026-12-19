@@ -16,6 +16,7 @@ A walk through Headcount from a fresh site, about ten minutes. Every step says w
    *Expect:* a progress line while issues are created in the project (about a minute and a half), then a Demand Map: a dark map of lamps, one per idea, with a ranked list on the right. The label SAMPLE shows. Nothing is counted from closed requests yet.
 5. Press the **Recover** button on the Map.
    *Expect:* closed requests stream in from the left edge and settle on their ideas, and the ranked list re-sorts. When it ends: 605 requests added, 2,191 more people, 11,015 votes on closed requests kept apart from people, 47 of those requests closed into a request that was itself closed. A card named What changed in your top 10 shows the idea that entered it, "Ability to pick Version from another Project", 148 to 261 people, from #17 to #9. Below it, the Biggest climbs strip shows, for example, "Color code on the Pie Chart Gadget" moving up from #282 to #130.
+   On that card, **Write this week's page** writes the Confluence page (it opens Settings first if no space is chosen), and **Ask Rovo** opens the Headcount agent with a question about the idea that entered. Where Rovo is off, the question is shown with a Copy button. Both wait until the counts are written to Jira.
 6. Press **See the example**.
    *Expect:* JRACLOUD-87269 with 130 votes shown, 112 more votes on closed requests and 29 distinct people, each person with a link to the public issue they came from.
 
@@ -24,7 +25,7 @@ A walk through Headcount from a fresh site, about ten minutes. Every step says w
 7. Open the **Morning queue** tab.
    *Expect:* about 30 cards, each an open request nobody has linked to an idea, with up to three proposed ideas and a word: very likely, likely, check or no match. The queue reads "Matching open requests" for a few seconds the first time.
 8. Press `A` on a card.
-   *Expect:* the request is linked to the proposed idea, the count goes up, and a line says which idea the public tracker chose for that request, with an Undo button. Press **Undo**: the link goes away and the count goes back.
+   *Expect:* the request is linked to the proposed idea, the count goes up, and a line says which idea the public tracker chose for that request, with an Undo button. Some cards disagree with the public answer, and the line says so: on all 605 closed requests of the sample, "very likely" was right 134 of 140 times. Press **Undo**: the link goes away and the count goes back.
 
 ## Other screens
 

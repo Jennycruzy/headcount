@@ -5142,7 +5142,7 @@
  },
  "noMatchTradeoff": [
   {
-   "label": "Top score line only, 0.70",
+   "label": "Refuse when the top score is under 0.70",
    "chosen": false,
    "params": {
     "floor": 0.7,
@@ -5162,7 +5162,7 @@
    }
   },
   {
-   "label": "Top score line only, 0.75",
+   "label": "Refuse when the top score is under 0.75",
    "chosen": false,
    "params": {
     "floor": 0.75,
@@ -5182,7 +5182,7 @@
    }
   },
   {
-   "label": "Standout line 0.028",
+   "label": "First idea must lead the next four by 0.028",
    "chosen": false,
    "params": {
     "floor": 0.6,
@@ -5202,7 +5202,7 @@
    }
   },
   {
-   "label": "Chosen: top score 0.6, standout 0.036",
+   "label": "Chosen: top score at least 0.6, lead of at least 0.036",
    "chosen": true,
    "params": {
     "floor": 0.6,
@@ -5222,7 +5222,7 @@
    }
   },
   {
-   "label": "Standout line 0.044",
+   "label": "First idea must lead the next four by 0.044",
    "chosen": false,
    "params": {
     "floor": 0.6,
@@ -5242,7 +5242,7 @@
    }
   },
   {
-   "label": "Standout line 0.052",
+   "label": "First idea must lead the next four by 0.052",
    "chosen": false,
    "params": {
     "floor": 0.6,

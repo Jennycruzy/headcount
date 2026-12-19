@@ -11,12 +11,12 @@ const params = matcher.DEFAULTS;
 const embedFn = await makeEmbedFn();
 
 const TRADEOFF = [
-  { label: 'Top score line only, 0.70', params: { floor: 0.70, standoutFloor: -1 } },
-  { label: 'Top score line only, 0.75', params: { floor: 0.75, standoutFloor: -1 } },
-  { label: 'Standout line 0.028', params: { floor: params.floor, standoutFloor: 0.028 } },
-  { label: `Chosen: top score ${params.floor}, standout ${params.standoutFloor}`, params: { floor: params.floor, standoutFloor: params.standoutFloor }, chosen: true },
-  { label: 'Standout line 0.044', params: { floor: params.floor, standoutFloor: 0.044 } },
-  { label: 'Standout line 0.052', params: { floor: params.floor, standoutFloor: 0.052 } },
+  { label: 'Refuse when the top score is under 0.70', params: { floor: 0.70, standoutFloor: -1 } },
+  { label: 'Refuse when the top score is under 0.75', params: { floor: 0.75, standoutFloor: -1 } },
+  { label: 'First idea must lead the next four by 0.028', params: { floor: params.floor, standoutFloor: 0.028 } },
+  { label: `Chosen: top score at least ${params.floor}, lead of at least ${params.standoutFloor}`, params: { floor: params.floor, standoutFloor: params.standoutFloor }, chosen: true },
+  { label: 'First idea must lead the next four by 0.044', params: { floor: params.floor, standoutFloor: 0.044 } },
+  { label: 'First idea must lead the next four by 0.052', params: { floor: params.floor, standoutFloor: 0.052 } },
 ];
 const tradeoff = TRADEOFF.map((t) => ({ label: t.label, chosen: !!t.chosen, params: t.params, tuning: { noIdea: 0, refused: 0, right: 0, rightRefused: 0 }, heldOut: { noIdea: 0, refused: 0, right: 0, rightRefused: 0 } }));
 
@@ -80,15 +80,15 @@ const cell = (w) => (w.requests ? `${w.right} of ${w.requests} (${pc(w.precision
 for (const n of SET_NAMES) { const b = results.sets[n].all.byConfidence; L.push(`| ${label[n]} | ${cell(b['very likely'])} | ${cell(b.likely)} | ${cell(b.check)} | ${cell(b['no match'])} |`); }
 L.push('', '## Requests with no idea in the list', '', '| Set | Requests with no idea | Refused ("no match") | Requests with an idea refused by mistake |', '|---|---|---|---|');
 for (const n of SET_NAMES) { const a = results.sets[n].all; if (a.withoutIdea) L.push(`| ${label[n]} | ${a.withoutIdea} | ${a.refusedCorrectly} | ${a.refusedWrongly} |`); }
-L.push('', '## Each word on the tuning half and the held-out half', '', 'All four sets together. Right means the first pick is the true idea, or "no match" for a request with no idea.', '');
+L.push('', '## Each word on the tuning half and the checking half', '', 'All four sets together. Right means the first pick is the true idea, or "no match" for a request with no idea.', '');
 L.push('| Half | Very likely | Likely | Check | No match |', '|---|---|---|---|---|');
-for (const [h, t] of [['tuning', 'Tuning half'], ['heldOut', 'Held-out half']]) { const b = summarize(allRows[h]).byConfidence; L.push(`| ${t} | ${cell(b['very likely'])} | ${cell(b.likely)} | ${cell(b.check)} | ${cell(b['no match'])} |`); }
-L.push('', '## What the "no match" rule costs', '', 'Requests with no idea that the matcher refuses, against right first picks it refuses by mistake. All four sets together; the line was chosen on the tuning half only.', '');
-L.push('| Rule | Tuning half: refused with no idea | Tuning half: right picks refused | Held-out half: refused with no idea | Held-out half: right picks refused |', '|---|---|---|---|---|');
+for (const [h, t] of [['tuning', 'Tuning half'], ['heldOut', 'Checking half']]) { const b = summarize(allRows[h]).byConfidence; L.push(`| ${t} | ${cell(b['very likely'])} | ${cell(b.likely)} | ${cell(b.check)} | ${cell(b['no match'])} |`); }
+L.push('', '## What the "no match" rule costs', '', 'Requests with no idea that the matcher refuses, against right first picks it refuses by mistake. All four sets together; the line was chosen on the tuning half only. The checking half is the other half of the requests, kept away from every choice.', '');
+L.push('| Rule | Tuning half: refused with no idea | Tuning half: right picks refused | Checking half: refused with no idea | Checking half: right picks refused |', '|---|---|---|---|---|');
 const tcell = (a, b) => `${a} of ${b} (${b ? Math.round((1000 * a) / b) / 10 : 0}%)`;
 for (const t of tradeoff) L.push(`| ${t.label} | ${tcell(t.tuning.refused, t.tuning.noIdea)} | ${tcell(t.tuning.rightRefused, t.tuning.right)} | ${tcell(t.heldOut.refused, t.heldOut.noIdea)} | ${tcell(t.heldOut.rightRefused, t.heldOut.right)} |`);
-L.push('', '## Tuning half and held-out half', '', `The keyword weight and the confidence lines were chosen on the tuning half only (requests whose first sha256 byte of "<set>/<request id>" is below 128). The held-out half was never used for tuning. Chosen values: keyword weight ${params.keywordWeight}. "No match" when the top score is under ${params.floor} or the first idea stands out from the next four by less than ${params.standoutFloor}. "Very likely" needs a gap of at least ${params.veryLikelyMargin} and a top score of at least ${params.veryLikelyScore}. "Likely" needs a gap of at least ${params.likelyMargin}, a top score of at least ${params.likelyScore}, and the keyword score alone must also put the same idea first.`, '');
-L.push('| Set | Tuning half first pick / top 3 | Held-out half first pick / top 3 |', '|---|---|---|');
+L.push('', '## Tuning half and checking half', '', `The keyword weight and the confidence lines were chosen on the tuning half only (requests whose first sha256 byte of "<set>/<request id>" is below 128). The checking half was never used for tuning. Chosen values: keyword weight ${params.keywordWeight}. "No match" when the top score is under ${params.floor} or the first idea stands out from the next four by less than ${params.standoutFloor}. "Very likely" needs a gap of at least ${params.veryLikelyMargin} and a top score of at least ${params.veryLikelyScore}. "Likely" needs a gap of at least ${params.likelyMargin}, a top score of at least ${params.likelyScore}, and the keyword score alone must also put the same idea first.`, '');
+L.push('| Set | Tuning half first pick / top 3 | Checking half first pick / top 3 |', '|---|---|---|');
 for (const n of SET_NAMES) { const s = results.sets[n]; L.push(`| ${label[n]} | ${pc(s.tuningHalf.firstPick)} / ${pc(s.tuningHalf.top3)} (${s.tuningHalf.withIdea}) | ${pc(s.heldOutHalf.firstPick)} / ${pc(s.heldOutHalf.top3)} (${s.heldOutHalf.withIdea}) |`); }
 L.push('', '## Inputs', '', '| Set | Tracker | Answers sha256 | Texts checked against their sha256 |', '|---|---|---|---|');
 for (const n of SET_NAMES) { const s = results.sets[n]; L.push(`| ${label[n]} | ${s.tracker} | \`${s.inputs.answersSha256.slice(0, 16)}\` | ${s.texts.verified} of ${s.texts.total} |`); }

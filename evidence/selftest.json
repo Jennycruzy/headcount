@@ -64,6 +64,256 @@
    "right": 2
   }
  },
+ "every": {
+  "n": 605,
+  "replay": {
+   "firstPick": 65.5,
+   "top3": 84,
+   "firstPickCount": 396,
+   "top3Count": 508
+  },
+  "keyword": {
+   "firstPick": 48.9,
+   "top3": 66.4,
+   "firstPickCount": 296,
+   "top3Count": 402
+  },
+  "byWord": {
+   "very likely": {
+    "n": 140,
+    "right": 134
+   },
+   "likely": {
+    "n": 101,
+    "right": 84
+   },
+   "check": {
+    "n": 310,
+    "right": 169
+   },
+   "no match": {
+    "n": 54,
+    "right": 9
+   }
+  },
+  "veryLikelyMisses": [
+   {
+    "request": "JRACLOUD-25580",
+    "title": "Add translation feature for custom field.",
+    "truth": "JRACLOUD-6798",
+    "picked": "JRACLOUD-40049",
+    "inTop3": false
+   },
+   {
+    "request": "CONFCLOUD-31143",
+    "title": "Allow admins to edit user avatars",
+    "truth": "CONFCLOUD-14368",
+    "picked": "CONFCLOUD-6112",
+    "inTop3": true
+   },
+   {
+    "request": "JSWCLOUD-10186",
+    "title": "Project quick filter in JIRA Agile",
+    "truth": "JRACLOUD-85789",
+    "picked": "JRACLOUD-94781",
+    "inTop3": true
+   },
+   {
+    "request": "JRACLOUD-42231",
+    "title": "Easier ordering of subtasks",
+    "truth": "JRACLOUD-78353",
+    "picked": "JRACLOUD-69156",
+    "inTop3": false
+   },
+   {
+    "request": "JRACLOUD-59123",
+    "title": " Ability To Restrict The 'Issue Link' Field",
+    "truth": "JRACLOUD-16325",
+    "picked": "JRACLOUD-9634",
+    "inTop3": true
+   },
+   {
+    "request": "JRACLOUD-74798",
+    "title": "Project status - archive project",
+    "truth": "JRACLOUD-77966",
+    "picked": "JRACLOUD-10507",
+    "inTop3": true
+   }
+  ]
+ },
+ "queue": {
+  "n": 25,
+  "byWord": {
+   "very likely": {
+    "n": 7,
+    "right": 6
+   },
+   "likely": {
+    "n": 8,
+    "right": 5
+   },
+   "check": {
+    "n": 8,
+    "right": 5
+   },
+   "no match": {
+    "n": 2,
+    "right": 1
+   }
+  },
+  "rows": [
+   {
+    "request": "JRACLOUD-63809",
+    "word": "very likely",
+    "answer": "JRACLOUD-1991",
+    "place": 1
+   },
+   {
+    "request": "JSWCLOUD-17452",
+    "word": "very likely",
+    "answer": "JRACLOUD-85680",
+    "place": 2
+   },
+   {
+    "request": "JRACLOUD-46878",
+    "word": "very likely",
+    "answer": "JRACLOUD-59453",
+    "place": 1
+   },
+   {
+    "request": "JRACLOUD-70351",
+    "word": "very likely",
+    "answer": "JRACLOUD-75868",
+    "place": 1
+   },
+   {
+    "request": "JRACLOUD-36701",
+    "word": "very likely",
+    "answer": "JRACLOUD-25060",
+    "place": 1
+   },
+   {
+    "request": "JSDCLOUD-2390",
+    "word": "very likely",
+    "answer": "JSDCLOUD-826",
+    "place": 1
+   },
+   {
+    "request": "JRACLOUD-44993",
+    "word": "very likely",
+    "answer": "JRACLOUD-36467",
+    "place": 1
+   },
+   {
+    "request": "JRACLOUD-82832",
+    "word": "likely",
+    "answer": "JRACLOUD-16325",
+    "place": 2
+   },
+   {
+    "request": "JSDCLOUD-3339",
+    "word": "likely",
+    "answer": "JSDCLOUD-1269",
+    "place": 1
+   },
+   {
+    "request": "JRACLOUD-41460",
+    "word": "likely",
+    "answer": "JRACLOUD-90221",
+    "place": 2
+   },
+   {
+    "request": "JSWCLOUD-12608",
+    "word": "likely",
+    "answer": "JRACLOUD-90636",
+    "place": 1
+   },
+   {
+    "request": "JRACLOUD-30851",
+    "word": "likely",
+    "answer": "JRACLOUD-1633",
+    "place": 1
+   },
+   {
+    "request": "JSDCLOUD-5916",
+    "word": "likely",
+    "answer": "JSDCLOUD-12358",
+    "place": 3
+   },
+   {
+    "request": "CONFCLOUD-67577",
+    "word": "likely",
+    "answer": "CONFCLOUD-67862",
+    "place": 1
+   },
+   {
+    "request": "JRACLOUD-81363",
+    "word": "likely",
+    "answer": "JRACLOUD-62414",
+    "place": 1
+   },
+   {
+    "request": "JRACLOUD-38111",
+    "word": "check",
+    "answer": "JRACLOUD-62109",
+    "place": 3
+   },
+   {
+    "request": "JRACLOUD-43427",
+    "word": "check",
+    "answer": "JRACLOUD-5052",
+    "place": 1
+   },
+   {
+    "request": "JSDCLOUD-5471",
+    "word": "check",
+    "answer": "JSDCLOUD-826",
+    "place": 1
+   },
+   {
+    "request": "JRACLOUD-64218",
+    "word": "check",
+    "answer": "JRACLOUD-18839",
+    "place": 3
+   },
+   {
+    "request": "JRACLOUD-82998",
+    "word": "check",
+    "answer": "JRACLOUD-41352",
+    "place": 0
+   },
+   {
+    "request": "JSWCLOUD-10283",
+    "word": "check",
+    "answer": "JRACLOUD-90636",
+    "place": 1
+   },
+   {
+    "request": "JRACLOUD-26163",
+    "word": "check",
+    "answer": "JRACLOUD-3156",
+    "place": 1
+   },
+   {
+    "request": "JRACLOUD-32962",
+    "word": "check",
+    "answer": "JRACLOUD-10507",
+    "place": 1
+   },
+   {
+    "request": "JRACLOUD-71000",
+    "word": "no match",
+    "answer": "JRACLOUD-41352",
+    "place": 0
+   },
+   {
+    "request": "JRACLOUD-30738",
+    "word": "no match",
+    "answer": "JRACLOUD-1991",
+    "place": 1
+   }
+  ]
+ },
  "misses": [
   {
    "request": "JRACLOUD-1714",
