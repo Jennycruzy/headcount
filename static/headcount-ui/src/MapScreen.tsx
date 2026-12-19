@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { call, Counts, Job, LoadStatus } from './api';
 import { DemandMap, MapDot, MapIdea, MapMark, Lane } from './DemandMap';
+import { DecideActions } from './Decide';
+import { countsState, whyRecover } from './decide';
 import { IdeaDrawer, Drawer } from './Evidence';
 import { Dataset, SOURCE, T1, Unit, biggestClimbs, bornOf, closedCounts, dateAt, plural, ranking, topChanges, valueOf } from './model';
 
@@ -13,12 +15,15 @@ type Props = {
   load: LoadStatus | null;
   counts: Counts | null;
   jiraKey: (source: string) => string;
+  project: string;
   onOpenQueue: () => void;
+  onNeedSpace: () => void;
+  onCounted: () => void;
   initialRecovered?: boolean;
   preset?: { unit?: Unit; now?: number; recover?: number };
 };
 
-export function MapScreen({ data: DATA, load, counts, jiraKey, onOpenQueue, initialRecovered, preset }: Props) {
+export function MapScreen({ data: DATA, load, counts, jiraKey, project, onOpenQueue, onNeedSpace, onCounted, initialRecovered, preset }: Props) {
   const reduced = reducedMotion();
   const [unit, setUnit] = useState<Unit>(preset?.unit ?? 'people');
   const [recover, setRecover] = useState(preset?.recover ?? (initialRecovered ? 1 : 0));
@@ -108,7 +113,7 @@ export function MapScreen({ data: DATA, load, counts, jiraKey, onOpenQueue, init
     if (!job || job.state === 'done' || job.state === 'failed') return;
     const t = setInterval(async () => {
       const r = await call<{ job: Job }>('jobStatus', { id: job.id });
-      if (r.ok && r.job) { setJob(r.job); if (r.job.state === 'failed' && r.job.error) setBanner(r.job.error.message); if (r.job.state === 'done' && r.job.result && (r.job.result as { code?: string }).code === 'H003') setBanner('This idea\'s count field didn\'t save. We kept the count in HEADCOUNT; press Retry to write it again.'); }
+      if (r.ok && r.job) { setJob(r.job); if (r.job.state === 'done') onCounted(); if (r.job.state === 'failed' && r.job.error) setBanner(r.job.error.message); if (r.job.state === 'done' && r.job.result && (r.job.result as { code?: string }).code === 'H003') setBanner('This idea\'s count field didn\'t save. We kept the count in HEADCOUNT; press Retry to write it again.'); }
     }, 1500);
     return () => clearInterval(t);
   }, [job]);
@@ -152,6 +157,7 @@ export function MapScreen({ data: DATA, load, counts, jiraKey, onOpenQueue, init
             {done
               ? <span className="lozenge success done-tag">Recovered</span>
               : <button className={`dark-btn lamp${recover > 0 ? ' busy' : ''}`} onClick={startRecover} disabled={recover > 0 && recover < 1} aria-busy={recover > 0}>{recover > 0 ? 'Recovering…' : 'Recover'}</button>}
+            {recover === 0 && <span className="why">{whyRecover(added.requests)}</span>}
             {done && example && <button className="dark-btn" onClick={() => setOpen(example.k)}>See the example</button>}
             <div className="seg" role="group" aria-label="Count by">
               <button aria-pressed={unit === 'people'} onClick={() => setUnit('people')}>People</button>
@@ -213,10 +219,8 @@ export function MapScreen({ data: DATA, load, counts, jiraKey, onOpenQueue, init
                 <b className="num">{c.idea.people} people</b><span className="muted num">#{c.was} to #{c.rank}</span></li>
             ))}
           </ul>
-          <div className="actions">
-            <button className="btn primary" onClick={() => setOpen((top.entered[0] ?? top.climbed[0]).idea.k)}>See who asked</button>
-            <button className="btn" onClick={onOpenQueue}>Match {DATA.incoming.length} waiting requests</button>
-          </div>
+          <DecideActions project={project} ideaKey={jiraKey((top.entered[0] ?? top.climbed[0]).idea.k)} counts={countsState(job, !!counts?.lastRecover)} waiting={DATA.incoming.length}
+            onWhoAsked={() => setOpen((top.entered[0] ?? top.climbed[0]).idea.k)} onOpenQueue={onOpenQueue} onNeedSpace={onNeedSpace} />
         </section>
       )}
       {done && climbs.length > 0 && (

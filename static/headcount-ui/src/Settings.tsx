@@ -6,14 +6,14 @@ import { JqlCard } from './JqlCard';
 type SettingsState = { project: string; weeklySpace: string; lastWeekly: null | { week: string; state: string; title: string | null; space: string }; graphConnected: boolean; jql?: string };
 type Written = { title?: string; week?: string; already?: boolean; ideasMoved?: number };
 
-export function Settings({ own, project, config }: { own: boolean; project: string; config: Config | null }) {
+export function Settings({ why = null, own, project, config }: { why?: string | null; own: boolean; project: string; config: Config | null }) {
   const [s, setS] = useState<SettingsState | null>(null);
   const [space, setSpace] = useState('');
-  const [note, setNote] = useState<{ kind: 'info' | 'error' | 'success'; text: string } | null>(null);
+  const [note, setNote] = useState<{ kind: 'info' | 'error' | 'success'; text: string } | null>(why ? { kind: 'info', text: why } : null);
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    call<SettingsState>('getSettings').then((r) => { if (r.ok) { setS(r); setSpace(r.weeklySpace); } else setNote({ kind: 'error', text: r.message }); });
+    call<SettingsState>('getSettings').then((r) => { if (r.ok) { setS(r); setSpace((typed) => typed || r.weeklySpace); } else setNote({ kind: 'error', text: r.message }); });
   }, []);
 
   const save = async () => {
@@ -64,7 +64,7 @@ export function Settings({ own, project, config }: { own: boolean; project: stri
         <p className="muted" style={{ margin: '4px 0 12px' }}>Once a week Headcount writes "Demand this week" to a Confluence space: the ideas that gained the most people, repeat ideas found, and the requests still unmatched. Plain text.</p>
         <label htmlFor="space" style={{ display: 'block', fontWeight: 600, marginBottom: 4 }}>Confluence space key</label>
         <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
-          <input id="space" className="input" value={space} onChange={(e) => setSpace(e.target.value)} placeholder="PROD" maxLength={255} style={{ width: 200 }} onKeyDown={(e) => { if (e.key === 'Enter') save(); }} />
+          <input id="space" className="input" value={space} onChange={(e) => setSpace(e.target.value)} placeholder="PROD" autoFocus={!!why} maxLength={255} style={{ width: 200 }} onKeyDown={(e) => { if (e.key === 'Enter') save(); }} />
           <button className="btn primary" onClick={save} disabled={busy || !s || space === s.weeklySpace}>Save</button>
           <button className="btn" onClick={writeNow} disabled={busy || !s || !s.weeklySpace || space !== s.weeklySpace}>Write this week's page now</button>
         </div>

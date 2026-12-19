@@ -11,6 +11,7 @@ import { Settings } from './Settings';
 import { Admin } from './Admin';
 import { TopDemand } from './TopDemand';
 import { screenFor, MacroContext } from './logic';
+import { PICK_SPACE } from './decide';
 import { Cluster, Dataset, SAMPLE } from './model';
 import { Config } from './TypePicker';
 
@@ -45,6 +46,7 @@ function Page({ project, initialTab }: { project: string; initialTab: Tab | null
   const [busy, setBusy] = useState(false);
   const [own, setOwn] = useState<Dataset | null>(null);
   const [counting, setCounting] = useState(false);
+  const [settingsNote, setSettingsNote] = useState<string | null>(null); // why a button on the Map opened Settings
 
   const refresh = useCallback(async () => {
     const r = await call<Omit<Workspace, 'load'> & { load: Workspace['load'] }>('workspace');
@@ -133,17 +135,17 @@ function Page({ project, initialTab }: { project: string; initialTab: Tab | null
       {!sampleMode && counts?.notes?.ranking && <div className="banner" role="status"><div className="grow"><strong>{counts.notes.ranking}</strong>Add ideas, or change which issue types count as ideas in Settings.</div></div>}
       {load && load.state === 'done' && (load.errorCount ?? 0) > 0 && <div className="banner error" role="alert"><div className="grow"><strong>{load.errorCount} sample issues were not written.</strong>{load.errors?.[0]?.message} Press Load sample backlog again; it skips what exists.</div><button className="btn" onClick={startSample}>Load sample backlog</button></div>}
       <div className="tabs" role="tablist" aria-label="Headcount">
-        {TABS.map(([id, label]) => <button key={id} role="tab" id={`tab-${id}`} aria-selected={tab === id} aria-controls="view" className="tab" onClick={() => setTab(id)}>{label}</button>)}
+        {TABS.map(([id, label]) => <button key={id} role="tab" id={`tab-${id}`} aria-selected={tab === id} aria-controls="view" className="tab" onClick={() => { setSettingsNote(null); setTab(id); }}>{label}</button>)}
       </div>
       <div id="view" role="tabpanel" aria-labelledby={`tab-${tab}`}>
         {tab === 'map' && (sampleMode || own
-          ? <MapScreen data={sampleMode ? SAMPLE : own!} load={sampleMode ? load : null} counts={counts} jiraKey={keyOf} onOpenQueue={() => setTab('queue')} initialRecovered={!sampleMode} />
+          ? <MapScreen data={sampleMode ? SAMPLE : own!} load={sampleMode ? load : null} counts={counts} jiraKey={keyOf} project={ws.project} onOpenQueue={() => setTab('queue')} onNeedSpace={() => { setSettingsNote(PICK_SPACE); setTab('settings'); }} onCounted={refresh} initialRecovered={!sampleMode} />
           : <div className="card"><h2>Count your ideas</h2><p className="muted" style={{ margin: '4px 0 12px' }}>Headcount has read your ideas. Press Count to find the people behind each one. It takes a minute on a large backlog.</p><button className="btn primary" onClick={countOwn} disabled={counting}>{counting ? 'Counting…' : 'Count my backlog'}</button></div>)}
         {tab === 'queue' && <Queue sample={!!sampleMode} ideaTitle={titleOf} />}
         {tab === 'repeats' && <Repeats sample={!!sampleMode} />}
         {tab === 'selftest' && <SelfTest sample={!!sampleMode} note={counts?.notes?.selftest ?? null} />}
         {tab === 'how' && <HowWeKnow />}
-        {tab === 'settings' && <Settings own={!sampleMode} project={ws.project} config={counts?.config ?? null} />}
+        {tab === 'settings' && <Settings why={settingsNote} own={!sampleMode} project={ws.project} config={counts?.config ?? null} />}
       </div>
     </main>
   );

@@ -2,6 +2,13 @@
 import { invoke as run } from './mock-engine';
 
 export const invoke = run;
+// ?rovo=off answers as a site without Rovo, ?rovo=fail as one where the chat does not open.
+const rovoMode = () => new URLSearchParams(location.search).get('rovo');
+export const rovo = {
+  isEnabled: async () => { await new Promise((r) => setTimeout(r, 400)); return rovoMode() !== 'off'; },
+  open: async () => { if (rovoMode() === 'fail') throw new Error('unsupported'); },
+};
+export const router = { open: async (url: string) => { (window as unknown as { opened?: string }).opened = url; } };
 export const view = {
   theme: { enable: async () => {} },
   submit: async () => {},
