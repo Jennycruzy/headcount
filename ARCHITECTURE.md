@@ -18,6 +18,7 @@ Everything runs on Atlassian: Forge functions, Forge key-value storage, the Forg
 | `graph:connector` | One conversation per idea, one message per counted request | `index.onConnectionChange` |
 | `trigger` | On a Jira comment, writes an approved match to the graph | `index.onComment` |
 | `scheduledTrigger` | Weekly page | `index.weekly` |
+| `scheduledTrigger` | Weekly report of stored account ids to Atlassian; ids of closed accounts are erased and counts stay the same | `index.reportPersonalData` |
 | `consumer` | The queue job runner: sample load, Recover, index, queue, self-test | `index.consumer` |
 
 Every function is exported from the one file `src/index.js`. The matcher model is bundled once; a second handler file that imported it would bundle it twice and pass the deploy size limit.

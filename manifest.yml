@@ -280,6 +280,9 @@ modules:
     - key: weekly-demand
       function: weekly-fn
       interval: week
+    - key: report-personal-data
+      function: report-personal-data-fn
+      interval: week
   trigger:
     - key: headcount-comment
       function: on-comment-fn
@@ -314,6 +317,9 @@ modules:
     - key: weekly-fn
       handler: index.weekly
       timeoutSeconds: 120
+    - key: report-personal-data-fn
+      handler: index.reportPersonalData
+      timeoutSeconds: 300
     - key: on-connection-change-fn
       handler: index.onConnectionChange
     - key: on-comment-fn
@@ -328,6 +334,7 @@ permissions:
     - read:jira-work
     - write:jira-work
     - storage:app
+    - report:personal-data
     - read:object:jira
     - write:object:jira
     - delete:object:jira

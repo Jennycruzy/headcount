@@ -12,6 +12,7 @@ const { createStore } = require('./engine/store');
 const { createGraph } = require('./engine/graph');
 const { createConfluence } = require('./engine/weekly');
 const { peopleAskingValues } = require('./engine/field');
+const { reportPersonalData } = require('./engine/privacy');
 const snapshot = require('../app/sample/snapshot.json');
 const vectors = require('../app/sample/vectors.json');
 
@@ -91,6 +92,9 @@ exports.onComment = (event) => teamworkGraph.fromComment(event, async (issueKey,
 
 // ---- The weekly page: "Demand this week", in the space an admin picks in Settings ----
 exports.weekly = () => engine.runWeekly();
+
+// ---- Personal data: once a week the stored account ids are reported to Atlassian and closed accounts are erased ----
+exports.reportPersonalData = () => reportPersonalData({ store: createStore(kvs, WhereConditions), report: (accounts) => api.privacy.reportPersonalData(accounts) });
 
 // ---- The "People asking" field: Jira asks for the values of the issues on screen, from the property Recover writes ----
 exports.peopleAsking = (arg) => peopleAskingValues(arg, async (issueId, name) => {

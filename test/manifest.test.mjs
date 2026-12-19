@@ -37,7 +37,7 @@ describe('manifest', () => {
   it('asks for the permissions it uses and no more', () => {
     expect([...manifest.permissions.scopes].sort()).toEqual([
       'delete:object:jira', 'read:graph:conversation:external', 'read:graph:issue:jira', 'read:graph:message:external', 'read:jira-work',
-      'read:object:jira', 'read:space:confluence', 'storage:app', 'write:jira-work', 'write:object:jira', 'write:page:confluence',
+      'read:object:jira', 'read:space:confluence', 'report:personal-data', 'storage:app', 'write:jira-work', 'write:object:jira', 'write:page:confluence',
     ]);
   });
   it('declares the Teamwork Graph connector with the object types that worked on a real site', () => {
@@ -46,8 +46,12 @@ describe('manifest', () => {
     expect(c.objectTypes).toEqual(['atlassian:message', 'atlassian:conversation']);
   });
   it('runs the weekly page on a schedule, in the one handler file', () => {
-    expect(manifest.modules.scheduledTrigger).toEqual([{ key: 'weekly-demand', function: 'weekly-fn', interval: 'week' }]);
+    expect(manifest.modules.scheduledTrigger).toContainEqual({ key: 'weekly-demand', function: 'weekly-fn', interval: 'week' });
     expect(manifest.modules.function.find((f) => f.key === 'weekly-fn').handler).toBe('index.weekly');
+  });
+  it('reports stored account ids once a week, the longest Atlassian allows between reports', () => {
+    expect(manifest.modules.scheduledTrigger).toContainEqual({ key: 'report-personal-data', function: 'report-personal-data-fn', interval: 'week' });
+    expect(manifest.modules.scheduledTrigger).toHaveLength(2);
   });
   it('declares the comment trigger on the one handler file', () => {
     expect(manifest.modules.trigger).toEqual([{ key: 'headcount-comment', function: 'on-comment-fn', events: ['avi:jira:commented:issue'] }]);

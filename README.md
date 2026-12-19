@@ -127,6 +127,7 @@ The repository holds only keys, titles, answer keys and sha256 hashes of the tex
 | `read:jira-work` | Read ideas, requests, their votes, comments and links, so people can be counted. |
 | `write:jira-work` | Write the count on each idea, create the sample issues, and add or remove a link only when you approve or undo it. |
 | `storage:app` | Keep the queue, the undo history, the last self-test and the settings inside the app's own storage. |
+| `report:personal-data` | Report the Atlassian account ids it stores once a week, as Atlassian asks, and erase the ids of closed accounts. Names are never stored. |
 | `read:object:jira`, `write:object:jira`, `delete:object:jira` | Let the Teamwork Graph connector write, replace and remove the objects it publishes. |
 | `read:graph:message:external`, `read:graph:conversation:external`, `read:graph:issue:jira` | Read back the messages and conversations the connector published, and the Jira issues they are tied to. |
 | `read:space:confluence`, `write:page:confluence` | Find the space you pick in Settings and write the weekly page there. |

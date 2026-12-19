@@ -125,7 +125,7 @@ describe('the modules in the manifest', () => {
     for (const p of macro.config.parameters) expect(p.identifier).toMatch(/^[A-Za-z][A-Za-z0-9_-]*$/);
   });
   it('adds no permission for any of them', () => {
-    expect(manifest.permissions.scopes).toHaveLength(11);
+    expect(manifest.permissions.scopes).toHaveLength(12);
   });
   it('has no skill module, because an agent that lists skills answered nothing on the real site', () => {
     expect(manifest.modules['rovo:skill']).toBeUndefined();
