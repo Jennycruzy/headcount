@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
+import { Box, besideSpots, firstFree, themeSpots } from './place';
 
 export type MapIdea = { k: string; t: string; x: number; y: number; born: number; p0: number; p1: number; v0: number; v1: number };
 /** kind 0: closed into an idea, 1: incoming (waiting in the queue), 2: closed through a chain of closed requests */
@@ -31,8 +32,6 @@ const laneOf = (kind: number) => (kind === 0 ? LANE_Y[0] : kind === 2 ? LANE_Y[1
 const LANE_X0 = -478; const LANE_W = 86;
 export const LANE_COLORS = ['#6fb8ff', '#ff8f70', '#b9a6ff'];
 export const laneColor = (kind: number) => (kind === 0 ? LANE_COLORS[0] : kind === 1 ? LANE_COLORS[1] : LANE_COLORS[2]);
-type Box = { x0: number; y0: number; x1: number; y1: number };
-const hit = (a: Box, b: Box) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
 let measureCtx: CanvasRenderingContext2D | null | undefined;
 /** Width of a label in pixels at the map's label size. */
 function textWidth(text: string, px: number, weight = 400): number {
@@ -239,42 +238,51 @@ export function DemandMap(props: MapProps) {
   useEffect(() => { api.current?.dirty(); }, [props.recover, props.now, props.load, props.unit, props.ideas]);
 
   const pos = (i: number): [number, number] => (api.current && size.w ? api.current.toCss(i) : [0, 0]);
+  // The controls over the Map, as they really are on screen: they wrap to more lines when the Map is narrow.
+  const [controls, setControls] = useState<Box[]>([]);
+  useLayoutEffect(() => {
+    const el = host.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    setControls([...(el.parentElement?.querySelectorAll('.mapbar > *, .hud > *') ?? [])].map((c) => { const b = c.getBoundingClientRect(); return { x0: b.left - r.left, x1: b.right - r.left, y0: b.top - r.top - 2, y1: b.bottom - r.top + 2 }; }));
+  }, [size, props.unit, props.recover === 0, props.recover >= 1]); // eslint-disable-line
   /**
-   * Which idea labels fit. The theme labels, the lane captions, the controls and the legend are placed first; an idea label
-   * takes the right of its dot, then the left, and is left out when both would sit on something already placed.
+   * Where each label goes. The controls and the lane captions stay where they are; the example, the theme labels and the idea
+   * labels then take the first free spot near their place, and a label with no free spot is left out.
    */
-  const placedIdeaLabels = (): { i: number; x: number; y: number; left: boolean }[] => {
-    if (!api.current || !size.w) return [];
-    const taken: Box[] = [{ x0: 0, y0: 0, x1: size.w, y1: BAR_H }, { x0: 0, y0: size.h - BAR_H, x1: size.w, y1: size.h }];
+  const placed = () => {
+    const out = { themes: [] as { id: number; text: string; x: number; y: number }[], marks: new Map<number, { left: boolean; dy: number }>(), ideas: [] as { i: number; x: number; y: number; left: boolean }[] };
+    if (!api.current || !size.w) return out;
+    const taken: Box[] = [...controls, { x0: 0, y0: 0, x1: size.w, y1: BAR_H }, { x0: 0, y0: size.h - BAR_H, x1: size.w, y1: size.h }];
     const [, sy] = api.current.scale();
-    for (const c of props.clusters) {
-      if (!c.label) continue;
-      const [x, y] = api.current.xy(c.x, c.y); const w = textWidth(c.label, 11); const bottom = Math.max(BAR_H + 16, y - (c.r + 0.045) * sy - 2);
-      taken.push({ x0: x - w / 2 - 3, x1: x + w / 2 + 3, y0: bottom - 15, y1: bottom + 1 });
-    }
     for (const l of props.lanes) {
       const top = (0.5 - laneOf(l.kind)[0]) * size.h;
       const w = Math.max(textWidth(l.label, 11, 600), textWidth(`${l.count.toLocaleString('en-US')} ${l.note}`, 11));
       taken.push({ x0: 6, x1: 16 + w + 4, y0: top - 34, y1: top - 2 });
     }
     for (const m of props.marks) {
-      const [x, y] = pos(m.idx); const w = textWidth(m.text, 12, 600) + 22; const flip = x > size.w - 300;
-      taken.push({ x0: flip ? x - w : x, x1: flip ? x : x + w, y0: y - 10, y1: y + 10 });
+      const [x, y] = pos(m.idx);
+      const spots = besideSpots(x, y, textWidth(m.text, 12, 600) + 4, 20, x > size.w - 300);
+      const at = firstFree(spots, taken, size.w, size.h);
+      if (at >= 0) out.marks.set(m.idx, spots[at]);
     }
-    const out: { i: number; x: number; y: number; left: boolean }[] = [];
+    for (const c of props.clusters) {
+      if (!c.label) continue;
+      const [x, y] = api.current.xy(c.x, c.y);
+      const spots = themeSpots(x, Math.max(BAR_H + 16, y - (c.r + 0.045) * sy - 2), textWidth(c.label, 11) * 1.06);
+      const at = firstFree(spots, taken, size.w, size.h);
+      if (at >= 0) out.themes.push({ id: c.id, text: c.label, x, y: spots[at].y1 - 1 });
+    }
     for (const i of props.labelIdx) {
       if (props.ideas[i].born > props.now) continue;
-      const [x, y] = pos(i); const w = textWidth(props.labelText(i), 12);
-      const sides = x > size.w - 230 ? [true, false] : [false, true];
-      for (const left of sides) {
-        const box: Box = left ? { x0: x - 10 - w, x1: x - 10, y0: y - 8, y1: y + 8 } : { x0: x + 10, x1: x + 10 + w, y0: y - 8, y1: y + 8 };
-        if (box.x0 < 2 || box.x1 > size.w - 2) continue;
-        if (taken.some((t) => hit(t, box))) continue;
-        taken.push(box); out.push({ i, x, y, left }); break;
-      }
+      const [x, y] = pos(i);
+      const spots = besideSpots(x, y, textWidth(props.labelText(i), 12), 10, x > size.w - 230).filter((s) => s.dy === 0);
+      const at = firstFree(spots, taken, size.w, size.h);
+      if (at >= 0) out.ideas.push({ i, x, y, left: spots[at].left });
     }
     return out;
   };
+  const spots = placed();
   const nearest = (clientX: number, clientY: number) => {
     const r = host.current!.getBoundingClientRect();
     let best = -1; let bd = 18 * 18;
@@ -301,14 +309,14 @@ export function DemandMap(props: MapProps) {
             <svg className="themes" width={size.w} height={size.h}>
               {props.clusters.map((c) => { const [x, y] = api.current ? api.current.xy(c.x, c.y) : [0, 0]; const [sx, sy] = api.current ? api.current.scale() : [0, 0]; return <ellipse key={c.id} cx={x} cy={y} rx={(c.r + 0.045) * sx} ry={(c.r + 0.045) * sy} />; })}
             </svg>
-            {props.clusters.map((c) => { const [x, y] = api.current ? api.current.xy(c.x, c.y) : [0, 0]; const [, sy] = api.current ? api.current.scale() : [0, 0]; return c.label ? <div key={c.id} className="theme-lbl" style={{ left: x, top: Math.max(BAR_H + 16, y - (c.r + 0.045) * sy - 2) }}>{c.label}</div> : null; })}
+            {spots.themes.map((t) => <div key={t.id} className="theme-lbl" style={{ left: t.x, top: t.y }}>{t.text}</div>)}
             {props.lanes.map((l) => { const [hi, lo] = laneOf(l.kind); return (
               <div key={l.kind} className="lane" style={{ top: `${(0.5 - hi) * 100}%`, height: `${(hi - lo) * 100}%`, ['--c' as string]: laneColor(l.kind) }}>
                 <i className="edge" /><span className="lane-lbl"><b>{l.label}</b>{l.count.toLocaleString('en-US')} {l.note}</span>
               </div>
             ); })}
-            {placedIdeaLabels().map((l) => <div key={props.ideas[l.i].k} className="lbl" style={{ left: l.x, top: l.y, transform: l.left ? 'translate(calc(-100% - 10px), -50%)' : undefined }}>{props.labelText(l.i)}</div>)}
-            {props.marks.map((m) => { const [x, y] = pos(m.idx); return <div key={m.idx} className="mark" style={{ left: x, top: y, transform: x > size.w - 300 ? 'translate(-100%, 0)' : undefined }}><i className="ring" /><span className="mark-lbl" style={x > size.w - 300 ? { right: 22, left: 'auto' } : undefined}>{m.text}</span></div>; })}
+            {spots.ideas.map((l) => <div key={props.ideas[l.i].k} className="lbl" style={{ left: l.x, top: l.y, transform: l.left ? 'translate(calc(-100% - 10px), -50%)' : undefined }}>{props.labelText(l.i)}</div>)}
+            {props.marks.map((m) => { const [x, y] = pos(m.idx); const at = spots.marks.get(m.idx); return <div key={m.idx} className="mark" style={{ left: x, top: y }}><i className="ring" />{at && <span className="mark-lbl" style={{ top: at.dy - 9, ...(at.left ? { right: 22, left: 'auto' } : {}) }}>{m.text}</span>}</div>; })}
           </>
         )}
         {tip && <div className="tip" style={{ left: Math.min(tip.x + 14, Math.max(0, size.w - 290)), top: Math.max(8, tip.y - 40) }}><b>{props.ideas[tip.i].k}</b> {props.ideas[tip.i].t}</div>}
