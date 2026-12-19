@@ -17,7 +17,7 @@ Headcount shows how many people asked for each idea in your Jira backlog, includ
 
 On Atlassian's own public tracker, the idea `JRACLOUD-87269` shows 130 votes. Another 112 votes sit on requests that were closed against it, and 29 distinct people filed or commented on the idea and those requests. Press Recover in the Demand Map and the idea grows to include all of them. Votes and people are kept as separate numbers, because a vote does not say who voted. Every number opens the list of public issues it came from.
 
-The Demand Map is a night map of ideas: each idea is a lamp, sized by the people behind it, and ideas that mean similar things sit together in labelled themes. Closed requests stream in from three source edges at the left and settle on their idea, the ranked list beside the map re-sorts as they arrive, and a Biggest climbs strip shows which ideas moved most. A time slider replays the backlog from 2002 to today. The list is fully usable from the keyboard, and the motion turns off when your system asks for reduced motion.
+The Demand Map is a night map of ideas: each idea is a lamp, sized by the people behind it, and ideas that mean similar things sit together in labelled themes. Closed requests stream in from three source edges at the left and settle on their idea, the ranked list beside the map re-sorts as they arrive, a card names what changed in your top 10, and a Biggest climbs strip shows which ideas moved most. In the sample, "Ability to pick Version from another Project" goes from 148 to 261 people and from #17 to #9, so it enters the top 10. A time slider replays the backlog from 2002 to today. The list is fully usable from the keyboard, and the motion turns off when your system asks for reduced motion.
 
 ## What is in the app
 
@@ -41,7 +41,7 @@ The Demand Map is a night map of ideas: each idea is a lamp, sized by the people
 
 | | |
 |---|---|
-| ![The Demand Map before Recover](docs/img/map-before.png) **Demand Map.** Each lamp is an idea, sized by the people behind it. | ![The Demand Map after Recover, with the ranked list and the biggest climbs](docs/img/recover-result.png) **After Recover.** The list re-sorts and Biggest climbs shows what moved. |
+| ![The Demand Map before Recover](docs/img/map-before.png) **Demand Map.** Each lamp is an idea, sized by the people behind it. | ![The Demand Map after Recover, with the ranked list and the biggest climbs](docs/img/recover-result.png) **After Recover.** The list re-sorts, and the page names the idea that entered your top 10. |
 | ![The Morning queue with a proposed idea](docs/img/queue.png) **Morning queue.** One card per unlinked request, with the proposed idea and its confidence word. | ![The evidence drawer listing the people and their requests](docs/img/evidence.png) **Evidence.** The people behind a count, each with a link to its source. |
 | ![The self-test result next to keyword search](docs/img/self-test.png) **Self-test.** Replays past requests as they would have happened and lists every miss. | ![Merging two repeat ideas, with what will move](docs/img/merge.png) **Merge.** Shows what moves before anything changes. |
 | ![Settings with the weekly page, the JQL for searching by demand and the Teamwork Graph](docs/img/settings.png) **Settings.** The weekly page space, the JQL that sorts a backlog by demand, and the graph. | ![The Top demand macro, a table of the ideas with the most people](docs/img/top-demand-macro.png) **Top demand macro.** A live table for a Confluence page. |
