@@ -19,8 +19,9 @@ export function SelfTest({ sample, note }: { sample: boolean; note: string | nul
 
   useEffect(() => { call<{ result: Result | null }>('lastSelfTest').then((r) => { if (r.ok) setRes(r.result); setState('idle'); }); }, []);
 
+  const [ran, setRan] = useState(false);
   const run = async () => {
-    setState('running'); setError(null);
+    setState('running'); setError(null); setRan(false);
     const r = await call<{ job: Job }>('startSelfTest');
     if (!r.ok) { setError(r.message); setState('idle'); return; }
     let job = r.job;
@@ -30,7 +31,7 @@ export function SelfTest({ sample, note }: { sample: boolean; note: string | nul
       if (s.ok && s.job) job = s.job;
     }
     if (job.state === 'failed') setError(job.error?.message ?? 'The self-test stopped. Press Run again.');
-    else if (job.result) setRes(job.result as unknown as Result);
+    else { const out = job.result as Partial<Result> | null; if (out?.replay || out?.tooFew) setRes(out as Result); setRan(true); }
     setState('idle');
   };
 
@@ -40,6 +41,8 @@ export function SelfTest({ sample, note }: { sample: boolean; note: string | nul
         <p>Headcount replays up to 100 requests in the order they were filed. Each one is matched using only the links that existed before it was filed, and scored next to keyword search. It only reads; nothing in Jira changes.</p></div>
         <button className="btn primary" onClick={run} disabled={state !== 'idle'}>{state === 'running' ? 'Testing…' : res ? 'Run again' : 'Run the test'}</button></div>
       {error && <div className="banner error" role="alert"><div className="grow"><strong>{error}</strong></div></div>}
+      {state === 'running' && <div className="banner" role="status"><div className="grow"><strong>Replaying past requests…</strong>This takes under a minute and only reads.</div></div>}
+      {ran && res && !res.tooFew && <div className="banner success" role="status"><div className="grow"><strong>Done. {res.n} requests replayed just now.</strong>Nothing in Jira changed.</div></div>}
       {state === 'loading' && <div className="skeleton" style={{ width: '40%' }} />}
       {!res && state === 'idle' && <div className="card"><h3>No test has run on this project yet.</h3><p className="muted" style={{ margin: '4px 0 12px' }}>The test uses up to 100 requests that already have an idea, picked by a fixed rule. Press Run the test; it takes under a minute.</p></div>}
       {!sample && note && !res && <div className="banner" role="status"><div className="grow"><strong>{note}</strong>The test replays requests that already have an idea, so it needs some to start from.</div></div>}

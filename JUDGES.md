@@ -15,7 +15,7 @@ A walk through Headcount from a fresh site, about ten minutes. Every step says w
 4. Press **Load sample backlog**.
    *Expect:* a progress line while issues are created in the project (about a minute and a half), then a Demand Map: a dark map of lamps, one per idea, with a ranked list on the right. The label SAMPLE shows. Nothing is counted from closed requests yet.
 5. Press the **Recover** button on the Map.
-   *Expect:* closed requests stream in from the left edge and settle on their ideas, and the ranked list re-sorts. When it ends: 605 requests added, 2,191 more people, 11,015 votes on closed requests kept apart from people, 47 requests reached through a chain. The Biggest climbs strip shows, for example, "Color code on the Pie Chart Gadget" moving up from #282 to #130.
+   *Expect:* closed requests stream in from the left edge and settle on their ideas, and the ranked list re-sorts. When it ends: 605 requests added, 2,191 more people, 11,015 votes on closed requests kept apart from people, 47 of those requests closed into a request that was itself closed. A card named What changed in your top 10 shows the idea that entered it, "Ability to pick Version from another Project", 148 to 261 people, from #17 to #9. Below it, the Biggest climbs strip shows, for example, "Color code on the Pie Chart Gadget" moving up from #282 to #130.
 6. Press **See the example**.
    *Expect:* JRACLOUD-87269 with 130 votes shown, 112 more votes on closed requests and 29 distinct people, each person with a link to the public issue they came from.
 

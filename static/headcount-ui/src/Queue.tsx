@@ -5,7 +5,7 @@ import { CONFIDENCE_WORD, queueKey } from './logic';
 
 const WORD = CONFIDENCE_WORD;
 
-type Done = { request: string; idea: string; people: number; before: number; undoId: string; answer: PublicAnswer | null; open: boolean };
+type Done = { second?: number; request: string; idea: string; people: number; before: number; undoId: string; answer: PublicAnswer | null; open: boolean };
 
 export function Queue({ sample, ideaTitle }: { sample: boolean; ideaTitle: (key: string) => string }) {
   const [cards, setCards] = useState<Card[] | null>(null);
@@ -53,6 +53,7 @@ export function Queue({ sample, ideaTitle }: { sample: boolean; ideaTitle: (key:
   const card = cards && cards[0];
   useEffect(() => { setPick(0); setNewIdea(null); }, [card?.request]);
 
+  const [undone, setUndone] = useState<null | { request: string; idea: string; from: number; to: number }>(null);
   const approve = useCallback(async () => {
     if (!card || busy) return;
     const target = card.proposals[pick];
@@ -62,7 +63,9 @@ export function Queue({ sample, ideaTitle }: { sample: boolean; ideaTitle: (key:
     setBusy(false);
     if (!r.ok) { setError(r.message); return; }
     setError(null);
-    setDone({ request: card.request, idea: r.idea, people: r.people, before: r.peopleBefore, undoId: r.undoId, answer: r.answer, open: card.publicStatus === 'open' });
+    setUndone(null);
+    const at = r.answer && !r.answer.matched ? card.proposals.findIndex((p) => p.key === r.answer!.key) + 1 : 0;
+    setDone({ second: at || undefined, request: card.request, idea: r.idea, people: r.people, before: r.peopleBefore, undoId: r.undoId, answer: r.answer, open: card.publicStatus === 'open' });
     setCards((c) => (c ? c.slice(1) : c));
     void refreshSummary();
   }, [card, pick, busy]);
@@ -99,7 +102,11 @@ export function Queue({ sample, ideaTitle }: { sample: boolean; ideaTitle: (key:
   const undo = async () => {
     if (!done?.undoId) return;
     const r = await call('undo', { undoId: done.undoId });
-    if (r.ok) { setDone(null); await refresh(); } else setError(r.message);
+    if (!r.ok) { setError(r.message); return; }
+    setUndone({ request: done.request, idea: done.idea, from: done.people, to: done.before });
+    setDone(null);
+    await refresh();
+    void refreshSummary();
   };
 
   useEffect(() => {
@@ -129,11 +136,14 @@ export function Queue({ sample, ideaTitle }: { sample: boolean; ideaTitle: (key:
         {sample && <p className="sample-tag" style={{ marginBottom: 12 }}><span className="lozenge info">Sample</span> Real requests from the public tracker, held back so you can match them yourself.</p>}
         {error && <div className="banner error" role="alert"><div className="grow"><strong>{error}</strong></div><button className="btn" onClick={() => { setError(null); build(); }}>Retry</button></div>}
         {note && <div className="banner" role="status"><div className="grow"><strong>{note}</strong>Matches are rough with so few ideas to choose from.</div></div>}
+        {undone && !done && (
+          <div className="banner" role="status"><div className="grow"><strong>Undone. {undone.request} is no longer linked to {undone.idea} and is back in the queue.</strong>People on that idea: <span className="num">{undone.from} → {undone.to}</span>.</div></div>
+        )}
         {done && (
           <div className="banner success" role="status">
             <div className="grow"><strong>{done.request} counted toward {done.idea}.</strong>
               {done.before > 0 ? <>People on this idea: <span className="tick bump num">{done.before} → {done.people}</span>.</> : <>The new idea starts with <span className="tick bump num">{done.people}</span> {done.people === 1 ? 'person' : 'people'}.</>}
-              {done.answer && <div className="answer"><span className={`lozenge ${done.answer.matched ? 'success' : 'warn'}`}>{done.answer.matched ? 'Same idea' : 'Another idea'}</span> On the public tracker this request was closed into <a href={SOURCE + done.answer.source} target="_blank" rel="noreferrer">{done.answer.source}</a> {done.answer.title}. {done.answer.matched ? 'You chose the same one.' : 'You chose a different one.'}</div>}
+              {done.answer && <div className="answer"><span className={`lozenge ${done.answer.matched ? 'success' : 'warn'}`}>{done.answer.matched ? 'Same idea' : done.second ? `Suggestion ${done.second}` : 'Another idea'}</span> On the public tracker this request was closed into <a href={SOURCE + done.answer.source} target="_blank" rel="noreferrer">{done.answer.source}</a> {done.answer.title}. {done.answer.matched ? 'You chose the same one.' : done.second ? `That was suggestion ${done.second} on this card.` : 'It was not one of the three suggestions.'}</div>}
               {!done.answer && done.open && <div className="answer muted">This request is still open on the public tracker, so there is no public answer to compare with.</div>}</div>
             {done.undoId && <button className="btn" onClick={undo}>Undo</button>}
           </div>

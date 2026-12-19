@@ -72,13 +72,13 @@ const handlers: Record<string, (p: Any) => Any> = {
     extra[p.idea] = (extra[p.idea] || 0) + 1;
     cards = cards.filter((c) => c !== card);
     const id = `${p.request}>${p.idea}`;
-    undo[id] = { id, idea: p.idea, request: p.request };
+    undo[id] = { id, idea: p.idea, request: p.request, card, before: { ...summary } };
     const held = (people as Any)[`held:${p.request}`];
     let answer = null;
     if (held) { const ans = sample.ideas.find((i) => i.k === held.answer)!; answer = { key: ans.k, source: ans.k, title: ans.t, url: 'https://jira.atlassian.com/browse/' + ans.k, matched: ans.k === p.idea }; summary.decided += 1; if (answer.matched) summary.matchedPublic += 1; }
     return { ok: true, idea: p.idea, peopleBefore: before, people: before + 1, votesNotCounted: idea.votesNotCounted, undoId: id, answer };
   },
-  undo: (p) => { const u = undo[p.undoId]; if (u) { extra[u.idea] -= 1; delete undo[p.undoId]; } return { ok: true, code: 'H005' }; },
+  undo: (p) => { const u = undo[p.undoId]; if (u) { extra[u.idea] -= 1; cards = [u.card, ...cards]; Object.assign(summary, u.before); delete undo[p.undoId]; } return { ok: true, code: 'H005' }; },
   reject: (p) => {
     const card = cards.find((c) => c.request === p.request)!;
     const next = { ...card, proposals: card.proposals.filter((x: Any) => x.key !== p.idea) };

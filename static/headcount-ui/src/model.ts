@@ -37,6 +37,25 @@ export function biggestClimbs(ideas: Idea[], n = 5) {
   return ranking(ideas, 'people', true).filter((r) => r.was - r.rank > 0).sort((a, b) => b.was - b.rank - (a.was - a.rank) || a.rank - b.rank).slice(0, n);
 }
 
+/** What counting the closed requests changes at the top of the list: who enters the first n, who climbs inside it, who drops out. */
+export function topChanges(ideas: Idea[], n = 10) {
+  const all = ranking(ideas, 'people', true);
+  const top = all.slice(0, n);
+  return {
+    entered: top.filter((r) => r.was > n),
+    climbed: top.filter((r) => r.was <= n && r.was - r.rank >= 3),
+    left: all.slice(n).filter((r) => r.was <= n),
+  };
+}
+
+/** Closed requests by how they reach an idea. A request that reaches two ideas is counted once. */
+export function closedCounts(ideas: Idea[]) {
+  const direct = new Set<string>(); const chain = new Set<string>();
+  ideas.forEach((i) => i.reqs.forEach((r) => (r.depth > 1 ? chain : direct).add(r.k)));
+  chain.forEach((k) => direct.delete(k));
+  return { direct: direct.size, chain: chain.size, all: direct.size + chain.size };
+}
+
 /** "17 more people and 112 more votes in 4 closed requests" without the parts that are zero. */
 export function foundLine(found: number, votes: number, closed: number, linked = 0) {
   const where = [closed ? plural(closed, 'closed request', 'closed requests') : '', linked ? plural(linked, 'approved request', 'approved requests') : ''].filter(Boolean).join(' and ');

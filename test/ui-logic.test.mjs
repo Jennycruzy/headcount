@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
-const { valueOf, ranking, biggestClimbs, foundLine, plural, initials, bornOf, dateAt, T0, T1 } = await import('../static/headcount-ui/src/model.ts');
+const { valueOf, ranking, biggestClimbs, topChanges, closedCounts, foundLine, plural, initials, bornOf, dateAt, T0, T1 } = await import('../static/headcount-ui/src/model.ts');
 const { queueKey, queueCounts, CONFIDENCE_WORD } = await import('../static/headcount-ui/src/logic.ts');
 const { smallProject, MIN_IDEAS, MIN_LINKS, chooseDefaults, quoteJql, ideaJql } = require('../src/engine/config.js');
 const { layoutPoints, layoutClusters } = require('../src/engine/layout.js');
@@ -75,6 +75,44 @@ describe('the biggest climbs', () => {
   });
   it('is empty when nothing moved', () => {
     expect(biggestClimbs([idea('A-1', { own: 5, people: 5 }), idea('A-2', { own: 3, people: 3 })], 5)).toEqual([]);
+  });
+});
+
+describe('what changed at the top of the list', () => {
+  const ideas = [
+    idea('A-1', { own: 50, people: 50 }), idea('A-2', { own: 40, people: 40 }), idea('A-3', { own: 30, people: 30 }),
+    idea('A-4', { own: 20, people: 20 }), idea('A-5', { own: 1, people: 45 }),
+  ];
+  it('names the idea that entered and the one that dropped out', () => {
+    const c = topChanges(ideas, 3);
+    expect(c.entered.map((r) => [r.idea.k, r.was, r.rank])).toEqual([['A-5', 5, 2]]);
+    expect(c.left.map((r) => [r.idea.k, r.was, r.rank])).toEqual([['A-3', 3, 4]]);
+    expect(c.climbed).toEqual([]);
+  });
+  it('an idea already in the top that gained 3 places or more is a climb, not a new entry', () => {
+    const c = topChanges(ideas, 5);
+    expect(c.entered).toEqual([]);
+    expect(c.climbed.map((r) => r.idea.k)).toEqual(['A-5']);
+  });
+  it('says nothing when nothing moved', () => {
+    expect(topChanges(ideas.slice(0, 4), 3)).toEqual({ entered: [], climbed: [], left: [] });
+  });
+  it('as many ideas leave as enter', () => {
+    const many = Array.from({ length: 300 }, (_, i) => idea(`B-${i}`, { own: (i * 7) % 90, people: ((i * 7) % 90) + ((i * 31) % 60) }));
+    const c = topChanges(many, 10);
+    expect(c.entered.length).toBe(c.left.length);
+    expect(c.entered.length).toBeGreaterThan(0);
+  });
+});
+
+describe('how many closed requests were added', () => {
+  const r = (k, depth) => ({ k, depth });
+  it('counts a request that reaches two ideas once, and the parts add up to the whole', () => {
+    const c = closedCounts([{ reqs: [r('R-1', 1), r('R-2', 2)] }, { reqs: [r('R-1', 1), r('R-2', 1), r('R-3', 2)] }]);
+    expect(c).toEqual({ direct: 1, chain: 2, all: 3 });
+  });
+  it('is zero with no requests', () => {
+    expect(closedCounts([{ reqs: [] }])).toEqual({ direct: 0, chain: 0, all: 0 });
   });
 });
 

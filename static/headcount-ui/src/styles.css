@@ -82,7 +82,7 @@ p { margin: 0; }
 .map .mark .mark-lbl { position: absolute; left: 22px; top: -9px; white-space: nowrap; font-size: 12px; font-weight: 600; color: var(--hc-lamp); text-shadow: 0 0 4px var(--hc-ground), 0 0 8px var(--hc-ground); }
 @keyframes ring { 0% { transform: scale(0.8); opacity: 1; } 70%, 100% { transform: scale(1.35); opacity: 0; } }
 .map .tip { position: absolute; pointer-events: none; background: var(--hc-panel); border: 1px solid var(--hc-hair); border-radius: 3px; padding: 6px 8px; font-size: 12px; max-width: 280px; z-index: 3; }
-.map .hud { position: absolute; left: 12px; bottom: 12px; right: 12px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; pointer-events: auto; }
+.mapcol .hud { position: absolute; z-index: 2; left: 12px; bottom: 12px; right: 12px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; pointer-events: auto; }
 .mapbar { position: absolute; left: 12px; top: 10px; right: 12px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; pointer-events: auto; z-index: 2; }
 .dark-btn { background: var(--hc-panel); color: var(--hc-text); border: 1px solid var(--hc-hair); border-radius: 3px; padding: 5px 10px; cursor: pointer; font-weight: 500; transition: background 150ms, transform 150ms var(--ease); }
 .dark-btn:hover { background: #1a2236; }
@@ -132,6 +132,11 @@ p { margin: 0; }
 button.link { background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; text-underline-offset: 3px; }
 
 /* Biggest climbs */
+.decide { margin-top: 12px; padding: 12px 16px; }
+.decide ul { list-style: none; margin: 8px 0 12px; padding: 0; display: grid; gap: 6px; }
+.decide li { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto 84px; gap: 12px; align-items: center; }
+.decide li .link { text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.decide li.in b { font-size: 16px; }
 .climbs { margin-top: 12px; padding: 12px 16px; }
 .climbs-head { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; margin-bottom: 8px; }
 .climbs-head .btn { margin-left: auto; }
@@ -224,3 +229,4 @@ table.data th { font-weight: 600; color: var(--ds-text-subtle, #44546f); font-si
 .demand-table { width: 100%; border-collapse: collapse; }
 .demand-table th, .demand-table td { padding: 6px 8px; border-bottom: 1px solid var(--ds-border, #dcdfe4); text-align: left; vertical-align: top; }
 .demand-table th { font-weight: 600; color: var(--ds-text-subtle, #44546f); }
+.btn.primary kbd { color: #fff; background: #ffffff2e; border-color: #ffffff66; }

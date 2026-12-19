@@ -56,7 +56,7 @@ function PeopleList({ title, note, rows, all, onAll }: { title: string; note: st
   );
 }
 
-export function EvidenceBody({ ev, sample, onUndo }: { ev: Evidence; sample: boolean; onUndo?: (id: string) => void }) {
+export function EvidenceBody({ ev, sample, onUndo, recovered = true }: { ev: Evidence; sample: boolean; onUndo?: (id: string) => void; recovered?: boolean }) {
   const [more, setMore] = useState({ idea: false, found: false });
   if (!ev.counted) {
     return (
@@ -71,10 +71,12 @@ export function EvidenceBody({ ev, sample, onUndo }: { ev: Evidence; sample: boo
   const line = foundLine(foundN, ev.votesOnClosed ?? ev.votesNotCounted ?? 0, ev.closedRequests ?? 0, ev.linkedRequests ?? 0);
   return (
     <div>
-      {line ? <p className="big">Recover found {line}</p> : <p className="big">Recover found no one else yet</p>}
-      <p className="num" style={{ fontSize: 16, marginTop: 4 }}>{plural(ev.people ?? 0, 'person', 'people')} in all filed or commented.</p>
+      {!recovered ? <p className="big">{plural(ev.ownPeople ?? 0, 'person', 'people')} on the idea itself. {ev.closedRequests ? `${plural(ev.closedRequests, 'closed request is', 'closed requests are')} not counted yet.` : ''}</p>
+        : line ? <p className="big">Recover found {line}</p> : <p className="big">Recover found no one else yet</p>}
+      {recovered ? <p className="num" style={{ fontSize: 16, marginTop: 4 }}>{plural(ev.people ?? 0, 'person', 'people')} in all filed or commented.</p>
+        : <p style={{ fontSize: 16, marginTop: 4 }}>Press Recover on the Map to add the people who asked there.</p>}
       <p className="muted" style={{ marginTop: 8 }}>
-        {plural(ev.ownPeople ?? 0, 'person', 'people')} filed or commented on the idea itself{foundN ? `, ${plural(foundN, 'more person', 'more people')} in its requests` : ''}.
+        {plural(ev.ownPeople ?? 0, 'person', 'people')} filed or commented on the idea itself{recovered && foundN ? `, ${plural(foundN, 'more person', 'more people')} in its requests` : ''}.
         {' '}Votes are kept apart: {plural(ev.votes ?? 0, 'vote', 'votes')} on the idea and {plural(ev.votesNotCounted ?? 0, 'vote', 'votes')} on its requests, which do not say who voted.
         {sample && <> <span className="lozenge info">Sample</span> People are shown as short ids; each request links to its public source issue.</>}
       </p>
@@ -96,7 +98,7 @@ export function EvidenceBody({ ev, sample, onUndo }: { ev: Evidence; sample: boo
         </table>
       </div>
       <PeopleList title="On the idea" note="Filed the idea or commented on it." rows={onIdea} all={more.idea} onAll={() => setMore({ ...more, idea: true })} />
-      <PeopleList title="Found by Recover" note="Filed or commented on a request that was closed into this idea, or that you approved onto it." rows={found} all={more.found} onAll={() => setMore({ ...more, found: true })} />
+      {recovered && <PeopleList title="Found by Recover" note="Filed or commented on a request that was closed into this idea, or that you approved onto it." rows={found} all={more.found} onAll={() => setMore({ ...more, found: true })} />}
       <div className="group">
         <h3>Undo history</h3>
         {(ev.undoable ?? []).map((u) => (
@@ -131,7 +133,7 @@ export function Drawer({ title, onClose, children }: { title: string; onClose: (
   );
 }
 
-export function IdeaDrawer({ source, jiraKey, sample, onClose }: { source: string; jiraKey: string; sample: boolean; onClose: () => void }) {
+export function IdeaDrawer({ source, jiraKey, sample, recovered = true, onClose }: { source: string; jiraKey: string; sample: boolean; recovered?: boolean; onClose: () => void }) {
   const { ev, state, message, retry } = useEvidence(jiraKey, source);
   const idea = DATA.ideas.find((i) => i.k === source);
   const undo = async (id: string) => { await call('undo', { undoId: id }); retry(); };
@@ -139,7 +141,7 @@ export function IdeaDrawer({ source, jiraKey, sample, onClose }: { source: strin
     <Drawer title={idea ? `${idea.k}  ${idea.t}` : jiraKey} onClose={onClose}>
       {state === 'loading' && !ev && <div className="skeleton" style={{ width: '60%' }} />}
       {state === 'error' && <div className="banner error"><div className="grow"><strong>{message}</strong></div><button className="btn" onClick={retry}>Retry</button></div>}
-      {ev && <EvidenceBody ev={ev} sample={sample} onUndo={undo} />}
+      {ev && <EvidenceBody ev={ev} sample={sample} onUndo={undo} recovered={recovered} />}
     </Drawer>
   );
 }

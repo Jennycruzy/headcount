@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { call, Counts, Job, LoadStatus } from './api';
 import { DemandMap, MapDot, MapIdea, MapMark, Lane } from './DemandMap';
 import { IdeaDrawer, Drawer } from './Evidence';
-import { Dataset, SOURCE, T1, Unit, biggestClimbs, bornOf, dateAt, plural, ranking, valueOf } from './model';
+import { Dataset, SOURCE, T1, Unit, biggestClimbs, bornOf, closedCounts, dateAt, plural, ranking, topChanges, valueOf } from './model';
 
 const ROW = 40;
 const RECOVER_MS = 3200;
@@ -29,7 +29,7 @@ export function MapScreen({ data: DATA, load, counts, jiraKey, onOpenQueue, init
   const [job, setJob] = useState<Job | null>(null);
   const [banner, setBanner] = useState<string | null>(null);
   const raf = useRef(0);
-  // The list scrolls to the biggest climber only after Recover is pressed here, never when it opens on counts that already exist.
+  // The list marks what entered the top 10 only after Recover is pressed here, never when it opens on counts that already exist.
   const pressedRecover = useRef(false);
   const recovered = recover >= 0.7;
   const done = recover >= 1;
@@ -51,12 +51,11 @@ export function MapScreen({ data: DATA, load, counts, jiraKey, onOpenQueue, init
     return out;
   }, [DATA]);
   const lanes: Lane[] = useMemo(() => {
-    const direct = DATA.ideas.reduce((a, i) => a + i.reqs.filter((r) => r.depth <= 1).length, 0);
-    const chain = DATA.ideas.reduce((a, i) => a + i.reqs.filter((r) => r.depth > 1).length, 0);
+    const { direct, chain } = closedCounts(DATA.ideas);
     const state = recover >= 1 ? 'counted' : 'not counted';
     return [
       { kind: 0, label: 'Closed into an idea', count: direct, note: `requests, ${state}` },
-      { kind: 2, label: 'Closed through a chain', count: chain, note: `requests, ${state}` },
+      { kind: 2, label: 'Closed into a closed request', count: chain, note: `requests, ${state}` },
       { kind: 1, label: 'Incoming', count: DATA.incoming.length, note: 'requests, in the queue' },
     ];
   }, [DATA, recover >= 1]); // eslint-disable-line
@@ -66,6 +65,7 @@ export function MapScreen({ data: DATA, load, counts, jiraKey, onOpenQueue, init
   const topIdx = useMemo(() => rows.slice(0, 3).map((r) => DATA.ideas.findIndex((i) => i.k === r.idea.k)), [rows]);
   const unitName = unit === 'people' ? 'people' : 'votes';
   const climbs = useMemo(() => biggestClimbs(DATA.ideas, 5), [DATA]);
+  const top = useMemo(() => topChanges(DATA.ideas), [DATA]);
   const exampleIdx = useMemo(() => (DATA.example ? DATA.ideas.findIndex((i) => i.k === DATA.example) : -1), [DATA]);
   const example = exampleIdx >= 0 ? DATA.ideas[exampleIdx] : null;
   const marks: MapMark[] = useMemo(() => (recovered && example ? [{ idx: exampleIdx, text: `Example: ${example.k}, ${plural(example.people, 'person', 'people')}` }] : []), [recovered, example, exampleIdx]);
@@ -76,6 +76,7 @@ export function MapScreen({ data: DATA, load, counts, jiraKey, onOpenQueue, init
 
   const startRecover = useCallback(async () => {
     pressedRecover.current = true;
+    setPlaying(false); setNow(1); // counts are for today, so leave the time-lapse first
     setBanner(null);
     if (reduced) setRecover(1);
     else {
@@ -93,14 +94,15 @@ export function MapScreen({ data: DATA, load, counts, jiraKey, onOpenQueue, init
   }, [reduced]);
 
   useEffect(() => () => cancelAnimationFrame(raf.current), []);
-  // When Recover finishes, show where the biggest climber now sits in the ranked list.
+  // When Recover finishes, keep the top of the list in view and mark the idea that entered it.
   useEffect(() => {
-    if (!done || !pressedRecover.current || !climbs.length || unit !== 'people') return;
-    const key = climbs[0].idea.k;
+    const lead = top.entered[0] ?? top.climbed[0] ?? climbs[0];
+    if (!done || !pressedRecover.current || !lead || unit !== 'people') return;
+    const key = lead.idea.k;
     setFocus(key);
     const at = rows.findIndex((r) => r.idea.k === key);
     const el = rowsEl.current;
-    if (el && at >= 0) el.scrollTo({ top: Math.max(0, at * ROW - el.clientHeight / 2 + ROW), behavior: reduced ? 'auto' : 'smooth' });
+    if (el && at >= 0) el.scrollTo({ top: Math.max(0, (at + 1) * ROW - el.clientHeight), behavior: reduced ? 'auto' : 'smooth' });
   }, [done]); // eslint-disable-line
   useEffect(() => {
     if (!job || job.state === 'done' || job.state === 'failed') return;
@@ -125,10 +127,10 @@ export function MapScreen({ data: DATA, load, counts, jiraKey, onOpenQueue, init
   }, [playing]); // eslint-disable-line
 
   const added = useMemo(() => ({
-    requests: new Set(DATA.ideas.flatMap((i) => i.reqs.map((r) => r.k))).size,
+    requests: closedCounts(DATA.ideas).all,
     people: DATA.ideas.reduce((a, i) => a + i.people - i.own, 0),
     votes: DATA.ideas.reduce((a, i) => a + i.votesNotCounted, 0),
-    chains: DATA.ideas.reduce((a, i) => a + i.reqs.filter((r) => r.depth > 1).length, 0),
+    chains: closedCounts(DATA.ideas).chain,
   }), [DATA]);
   const moved = useMemo(() => ranking(DATA.ideas, 'people', true).filter((r) => r.was - r.rank >= 10).length, [DATA]);
   const statusText = job
@@ -155,7 +157,7 @@ export function MapScreen({ data: DATA, load, counts, jiraKey, onOpenQueue, init
               <button aria-pressed={unit === 'people'} onClick={() => setUnit('people')}>People</button>
               <button aria-pressed={unit === 'votes'} onClick={() => setUnit('votes')}>Votes</button>
             </div>
-            <span className="legend" aria-label="Size shows people"><span className="sizes" aria-hidden="true">{[10, 50, 200].map((n) => <i key={n} style={{ width: Math.min(16, Math.max(4, 3 + Math.sqrt(n) * 0.9)), height: Math.min(16, Math.max(4, 3 + Math.sqrt(n) * 0.9)) }} />)}</span>Size shows {unit === 'people' ? 'people' : 'votes'}: 10, 50, 200</span>
+            <span className="legend"><span className="sizes" aria-hidden="true">{[10, 50, 200].map((n) => <i key={n} style={{ width: Math.min(16, Math.max(4, 3 + Math.sqrt(n) * 0.9)), height: Math.min(16, Math.max(4, 3 + Math.sqrt(n) * 0.9)) }} />)}</span>{unit === 'people' ? 'Size shows people: 10, 50, 200' : 'Bigger lamp, more votes'}</span>
           </div>
           <div className="hud">
             <label className="range">
@@ -182,8 +184,8 @@ export function MapScreen({ data: DATA, load, counts, jiraKey, onOpenQueue, init
                     onClick={() => { setFocus(null); setOpen(r.idea.k); }} aria-label={`${r.rank}. ${r.idea.t}, ${plural(r.value, unit === 'people' ? 'person' : 'vote', unit === 'people' ? 'people' : 'votes')}${recovered && found > 0 && unit === 'people' ? `, ${found} found by Recover` : ''}. Open the evidence.`}
                   >
                     <span className="r">{r.rank}{recovered && change > 0 && <small className="up">▲{change}</small>}</span>
-                    <span className="t">{r.idea.t}<small>{r.idea.k}{focus === r.idea.k && ' · biggest climb'}</small></span>
-                    <span className="v">{r.value.toLocaleString('en-US')}<small>{unit === 'people' ? `${r.idea.votes.toLocaleString('en-US')} votes` : `${r.idea.people} people`}</small></span>
+                    <span className="t">{r.idea.t}<small>{r.idea.k}{focus === r.idea.k && (r.was > 10 && r.rank <= 10 ? ` · new, was #${r.was}` : ` · was #${r.was}`)}</small></span>
+                    <span className="v">{r.value.toLocaleString('en-US')}<small>{unit === 'people' ? `${valueOf(r.idea, 'votes', recovered).toLocaleString('en-US')} votes` : `${r.idea.people} people`}</small></span>
                     <span className="f">{recovered && unit === 'people' && found > 0 ? <>+{found}<small>found</small></> : ''}</span>
                   </button>
                 );
@@ -194,6 +196,29 @@ export function MapScreen({ data: DATA, load, counts, jiraKey, onOpenQueue, init
         </section>
       </div>
 
+      {done && (top.entered.length > 0 || top.climbed.length > 0) && (
+        <section className="card decide" aria-label="What changed in your top 10">
+          <h3>What changed in your top 10</h3>
+          <ul>
+            {top.entered.map((c) => (
+              <li key={c.idea.k} className="in"><span className="lozenge success">New</span><button className="link" onClick={() => setOpen(c.idea.k)}>{c.idea.t}</button>
+                <b className="num">{c.idea.own} → {c.idea.people} people</b><span className="muted num">#{c.was} to #{c.rank}</span></li>
+            ))}
+            {top.climbed.map((c) => (
+              <li key={c.idea.k}><span className="lozenge">Up</span><button className="link" onClick={() => setOpen(c.idea.k)}>{c.idea.t}</button>
+                <b className="num">{c.idea.own} → {c.idea.people} people</b><span className="muted num">#{c.was} to #{c.rank}</span></li>
+            ))}
+            {top.left.map((c) => (
+              <li key={c.idea.k}><span className="lozenge warn">Out</span><button className="link" onClick={() => setOpen(c.idea.k)}>{c.idea.t}</button>
+                <b className="num">{c.idea.people} people</b><span className="muted num">#{c.was} to #{c.rank}</span></li>
+            ))}
+          </ul>
+          <div className="actions">
+            <button className="btn primary" onClick={() => setOpen((top.entered[0] ?? top.climbed[0]).idea.k)}>See who asked</button>
+            <button className="btn" onClick={onOpenQueue}>Match {DATA.incoming.length} waiting requests</button>
+          </div>
+        </section>
+      )}
       {done && climbs.length > 0 && (
         <section className="card climbs" aria-label="Biggest climbs">
           <div className="climbs-head"><h3>Biggest climbs</h3><span className="muted">Places gained in the ranked list once closed requests were counted.</span>
@@ -217,7 +242,7 @@ export function MapScreen({ data: DATA, load, counts, jiraKey, onOpenQueue, init
             <div className="card stat"><b><button className="link" onClick={() => setSources('requests')}>{added.requests.toLocaleString('en-US')}</button></b><span>closed requests added to ideas</span></div>
             <div className="card stat"><b><button className="link" onClick={() => setSources('people')}>{added.people.toLocaleString('en-US')}</button></b><span>more people, each counted once per idea</span></div>
             <div className="card stat"><b><button className="link" onClick={() => setSources('votes')}>{added.votes.toLocaleString('en-US')}</button></b><span>votes on closed requests, kept apart from people</span></div>
-            <div className="card stat"><b><button className="link" onClick={() => setSources('chains')}>{added.chains}</button></b><span>requests reached through a chain of closed requests</span></div>
+            <div className="card stat"><b><button className="link" onClick={() => setSources('chains')}>{added.chains}</button></b><span>of them were closed into a request that was itself closed</span></div>
           </div>
           <div className="banner success" style={{ marginTop: 12 }}>
             <div className="grow"><strong>Next: clear the Morning queue.</strong>{DATA.incoming.length} {DATA.sample ? 'new public requests are' : 'requests are'} waiting to be matched to an idea. {statusText}</div>
@@ -226,14 +251,14 @@ export function MapScreen({ data: DATA, load, counts, jiraKey, onOpenQueue, init
         </>
       )}
 
-      {open && <IdeaDrawer source={open} jiraKey={jiraKey(open)} sample={DATA.sample} onClose={() => setOpen(null)} />}
+      {open && <IdeaDrawer source={open} jiraKey={jiraKey(open)} sample={DATA.sample} recovered={recovered} onClose={() => setOpen(null)} />}
       {sources && <SourcesDrawer data={DATA} kind={sources} onClose={() => setSources(null)} />}
     </div>
   );
 }
 
 function SourcesDrawer({ data: DATA, kind, onClose }: { data: Dataset; kind: 'requests' | 'people' | 'votes' | 'chains'; onClose: () => void }) {
-  const title = { requests: 'Closed requests added', people: 'People added', votes: 'Votes on closed requests', chains: 'Requests reached through a chain' }[kind];
+  const title = { requests: 'Closed requests added', people: 'People added', votes: 'Votes on closed requests', chains: 'Requests closed into another closed request' }[kind];
   const list = useMemo(() => {
     if (kind === 'requests' || kind === 'chains') {
       const all = DATA.ideas.flatMap((i) => i.reqs.map((r) => ({ ...r, idea: i })));
