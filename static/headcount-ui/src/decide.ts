@@ -13,13 +13,15 @@ const within = <T,>(p: Promise<T>, ms: number) => {
   return Promise.race([p, new Promise<never>((_, no) => { timer = setTimeout(() => no(new Error('no answer')), ms); })]).finally(() => clearTimeout(timer));
 };
 
-export type Asked = { state: 'opened' } | { state: 'copy'; why: string };
-/** Opens the Headcount agent in Rovo chat with the question. When Rovo is off or does not open, the question is shown to copy. Never throws. */
+export type Asked = { state: 'sent' | 'copy'; why: string };
+/** Jira can accept the call and still show no chat, and it does not say so. The card therefore never claims the chat is open. */
+export const SENT = 'Jira was asked to open Rovo with the Headcount agent. If no chat appears on the right, click Ask Rovo at the top of Jira, pick the Headcount agent and ask:';
+/** Asks Jira to open the Headcount agent in Rovo chat. Whatever happens, the question comes back with what to do next. Never throws. */
 export async function askRovo(rovo: RovoBridge, prompt: string, ms = 10000): Promise<Asked> {
   try {
     if (!(await within(rovo.isEnabled(), ms))) return { state: 'copy', why: 'Rovo is off on this site. Where Rovo is on, pick the Headcount agent and ask:' };
     await within(rovo.open({ type: 'forge', agentKey: AGENT.key, agentName: AGENT.name, prompt }), ms);
-    return { state: 'opened' };
+    return { state: 'sent', why: SENT };
   } catch { return { state: 'copy', why: 'Rovo chat did not open from here. Open Rovo, pick the Headcount agent and ask:' }; }
 }
 

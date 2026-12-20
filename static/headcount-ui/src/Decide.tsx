@@ -55,8 +55,7 @@ export function DecideActions({ project, ideaKey, counts, waiting, onWhoAsked, o
         {counts === 'failed' && <p className="decide-note">The counts did not reach your Jira issues, so there is nothing for the page or Rovo to read. Press Retry at the top.</p>}
         {page?.state === 'written' && <div className="banner success decide-note" role="status"><div className="grow"><strong>{page.text}</strong></div>{page.pageId && <button className="btn" onClick={() => { router.open(pagePath(page.pageId!)).catch(() => {}); }}>Open the page</button>}</div>}
         {page?.state === 'failed' && <div className="banner error decide-note" role="alert"><div className="grow"><strong>{page.text}</strong></div><button className="btn" onClick={write} disabled={off}>Retry</button></div>}
-        {asked?.state === 'opened' && <p className="muted decide-note">Rovo chat is open with the Headcount agent and this question: {question}</p>}
-        {asked?.state === 'copy' && (
+        {asked && (
           <div className="banner decide-note" role="status"><div className="grow"><strong>{asked.why}</strong><code ref={text}>{question}</code></div>
             <span className="muted">{copied === 'yes' ? 'Copied.' : copied === 'no' ? 'Selected. Press Ctrl or Cmd and C.' : ''}</span><button className="btn" onClick={copy}>Copy</button></div>
         )}

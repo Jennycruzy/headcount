@@ -4,7 +4,7 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const yaml = require('yaml');
 const { NO_SPACE } = require('../src/engine/weekly.js');
-const { AGENT, askRovo, rovoQuestion, writePage, pagePath, countsState, whyRecover } = await import('../static/headcount-ui/src/decide.ts');
+const { AGENT, SENT, askRovo, rovoQuestion, writePage, pagePath, countsState, whyRecover } = await import('../static/headcount-ui/src/decide.ts');
 
 describe('asking Rovo from the card', () => {
   const q = rovoQuestion('DEMO', 'DEMO-17');
@@ -17,8 +17,15 @@ describe('asking Rovo from the card', () => {
     const agent = yaml.parse(fs.readFileSync(new URL('../manifest.yml', import.meta.url), 'utf8')).modules['rovo:agent'][0];
     expect(AGENT).toEqual({ key: agent.key, name: agent.name });
     const b = bridge();
-    expect(await askRovo(b, q)).toEqual({ state: 'opened' });
+    expect(await askRovo(b, q)).toEqual({ state: 'sent', why: SENT });
     expect(b.open).toHaveBeenCalledWith({ type: 'forge', agentKey: agent.key, agentName: agent.name, prompt: q });
+  });
+  it('never claims the chat is open, and says how to ask when no chat appears', () => {
+    expect(SENT).not.toMatch(/chat is open|opened/i);
+    expect(SENT).toMatch(/If no chat appears.*Ask Rovo at the top of Jira.*Headcount agent/);
+    const card = fs.readFileSync(new URL('../static/headcount-ui/src/Decide.tsx', import.meta.url), 'utf8');
+    expect(card).not.toContain('Rovo chat is open');
+    expect(card).toContain('{asked && (');
   });
   it('shows the question to copy when Rovo is off, without trying to open it', async () => {
     const b = bridge({ isEnabled: async () => false });
