@@ -90,4 +90,10 @@ async function demandShift({ store, days = 7, now = () => new Date().toISOString
   };
 }
 
-module.exports = { climber, whichIdea, repeatIdeas, demandShift, splitRequest, REPEAT_LINE };
+/** The split behind a count, in one sentence, because the numbers on the requests can add up to more than the people found there. */
+function howCounted({ people, ownPeople, foundPeople }) {
+  const n = (x) => `${x} ${x === 1 ? 'person' : 'people'}`;
+  return `${n(people)} in total, each counted once: ${ownPeople} on the idea itself and ${foundPeople} more found only through its requests. Someone who asked in several places is in each request's own number, so those numbers can add up to more than ${foundPeople}.`;
+}
+
+module.exports = { howCounted, climber, whichIdea, repeatIdeas, demandShift, splitRequest, REPEAT_LINE };

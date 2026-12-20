@@ -19,7 +19,7 @@ const { commentText } = require('./graph');
 const { preview: previewMerge, merge: runMerge, undoMerge } = require('./merge');
 const { writeWeekly, NO_SPACE } = require('./weekly');
 const { chooseDefaults, normalize: normalizeConfig, quoteJql, smallProject, MIN_IDEAS, MIN_LINKS } = require('./config');
-const { whichIdea: findIdea, repeatIdeas: findRepeats, demandShift: shiftOf, splitRequest } = require('./demand');
+const { howCounted, whichIdea: findIdea, repeatIdeas: findRepeats, demandShift: shiftOf, splitRequest } = require('./demand');
 const { matchRequest, requestEmbeddingText } = require('../matcher/matcher');
 const { packVector } = require('../matcher/vectors');
 
@@ -419,7 +419,7 @@ function createEngine(deps) {
       const e = await evidence({ issue: key }, ctx);
       if (!e.ok || !e.counted) return e.ok ? { ok: true, counted: false, idea: key, message: `${key} has not been counted yet. Run Recover first.` } : e;
       return {
-        ok: true, counted: true, idea: key, title: e.title, people: e.people, ownPeople: e.ownPeople, foundPeople: e.foundPeople, votesNotCounted: e.votesNotCounted,
+        ok: true, counted: true, idea: key, title: e.title, people: e.people, howCounted: howCounted(e), ownPeople: e.ownPeople, foundPeople: e.foundPeople, votesNotCounted: e.votesNotCounted,
         requests: e.requests.slice(0, 10).map((r) => ({ key: r.key, title: r.title, closed: r.closed, people: r.people })), moreRequests: Math.max(0, e.requests.length - 10),
         people_list: e.rows.slice(0, 20).map((r) => ({ who: r.name || r.id, onIdea: r.onIdea, through: r.via.slice(0, 2).map((v) => `${v.role} ${v.request}`) })),
       };

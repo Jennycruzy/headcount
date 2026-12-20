@@ -5,6 +5,7 @@ const require = createRequire(import.meta.url);
 const yaml = require('yaml');
 const { tinySnapshot, tinyVectors, fakeEmbedder } = require('./helpers/fixtures.js');
 const { harness } = require('./helpers/harness.js');
+const { howCounted } = require('../src/engine/demand.js');
 const { createGraph, parseComment } = require('../src/engine/graph.js');
 
 const manifest = yaml.parse(fs.readFileSync(new URL('../manifest.yml', import.meta.url), 'utf8'));
@@ -85,6 +86,20 @@ describe('the MCP server', () => {
     await t.act('demandShift', { days: '30' });
     expect(t.fake.writes()).toHaveLength(0);
     expect(JSON.stringify(await t.store.list('idea_count'))).toBe(before);
+  });
+});
+
+describe('who-is-asking', () => {
+  it('explains the count in one sentence, so overlapping requests do not look like a wrong sum', async () => {
+    const t = await ready();
+    const r = await t.act('whoIsAsking', { ideaKey: t.bySource('PUB-1').key });
+    expect(r.ownPeople + r.foundPeople).toBe(r.people);
+    expect(r.howCounted).toBe(howCounted(r));
+    expect(howCounted({ people: 261, ownPeople: 148, foundPeople: 113 })).toBe('261 people in total, each counted once: 148 on the idea itself and 113 more found only through its requests. Someone who asked in several places is in each request\'s own number, so those numbers can add up to more than 113.');
+    expect(howCounted({ people: 1, ownPeople: 1, foundPeople: 0 })).toMatch(/^1 person in total/);
+  });
+  it('tells the agent to say that sentence and not to do its own sums', () => {
+    expect(manifest.modules['rovo:agent'][0].prompt).toMatch(/say its howCounted sentence.*Never subtract or add up the request numbers yourself/);
   });
 });
 
