@@ -6,6 +6,7 @@
   "license": "MIT",
   "main": "src/index.js",
   "scripts": {
+    "pretest": "node scripts/build-ui-data.mjs",
     "test": "vitest run",
     "fetch-model": "node scripts/fetch-model.mjs",
     "evidence": "node scripts/evidence.mjs",
