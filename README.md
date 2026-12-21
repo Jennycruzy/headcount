@@ -48,6 +48,18 @@ A person who filed or commented on several of these requests counts once. Votes 
 | ![The evidence drawer listing the people and their requests](docs/img/evidence.png) **Who asked.** The people behind a count, each with a link to its source. | ![The Morning queue with a proposed idea](docs/img/queue.png) **Morning queue.** One card per new request, with the proposed idea. |
 | ![The self-test result next to keyword search](docs/img/self-test.png) **Self-test.** Replays past requests as they would have happened. | ![Merging two repeat ideas, with what will move](docs/img/merge.png) **Repeat ideas.** Shows what will move before anything changes. |
 
+**In real Jira and Confluence:**
+
+![The Headcount page in Jira after Recover, with the Headcount agent open in Rovo beside it. Both say 261 people](docs/img/live-jira.png)
+
+Press **Ask Rovo** on the page and the agent gives the same number, with the four requests behind it.
+
+![A Confluence page with the Top demand table, and the Headcount agent beside it answering the same question](docs/img/live-confluence.png)
+
+| | |
+|---|---|
+| ![The Headcount section on the idea's own Jira page: 261 people, four closed requests](docs/img/live-issue.png) **On the idea.** The count and the requests behind it, on its own Jira page. | ![A Jira list of ideas sorted by the People asking column](docs/img/live-list.png) **In any list.** A People asking column, so a backlog can be sorted by it. |
+
 It also works on **your own backlog**: press Use my backlog, check which issue types are ideas and which are requests, and press Recover. The counts are written to Jira, so `headcountPeople > 10 ORDER BY headcountPeople DESC` sorts any backlog by the people asking, and a **People asking** column shows the number in a list.
 
 The same counts are in a Rovo agent, a read-only MCP server, the Teamwork Graph, a Top demand table for Confluence and a Jira admin page.
@@ -92,12 +104,15 @@ The same replay over all 605 closed requests of the sample gives the steadier nu
 
 | Part | What it uses on Atlassian | What it gives you |
 |---|---|---|
-| Counts | Jira issue links, the chains of closed requests, and entity properties on each idea | The people behind an idea, counted from requests that were closed and forgotten, written back onto the idea itself. |
-| Matcher | The model runs inside the Forge function; no request text leaves your site | First pick 65% against 52% for keyword search on the sample, as it would have happened (see the self-test above). |
-| Rovo agent | Eight Forge actions: `which-idea`, `who-is-asking`, `demand-shift`, `find-repeat-ideas`, `merge-ideas`, `approve-match`, `recover-demand`, `draft-idea` | Ask in chat; the agent quotes the actions' results, and the four that change Jira need your yes. |
-| MCP server | `rovo:mcp` over `which-idea`, `who-is-asking` and `demand-shift` | A developer pastes a customer request in an IDE and gets the idea and its people, without opening Jira. |
-| Teamwork Graph | A graph connector: one conversation per idea, one message per counted request, tied to the Jira issues | Other Atlassian tools can read who asked for what. When the connector is not connected the count is kept and the app says where an admin connects it. |
-| Weekly page | A scheduled trigger and the Confluence API | "Demand this week" lands where the team already reads. |
+| [Counts](src/engine/counting.js) | Jira issue links, the chains of closed requests, and entity properties on each idea | The people behind an idea, counted from requests that were closed and forgotten, written back onto the idea itself. |
+| [Matcher](src/matcher/) | The model runs inside the Forge function; no request text leaves your site | First pick 65% against 52% for keyword search on the sample, as it would have happened (see the self-test above). |
+| [Rovo agent](src/engine/demand.js) | Eight Forge actions: `which-idea`, `who-is-asking`, `demand-shift`, `find-repeat-ideas`, `merge-ideas`, `approve-match`, `recover-demand`, `draft-idea` | Ask in chat; the agent quotes the actions' results, and the four that change Jira need your yes. |
+| [MCP server](manifest.yml) | `rovo:mcp` over `which-idea`, `who-is-asking` and `demand-shift` | A developer pastes a customer request in an IDE and gets the idea and its people, without opening Jira. |
+| [Teamwork Graph](src/engine/graph.js) | A graph connector: one conversation per idea, one message per counted request, tied to the Jira issues | Other Atlassian tools can read who asked for what. When the connector is not connected the count is kept and the app says where an admin connects it. |
+| [Weekly page](src/engine/weekly.js) | A scheduled trigger and the Confluence API | "Demand this week" lands where the team already reads. |
+| [Top demand table](src/engine/field.js) | A Confluence macro with its own settings box | A live table of the most wanted ideas on any page. |
+| [Search and column](src/engine/field.js) | An indexed entity property and a custom field | `headcountPeople` in JQL and a People asking column in lists. |
+| [Section on each idea](src/engine/evidence.js) | An issue context module | Who asked, on the idea's own Jira page. |
 
 ## Safe by design
 
@@ -122,12 +137,40 @@ The same replay over all 605 closed requests of the sample gives the steadier nu
 4. The result carries a confidence word. "Very likely" and "likely" each need a wide gap between the first and second idea and a high top score, and "likely" also needs the keyword score alone to put the same idea first. "No match" is said when the top score is low or the first idea barely leads the next four, and the request goes to "new idea".
 5. Nothing is linked without a person approving it.
 
+## What we found building it
+
+Checking every screen on a real site, and not only in tests, turned up things worth passing on to anyone who builds on Forge:
+
+- **Storage belongs to one installation.** The same app installed in Jira and in Confluence has two separate stores, so our Confluence table was empty while Jira had 302 counted ideas. The table and the agent now read the counts from the Jira issues when they run in Confluence ([`fromjira.js`](src/engine/fromjira.js)).
+- **Storage keys take few characters.** Forge answers `INVALID_KEY` to a key with `>` or `@` in it. An in-memory store in tests takes anything, so ours now refuses the same keys as Forge ([`store.js`](src/engine/store.js), [test](test/storage-keys.test.mjs)).
+- **An agent may ask again when an action fails.** A failed approval was tried twice and made two requests. A second try now finishes the first request.
+- **The macro settings box** is told apart by `extension.macro.isConfiguring`. One screen can serve both the table and its settings.
+- **An issue panel starts hidden.** Jira shows it only after someone clicks the app's button on that issue, so the section on each idea uses `jira:issueContext`.
+- **A calculated field is empty in lists** until each issue has been opened. Recover writes the value, so a list is right from the first look.
+- **`rovo.open` does not say whether a chat appeared,** so the card keeps the question with a Copy button.
+- **A Rovo action may not reach the Teamwork Graph.** It leaves a plain comment on the request, and a Jira trigger writes the same objects from it ([`graph.js`](src/engine/graph.js)).
+
+## Words we use
+
+| Word | What it means here |
+|---|---|
+| Idea | Something people want, kept as an open Jira issue. |
+| Request | One customer's or teammate's issue that asks for an idea. |
+| People asking | Everyone who filed or commented on the idea or its requests, each counted once. |
+| Votes | Jira's own vote count, always shown apart from people. |
+| Recover | Follow the closed requests to their ideas and count the people on them. |
+| Very likely, likely, check, no match | How sure Headcount is about the idea it proposes. |
+
+## What was built during the hackathon
+
+All of it: the app, the matching code, the counting rules, the screens, the agent and the tests. From others we use Atlassian's Forge packages, the public [bge-small-en-v1.5](https://huggingface.co/BAAI/bge-small-en-v1.5) model run with onnxruntime-web, React and three.js. The sample is public data from jira.atlassian.com.
+
 ## Run it
 
 ```
 npm install
 npm run fetch-model     # downloads the model and checks its sha256
-npm test                # the whole suite
+npm test                # the whole suite, no Atlassian account needed
 npm run evidence        # re-measures every number above
 ```
 
@@ -158,3 +201,7 @@ The repository holds only keys, titles, answer keys and sha256 hashes of the tex
 | `read:space:confluence`, `write:page:confluence` | Find the space you pick in Settings and write the weekly page there. |
 
 The manifest declares no outside network access and no web trigger. The model runs inside the app, so no request text leaves your site.
+
+## License
+
+[MIT](LICENSE)

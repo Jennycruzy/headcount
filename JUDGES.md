@@ -1,6 +1,17 @@
 # Judges' guide
 
-A walk through Headcount from a fresh site, about ten minutes. Every step says what you should see. The sample backlog is 302 real ideas and their closed requests from Atlassian's public tracker, so the numbers below are the same on every site.
+A short path first, then a full walk through Headcount from a fresh site. Every step says what you should see. The sample backlog is 302 real ideas and their closed requests from Atlassian's public tracker, so the numbers below are the same on every site.
+
+## Three minutes
+
+After installing, open **Apps > Headcount** in a Jira project you own.
+
+1. Press **Load sample backlog** and wait about a minute and a half.
+2. Press **Recover**. A panel says 148 to 261 people, from #17 to #9, into the top 10.
+3. Press **See who asked** for the people and the four closed requests, one of them from 2003 with 921 votes.
+4. Open the **Morning queue** and press `A`. The request is counted. Press **Undo** and it is taken back.
+
+These four steps need Jira only. The Confluence steps need Confluence on the same site, and the Rovo steps need a site where Rovo is on. The full walk is below.
 
 ## Install
 
@@ -24,7 +35,7 @@ A walk through Headcount from a fresh site, about ten minutes. Every step says w
 ## The Morning queue
 
 7. Open the **Morning queue** tab.
-   *Expect:* about 30 cards, each an open request nobody has linked to an idea, with up to three proposed ideas and a word: very likely, likely, check or no match. The queue reads "Matching open requests" for a few seconds the first time.
+   *Expect:* 30 cards, each an open request nobody has linked to an idea, with up to three proposed ideas and a word: very likely, likely, check or no match. The queue reads "Matching open requests" for a few seconds the first time.
 8. Press `A` on a card.
    *Expect:* the request is linked to the proposed idea, the count goes up, and a line says which idea the public tracker chose for that request, with an Undo button. Some cards disagree with the public answer, and the line says so: on all 605 closed requests of the sample, "very likely" was right 134 of 140 times. Press **Undo**: the link goes away and the count goes back.
 

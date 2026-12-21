@@ -26,7 +26,7 @@ Every function is exported from the one file `src/index.js`. The matcher model i
 ## Code layout
 
 - `src/matcher/` is the matcher: tokenizer, BM25, the bge-small-en-v1.5 embedder (8-bit, run with onnxruntime-web inside the function), and the confidence rules.
-- `src/engine/` is everything else, with its dependencies passed in so it runs the same in Forge and in tests: `counting.js` (the rules), `recover.js`, `morning.js` (the queue and approvals), `merge.js`, `selftest.js`, `evidence.js`, `demand.js` (the read-only answers shared by the agent, MCP and weekly page), `graph.js`, `weekly.js`, `field.js`, `jira.js` (REST calls with retry), `store.js`, `engine.js` (wires them into resolvers and actions).
+- `src/engine/` is everything else, with its dependencies passed in so it runs the same in Forge and in tests: `counting.js` (the rules), `recover.js`, `morning.js` (the queue and approvals), `merge.js`, `selftest.js`, `evidence.js`, `demand.js` (the read-only answers shared by the agent, MCP and weekly page), `graph.js`, `weekly.js`, `field.js`, `jira.js` (REST calls with retry), `store.js`, `fromjira.js` (the answers given in Confluence), `engine.js` (wires them into resolvers and actions).
 - `static/headcount-ui/` is the Custom UI (React). The Map is a three.js renderer.
 
 The screens, the Rovo actions and the MCP tools call the same engine functions. There is no second code path.
@@ -38,7 +38,7 @@ The agent can also be opened in Confluence, whose installation has storage of it
 1. **Index.** Idea titles, descriptions and linked requests are embedded in a queue job and stored.
 2. **Recover.** A queue job reads every issue of the project, walks each closed request along its links to an open idea (each issue visited once, so loops end), and counts people. It stores one record per idea and writes the summary onto the idea as the `headcount` property.
 3. **Match.** A request's text is embedded and scored against every idea two ways, keywords and meaning, then blended. The result is the top three ideas and a confidence word.
-4. **Approve.** A person says yes in the queue, or in chat to the agent. Only then is a link written to Jira, as that person, and the idea's count updated. Undo removes the link and restores the stored counts.
+4. **Approve.** A person says yes in the queue, or in chat to the agent. Only then is a link written to Jira, as that person, and the idea's count updated. The note needed to undo is saved before the count changes. Undo removes the link and restores the stored counts.
 5. **Publish.** Recover and approvals send the counts to the Teamwork Graph. A Rovo action may run where it cannot reach the graph, so it leaves a plain comment on the request; the comment trigger reads that text and writes the same objects.
 
 ## Where counts live
