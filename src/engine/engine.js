@@ -324,7 +324,7 @@ function createEngine(deps) {
       const settings = (await store.get('settings', `project:${p}`)) || {};
       const keyMap = new Map((await store.list('sample_map')).filter((e) => e.value.project === p).map((e) => [e.value.jira, e.id]));
       const rows = (await store.list('idea_count')).map((r) => r.value).filter((r) => keyMap.has(r.idea) || settings.mode === 'own');
-      const lastId = await store.get('settings', `last_recover:${(settings.projects || [p]).join(',')}`);
+      const lastId = await store.get('settings', `last_recover:${(settings.projects || [p]).join(':')}`);
       const last = lastId ? await store.get('recover_run', lastId) : null;
       const own = settings.mode === 'own';
       const small = own ? smallProject({ ideas: rows.length, links: rows.reduce((a, r) => a + r.closedRequests + r.linkedRequests, 0) }, { minIdeas: MIN_IDEAS_RUN, minLinks: MIN_LINKS_RUN }) : { ranking: null, selftest: null };
@@ -419,10 +419,13 @@ function createEngine(deps) {
     const config = await configOf(project);
     const type = (config && config.requestTypes[0]) || chooseTypes(info).request;
     const at = now();
-    const request = await (deps.userJira || jira).createIssue(project, type, { summary: req.title, description: [req.text, 'Created by Headcount from a request typed in chat.'].filter(Boolean).join('\n\n'), labels: [REQUEST_LABEL] });
+    // Rovo asks again when an action fails. The request an earlier try created is finished then, never created twice.
+    const by = accountId(ctx);
+    const started = (await store.list('match')).map((m) => m.value).find((m) => m.typed && m.by === by && m.project === project && m.state === 'proposed' && !m.undone && m.title === req.title && m.text === req.text);
+    const request = started ? started.request : await (deps.userJira || jira).createIssue(project, type, { summary: req.title, description: [req.text, 'Created by Headcount from a request typed in chat.'].filter(Boolean).join('\n\n'), labels: [REQUEST_LABEL] });
     const [q] = await (await deps.embedder()).embed([requestEmbeddingText(req)]);
     const result = matchRequest(index, req, q, { top: 3 });
-    await store.set('match', request, { request, title: req.title, text: req.text, project, sourceUrl: null, created: at, votes: 0, people: 1, proposals: result.matches.map((m) => ({ key: m.key, title: m.title, score: Math.round(m.score * 1000) / 1000 })), confidence: result.confidence, noMatch: result.noMatch, draft: draftIdeaTitle(req.title), qvec: packVector(q), state: 'proposed', at, publicStatus: null, answer: null });
+    await store.set('match', request, { request, title: req.title, text: req.text, project, sourceUrl: null, created: at, votes: 0, people: 1, proposals: result.matches.map((m) => ({ key: m.key, title: m.title, score: Math.round(m.score * 1000) / 1000 })), confidence: result.confidence, noMatch: result.noMatch, draft: draftIdeaTitle(req.title), qvec: packVector(q), state: 'proposed', typed: true, by, at, publicStatus: null, answer: null });
     const out = await approveCard({ request, idea }, ctx, { graphVia: 'comment' });
     return { ...out, request, created: true };
   }

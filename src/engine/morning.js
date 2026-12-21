@@ -118,10 +118,11 @@ async function approve({ jira, userJira, store, requestKey, ideaKey, by, config 
   const { issues } = await jira.search({ jql: `key = "${requestKey}"`, fields: ['summary', 'status', 'labels', 'issuelinks', 'issuetype', 'reporter', 'votes', 'comment', 'created'], properties: [SOURCE_PROPERTY] });
   const request = toIssue(issues[0], { config });
   const after = addRequest(before, request, at);
-  const undoId = `${requestKey}>${ideaKey}@${at}`;
-  await store.set('idea_count', ideaKey, after);
+  const undoId = `${requestKey}:${ideaKey}:${at}`;
+  // The way back is saved first: if a later write fails, the count is unchanged and approving again finishes the job.
   await store.set('undo', undoId, { id: undoId, request: requestKey, idea: ideaKey, before, after, linkId: link.id, by, at, project: card.project });
   await store.set('link_vec', `${card.project}:${requestKey}`, { idea: ideaKey, request: requestKey, title: card.title, vec: card.qvec });
+  await store.set('idea_count', ideaKey, after);
   await store.set('match', requestKey, { ...card, state: 'approved', idea: ideaKey, by, undoId, decidedAt: at });
   const saved = await writeCountProperty(jira, after);
   const out = { ok: true, idea: ideaKey, peopleBefore: before.people.length, people: after.people.length, votesNotCounted: after.votesOnClosed + after.votesOnLinked, undoId, answer: answerFor(card, ideaKey) };

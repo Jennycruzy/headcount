@@ -99,7 +99,7 @@ async function recover({ jira, store, projects, config = null, now = () => new D
     moves: rankMoves(records, (key) => { const i = issues.get(key); return (i && i.source && i.source.key) || key; }).filter((m) => m.change !== 0).sort((a, b) => b.change - a.change).slice(0, 50),
   };
   await store.set('recover_run', run.id, run);
-  await store.set('settings', `last_recover:${projects.join(',')}`, run.id);
+  await store.set('settings', `last_recover:${projects.join(':')}`, run.id);
   return run;
 }
 

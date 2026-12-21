@@ -93,7 +93,7 @@ async function merge({ jira, userJira, store, keep, other, close = false, by, co
   if (p.tooMany) return refuse('merge-too-many', `${p.other.key} has ${p.requests.length} linked requests. Merge handles ${MAX_MOVES} at a time.`);
   const at = now();
   const approval = { by, at, via: 'merge' };
-  const undoId = `${p.o}>${p.k}@${at}`;
+  const undoId = `${p.o}:${p.k}:${at}`;
   const orientation = { known: false, flipped: false };
   const moved = [];
   const failures = [];
