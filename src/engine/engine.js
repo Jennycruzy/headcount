@@ -24,6 +24,7 @@ const { matchRequest, requestEmbeddingText } = require('../matcher/matcher');
 const { packVector } = require('../matcher/vectors');
 
 const { DEMAND_JQL, countedProjects, topIdeas } = require('./field');
+const { storeFromJira, ideaFromJira } = require('./fromjira');
 
 const REQUEST_LABEL = 'headcount-request';
 
@@ -373,18 +374,35 @@ function createEngine(deps) {
     const set = (await store.list('settings', 'project:')).filter((e) => e.value && e.value.mode);
     if (set.length === 1) return set[0].value.project || set[0].id.replace(/^project:/, '');
     if (set.length > 1) throw Object.assign(new Error('more than one project'), { which: set.map((e) => e.value.project || e.id.replace(/^project:/, '')) });
+    const found = await countedProjects(deps.userJira || jira);
+    if (found.length === 1) return found[0];
+    if (found.length > 1) throw Object.assign(new Error('more than one project'), { which: found });
     throw new HeadcountError('H004', 'no project is set up');
   }
   const actionContext = (project, context) => ({ accountId: (context && ((context.principal && context.principal.accountId) || context.accountId)) || 'rovo', extension: { project: { key: project } } });
-  /** Runs one action: finds the project, turns a thrown code into its sentence. */
-  async function act(payload, context, fn) {
+  const readOnlyNote = (p) => `Headcount can read the counts from here. To count a request, merge ideas or run Recover, ask the Headcount agent in Jira or open Headcount in project ${p}.`;
+  const onlyInJira = (p) => ({ ok: false, code: 'open-in-jira', readOnly: true, message: `Nothing was changed. This is done in Jira: open Headcount in project ${p}, or ask the Headcount agent there.` });
+  /**
+   * Runs one action: finds the project, turns a thrown code into its sentence. When this installation has not set the project up
+   * (the agent was opened in Confluence, whose storage is its own), `fromJira` answers from the counts on the Jira issues, and an
+   * action that changes something is refused, so a second set of counts never starts.
+   */
+  async function act(payload, context, fn, fromJira = null) {
     try {
       let project;
       try { project = await actionProject(payload); } catch (e) {
         if (e && e.which) return { ok: false, code: 'which-project', message: `Headcount is set up in ${e.which.join(', ')}. Say which project to use.`, projects: e.which };
         throw e;
       }
-      return await fn(project, actionContext(project, context));
+      const here = await store.get('settings', `project:${project}`);
+      if (here && here.mode) return await fn(project, actionContext(project, context));
+      const unread = { ok: false, code: 'unread-project', message: 'Headcount can\'t read that project in Jira. Check the project key, and that you can open the project.' };
+      if (!/^[A-Z][A-Z0-9_]*$/.test(project)) return unread;
+      if (!fromJira) return onlyInJira(project);
+      // Jira answers 400 to a search that names a project it does not have or will not show.
+      const out = await fromJira(project, deps.userJira || jira).catch((e) => { if (e && [400, 403, 404].includes(e.status)) return unread; throw e; });
+      if (!out) return { ok: true, counted: false, readOnly: true, message: `Nothing is counted in ${project} yet. Open Headcount in that Jira project and press Recover.` };
+      return out.ok ? { ...out, readOnly: true, note: [out.note, readOnlyNote(project)].filter(Boolean).join(' ') } : out;
     } catch (e) { return toFailure(e); }
   }
   const titlesOf = async (project) => {
@@ -408,27 +426,56 @@ function createEngine(deps) {
     const out = await approveCard({ request, idea }, ctx, { graphVia: 'comment' });
     return { ...out, request, created: true };
   }
+  const askedRequest = (payload) => (payload.requestKey ? { key: payload.requestKey } : { text: payload.requestText });
+  /** Questions that need the matcher's vectors: the sample's come with the app, a team's own are stored in Jira's installation. */
+  async function fromSample(project, reader, fn) {
+    const read = await storeFromJira({ jira: reader, project });
+    if (!read) return null;
+    if (!read.sample) return onlyInJira(project);
+    return fn(read.store, await getIndex({ store: read.store, snapshot, vectors, project }));
+  }
+  const askersOf = (key, e) => ({
+    ok: true, counted: true, idea: key, title: e.title, people: e.people, howCounted: howCounted(e), ownPeople: e.ownPeople, foundPeople: e.foundPeople, votesNotCounted: e.votesNotCounted,
+    requests: e.requests.slice(0, 10).map((r) => ({ key: r.key, title: r.title, closed: r.closed, people: r.people })), moreRequests: Math.max(0, e.requests.length - 10),
+    people_list: e.rows.slice(0, 20).map((r) => ({ who: r.name || r.id, onIdea: r.onIdea, through: r.via.slice(0, 2).map((v) => `${v.role} ${v.request}`) })),
+  });
+  const askedIdea = (payload) => String(payload.ideaKey || '').trim().toUpperCase();
+  const NO_IDEA = { ok: false, code: 'empty-idea', message: 'Give the idea key, for example JRACLOUD-87269.' };
   const actions = {
     whichIdea: (payload, context) => act(payload, context, async (project) => {
       const { index } = await titlesOf(project);
-      return findIdea({ index, embedder: await deps.embedder(), store, jira: deps.userJira || jira, request: payload.requestKey ? { key: payload.requestKey } : { text: payload.requestText } });
-    }),
+      return findIdea({ index, embedder: await deps.embedder(), store, jira: deps.userJira || jira, request: askedRequest(payload) });
+    }, async (project, reader) => fromSample(project, reader, async (kept, index) => findIdea({ index, embedder: await deps.embedder(), store: kept, jira: reader, request: askedRequest(payload) }))),
     whoIsAsking: (payload, context) => act(payload, context, async (project, ctx) => {
-      const key = String(payload.ideaKey || '').trim().toUpperCase();
-      if (!key) return { ok: false, code: 'empty-idea', message: 'Give the idea key, for example JRACLOUD-87269.' };
+      const key = askedIdea(payload);
+      if (!key) return NO_IDEA;
       const e = await evidence({ issue: key }, ctx);
       if (!e.ok || !e.counted) return e.ok ? { ok: true, counted: false, idea: key, message: `${key} has not been counted yet. Run Recover first.` } : e;
-      return {
-        ok: true, counted: true, idea: key, title: e.title, people: e.people, howCounted: howCounted(e), ownPeople: e.ownPeople, foundPeople: e.foundPeople, votesNotCounted: e.votesNotCounted,
-        requests: e.requests.slice(0, 10).map((r) => ({ key: r.key, title: r.title, closed: r.closed, people: r.people })), moreRequests: Math.max(0, e.requests.length - 10),
-        people_list: e.rows.slice(0, 20).map((r) => ({ who: r.name || r.id, onIdea: r.onIdea, through: r.via.slice(0, 2).map((v) => `${v.role} ${v.request}`) })),
-      };
+      return askersOf(key, e);
+    }, async (project, reader) => {
+      const key = askedIdea(payload);
+      if (!key) return NO_IDEA;
+      if (!/^[A-Z][A-Z0-9_]*-\d+$/.test(key)) return { ok: false, code: 'unknown-idea', message: `${key} is not an issue key. Give the idea key, for example HD-33.` };
+      const found = await ideaFromJira({ jira: reader, ideaKey: key, now });
+      if (!found) return { ok: true, counted: false, idea: key, message: `${key} has not been counted yet. Open Headcount in project ${project} in Jira and press Recover.` };
+      if (found.store) return askersOf(key, await getEvidence({ jira: reader, store: found.store, ideaKey: key }));
+      const own = (found.value.sources && found.value.sources.idea) || 0;
+      const n = { people: found.value.people, ownPeople: own, foundPeople: found.value.people - own };
+      return { ok: true, counted: true, idea: key, title: found.title, ...n, howCounted: howCounted(n), votesNotCounted: found.value.votes_unresolved || 0, requests: [], moreRequests: ((found.value.sources || {}).closed_requests || 0) + ((found.value.sources || {}).linked_requests || 0), people_list: [], note: `The requests are listed on ${key} in Jira, in its Headcount section.` };
     }),
     demandShift: (payload, context) => act(payload, context, async (project) => {
       const { titleOf } = await titlesOf(project);
       return projectShift(project, { days: payload.days, titleOf, reader: deps.userJira || jira });
+    }, async (project, reader) => {
+      const read = await storeFromJira({ jira: reader, project });
+      if (!read) return null;
+      const source = new Map((await read.store.list('sample_map')).map((e) => [e.value.jira, e.id]));
+      const shift = await shiftOf({ store: read.store, days: payload.days, now, titleOf: read.titleOf, project, projects: [project], tie: (key) => source.get(key) || key });
+      // What was approved, how many requests were counted and how many still wait are kept in Jira's installation: left out, never shown as 0.
+      return { ...shift, approvedRequests: null, ideasGained: null, stillUnmatched: null, lastRecover: shift.lastRecover && { ...shift.lastRecover, requestsCounted: null } };
     }),
-    findRepeatIdeas: (payload, context) => act(payload, context, async (project) => repeatIdeasOf(project, payload)),
+    findRepeatIdeas: (payload, context) => act(payload, context, async (project) => repeatIdeasOf(project, payload),
+      async (project, reader) => fromSample(project, reader, async (kept, index) => findRepeats({ index, limit: repeatLimit(payload) }))),
     approveMatch: (payload, context) => act(payload, context, async (project, ctx) => {
       if (!saidYes(payload)) return { ...NEEDS_YES, message: payload.requestKey ? NEEDS_YES.message : 'This creates a request in Jira from the words you were given and counts it toward the idea. Ask the person to say yes, then call this again with confirm set to "yes".' };
       const idea = String(payload.ideaKey || '').trim().toUpperCase();
@@ -460,9 +507,10 @@ function createEngine(deps) {
     if (!saidYes(payload)) return { ...NEEDS_YES, message: 'This merges two ideas in Jira. Ask the person which idea to keep and which to merge into it, show what will move, and ask them to say yes. Then call this again with confirm set to "yes". Without it, nothing changes.' };
     return mergeNow({ keep: payload.keepKey, other: payload.mergeKey, close: yes(payload.close) }, ctx);
   });
+  const repeatLimit = (payload) => Math.min(20, Number(payload && payload.limit) || 10);
   async function repeatIdeasOf(project, payload) {
     const { index } = await titlesOf(project);
-    return findRepeats({ index, limit: Math.min(20, Number(payload && payload.limit) || 10) });
+    return findRepeats({ index, limit: repeatLimit(payload) });
   }
 
   // ---- Settings and the weekly page ----

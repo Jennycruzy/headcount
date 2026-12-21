@@ -30,7 +30,7 @@ function createStore(kvs, where) {
   };
 }
 
-/** An in-memory store with the same surface, for tests. */
+/** An in-memory store with the same surface: for tests, and for answers read from Jira alone. */
 function createMemoryStore() {
   const data = new Map();
   return {

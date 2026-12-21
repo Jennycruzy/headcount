@@ -31,6 +31,8 @@ Every function is exported from the one file `src/index.js`. The matcher model i
 
 The screens, the Rovo actions and the MCP tools call the same engine functions. There is no second code path.
 
+The agent can also be opened in Confluence, whose installation has storage of its own. There it answers from the counts on the Jira issues and from the ideas' own links (`src/engine/fromjira.js`), and an action that would change something says to do it in Jira.
+
 ## Data flow
 
 1. **Index.** Idea titles, descriptions and linked requests are embedded in a queue job and stored.
