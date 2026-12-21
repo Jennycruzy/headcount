@@ -50,6 +50,10 @@ function evidence(key: string) {
   };
 }
 
+// ?slowqueue=1: two cards are ready and the rest are matched while the page is open.
+const slow = params.get('slowqueue') === '1';
+let slowFrom = 0;
+const slowNow = () => slow && (!slowFrom || performance.now() - slowFrom < 6000);
 const handlers: Record<string, (p: Any) => Any> = {
   layout: () => ({ ok: true, points: smallIdeas.map((i) => ({ key: i.k, title: i.t, x: i.x, y: i.y, c: i.c })), clusters: smallIdeas.map((i) => ({ id: i.c, label: i.t.split(' ').slice(0, 2).join(' '), x: i.x, y: i.y, r: 0.2, n: 1 })) }),
   workspace: () => ({ ok: true, project: 'DEMO', mode: state.mode, load: handlers.loadStatus({}) }),
@@ -61,10 +65,10 @@ const handlers: Record<string, (p: Any) => Any> = {
   },
   startSample: () => { state.mode = 'sample'; state.loadStart = performance.now(); return { ok: true, run: 'r', total }; },
   startRecover: () => { setTimeout(() => { state.recovered = true; }, 800); return { ok: true, job: { id: 'job-recover', kind: 'recover', state: 'running' } }; },
-  jobStatus: (p) => ({ ok: true, job: { id: p.id, state: 'done', result: { code: null, graph: params.get('graph') === '1' ? { ok: true, written: 1204, total: 1204, partial: false, code: null } : null }, progress: null, error: null } }),
+  jobStatus: (p) => ({ ok: true, job: { id: p.id, state: p.id === 'job-queue' && slowNow() ? 'running' : 'done', result: { code: null, graph: params.get('graph') === '1' ? { ok: true, written: 1204, total: 1204, partial: false, code: null } : null }, progress: null, error: null } }),
   counts,
-  startQueue: () => ({ ok: true, job: { id: 'job-queue', kind: 'queue', state: 'done' } }),
-  queueList: () => ({ ok: true, cards, summary: { ...summary }, note: small ? 'Only 3 ideas. Headcount needs at least 10 to rank.' : null }),
+  startQueue: () => { slowFrom = performance.now(); return { ok: true, job: { id: 'job-queue', kind: 'queue', state: slow ? 'running' : 'done' } }; },
+  queueList: () => ({ ok: true, cards: slowNow() ? cards.slice(-2) : cards, summary: { ...summary }, note: small ? 'Only 3 ideas. Headcount needs at least 10 to rank.' : null }),
   approve: (p) => {
     const card = cards.find((c) => c.request === p.request)!;
     const idea = sample.ideas.find((i) => i.k === p.idea)!;

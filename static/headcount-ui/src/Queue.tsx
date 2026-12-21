@@ -35,28 +35,32 @@ export function Queue({ sample, ideaTitle }: { sample: boolean; ideaTitle: (key:
     if (r.ok) setSummary(r.summary);
   }, []);
 
-  /** Matches the requests that have no card yet. `quietly` is for a queue that already has cards: the new ones join at the end, so the card on screen never changes under a key press. */
-  const build = useCallback(async (quietly = false) => {
-    if (!quietly) { setBuilding(true); setError(null); }
+  /** Matches the requests that have no card yet. Cards join while it runs, and the card on screen never changes under a key press. */
+  const join = useCallback(async () => {
+    const l = await call<{ cards: Card[]; summary: QueueSummary; note: string | null }>('queueList');
+    if (!l.ok) return;
+    setNote(l.note);
+    setSummary(l.summary);
+    setCards((c) => joinCards(c ?? [], l.cards, decided.current));
+  }, []);
+  const build = useCallback(async () => {
+    setBuilding(true); setError(null);
     const r = await call<{ job: Job }>('startQueue');
-    if (!r.ok) { if (!quietly) { setError(r.message); setBuilding(false); } return; }
+    if (!r.ok) { setError(r.message); setBuilding(false); return; }
     let job = r.job;
-    for (let n = 0; n < 120 && job.state !== 'done' && job.state !== 'failed'; n++) {
+    for (let n = 1; n <= 240 && job.state !== 'done' && job.state !== 'failed'; n++) {
       await new Promise((res) => setTimeout(res, 1200));
       const s = await call<{ job: Job }>('jobStatus', { id: job.id });
       if (s.ok && s.job) job = s.job;
+      if (n % 4 === 0) await join();
     }
-    if (quietly) {
-      const l = await call<{ cards: Card[]; summary: QueueSummary }>('queueList');
-      if (l.ok) setCards((c) => joinCards(c ?? [], l.cards, decided.current));
-      return;
-    }
+    await join();
     if (job.state === 'failed') setError(job.error?.message ?? 'The queue could not be built. Press Retry.');
-    await refresh();
+    else if (job.state !== 'done') setError('Matching is taking longer than usual. Press Retry to look again.');
     setBuilding(false);
-  }, [refresh]);
+  }, [join]);
 
-  useEffect(() => { refresh().then((c) => { if (c) build(c.length > 0); }); }, []); // eslint-disable-line
+  useEffect(() => { refresh().then((c) => { if (c) build(); }); }, []); // eslint-disable-line
 
   const card = cards && cards[0];
   useEffect(() => { setPick(0); setNewIdea(null); }, [card?.request]);
@@ -113,6 +117,7 @@ export function Queue({ sample, ideaTitle }: { sample: boolean; ideaTitle: (key:
     if (!done?.undoId) return;
     const r = await call('undo', { undoId: done.undoId });
     if (!r.ok) { setError(r.message); return; }
+    decided.current.delete(done.request);
     setUndone({ request: done.request, idea: done.idea, from: done.people, to: done.before });
     setDone(null);
     await refresh();
@@ -202,6 +207,7 @@ export function Queue({ sample, ideaTitle }: { sample: boolean; ideaTitle: (key:
       </div>
       <aside className="side card" aria-label="Queue summary">
         <h3>{(cards ?? []).length} waiting</h3>
+        <p className="muted" role="status" style={{ margin: building ? '4px 0 8px' : 0 }}>{building ? 'Looking for more requests. They join as they are matched.' : ''}</p>
         {(['very likely', 'likely', 'check', 'no match'] as const).map((w) => <div className="item" key={w}><span className={`lozenge ${WORD[w].cls}`}>{WORD[w].label}</span><span className="num">{counts(w)}</span></div>)}
         {sample && (
           <div className="summary" aria-live="polite">

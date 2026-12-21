@@ -67,8 +67,8 @@ export function queueCounts(cards: { confidence: Confidence }[]) {
 /** What the number beside a proposed idea means, with the top of its scale. */
 export const scoreNote = (keywordWeight: number) => `The number is the match score, from 0 to ${1 + keywordWeight}: up to 1 for meaning, plus up to ${keywordWeight} for shared words.`;
 
-/** The queue after new requests were matched: the cards on screen keep their places, and the new ones follow, without any a person has just decided. */
+/** The queue after new requests were matched: the card on screen stays first, the rest follow best first, without any a person has just decided. */
 export function joinCards<T extends { request: string }>(shown: T[], found: T[], decided: Set<string>): T[] {
-  const have = new Set(shown.map((c) => c.request));
-  return [...shown, ...found.filter((c) => !have.has(c.request) && !decided.has(c.request))];
+  const first = shown.slice(0, 1);
+  return [...first, ...found.filter((c) => c.request !== first[0]?.request && !decided.has(c.request))];
 }

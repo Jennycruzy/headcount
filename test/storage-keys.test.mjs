@@ -33,10 +33,11 @@ describe('storage keys', () => {
 });
 
 describe('new requests while the queue has cards', () => {
-  it('join at the end, and a card just decided does not come back', async () => {
+  it('join best first behind the card on screen, and a card just decided does not come back', async () => {
     const { joinCards } = await import('../static/headcount-ui/src/logic.ts');
     const c = (...k) => k.map((request) => ({ request }));
     expect(joinCards(c('B', 'A'), c('A', 'C', 'B', 'D'), new Set(['D']))).toEqual(c('B', 'A', 'C'));
+    expect(joinCards([], c('A', 'C'), new Set())).toEqual(c('A', 'C'));
   });
   it('are matched even though a card is waiting', async () => {
     const t = await ready(); await t.say(); const undoId = (await t.store.list('undo'))[0].value.id;
