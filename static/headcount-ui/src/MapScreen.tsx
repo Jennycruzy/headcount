@@ -138,6 +138,7 @@ export function MapScreen({ data: DATA, load, counts, jiraKey, project, onOpenQu
     chains: closedCounts(DATA.ideas).chain,
   }), [DATA]);
   const moved = useMemo(() => ranking(DATA.ideas, 'people', true).filter((r) => r.was - r.rank >= 10).length, [DATA]);
+  const writing = !!job && job.state !== 'done' && job.state !== 'failed';
   const statusText = job
     ? job.state === 'done' ? 'Counts are written to your Jira issues.' : job.state === 'failed' ? 'The write to Jira stopped.' : 'Writing counts to your Jira issues'
     : null;
@@ -158,6 +159,7 @@ export function MapScreen({ data: DATA, load, counts, jiraKey, project, onOpenQu
               ? <span className="lozenge success done-tag">Recovered</span>
               : <button className={`dark-btn lamp${recover > 0 ? ' busy' : ''}`} onClick={startRecover} disabled={recover > 0 && recover < 1} aria-busy={recover > 0}>{recover > 0 ? 'Recovering…' : 'Recover'}</button>}
             {recover === 0 && <span className="why">{whyRecover(added.requests)}</span>}
+            {done && <button className="dark-btn" onClick={startRecover} disabled={writing}>{writing ? 'Counting…' : 'Count again'}</button>}
             {done && example && <button className="dark-btn" onClick={() => setOpen(example.k)}>See the example</button>}
             <div className="seg" role="group" aria-label="Count by">
               <button aria-pressed={unit === 'people'} onClick={() => setUnit('people')}>People</button>

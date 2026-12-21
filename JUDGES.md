@@ -17,6 +17,7 @@ A walk through Headcount from a fresh site, about ten minutes. Every step says w
 5. Press the **Recover** button on the Map.
    *Expect:* closed requests stream in from the left edge and settle on their ideas, and the ranked list re-sorts. When it ends: 605 requests added, 2,191 more people, 11,015 votes on closed requests kept apart from people, 47 of those requests closed into a request that was itself closed. A card named What changed in your top 10 shows the idea that entered it, "Ability to pick Version from another Project", 148 to 261 people, from #17 to #9. Below it, the Biggest climbs strip shows, for example, "Color code on the Pie Chart Gadget" moving up from #282 to #130.
    On that card, **Write this week's page** writes the Confluence page (it opens Settings first if no space is chosen), and **Ask Rovo** opens the Headcount agent with a question about the idea that entered. Where Rovo is off, the question is shown with a Copy button. Both wait until the counts are written to Jira.
+   **Count again** on the Map repeats the count whenever the project has changed.
 6. Press **See the example**.
    *Expect:* JRACLOUD-87269 with 130 votes shown, 112 more votes on closed requests and 29 distinct people, each person with a link to the public issue they came from.
 
