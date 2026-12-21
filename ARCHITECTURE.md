@@ -7,7 +7,7 @@ Everything runs on Atlassian: Forge functions, Forge key-value storage, the Forg
 | Module | What it is | Entry |
 |---|---|---|
 | `jira:projectPage` | The Demand Map, Morning queue, Repeat ideas, Self-test, How we know, Settings | `index.handler` (resolver) |
-| `jira:issuePanel` | Evidence for one idea | `index.handler` |
+| `jira:issueContext` | The number and the evidence on an idea's own page | `index.handler`, `index.peopleStatus` |
 | `jira:adminPage` | Site-wide status: graph, weekly pages, JQL help | `index.handler` |
 | `macro` | Top demand table for Confluence | `index.handler` |
 | `jira:entityProperty` | Makes `people` in the `headcount` property searchable as `headcountPeople` | none |

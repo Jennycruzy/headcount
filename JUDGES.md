@@ -5,7 +5,7 @@ A walk through Headcount from a fresh site, about ten minutes. Every step says w
 ## Install
 
 1. Use the install link on the Devpost page. Choose a Jira site you can try things in.
-2. Install the app in **Jira** and in **Confluence** on the same site. Jira runs the project page, the issue panel, the Rovo agent and the MCP server. Confluence is needed for the weekly page and the Top demand macro.
+2. Install the app in **Jira** and in **Confluence** on the same site. Jira runs the project page, the Headcount section on each idea, the Rovo agent and the MCP server. Confluence is needed for the weekly page and the Top demand macro.
    *Expect:* the install finishes with no permission beyond the ones listed in the README.
 
 ## The Demand Map
@@ -42,7 +42,7 @@ A walk through Headcount from a fresh site, about ten minutes. Every step says w
 12. In Jira, open the issue search, switch to JQL, and paste the query from Settings.
     *Expect:* the sample ideas, most people first. Add the **People asking** field to the list columns to see the number on each row.
 13. Open any sample idea as an issue.
-    *Expect:* a **Headcount** panel with the people behind the count and the requests they came through.
+    *Expect:* a **Headcount** section in the right column; Jira's newer issue page keeps it under **Apps** there. Open it for the people behind the count and the requests they came through.
 
 ## Confluence
 

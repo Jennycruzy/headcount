@@ -11,9 +11,11 @@ describe('manifest', () => {
   it('declares the project page with the resolver', () => {
     expect(manifest.modules['jira:projectPage'][0]).toMatchObject({ title: 'Headcount', resource: 'main', resolver: { function: 'resolver-fn' } });
   });
-  it('declares the evidence drawer as an issue panel on the same interface and resolver', () => {
-    expect(manifest.modules['jira:issuePanel'][0]).toMatchObject({ title: 'Headcount', resource: 'main', resolver: { function: 'resolver-fn' } });
-    expect(manifest.modules['jira:issuePanel'][0].icon).toMatch(/^https:\/\//);
+  it('shows the evidence on every counted idea without a click to add it, and on no other issue', () => {
+    const [mod] = manifest.modules['jira:issueContext'];
+    expect(mod).toMatchObject({ label: 'Headcount', resource: 'main', resolver: { function: 'resolver-fn' }, dynamicProperties: { function: 'people-status-fn' } });
+    expect(mod.displayConditions).toEqual({ entityPropertyExists: { entity: 'issue', propertyKey: manifest.modules['jira:entityProperty'][0].propertyKey } });
+    expect(manifest.modules['jira:issuePanel']).toBeUndefined(); // Jira hides an issue panel until a person adds it to each issue
   });
   it('declares the queue consumer in plain function form', () => {
     expect(manifest.modules.consumer).toEqual([{ key: 'index-consumer', queue: 'headcount-index', function: 'consumer-fn' }]);

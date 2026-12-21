@@ -37,13 +37,13 @@ export function useEvidence(key: string | null, source: string | null) {
 
 const SHOWN = 40;
 
-function PeopleList({ title, note, rows, all, onAll }: { title: string; note: string; rows: NonNullable<Evidence['rows']>; all: boolean; onAll: () => void }) {
+function PeopleList({ title, note, rows, all, onAll, shown }: { shown: number; title: string; note: string; rows: NonNullable<Evidence['rows']>; all: boolean; onAll: () => void }) {
   if (!rows.length) return null;
   return (
     <div className="group">
       <h3>{title} <span className="muted num">{rows.length}</span></h3>
       <p className="muted" style={{ marginBottom: 6 }}>{note}</p>
-      {(all ? rows : rows.slice(0, SHOWN)).map((p) => (
+      {(all ? rows : rows.slice(0, shown)).map((p) => (
         <div className="person" key={p.id}>
           <span className="avatar" style={{ ['--c' as string]: colorOf(p.id) }} aria-hidden="true">{p.name ? p.name.slice(0, 2).toUpperCase() : initials(p.id)}</span>
           <span>{p.name ?? `Person ${p.id.slice(0, 6)}`}
@@ -51,12 +51,12 @@ function PeopleList({ title, note, rows, all, onAll }: { title: string; note: st
           </span>
         </div>
       ))}
-      {rows.length > SHOWN && !all && <button className="btn" style={{ marginTop: 8 }} onClick={onAll}>Show all {rows.length}</button>}
+      {rows.length > shown && !all && <button className="btn" style={{ marginTop: 8 }} onClick={onAll}>Show all {rows.length}</button>}
     </div>
   );
 }
 
-export function EvidenceBody({ ev, sample, onUndo, recovered = true }: { ev: Evidence; sample: boolean; onUndo?: (id: string) => void; recovered?: boolean }) {
+export function EvidenceBody({ ev, sample, onUndo, recovered = true, shown = SHOWN }: { shown?: number; ev: Evidence; sample: boolean; onUndo?: (id: string) => void; recovered?: boolean }) {
   const [more, setMore] = useState({ idea: false, found: false });
   if (!ev.counted) {
     return (
@@ -97,8 +97,8 @@ export function EvidenceBody({ ev, sample, onUndo, recovered = true }: { ev: Evi
           </tbody>
         </table>
       </div>
-      <PeopleList title="On the idea" note="Filed the idea or commented on it." rows={onIdea} all={more.idea} onAll={() => setMore({ ...more, idea: true })} />
-      {recovered && <PeopleList title="Found by Recover" note="Filed or commented on a request that was closed into this idea, or that you approved onto it." rows={found} all={more.found} onAll={() => setMore({ ...more, found: true })} />}
+      <PeopleList shown={shown} title="On the idea" note="Filed the idea or commented on it." rows={onIdea} all={more.idea} onAll={() => setMore({ ...more, idea: true })} />
+      {recovered && <PeopleList shown={shown} title="Found by Recover" note="Filed or commented on a request that was closed into this idea, or that you approved onto it." rows={found} all={more.found} onAll={() => setMore({ ...more, found: true })} />}
       <div className="group">
         <h3>Undo history</h3>
         {(ev.undoable ?? []).map((u) => (

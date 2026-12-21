@@ -11,7 +11,7 @@ const { createJira } = require('./engine/jira');
 const { createStore } = require('./engine/store');
 const { createGraph } = require('./engine/graph');
 const { createConfluence } = require('./engine/weekly');
-const { peopleAskingValues, askingFieldType } = require('./engine/field');
+const { peopleAskingValues, askingFieldType, peopleStatus } = require('./engine/field');
 const { reportPersonalData } = require('./engine/privacy');
 const snapshot = require('../app/sample/snapshot.json');
 const vectors = require('../app/sample/vectors.json');
@@ -100,7 +100,11 @@ exports.weekly = () => engine.runWeekly();
 exports.reportPersonalData = () => reportPersonalData({ store: createStore(kvs, WhereConditions), report: (accounts) => api.privacy.reportPersonalData(accounts) });
 
 // ---- The "People asking" field: Jira asks for the values of the issues on screen, from the property Recover writes ----
-exports.peopleAsking = (arg) => peopleAskingValues(arg, async (issueId, name) => {
+const readIssueProperty = async (issueId, name) => {
   const res = await api.asApp().requestJira(route`/rest/api/3/issue/${issueId}/properties/${name}`);
   return res.ok ? (await res.json()).value : null;
-});
+};
+exports.peopleAsking = (arg) => peopleAskingValues(arg, readIssueProperty);
+
+// ---- The number beside "Headcount" on each idea's page ----
+exports.peopleStatus = (payload) => peopleStatus(payload, readIssueProperty);

@@ -18,6 +18,6 @@ export const view = {
     if (screen === 'macro') return { extension: { type: 'macro', config: { project: 'DEMO', count: '8' } } };
     if (screen === 'macro-config') return { extension: { type: 'macro', isConfiguring: true, config: { project: 'DEMO', count: '8' } } };
     const issue = new URLSearchParams(location.search).get('panel');
-    return issue ? { extension: { type: 'jira:issuePanel', issue: { key: issue }, project: { key: 'DEMO' } } } : { extension: { type: 'jira:projectPage', project: { key: 'DEMO' } } };
+    return issue ? { extension: { type: 'jira:issueContext', issue: { key: issue }, project: { key: 'DEMO' } } } : { extension: { type: 'jira:projectPage', project: { key: 'DEMO' } } };
   },
 };

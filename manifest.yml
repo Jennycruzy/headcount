@@ -5,13 +5,19 @@ modules:
       resource: main
       resolver:
         function: resolver-fn
-  jira:issuePanel:
-    - key: headcount-panel
-      title: Headcount
+  jira:issueContext:
+    - key: headcount-people
+      title: "Headcount: who asked"
+      label: Headcount
       resource: main
       resolver:
         function: resolver-fn
-      icon: https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4ca.png
+      dynamicProperties:
+        function: people-status-fn
+      displayConditions:
+        entityPropertyExists:
+          entity: issue
+          propertyKey: headcount
   jira:entityProperty:
     - key: headcount-people-index
       entityType: issue
@@ -326,6 +332,8 @@ modules:
       handler: index.onComment
     - key: people-asking-fn
       handler: index.peopleAsking
+    - key: people-status-fn
+      handler: index.peopleStatus
 resources:
   - key: main
     path: static/headcount-ui/build

@@ -18,7 +18,7 @@ export const rowCount = (s: string) => { const n = Math.floor(Number(s)); return
 
 /** The app is open as one of its modules: tells the page which screen to draw. */
 export function screenFor(ext: { type?: string; issue?: { key?: string } } | undefined): 'panel' | 'admin' | 'macro' | 'project' {
-  if (ext?.type === 'jira:issuePanel' && ext.issue?.key) return 'panel';
+  if (ext?.type === 'jira:issueContext' && ext.issue?.key) return 'panel';
   if (ext?.type === 'jira:adminPage') return 'admin';
   if (ext?.type === 'macro') return 'macro';
   return 'project';

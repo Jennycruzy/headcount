@@ -5,7 +5,7 @@ const require = createRequire(import.meta.url);
 const yaml = require('yaml');
 const { tinySnapshot, tinyVectors, fakeEmbedder } = require('./helpers/fixtures.js');
 const { harness } = require('./helpers/harness.js');
-const { peopleAskingValues, rankTop, DEMAND_JQL, JQL_ALIAS } = require('../src/engine/field.js');
+const { peopleAskingValues, peopleStatus, rankTop, DEMAND_JQL, JQL_ALIAS } = require('../src/engine/field.js');
 const { toProperty } = require('../src/engine/counting.js');
 const { macroView, validProjectKey, rowCount, screenFor, tableNote, adminLine } = await import('../static/headcount-ui/src/logic.ts');
 
@@ -50,6 +50,15 @@ describe('the People asking field', () => {
   it('gives an empty value, not an error, when one read fails or the input is odd', async () => {
     expect(await peopleAskingValues({ issues: [{ id: 1 }, { id: 2 }] }, async (id) => { if (id === '1') throw new Error('429'); return { people: 5 }; })).toEqual([null, 5]);
     for (const arg of [undefined, null, {}, { issues: 'nope' }, { issues: [] }]) expect(await peopleAskingValues(arg, async () => ({ people: 1 }))).toEqual([]);
+  });
+  it('shows the number beside Headcount on an idea, and nothing when there is no count', async () => {
+    const at = (value) => peopleStatus({ extension: { issue: { id: '7' } } }, async () => value);
+    expect(await at({ people: 261 })).toEqual({ status: { type: 'lozenge', value: { label: '261 people', type: 'inprogress' } } });
+    expect((await at({ people: 1 })).status.value.label).toBe('1 person');
+    expect((await at({ people: 0 })).status.value.label).toBe('0 people');
+    expect(await at(null)).toEqual({});
+    expect(await peopleStatus(undefined, async () => ({ people: 1 }))).toEqual({});
+    expect(await peopleStatus({ extension: { issue: { id: '7' } } }, async () => { throw new Error('429'); })).toEqual({});
   });
   it('keeps order across many issues', async () => {
     const issues = Array.from({ length: 200 }, (_, i) => ({ id: String(i) }));
@@ -135,8 +144,8 @@ describe('the modules in the manifest', () => {
 
 describe('screen choices', () => {
   it('picks the screen from the module the app is open in', () => {
-    expect(screenFor({ type: 'jira:issuePanel', issue: { key: 'HC-1' } })).toBe('panel');
-    expect(screenFor({ type: 'jira:issuePanel' })).toBe('project');
+    expect(screenFor({ type: 'jira:issueContext', issue: { key: 'HC-1' } })).toBe('panel');
+    expect(screenFor({ type: 'jira:issueContext' })).toBe('project');
     expect(screenFor({ type: 'jira:adminPage' })).toBe('admin');
     expect(screenFor({ type: 'macro' })).toBe('macro');
     expect(screenFor({ type: 'jira:projectPage' })).toBe('project');
