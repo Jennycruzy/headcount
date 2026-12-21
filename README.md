@@ -1,52 +1,60 @@
 # Headcount
 
-[![tests](https://github.com/Jennycruzy/headcount/actions/workflows/test.yml/badge.svg)](https://github.com/Jennycruzy/headcount/actions/workflows/test.yml)
+**Know how many people really asked for each idea in your Jira backlog, including the ones on requests you already closed.**
 
-Headcount shows how many people asked for each idea in your Jira backlog, including the people who asked in requests that were closed and forgotten.
+> June 2026, on Atlassian's own public tracker. Someone asks for one Jira release that several projects can share: *"This would save me so much time having to create and maintain the versions for 5 teams!"* People have asked for it since 2003. The older request was closed as a repeat with 921 votes on it, and those votes stayed behind. The idea that is still open looks like it has 148 people. It has 261.
 
-- **Category:** Apps for Software Teams
-- **Runs on Atlassian:** the manifest has no outside network access and no web trigger. The matcher model, the counts and the queue all run in Forge functions and Forge storage on your site, so no request text leaves it. Check it with `forge eligibility`.
-- **Bonus surfaces:** a Rovo agent with eight actions, a Rovo MCP server, a Teamwork Graph connector that publishes who asked for what, a weekly Confluence page, a Confluence macro, a Jira admin page, a searchable "People asking" field.
-- **Guides:** [JUDGES.md](JUDGES.md) walks through the app step by step with the result to expect at each step. [ARCHITECTURE.md](ARCHITECTURE.md) shows where each count lives.
+**That is one press of Recover in Headcount: 148 to 261 people, from #17 to #9 on the list, into the top 10.** It is for the product manager who has to say what gets built next, and who closes repeats every week.
 
-![JRACLOUD-87269 shows 130 votes. 112 more sit on four closed requests, and 29 distinct people asked.](docs/img/proof.png)
+![After Recover, a panel on the Demand Map: 148 to 261 people, from #17 to #9, and the closed request from 2003 that still holds 921 votes](docs/img/recover-result.png)
 
-![Recover reordering the ranked list while closed requests settle on their ideas](docs/img/recover.gif)
+Category: Apps for Software Teams · Runs on Atlassian, with no outside network access · [Judges' guide](JUDGES.md) · [Architecture](ARCHITECTURE.md)
 
-## The moment
+## Judges: start here
 
-On Atlassian's own public tracker, the idea `JRACLOUD-87269` shows 130 votes. Another 112 votes sit on requests that were closed against it, and 29 distinct people filed or commented on the idea and those requests. Press Recover in the Demand Map and the idea grows to include all of them. Votes and people are kept as separate numbers, because a vote does not say who voted. Every number opens the list of public issues it came from.
+| Try this | What you see | Time |
+|---|---|---|
+| **Load the sample and press Recover** ([steps 3 to 5](JUDGES.md#the-demand-map)) | 605 closed requests settle on 302 real ideas, 2,191 more people are found, and one idea enters the top 10. | 3 min |
+| **Press See who asked** | The people behind the number, each with a link to the public issue they came from. | 1 min |
+| **Match a request in the Morning queue** ([steps 7 and 8](JUDGES.md#the-morning-queue)) | A new request arrives with its idea proposed. Press `A` to count it, Undo to take it back. | 1 min |
+| **Run the self-test** ([step 9](JUDGES.md#other-screens)) | Headcount scores itself on 100 past requests, next to keyword search, and lists every miss. | 1 min |
+| **Ask the Rovo agent** ([steps 16 to 18](JUDGES.md#rovo)) | "Which idea is this customer asking for?" It answers with the people count and waits for your yes before it changes Jira. | 2 min |
 
-The Demand Map is a night map of ideas: each idea is a lamp, sized by the people behind it, and ideas that mean similar things sit together in labelled themes. Closed requests stream in from three source edges at the left and settle on their idea, the ranked list beside the map re-sorts as they arrive, a card names what changed in your top 10, and a Biggest climbs strip shows which ideas moved most. In the sample, "Ability to pick Version from another Project" goes from 148 to 261 people and from #17 to #9, so it enters the top 10. A time slider replays the backlog from 2002 to today. The list is fully usable from the keyboard, and the motion turns off when your system asks for reduced motion.
+The sample is real public data from jira.atlassian.com, so you can check any row against its source.
 
-## What is in the app
+## Check the story yourself
 
-- **Demand Map** with a ranked list, a people/votes switch and the time-lapse.
-- **Morning queue**: each open request arrives with the idea Headcount proposes. On the sample, 25 of the cards are real requests the public tracker closed into one of the sample ideas, held back from it so you can match them yourself; after you decide, the card says which idea the public tracker chose, and the queue counts how many of your approvals matched. Approve with `A`, pick another with `1`, `2`, `3`, mark it not a match with `N`, or start a new idea. Every link can be undone, and the idea's count goes back to what it was.
-- **Evidence** for any idea, in the Map and in the right column of the idea's own Jira page: the people who filed or commented on the idea, the people Recover found in its requests, and the link to each source.
-- **Self-test**: replays up to 100 requests in the order they were filed, matches each one with only the links that existed before it, and scores itself next to keyword search, listing every miss. It only reads.
-- **Repeat ideas**: pairs of open ideas whose titles read almost the same. Merge shows what will move, you pick the idea to keep, and the requests and people go to it (a person who asked on both counts once). The other idea gets a link to the kept one and is closed only if you tick the box. Undo puts everything back.
-- **Rovo agent**: ask "Headcount" in Rovo which idea a request belongs to, who asks for an idea, what moved this week, which ideas ask the same thing, or to merge two of them after you say yes. It answers only from what the app's actions return, and it asks for your yes before it links a request, runs Recover or creates an idea.
-- **MCP server**: `which-idea`, `who-is-asking` and `demand-shift`, read only, for an IDE or another agent.
-- **Teamwork Graph**: Recover and every approval publish each idea and the requests counted toward it, tied to the Jira issues, so other Atlassian tools can read who asked for what.
-- **Weekly page**: "Demand this week" in the Confluence space you pick in Settings, in plain text.
-- **Search by demand**: Recover writes each idea's count where Jira can search it. `headcountPeople > 10 ORDER BY headcountPeople DESC` sorts any backlog by the people asking; Settings shows it with a Copy button. A read-only **People asking** field shows the same number: add it as a column in a list, or to the work type's screen to see it on each idea.
-- **Top demand macro** for Confluence: a live table of the ideas with the most people asking, for the Jira project you choose in the macro settings.
-- **Admin page** in Jira administration: where Headcount is set up, whether the Teamwork Graph is connected, the weekly page of each project and the search help.
-- **How we know**: the measured tables below, plus a box where you can try your own request.
-- **Your own backlog**: press Use my backlog and Headcount shows which issue types it takes as ideas and which as requests, chosen from your project (Idea, Suggestion or Epic for ideas; every other type except sub-tasks for requests). Change the choice and which link types tie a request to an idea (including "relates to") in the same place and later in Settings. Requests closed as Done, Won't Do or any custom resolution are counted when they link to an idea. A project too small to rank or to test says so in one sentence: "Only 3 ideas. Headcount needs at least 10 to rank." or "No links yet. Self-test needs at least 20."
-- **Sample backlog**: load 302 real public ideas with their closed requests into a project you own, and see all of the above on real data.
+These are public pages. No account needed.
 
-## Screens
+| What | Where |
+|---|---|
+| The open idea, "Ability to pick Version from another Project" | [JRACLOUD-66760](https://jira.atlassian.com/browse/JRACLOUD-66760) |
+| The older request, filed in 2003 and closed as a repeat, with 921 votes on it | [JRACLOUD-2698](https://jira.atlassian.com/browse/JRACLOUD-2698) |
+| A second example: 130 votes shown, 112 more on four closed requests, 29 people in all | [JRACLOUD-87269](https://jira.atlassian.com/browse/JRACLOUD-87269) |
+
+A person who filed or commented on several of these requests counts once. Votes stay a separate number, because the tracker does not say who voted.
+
+## What you do with it
+
+1. **Recover.** Headcount follows every closed request to the idea it was closed into, even through another closed request, and counts the people on it.
+2. **See what changed.** The list re-sorts, and a panel names the idea that moved, how many people were found and where they were.
+3. **Tell the team.** One button writes "Demand this week" as a Confluence page.
+4. **Keep it true.** Each new request arrives in the Morning queue with its idea proposed. You approve, pick another, or start a new idea. Every link can be undone.
+
+![Recover: closed requests settle on their ideas and the ranked list re-sorts](docs/img/recover.gif)
 
 | | |
 |---|---|
-| ![The Demand Map before Recover](docs/img/map-before.png) **Demand Map.** Each lamp is an idea, sized by the people behind it. | ![The Demand Map after Recover, with the ranked list and the biggest climbs](docs/img/recover-result.png) **After Recover.** The list re-sorts, and the page names the idea that entered your top 10. |
-| ![The Morning queue with a proposed idea](docs/img/queue.png) **Morning queue.** One card per unlinked request, with the proposed idea and its confidence word. | ![The evidence drawer listing the people and their requests](docs/img/evidence.png) **Evidence.** The people behind a count, each with a link to its source. |
-| ![The self-test result next to keyword search](docs/img/self-test.png) **Self-test.** Replays past requests as they would have happened and lists every miss. | ![Merging two repeat ideas, with what will move](docs/img/merge.png) **Merge.** Shows what moves before anything changes. |
-| ![Settings with the weekly page, the JQL for searching by demand and the Teamwork Graph](docs/img/settings.png) **Settings.** The weekly page space, the JQL that sorts a backlog by demand, and the graph. | ![The Top demand macro, a table of the ideas with the most people](docs/img/top-demand-macro.png) **Top demand macro.** A live table for a Confluence page. |
+| ![The evidence drawer listing the people and their requests](docs/img/evidence.png) **Who asked.** The people behind a count, each with a link to its source. | ![The Morning queue with a proposed idea](docs/img/queue.png) **Morning queue.** One card per new request, with the proposed idea. |
+| ![The self-test result next to keyword search](docs/img/self-test.png) **Self-test.** Replays past requests as they would have happened. | ![Merging two repeat ideas, with what will move](docs/img/merge.png) **Repeat ideas.** Shows what will move before anything changes. |
 
-## How well it matches
+It also works on **your own backlog**: press Use my backlog, check which issue types are ideas and which are requests, and press Recover. The counts are written to Jira, so `headcountPeople > 10 ORDER BY headcountPeople DESC` sorts any backlog by the people asking, and a **People asking** column shows the number in a list.
+
+The same counts are in a Rovo agent, a read-only MCP server, the Teamwork Graph, a Top demand table for Confluence and a Jira admin page.
+
+## Measured, not guessed
+
+On all 605 closed requests of the sample, when Headcount said "very likely" it was right 134 of 140 times. It also finds the right idea first more often than keyword search in every test below.
 
 The matcher runs inside the Forge app with no outside service. It was measured on real requests from public trackers, against a plain keyword search over idea titles. The numbers below are written by `npm run evidence` from `evidence/results.json`.
 
@@ -91,7 +99,22 @@ The same replay over all 605 closed requests of the sample gives the steadier nu
 | Teamwork Graph | A graph connector: one conversation per idea, one message per counted request, tied to the Jira issues | Other Atlassian tools can read who asked for what. When the connector is not connected the count is kept and the app says where an admin connects it. |
 | Weekly page | A scheduled trigger and the Confluence API | "Demand this week" lands where the team already reads. |
 
+## Safe by design
+
+- **You decide.** The matcher only proposes. A request is linked when a person approves it, and the agent asks for your yes before it changes Jira.
+- **Links and merges can be undone.** Undo removes the link and the count goes back to what it was. Undoing a merge puts every request and person back.
+- **Nothing leaves your site.** The model runs inside the Forge function. The manifest has no outside network access and no web trigger.
+- **People, not names.** Headcount stores Atlassian account ids, never names, and erases the ids of closed accounts.
+
 ## How it works
+
+```
+ closed requests ──► follow each link to its idea ──► count each person once ──► write the count on the idea
+ (Jira links)        (through other closed requests)   (filed or commented)       (list, search, page, agent)
+
+ new request ──► keyword score + meaning score ──► proposed idea + confidence word ──► you approve or undo
+                 (both inside the Forge function)
+```
 
 1. Every idea is scored against a request in two ways: a keyword score (BM25 over the idea title, its description and the titles of requests already linked to it) and a meaning score (the bge-small-en-v1.5 model, 8-bit, running inside the Forge function).
 2. The idea's meaning score is the best of three: its title, its title with description, and any request already linked to it.
