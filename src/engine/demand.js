@@ -2,6 +2,7 @@
 // Read-only questions about demand, shared by the Rovo actions, the MCP tools and the weekly page.
 const { matchRequest, requestEmbeddingText, dot } = require('../matcher/matcher');
 const { requestText } = require('./text');
+const { rankMoves } = require('./recover');
 
 const DAY = 86400000;
 const REPEAT_LINE = 0.9;
@@ -54,39 +55,55 @@ function repeatIdeas({ index, limit = 10, line = REPEAT_LINE }) {
 
 const people = (n) => `${n} ${n === 1 ? 'person' : 'people'}`;
 
-/** One climber, with its words ready to quote. `peopleNow` is the whole count, never a gain; `peopleAdded` is the gain from the Recover. */
+/** One climber, with its words ready to quote. `peopleNow` is the whole count, never a gain; `peopleAdded` is how many of them came only through its requests. */
 function climber(m, title) {
   const peopleNow = m.peopleNow != null ? m.peopleNow : m.people;
   const peopleAdded = m.added != null ? m.added : null;
   const place = m.from > m.to ? `up from place ${m.from} to place ${m.to}` : `now at place ${m.to}`;
-  const says = `${m.idea}${title ? ` ${title}` : ''}: now asked by ${people(peopleNow)}, ${place}${peopleAdded ? `; this Recover found ${peopleAdded} of them` : ''}.`;
+  const says = `${m.idea}${title ? ` ${title}` : ''}: now asked by ${people(peopleNow)}, ${place}${peopleAdded ? `; ${peopleAdded} of them found through its requests` : ''}.`;
   return { idea: m.idea, title, placeFrom: m.from, placeTo: m.to, peopleNow, peopleAdded, says };
 }
 
 /**
- * What moved in the last `days` days: the requests people approved onto ideas, and the last Recover's biggest climbers.
- * Reads the stored cards and the stored run; nothing here asks Jira.
+ * What moved in the last `days` days: the requests people approved onto ideas, and what the counts did to the ranking.
+ * The totals and the places are worked out from the counts as they stand now, so a second Recover does not read as "0 added".
+ * `projects` are the projects that are counted together, `tie` is the key order for ideas with equal counts, and
+ * `waiting` says how many open requests have no card in the queue yet.
  */
-async function demandShift({ store, days = 7, now = () => new Date().toISOString(), titleOf = () => null }) {
+async function demandShift({ store, days = 7, now = () => new Date().toISOString(), titleOf = () => null, project = null, projects = null, tie, waiting = async () => 0 }) {
   const span = Math.max(1, Math.min(90, Number(days) || 7));
   const since = Date.parse(now()) - span * DAY;
-  const approved = (await store.list('match')).map((m) => m.value).filter((m) => m.state === 'approved' && m.idea && Date.parse(m.decidedAt) >= since);
+  const inScope = (key) => !projects || projects.includes(String(key).replace(/-[^-]*$/, ''));
+  const cards = (await store.list('match')).map((m) => m.value).filter((m) => !project || m.project === project);
+  const approved = cards.filter((m) => m.state === 'approved' && m.idea && Date.parse(m.decidedAt) >= since);
   const by = new Map();
   for (const m of approved) {
     const g = by.get(m.idea) || { idea: m.idea, requests: 0, peopleOnRequests: 0 };
     g.requests += 1; g.peopleOnRequests += m.people || 0;
     by.set(m.idea, g);
   }
-  const counts = new Map((await store.list('idea_count')).map((r) => [r.id, r.value]));
+  const records = (await store.list('idea_count')).map((r) => r.value).filter((r) => inScope(r.idea));
+  const counts = new Map(records.map((r) => [r.idea, r]));
   const gained = [...by.values()].map((g) => ({ ...g, title: titleOf(g.idea), peopleNow: counts.has(g.idea) ? counts.get(g.idea).people.length : null })).sort((x, y) => y.requests - x.requests || x.idea.localeCompare(y.idea));
-  const runs = (await store.list('recover_run')).map((r) => r.value).sort((x, y) => String(y.finished).localeCompare(String(x.finished)));
-  const last = runs[0] || null;
-  const recent = last && Date.parse(last.finished) >= since ? last : null;
-  const unmatched = (await store.list('match')).map((m) => m.value).filter((m) => m.state === 'proposed').length;
+  const runs = (await store.list('recover_run')).map((r) => r.value).filter((r) => !projects || !r.projects || r.projects.some((p) => projects.includes(p))).sort((x, y) => String(y.finished).localeCompare(String(x.finished)));
+  const recent = runs[0] && Date.parse(runs[0].finished) >= since ? runs[0] : null;
+  let lastRecover = null;
+  if (recent) {
+    const up = rankMoves(records, tie).filter((m) => m.change > 0).sort((a, b) => b.change - a.change || a.to - b.to);
+    const say = (m) => climber(m, titleOf(m.idea));
+    lastRecover = {
+      finished: recent.finished,
+      requestsCounted: new Set(records.flatMap((r) => r.requests || [])).size,
+      peopleFound: records.reduce((a, r) => a + r.people.length - r.ownPeople, 0),
+      newInTop10: up.filter((m) => m.from > 10 && m.to <= 10).sort((a, b) => a.to - b.to).map(say),
+      climbers: up.slice(0, 5).map(say),
+    };
+  }
+  // A request waits when it has a card nobody decided, or no card yet. When Jira cannot say, the number is left out, not guessed.
+  const noCard = await waiting().catch(() => null);
   return {
-    ok: true, days: span, approvedRequests: approved.length, ideasGained: gained.slice(0, 10),
-    lastRecover: recent ? { finished: recent.finished, requestsAdded: recent.requestsAdded, peopleAdded: recent.peopleAdded, climbers: (recent.moves || []).filter((m) => m.from > m.to).slice(0, 5).map((m) => climber(m, titleOf(m.idea))) } : null,
-    stillUnmatched: unmatched,
+    ok: true, days: span, approvedRequests: approved.length, ideasGained: gained.slice(0, 10), lastRecover,
+    stillUnmatched: noCard == null ? null : cards.filter((m) => m.state === 'proposed').length + noCard,
   };
 }
 

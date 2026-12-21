@@ -8,7 +8,7 @@ const { chunks } = require('./pool');
 const { planSample, phaseChunks, chunkGraph, chunkId, reconcile, totalItems, chooseTypes, loadChunk, PHASES, SAMPLE_LABEL } = require('./sampleload');
 const { recover } = require('./recover');
 const { getIndex, indexIdeas } = require('./matching');
-const { buildQueue, listQueue, queueSummary, approve, undo, reject, newIdea } = require('./morning');
+const { buildQueue, listQueue, queueSummary, approve, undo, reject, newIdea, findCandidates } = require('./morning');
 const { prepareSample } = require('../sample');
 const { selfTest } = require('./selftest');
 const { getEvidence } = require('./evidence');
@@ -426,7 +426,7 @@ function createEngine(deps) {
     }),
     demandShift: (payload, context) => act(payload, context, async (project) => {
       const { titleOf } = await titlesOf(project);
-      return shiftOf({ store, days: payload.days, now, titleOf });
+      return projectShift(project, { days: payload.days, titleOf, reader: deps.userJira || jira });
     }),
     findRepeatIdeas: (payload, context) => act(payload, context, async (project) => repeatIdeasOf(project, payload)),
     approveMatch: (payload, context) => act(payload, context, async (project, ctx) => {
@@ -487,23 +487,32 @@ function createEngine(deps) {
       return { ok: true, ...(await settingsOf(p)) };
     });
   }
-  async function weeklyFor(p, space) {
+  /** What moved in one project, with the places in the same order the Map uses (the sample is ordered by its public keys). */
+  async function projectShift(p, { days, titleOf, reader = jira }) {
+    const source = new Map((await store.list('sample_map')).filter((e) => e.value.project === p).map((e) => [e.value.jira, e.id]));
+    const config = await configOf(p);
+    return shiftOf({
+      store, days, now, titleOf, project: p, projects: await projectsOf(p), tie: (key) => source.get(key) || key,
+      waiting: async () => (await findCandidates({ jira: reader, store, project: p, config })).length,
+    });
+  }
+  async function weeklyFor(p, space, refresh = false) {
     return writeWeekly({
-      confluence: deps.confluence, store, project: p, space, now,
+      confluence: deps.confluence, store, project: p, space, now, refresh,
       build: async () => {
         const { index, titleOf } = await titlesOf(p);
-        return { shift: await shiftOf({ store, days: 7, now, titleOf }), repeats: findRepeats({ index, limit: 5 }) };
+        return { shift: await projectShift(p, { days: 7, titleOf }), repeats: findRepeats({ index, limit: 5 }) };
       },
     });
   }
-  /** The button in Settings: write this week's page now (once per week; pressing it again says it exists). */
+  /** The button: write this week's page now. Pressing it again brings the same page up to date. */
   async function writeWeeklyNow(payload, ctx) {
     return guard(async () => {
       const p = project(ctx);
       const { weeklySpace } = await settingsOf(p);
       if (!weeklySpace) return NO_SPACE;
       if (!deps.confluence) return { ok: false, code: 'confluence-unavailable', message: 'Headcount could not write to Confluence. Ask a site admin to install the app in Confluence.' };
-      return weeklyFor(p, weeklySpace);
+      return weeklyFor(p, weeklySpace, true);
     });
   }
   /** The scheduled trigger: one page for each project that has a space picked. */

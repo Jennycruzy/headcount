@@ -48,6 +48,12 @@ describe('writing the page from the card', () => {
   it('says when this week already has one', async () => {
     expect((await writePage(async () => ({ ok: true, already: true, title: 'T', pageId: '9' }))).text).toContain('already there');
   });
+  it('says when the page was brought up to date, was already there, or was left because a person edited it', async () => {
+    const said = async (r) => (await writePage(async () => ({ ok: true, title: 'T', pageId: '9', ...r }))).text;
+    expect(await said({ updated: true })).toBe("Brought this week's page up to date: T.");
+    expect(await said({ already: true })).toBe("This week's page is already there: T.");
+    expect(await said({ already: true, edited: true })).toContain('Headcount left it as it is');
+  });
   it('sends the person to Settings on the answer the engine gives when no space is set', async () => {
     expect(await writePage(async () => NO_SPACE)).toEqual({ state: 'no-space' });
   });

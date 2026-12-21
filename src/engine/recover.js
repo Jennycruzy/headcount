@@ -23,9 +23,9 @@ function countProject(issues, now) {
 }
 
 /** What changed for the ranking: each idea's rank by people before (the idea's own people) and after. */
-function rankMoves(records) {
-  const before = rank(records.map((r) => ({ ...r, people: new Array(r.ownPeople) })), 'people');
-  const after = rank(records, 'people');
+function rankMoves(records, tie) {
+  const before = rank(records.map((r) => ({ ...r, people: new Array(r.ownPeople) })), 'people', tie);
+  const after = rank(records, 'people', tie);
   const was = new Map(before.map((b) => [b.idea, b.rank]));
   const own = new Map(records.map((r) => [r.idea, r.ownPeople]));
   // `peopleNow` is the idea's whole count after this Recover; `added` is how many of them this Recover found.
@@ -79,7 +79,7 @@ async function recover({ jira, store, projects, config = null, now = () => new D
     votesOnClosed: records.reduce((a, r) => a + r.votesOnClosed, 0),
     truncated,
     propertyFailures,
-    moves: rankMoves(records).filter((m) => m.change !== 0).sort((a, b) => b.change - a.change).slice(0, 50),
+    moves: rankMoves(records, (key) => { const i = issues.get(key); return (i && i.source && i.source.key) || key; }).filter((m) => m.change !== 0).sort((a, b) => b.change - a.change).slice(0, 50),
   };
   await store.set('recover_run', run.id, run);
   await store.set('settings', `last_recover:${projects.join(',')}`, run.id);

@@ -46,7 +46,7 @@ A walk through Headcount from a fresh site, about ten minutes. Every step says w
 ## Confluence
 
 14. In Settings, type the key of a Confluence space (for example the space you use for notes) and press **Save**, then **Write this week's page now**.
-    *Expect:* a page "Demand this week in <project>, week of <Monday>" in that space, with the ideas that gained the most people, repeat ideas found, and requests still unmatched. Pressing the button again says the page already exists.
+    *Expect:* a page "Demand this week in <project>, week of <Monday>" in that space, with the ideas that entered the top 10 or climbed the most, the requests approved, repeat ideas found, and how many open requests still wait. Pressing the button again brings the same page up to date.
 15. Edit any Confluence page, type `/Top demand`, insert the macro, enter the Jira project key and save.
     *Expect:* a table of the ten ideas with the most people asking, with their request counts.
 

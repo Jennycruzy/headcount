@@ -2,9 +2,10 @@ import { useEffect, useState } from 'react';
 import { call, Job } from './api';
 import { Config, WhatCounts } from './TypePicker';
 import { JqlCard } from './JqlCard';
+import { pageSaid } from './decide';
 
 type SettingsState = { project: string; weeklySpace: string; lastWeekly: null | { week: string; state: string; title: string | null; space: string }; graphConnected: boolean; jql?: string };
-type Written = { title?: string; week?: string; already?: boolean; ideasMoved?: number };
+type Written = { title?: string; week?: string; already?: boolean; updated?: boolean; edited?: boolean; ideasMoved?: number };
 
 export function Settings({ why = null, own, project, config }: { why?: string | null; own: boolean; project: string; config: Config | null }) {
   const [s, setS] = useState<SettingsState | null>(null);
@@ -27,7 +28,7 @@ export function Settings({ why = null, own, project, config }: { why?: string | 
     setBusy(true); setNote(null);
     const r = await call<Written>('writeWeekly');
     if (r.ok) {
-      setNote({ kind: 'success', text: r.already ? `This week's page is already there: ${r.title}.` : `Wrote the page: ${r.title}.` });
+      setNote({ kind: 'success', text: pageSaid(r) });
       const again = await call<SettingsState>('getSettings');
       if (again.ok) setS(again);
     } else setNote({ kind: 'error', text: r.message });
@@ -61,10 +62,10 @@ export function Settings({ why = null, own, project, config }: { why?: string | 
       {own && <WhatCounts project={project} config={config} />}
       <div className="card" style={{ marginTop: 16 }}>
         <h3>Weekly page</h3>
-        <p className="muted" style={{ margin: '4px 0 12px' }}>Once a week Headcount writes "Demand this week" to a Confluence space: the ideas that gained the most people, repeat ideas found, and the requests still unmatched. Plain text.</p>
+        <p className="muted" style={{ margin: '4px 0 12px' }}>Once a week Headcount writes "Demand this week" to a Confluence space: the ideas that entered the top 10 or climbed the most, the requests approved, repeat ideas found, and how many requests still wait. Plain text.</p>
         <label htmlFor="space" style={{ display: 'block', fontWeight: 600, marginBottom: 4 }}>Confluence space key</label>
         <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
-          <input id="space" className="input" value={space} onChange={(e) => setSpace(e.target.value)} placeholder="PROD" autoFocus={!!why} maxLength={255} style={{ width: 200 }} onKeyDown={(e) => { if (e.key === 'Enter') save(); }} />
+          <input id="space" className="input" value={space} onChange={(e) => setSpace(e.target.value)} placeholder="For example PROD" autoFocus={!!why} maxLength={255} style={{ width: 200 }} onKeyDown={(e) => { if (e.key === 'Enter') save(); }} />
           <button className="btn primary" onClick={save} disabled={busy || !s || space === s.weeklySpace}>Save</button>
           <button className="btn" onClick={writeNow} disabled={busy || !s || !s.weeklySpace || space !== s.weeklySpace}>Write this week's page now</button>
         </div>

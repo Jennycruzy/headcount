@@ -184,10 +184,10 @@ function addRequest(record, request, now) {
   };
 }
 
-/** Rank by people (or votes). Ties keep the idea key order so the list is stable. */
-function rank(records, unit = 'people') {
+/** Rank by people (or votes). Ties follow the key order of `tie`, so every list that uses the same keys gives the same places. */
+function rank(records, unit = 'people', tie = (key) => key) {
   const value = (r) => (unit === 'votes' ? r.votes + r.votesOnClosed + r.votesOnLinked : r.people.length);
-  return [...records].sort((a, b) => value(b) - value(a) || a.idea.localeCompare(b.idea)).map((r, i) => ({ idea: r.idea, rank: i + 1, value: value(r) }));
+  return [...records].sort((a, b) => value(b) - value(a) || tie(a.idea).localeCompare(tie(b.idea))).map((r, i) => ({ idea: r.idea, rank: i + 1, value: value(r) }));
 }
 
 module.exports = { SOURCE_PROPERTY, IDEA_LABEL, toIssue, parentsOf, parentLinks, walkToIdeas, countIdeas, toRecord, toProperty, addRequest, rank };

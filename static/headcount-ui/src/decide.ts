@@ -25,13 +25,15 @@ export async function askRovo(rovo: RovoBridge, prompt: string, ms = 10000): Pro
   } catch { return { state: 'copy', why: 'Rovo chat did not open from here. Open Rovo, pick the Headcount agent and ask:' }; }
 }
 
-export type PageResult = Result<{ title?: string; pageId?: string; already?: boolean }>;
+export type PageResult = Result<{ title?: string; pageId?: string; already?: boolean; updated?: boolean; edited?: boolean }>;
+/** What happened to the page, in one sentence. The card and Settings both say it. */
+export const pageSaid = (r: { title?: string; already?: boolean; updated?: boolean; edited?: boolean }) => (r.edited ? `Someone edited this week's page in Confluence, so Headcount left it as it is: ${r.title}.` : r.updated ? `Brought this week's page up to date: ${r.title}.` : r.already ? `This week's page is already there: ${r.title}.` : `Wrote the page: ${r.title}.`);
 export type Wrote = { state: 'written'; text: string; pageId: string | null } | { state: 'no-space' } | { state: 'failed'; text: string };
 /** Writes this week's page through the app's own action and says what happened. Never throws. */
 export async function writePage(write: () => Promise<PageResult>): Promise<Wrote> {
   try {
     const r = await write();
-    if (r.ok) return { state: 'written', text: r.already ? `This week's page is already there: ${r.title}.` : `Wrote the page: ${r.title}.`, pageId: r.pageId ?? null };
+    if (r.ok) return { state: 'written', text: pageSaid(r), pageId: r.pageId ?? null };
     return r.code === 'no-space' ? { state: 'no-space' } : { state: 'failed', text: r.message };
   } catch { return { state: 'failed', text: 'The page was not written: Headcount did not answer. Press the button again.' }; }
 }

@@ -189,6 +189,42 @@ describe('demand-shift and find-repeat-ideas', () => {
     expect(r.ideasGained[0]).toMatchObject({ idea: t.bySource('PUB-1').key, title: 'Export boards to PDF', requests: 1 });
     expect(r.lastRecover).toMatchObject({ finished: expect.any(String) });
   });
+  it('counts open requests that nobody has opened in the queue yet, and never calls that empty', async () => {
+    const t = await ready();
+    expect(await t.store.list('match')).toHaveLength(0);
+    const before = (await t.act('demandShift', {})).stillUnmatched;
+    expect(before).toBeGreaterThan(0);
+    expect(await t.buildQueue()).toHaveLength(before);
+    expect((await t.act('demandShift', {})).stillUnmatched).toBe(before);
+  });
+  it('gives the same totals after a second Recover', async () => {
+    const t = await ready();
+    const first = (await t.act('demandShift', {})).lastRecover;
+    expect(first.requestsCounted).toBeGreaterThan(0);
+    expect(first.peopleFound).toBeGreaterThan(0);
+    await t.call('startRecover'); await t.queue.idle();
+    const { finished, ...again } = (await t.act('demandShift', {})).lastRecover;
+    const { finished: _, ...was } = first;
+    expect(again).toEqual(was);
+  });
+  it('keeps other projects out, leaves the number out when Jira cannot say, and orders ties by the keys it is given', async () => {
+    const { demandShift } = require('../src/engine/demand.js');
+    const { createMemoryStore } = require('../src/engine/store.js');
+    const store = createMemoryStore();
+    const now = () => '2026-12-16T12:00:00.000Z';
+    const rec = (idea, own, n, requests) => ({ idea, ownPeople: own, people: Array.from({ length: n }, (_, i) => `${idea}-p${i}`), requests });
+    for (const r of [rec('AB-1', 5, 5, []), rec('AB-2', 1, 5, ['AB-9', 'AB-8']), rec('AB-3', 3, 3, ['AB-9']), rec('ABC-1', 1, 90, ['ABC-9'])]) await store.set('idea_count', r.idea, r);
+    await store.set('match', 'ABC-7', { request: 'ABC-7', project: 'ABC', state: 'proposed' });
+    await store.set('recover_run', 'a', { id: 'a', projects: ['AB'], finished: '2026-12-15T00:00:00.000Z' });
+    await store.set('recover_run', 'b', { id: 'b', projects: ['ABC'], finished: '2026-12-16T00:00:00.000Z' });
+    const ask = (over) => demandShift({ store, now, project: 'AB', projects: ['AB'], ...over });
+    const r = await ask();
+    expect(r).toMatchObject({ stillUnmatched: 0, lastRecover: { finished: '2026-12-15T00:00:00.000Z', requestsCounted: 2, peopleFound: 4 } });
+    expect(r.lastRecover.climbers.map((c) => [c.idea, c.placeFrom, c.placeTo])).toEqual([['AB-2', 3, 2]]);
+    const flipped = await ask({ tie: (k) => ({ 'AB-1': 'Z', 'AB-2': 'A' })[k] || k });
+    expect(flipped.lastRecover.climbers[0]).toMatchObject({ idea: 'AB-2', placeTo: 1 });
+    expect((await ask({ waiting: async () => { throw new Error('Jira is down'); } })).stillUnmatched).toBeNull();
+  });
   it('gives each climber its whole count and its places, never a bare number that reads as a gain', async () => {
     const t = await ready();
     const r = await t.act('demandShift', {});
@@ -203,7 +239,7 @@ describe('demand-shift and find-repeat-ideas', () => {
       expect(c.says).toContain(`now asked by ${c.peopleNow} ${c.peopleNow === 1 ? 'person' : 'people'}, up from place ${c.placeFrom} to place ${c.placeTo}`);
       // "+" never appears, and "found" appears only for the number this Recover added
       expect(c.says).not.toMatch(/\+\d/);
-      if (c.peopleAdded) expect(c.says).toContain(`this Recover found ${c.peopleAdded} of them`);
+      if (c.peopleAdded) expect(c.says).toContain(`${c.peopleAdded} of them found through its requests`);
       expect(c.peopleAdded).toBeLessThanOrEqual(c.peopleNow);
     }
   });

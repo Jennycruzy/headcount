@@ -47,6 +47,22 @@ describe('the real sample backlog through the engine', () => {
     expect(counts.ideas.find((i) => i.source === 'JRACLOUD-87269')).toMatchObject({ votes: 130, votesNotCounted: 112, people: 29, closed: 4 });
   });
 
+  it('gives the agent and the weekly page the same totals, places and waiting requests as the Map', async () => {
+    const { ranking, biggestClimbs, topChanges, closedCounts } = await import('../static/headcount-ui/src/model.ts');
+    const ui = read('static/headcount-ui/src/generated/sample-ui.json');
+    const source = new Map((await t.store.list('sample_map')).map((e) => [e.value.jira, e.id]));
+    const r = await t.engine.actions.demandShift({ days: '7' }, {});
+    expect(r.stillUnmatched).toBe(ui.incoming.length);
+    expect(r.lastRecover.requestsCounted).toBe(closedCounts(ui.ideas).all);
+    expect(r.lastRecover.peopleFound).toBe(ui.ideas.reduce((n, i) => n + i.people - i.own, 0));
+    const said = (list) => list.map((c) => [source.get(c.idea), c.placeFrom, c.placeTo, c.peopleNow]);
+    const shown = (list) => list.map((c) => [c.idea.k, c.was, c.rank, c.idea.people]);
+    expect(ranking(ui.ideas, 'people', true)).toHaveLength(302);
+    expect(said(r.lastRecover.climbers)).toEqual(shown(biggestClimbs(ui.ideas, 5)));
+    expect(said(r.lastRecover.newInTop10)).toEqual(shown(topChanges(ui.ideas).entered));
+    expect(said(r.lastRecover.newInTop10)).toEqual([['JRACLOUD-66760', 17, 9, 261]]);
+  });
+
   it('reports the closed chain that never reaches an open idea', async () => {
     const [run] = (await t.store.list('recover_run')).map((r) => r.value);
     expect(run.deadEnds).toHaveLength(2);
