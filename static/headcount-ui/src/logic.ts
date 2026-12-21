@@ -1,13 +1,13 @@
 // Small decisions the screens make, kept out of the components so they can be tested on their own.
 
-export type MacroContext = { type?: string; isConfiguring?: boolean; config?: Record<string, unknown> | null; project?: { key?: string } };
+export type MacroContext = { type?: string; macro?: { isConfiguring?: boolean; isInserting?: boolean } | null; isConfiguring?: boolean; config?: Record<string, unknown> | null; project?: { key?: string } };
 
-/** What a Confluence macro shows: the settings modal, or the table with the project and row count it was given. */
+/** What a Confluence macro shows: the settings modal (Confluence sets `macro.isConfiguring`), or the table with the project and row count it was given. */
 export function macroView(ext: MacroContext): { mode: 'config' | 'table'; project: string; limit: number } {
   const cfg = ext.config || {};
   const project = typeof cfg.project === 'string' ? cfg.project.trim().toUpperCase() : '';
   const n = Math.floor(Number(cfg.count));
-  return { mode: ext.isConfiguring ? 'config' : 'table', project, limit: Number.isFinite(n) && n >= 1 ? Math.min(25, n) : 10 };
+  return { mode: ext.macro?.isConfiguring || ext.isConfiguring ? 'config' : 'table', project, limit: Number.isFinite(n) && n >= 1 ? Math.min(25, n) : 10 };
 }
 
 /** A project key as Jira writes it: capital letters and digits, starting with a letter. Empty is allowed (use the only project). */

@@ -39,14 +39,25 @@ function MacroSettings({ initial }: { initial: Record<string, unknown> }) {
   const [count, setCount] = useState(String(initial.count ?? '10'));
   const key = project.trim().toUpperCase();
   const ok = validProjectKey(key);
+  // With counts in more than one project the table needs to be told which, so the box lists them.
+  const [choices, setChoices] = useState<string[]>([]);
+  useEffect(() => {
+    call<Top>('topDemand', { project: '' }).then((r) => { const found = (r as unknown as { projects?: string[] }).projects; if (!r.ok && Array.isArray(found)) setChoices(found); }).catch(() => {});
+  }, []);
   return (
     <form className="card" style={{ margin: 8 }} onSubmit={(e) => { e.preventDefault(); if (ok) void view.submit({ config: { project: key, count: String(rowCount(count)) } }); }}>
       <label htmlFor="macro-project" style={{ display: 'block', fontWeight: 600, marginBottom: 4 }}>Jira project key</label>
-      <input id="macro-project" className="input" value={project} onChange={(e) => setProject(e.target.value)} placeholder="Leave empty for the only project" aria-invalid={!ok} style={{ width: 260 }} />
+      <input id="macro-project" className="input" value={project} onChange={(e) => setProject(e.target.value)} placeholder={choices.length ? `For example ${choices[0]}` : 'Leave empty for the only project'} aria-invalid={!ok} autoFocus style={{ width: 260 }} />
+      {choices.length > 0 && (
+        <div role="group" aria-label="Projects with counts" style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center', marginTop: 8 }}>
+          <span className="muted">Counted projects:</span>
+          {choices.map((c) => <button key={c} type="button" className="btn" aria-pressed={key === c} onClick={() => setProject(c)}>{c}</button>)}
+        </div>
+      )}
       {!ok && <p role="alert" style={{ color: 'var(--ds-text-danger, #ae2e24)' }}>A project key is capital letters and numbers, for example HC.</p>}
       <label htmlFor="macro-count" style={{ display: 'block', fontWeight: 600, margin: '12px 0 4px' }}>Rows to show (1 to 25)</label>
       <input id="macro-count" className="input" value={count} onChange={(e) => setCount(e.target.value)} inputMode="numeric" style={{ width: 80 }} />
-      <div style={{ marginTop: 12 }}><button className="btn primary" type="submit" disabled={!ok}>Save</button></div>
+      <div style={{ marginTop: 12 }}><button className="btn primary" type="submit" disabled={!ok || (!key && choices.length > 1)}>Save</button></div>
     </form>
   );
 }

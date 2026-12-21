@@ -11,12 +11,12 @@ export const rovo = {
 export const router = { open: async (url: string) => { (window as unknown as { opened?: string }).opened = url; } };
 export const view = {
   theme: { enable: async () => {} },
-  submit: async () => {},
+  submit: async (payload: unknown) => { (window as unknown as { submitted?: unknown }).submitted = payload; },
   getContext: async () => {
     const screen = new URLSearchParams(location.search).get('screen');
     if (screen === 'admin') return { extension: { type: 'jira:adminPage' } };
     if (screen === 'macro') return { extension: { type: 'macro', config: { project: 'DEMO', count: '8' } } };
-    if (screen === 'macro-config') return { extension: { type: 'macro', isConfiguring: true, config: { project: 'DEMO', count: '8' } } };
+    if (screen === 'macro-config') return { extension: { type: 'macro', macro: { isConfiguring: true, isInserting: true }, config: new URLSearchParams(location.search).has('many') ? null : { project: 'DEMO', count: '8' } } };
     const issue = new URLSearchParams(location.search).get('panel');
     return issue ? { extension: { type: 'jira:issueContext', issue: { key: issue }, project: { key: 'DEMO' } } } : { extension: { type: 'jira:projectPage', project: { key: 'DEMO' } } };
   },

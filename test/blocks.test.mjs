@@ -180,7 +180,9 @@ describe('screen choices', () => {
     expect(macroView({ config: {} })).toEqual({ mode: 'table', project: '', limit: 10 });
     expect(macroView({})).toEqual({ mode: 'table', project: '', limit: 10 });
     expect(macroView({ config: { project: 7, count: '99' } })).toEqual({ mode: 'table', project: '', limit: 25 });
-    expect(macroView({ isConfiguring: true, config: { count: 'abc' } })).toEqual({ mode: 'config', project: '', limit: 10 });
+    expect(macroView({ macro: { isConfiguring: true, isInserting: true }, config: { count: 'abc' } })).toEqual({ mode: 'config', project: '', limit: 10 });
+    expect(macroView({ macro: { isConfiguring: false }, config: { project: 'hd' } })).toEqual({ mode: 'table', project: 'HD', limit: 10 });
+    expect(macroView({ macro: null, config: null }).mode).toBe('table');
   });
   it('accepts a project key only as Jira writes it, or nothing', () => {
     for (const ok of ['', 'HC', 'JRACLOUD', 'A1', 'AB_2']) expect(validProjectKey(ok), ok).toBe(true);

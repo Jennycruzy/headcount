@@ -131,6 +131,8 @@ p { margin: 0; }
 .stat a, .stat button.link { color: inherit; }
 button.link { background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; text-underline-offset: 3px; }
 
+.btn[aria-pressed="true"] { background: var(--ds-background-selected, #e9f2ff); color: var(--ds-text-selected, #0c66e4); }
+
 /* What Recover found, on the map */
 .payoff { position: absolute; z-index: 2; right: 16px; bottom: 64px; width: min(500px, calc(100% - 200px)); padding: 16px 20px 18px; color: var(--hc-text); background: #121826f2; border: 1px solid #ffd27a66; border-radius: 6px; box-shadow: 0 12px 40px #000a; }
 .payoff.enter { animation: payoff-in 320ms var(--ease) both; }
