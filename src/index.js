@@ -11,7 +11,7 @@ const { createJira } = require('./engine/jira');
 const { createStore } = require('./engine/store');
 const { createGraph } = require('./engine/graph');
 const { createConfluence } = require('./engine/weekly');
-const { peopleAskingValues } = require('./engine/field');
+const { peopleAskingValues, askingFieldType } = require('./engine/field');
 const { reportPersonalData } = require('./engine/privacy');
 const snapshot = require('../app/sample/snapshot.json');
 const vectors = require('../app/sample/vectors.json');
@@ -35,12 +35,15 @@ function sampleIndex() {
 
 const teamworkGraph = createGraph({ graph: require('@forge/teamwork-graph').graph, kv: kvs });
 
+// The type Jira gives this app's own "People asking" field, which differs between environments. One lookup per instance.
+const asking = { id: null, custom: () => askingFieldType(api.getAppContext()) };
+
 const engine = createEngine({
   graph: teamworkGraph,
   confluence: createConfluence((r, init) => api.asApp().requestConfluence(r, init), route),
   // Resolvers have 25 s, so they wait at most 8 s in total on a 429 or 503; queue jobs have 300 s.
-  jira: createJira((r, init) => api.asApp().requestJira(r, init), route, { maxWaitMs: 8000 }),
-  jobJira: createJira((r, init) => api.asApp().requestJira(r, init), route),
+  jira: createJira((r, init) => api.asApp().requestJira(r, init), route, { maxWaitMs: 8000, asking }),
+  jobJira: createJira((r, init) => api.asApp().requestJira(r, init), route, { asking }),
   userJira: createJira((r, init) => api.asUser().requestJira(r, init), route, { maxWaitMs: 8000 }),
   store: createStore(kvs, WhereConditions),
   queue: new Queue({ key: 'headcount-index' }),

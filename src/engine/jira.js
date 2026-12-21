@@ -140,6 +140,32 @@ function createJira(request, route, options = {}) {
     },
 
     /**
+     * The id of the app's own "People asking" field on this site, or null when the site does not have it.
+     * `options.asking` is `{ custom: () => string }`: the field type Jira gives this app in this environment.
+     */
+    async askingField() {
+      const asking = options.asking;
+      if (!asking) return null;
+      if (!asking.id) {
+        const custom = asking.custom();
+        const found = (await readJson(await call(route`/rest/api/3/field`))).find((f) => f.schema && f.schema.custom === custom);
+        asking.id = found ? found.id : null;
+      }
+      return asking.id;
+    },
+
+    /** Writes the "People asking" field, so lists and exports have the number without anyone opening the idea. */
+    async setAsking(fieldId, values) {
+      for (let i = 0; i < values.length; i += 100) {
+        const updates = values.slice(i, i + 100).map((v) => ({ issueIds: [Number(v.id)], value: v.people }));
+        await call(route`/rest/api/3/app/field/${fieldId}/value?generateChangelog=false`, { method: 'PUT', headers: JSON_HEADERS, body: JSON.stringify({ updates }) });
+      }
+    },
+    async issueId(issue) {
+      return (await readJson(await call(route`/rest/api/3/issue/${issue}?fields=summary`))).id;
+    },
+
+    /**
      * Moves an issue to a status in the "done" category. Returns the transition used, or null when already done.
      * `cache` (an object the caller keeps for one project and issue type) remembers the transition that worked, so the
      * next issue is closed with one call instead of two.

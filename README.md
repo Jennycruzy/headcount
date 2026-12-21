@@ -30,7 +30,7 @@ The Demand Map is a night map of ideas: each idea is a lamp, sized by the people
 - **MCP server**: `which-idea`, `who-is-asking` and `demand-shift`, read only, for an IDE or another agent.
 - **Teamwork Graph**: Recover and every approval publish each idea and the requests counted toward it, tied to the Jira issues, so other Atlassian tools can read who asked for what.
 - **Weekly page**: "Demand this week" in the Confluence space you pick in Settings, in plain text.
-- **Search by demand**: Recover writes each idea's count where Jira can search it. `headcountPeople > 10 ORDER BY headcountPeople DESC` sorts any backlog by the people asking; Settings shows it with a Copy button. A read-only **People asking** field shows the same number on the issue and in list views.
+- **Search by demand**: Recover writes each idea's count where Jira can search it. `headcountPeople > 10 ORDER BY headcountPeople DESC` sorts any backlog by the people asking; Settings shows it with a Copy button. A read-only **People asking** field shows the same number: add it as a column in a list, or to the work type's screen to see it on each idea.
 - **Top demand macro** for Confluence: a live table of the ideas with the most people asking, for the Jira project you choose in the macro settings.
 - **Admin page** in Jira administration: where Headcount is set up, whether the Teamwork Graph is connected, the weekly page of each project and the search help.
 - **How we know**: the measured tables below, plus a box where you can try your own request.

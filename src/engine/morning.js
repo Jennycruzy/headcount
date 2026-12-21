@@ -88,8 +88,17 @@ async function loadRecord(store, jira, ideaKey, now, config = null) {
   return found;
 }
 
+/** The "People asking" field of one idea. Jira fills it again when the idea is opened, so a miss here is not an error. */
+async function writeAskingOf(jira, record) {
+  try {
+    const fieldId = await jira.askingField();
+    if (fieldId) await jira.setAsking(fieldId, [{ id: await jira.issueId(record.idea), people: record.people.length }]);
+  } catch (e) { console.warn(`People asking field not written: ${e.message}`); }
+}
+
 async function writeCountProperty(jira, record) {
   const value = toProperty(record);
+  await writeAskingOf(jira, record);
   try {
     await jira.setProperty(record.idea, 'headcount', value);
     const back = await jira.getProperty(record.idea, 'headcount');

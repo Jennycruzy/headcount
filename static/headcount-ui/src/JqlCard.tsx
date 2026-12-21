@@ -15,7 +15,7 @@ export function JqlCard({ jql }: { jql: string }) {
         <button className="btn" onClick={copy}>Copy</button>
         <span role="status" className="muted">{copied === 'yes' ? 'Copied.' : copied === 'no' ? 'Select the text and copy it by hand.' : ''}</span>
       </div>
-      <p className="muted" style={{ marginTop: 8 }}>The field People asking shows the same number on each idea and in list views.</p>
+      <p className="muted" style={{ marginTop: 8 }}>The field People asking shows the same number: add it as a column in a list, or to the work type's screen to see it on each idea.</p>
     </div>
   );
 }

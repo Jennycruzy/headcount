@@ -25,6 +25,9 @@ async function peopleAskingValues(arg, getProperty) {
   });
 }
 
+/** The field type Jira gives this app's field: it names the app and the environment, so another install's field never matches. */
+const askingFieldType = ({ appAri, environmentAri }) => `ari:cloud:ecosystem::extension/${appAri.appId}/${environmentAri.environmentId}/static/people-asking`;
+
 /** The top ideas by people for a project, for the Confluence macro. Pure over the stored counts. */
 function rankTop({ records, titleOf, project, limit = 10 }) {
   const asked = Math.floor(Number(limit));
@@ -36,4 +39,4 @@ function rankTop({ records, titleOf, project, limit = 10 }) {
   return { total: rows.length, rows: rows.slice(0, n) };
 }
 
-module.exports = { PROPERTY, DEMAND_JQL, JQL_ALIAS, peopleAskingValues, rankTop };
+module.exports = { PROPERTY, DEMAND_JQL, JQL_ALIAS, peopleAskingValues, askingFieldType, rankTop };

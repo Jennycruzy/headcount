@@ -135,6 +135,18 @@ function createFakeJira(options = {}) {
       issue.fields.comment.comments.push(comment);
       return response(201, comment);
     }
+    if (path === '/rest/api/3/field' && method === 'GET') return response(200, [{ id: 'summary', name: 'Summary' }, ...(options.fields || [])]);
+    if ((m = /^\/rest\/api\/3\/app\/field\/([^/]+)\/value\?generateChangelog=false$/.exec(path)) && method === 'PUT') {
+      const id = decodeURIComponent(m[1]);
+      if (!(options.fields || []).some((f) => f.id === id)) return response(404, {});
+      for (const u of body.updates) for (const n of u.issueIds) {
+        if (typeof n !== 'number') return response(400, {});
+        const issue = [...issues.values()].find((i) => i.key.replace(/\D/g, '') === String(n));
+        if (!issue) return response(400, {});
+        issue.fields[id] = u.value;
+      }
+      return response(204);
+    }
     if ((m = /^\/rest\/api\/3\/issue\/([^/]+)\/properties\/([^/]+)$/.exec(path))) {
       const issue = issues.get(decodeURIComponent(m[1]));
       const name = decodeURIComponent(m[2]);
