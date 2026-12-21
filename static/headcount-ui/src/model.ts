@@ -48,6 +48,17 @@ export function topChanges(ideas: Idea[], n = 10) {
   };
 }
 
+/** Why an idea grew, for the panel shown after Recover: the people found, where they were, and the closed request with the most votes. */
+export function whyItGrew(idea: Idea) {
+  const closed = [...idea.reqs].sort((a, b) => b.v - a.v || a.d.localeCompare(b.d));
+  const biggest = closed[0];
+  return {
+    found: idea.people - idea.own,
+    closed: closed.length,
+    biggest: biggest ? { key: biggest.k, title: biggest.t, year: biggest.d.slice(0, 4), votes: biggest.v } : null,
+  };
+}
+
 /** Closed requests by how they reach an idea. A request that reaches two ideas is counted once. */
 export function closedCounts(ideas: Idea[]) {
   const direct = new Set<string>(); const chain = new Set<string>();

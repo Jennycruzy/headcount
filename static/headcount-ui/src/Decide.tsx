@@ -45,8 +45,8 @@ export function DecideActions({ project, ideaKey, counts, waiting, onWhoAsked, o
   return (
     <>
       <div className="actions">
-        <button className="btn primary" onClick={onWhoAsked}>See who asked</button>
-        <button className="btn" onClick={write} disabled={off} aria-busy={busy === 'page'}>{busy === 'page' ? 'Writing the page…' : 'Write this week\'s page'}</button>
+        <button className="btn primary" onClick={write} disabled={off} aria-busy={busy === 'page'}>{busy === 'page' ? 'Writing the page…' : 'Write this week\'s page'}</button>
+        <button className="btn" onClick={onWhoAsked}>See who asked</button>
         <button className="btn" onClick={ask} disabled={off} aria-busy={busy === 'rovo'}>{busy === 'rovo' ? 'Opening Rovo…' : 'Ask Rovo'}</button>
         <button className="btn" onClick={onOpenQueue}>{waiting ? `Match ${waiting} waiting requests` : 'Open the Morning queue'}</button>
       </div>

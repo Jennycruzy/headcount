@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
-const { valueOf, ranking, biggestClimbs, topChanges, closedCounts, foundLine, plural, initials, bornOf, dateAt, T0, T1 } = await import('../static/headcount-ui/src/model.ts');
+const { valueOf, ranking, biggestClimbs, topChanges, closedCounts, foundLine, plural, whyItGrew, initials, bornOf, dateAt, T0, T1 } = await import('../static/headcount-ui/src/model.ts');
 const { queueKey, queueCounts, CONFIDENCE_WORD } = await import('../static/headcount-ui/src/logic.ts');
 const { smallProject, MIN_IDEAS, MIN_LINKS, chooseDefaults, quoteJql, ideaJql } = require('../src/engine/config.js');
 const { layoutPoints, layoutClusters } = require('../src/engine/layout.js');
@@ -216,5 +216,22 @@ describe('the map layout inputs', () => {
     expect(clusters.length).toBeLessThanOrEqual(2);
     expect(clusters.reduce((a, c) => a + c.n, 0)).toBe(texts.length);
     for (const c of clusters) expect(c.label.length).toBeGreaterThan(0);
+  });
+});
+
+describe('why an idea grew', () => {
+  const idea = (reqs, own = 3, people = 8) => ({ own, people, reqs });
+  it('names the people found and the closed request that still holds the most votes', () => {
+    const w = whyItGrew(idea([{ k: 'A-1', t: 'Small', d: '2016-08-25', v: 1 }, { k: 'A-2', t: 'Big', d: '2003-11-18', v: 921 }]));
+    expect(w).toEqual({ found: 5, closed: 2, biggest: { key: 'A-2', title: 'Big', year: '2003', votes: 921 } });
+  });
+  it('takes the older request when the votes are level, and says nothing when there is none', () => {
+    expect(whyItGrew(idea([{ k: 'B', t: 'b', d: '2020-01-01', v: 0 }, { k: 'A', t: 'a', d: '2010-01-01', v: 0 }])).biggest.key).toBe('A');
+    expect(whyItGrew(idea([])).biggest).toBeNull();
+  });
+  it('leaves the order of the idea\'s requests alone', () => {
+    const reqs = [{ k: 'A', t: 'a', d: '2010-01-01', v: 0 }, { k: 'B', t: 'b', d: '2011-01-01', v: 5 }];
+    whyItGrew(idea(reqs));
+    expect(reqs.map((r) => r.k)).toEqual(['A', 'B']);
   });
 });

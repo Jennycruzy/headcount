@@ -4,6 +4,7 @@ import { DemandMap, MapDot, MapIdea, MapMark, Lane } from './DemandMap';
 import { DecideActions } from './Decide';
 import { countsState, whyRecover } from './decide';
 import { IdeaDrawer, Drawer } from './Evidence';
+import { Payoff } from './Payoff';
 import { Dataset, SOURCE, T1, Unit, biggestClimbs, bornOf, closedCounts, dateAt, plural, ranking, topChanges, valueOf } from './model';
 
 const ROW = 40;
@@ -73,14 +74,19 @@ export function MapScreen({ data: DATA, load, counts, jiraKey, project, onOpenQu
   const top = useMemo(() => topChanges(DATA.ideas), [DATA]);
   const exampleIdx = useMemo(() => (DATA.example ? DATA.ideas.findIndex((i) => i.k === DATA.example) : -1), [DATA]);
   const example = exampleIdx >= 0 ? DATA.ideas[exampleIdx] : null;
-  const marks: MapMark[] = useMemo(() => (recovered && example ? [{ idx: exampleIdx, text: `Example: ${example.k}, ${plural(example.people, 'person', 'people')}` }] : []), [recovered, example, exampleIdx]);
+  const [payoffHidden, setPayoffHidden] = useState(false);
+  // The example label would compete with the result panel, so it waits until the panel is closed.
+  const marks: MapMark[] = useMemo(() => (recovered && payoffHidden && example ? [{ idx: exampleIdx, text: `Example: ${example.k}, ${plural(example.people, 'person', 'people')}` }] : []), [recovered, payoffHidden, example, exampleIdx]);
   const [focus, setFocus] = useState<string | null>(null);
+  const lead = top.entered[0] ?? top.climbed[0] ?? climbs[0] ?? null;
+  const decideEl = useRef<HTMLElement>(null);
   const rowsEl = useRef<HTMLDivElement>(null);
 
   const loadShare = load && load.state !== 'none' ? Math.min(1, (load.created ?? 0) / Math.max(1, load.total)) : 1;
 
   const startRecover = useCallback(async () => {
     pressedRecover.current = true;
+    setPayoffHidden(false);
     setPlaying(false); setNow(1); // counts are for today, so leave the time-lapse first
     setBanner(null);
     if (reduced) setRecover(1);
@@ -101,7 +107,6 @@ export function MapScreen({ data: DATA, load, counts, jiraKey, project, onOpenQu
   useEffect(() => () => cancelAnimationFrame(raf.current), []);
   // When Recover finishes, keep the top of the list in view and mark the idea that entered it.
   useEffect(() => {
-    const lead = top.entered[0] ?? top.climbed[0] ?? climbs[0];
     if (!done || !pressedRecover.current || !lead || unit !== 'people') return;
     const key = lead.idea.k;
     setFocus(key);
@@ -160,13 +165,18 @@ export function MapScreen({ data: DATA, load, counts, jiraKey, project, onOpenQu
               : <button className={`dark-btn lamp${recover > 0 ? ' busy' : ''}`} onClick={startRecover} disabled={recover > 0 && recover < 1} aria-busy={recover > 0}>{recover > 0 ? 'Recovering…' : 'Recover'}</button>}
             {recover === 0 && <span className="why">{whyRecover(added.requests)}</span>}
             {done && <button className="dark-btn" onClick={startRecover} disabled={writing}>{writing ? 'Counting…' : 'Count again'}</button>}
-            {done && example && <button className="dark-btn" onClick={() => setOpen(example.k)}>See the example</button>}
+            {done && payoffHidden && lead && unit === 'people' && <button className="dark-btn" onClick={() => setPayoffHidden(false)}>Show what changed</button>}
             <div className="seg" role="group" aria-label="Count by">
               <button aria-pressed={unit === 'people'} onClick={() => setUnit('people')}>People</button>
               <button aria-pressed={unit === 'votes'} onClick={() => setUnit('votes')}>Votes</button>
             </div>
             <span className="legend"><span className="sizes" aria-hidden="true">{[10, 50, 200].map((n) => <i key={n} style={{ width: Math.min(16, Math.max(4, 3 + Math.sqrt(n) * 0.9)), height: Math.min(16, Math.max(4, 3 + Math.sqrt(n) * 0.9)) }} />)}</span>{unit === 'people' ? 'Size shows people: 10, 50, 200' : 'Bigger lamp, more votes'}</span>
           </div>
+          {done && lead && unit === 'people' && now >= 1 && !payoffHidden && (
+            <Payoff lead={lead} isNew={top.entered.length > 0} sample={DATA.sample} reduced={reduced} animate={pressedRecover.current}
+              onWhoAsked={() => setOpen(lead.idea.k)} onClose={() => setPayoffHidden(true)}
+              onShare={() => decideEl.current?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' })} />
+          )}
           <div className="hud">
             <label className="range">
               <button className="dark-btn" onClick={() => setPlaying((p) => !p)} disabled={reduced} aria-label={playing ? 'Pause the time-lapse' : 'Play the time-lapse'}>{playing ? 'Pause' : 'Play'}</button>
@@ -205,7 +215,7 @@ export function MapScreen({ data: DATA, load, counts, jiraKey, project, onOpenQu
       </div>
 
       {done && (top.entered.length > 0 || top.climbed.length > 0) && (
-        <section className="card decide" aria-label="What changed in your top 10">
+        <section className="card decide" ref={decideEl} aria-label="What changed in your top 10">
           <h3>What changed in your top 10</h3>
           <ul>
             {top.entered.map((c) => (

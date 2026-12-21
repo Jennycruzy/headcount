@@ -131,6 +131,25 @@ p { margin: 0; }
 .stat a, .stat button.link { color: inherit; }
 button.link { background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; text-underline-offset: 3px; }
 
+/* What Recover found, on the map */
+.payoff { position: absolute; z-index: 2; right: 16px; bottom: 64px; width: min(500px, calc(100% - 200px)); padding: 16px 20px 18px; color: var(--hc-text); background: #121826f2; border: 1px solid #ffd27a66; border-radius: 6px; box-shadow: 0 12px 40px #000a; }
+.payoff.enter { animation: payoff-in 320ms var(--ease) both; }
+@keyframes payoff-in { from { opacity: 0; transform: translateY(12px); } }
+.payoff .kick { margin: 0; font-size: 12px; font-weight: 600; color: var(--hc-lamp); }
+.payoff h3 { margin: 2px 32px 0 0; color: var(--hc-text); font-size: 17px; line-height: 22px; text-wrap: balance; }
+.payoff .big { display: flex; align-items: baseline; gap: 10px; margin: 8px 0 6px; font-variant-numeric: tabular-nums; }
+.payoff .from { font-size: 28px; line-height: 48px; color: var(--hc-muted); }
+.payoff .to-arrow { font-size: 22px; color: var(--hc-muted); }
+.payoff .big > b { min-width: 3ch; font-size: 48px; line-height: 48px; letter-spacing: -0.02em; color: var(--hc-lamp); }
+.payoff .unit { font-size: 15px; }
+.payoff .place { margin-left: auto; font-size: 18px; color: var(--hc-muted); white-space: nowrap; }
+.payoff .place b { color: var(--hc-text); }
+.payoff .why-grew { margin: 0; font-size: 13px; line-height: 19px; }
+.payoff .why-grew a { color: var(--hc-closed); }
+.payoff .do { display: flex; gap: 8px; margin-top: 12px; }
+.payoff .x { position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; border: 0; border-radius: 3px; background: transparent; color: var(--hc-muted); font-size: 20px; line-height: 1; cursor: pointer; }
+.payoff .x:hover { background: #1a2236; color: var(--hc-text); }
+
 /* Biggest climbs */
 .decide { margin-top: 12px; padding: 12px 16px; }
 .decide ul { list-style: none; margin: 8px 0 12px; padding: 0; display: grid; gap: 6px; }
@@ -216,6 +235,7 @@ table.data th { font-weight: 600; color: var(--ds-text-subtle, #44546f); font-si
   .bar { grid-template-columns: 120px minmax(0, 1fr) 48px; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .payoff.enter { animation: none; }
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
 }
 
