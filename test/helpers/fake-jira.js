@@ -76,7 +76,11 @@ function createFakeJira(options = {}) {
     const typeNames = typeIn ? typeIn[1].split(',').map((x) => x.trim().replace(/^"|"$/g, '').replace(/\\(.)/g, '$1')) : null;
     const typeEq = /issuetype = "((?:[^"\\]|\\.)*)"/.exec(jql);
     const orLabel = /labels = "headcount-idea" OR issuetype in/.test(jql);
+    const counted = /headcountPeople >= (\d+)/.exec(jql);
+    const notIn = /project not in \(([^)]*)\)/.exec(jql);
     return (issue) => {
+      if (counted && !(issue.props.headcount && issue.props.headcount.people >= Number(counted[1]))) return false;
+      if (notIn && notIn[1].split(',').map((x) => x.trim().replace(/"/g, '')).includes(issue.project)) return false;
       if (set && !set.includes(issue.project)) return false;
       if (keyIn && !keyIn[1].split(',').map((x) => x.trim().replace(/"/g, '')).includes(issue.key)) return false;
       if (keyEq && issue.key !== keyEq[1]) return false;
@@ -102,7 +106,10 @@ function createFakeJira(options = {}) {
     }
     if (path === '/rest/api/3/search/jql' && method === 'POST') {
       const match = evaluate(body.jql);
+      const named = /project = "([^"]+)"/.exec(body.jql);
+      if (named && !projects.has(named[1])) return response(400, { errorMessages: [`The value '${named[1]}' does not exist for the field 'project'.`] });
       const all = [...issues.values()].filter(match);
+      if (/ORDER BY headcountPeople DESC/.test(body.jql)) all.sort((a, b) => b.props.headcount.people - a.props.headcount.people);
       const start = body.nextPageToken ? Number(body.nextPageToken) : 0;
       const size = body.maxResults || 50;
       const page = all.slice(start, start + size).map((i) => {

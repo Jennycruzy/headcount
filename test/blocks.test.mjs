@@ -5,7 +5,9 @@ const require = createRequire(import.meta.url);
 const yaml = require('yaml');
 const { tinySnapshot, tinyVectors, fakeEmbedder } = require('./helpers/fixtures.js');
 const { harness } = require('./helpers/harness.js');
-const { peopleAskingValues, peopleStatus, rankTop, DEMAND_JQL, JQL_ALIAS } = require('../src/engine/field.js');
+const { createEngine } = require('../src/engine/engine.js');
+const { createMemoryStore } = require('../src/engine/store.js');
+const { peopleAskingValues, peopleStatus, topIdeas, DEMAND_JQL, JQL_ALIAS } = require('../src/engine/field.js');
 const { toProperty } = require('../src/engine/counting.js');
 const { macroView, validProjectKey, rowCount, screenFor, tableNote, adminLine } = await import('../static/headcount-ui/src/logic.ts');
 
@@ -68,22 +70,29 @@ describe('the People asking field', () => {
 });
 
 describe('the top demand table', () => {
-  const rec = (idea, n, closed = 0, linked = 0) => ({ idea, people: Array.from({ length: n }, (_, i) => `p${i}`), closedRequests: closed, linkedRequests: linked });
-  const titleOf = (k) => `Title ${k}`;
-  it('ranks by people, then requests, then key, for the named project only', () => {
-    const records = [rec('HC-2', 5, 1), rec('HC-10', 5, 1), rec('HC-3', 9), rec('HC-4', 5, 3), rec('OTHER-1', 99), rec('HC2-1', 99)];
-    const { rows, total } = rankTop({ records, titleOf, project: 'HC' });
+  const counted = (key, people, closed = 0, linked = 0) => ({ key, fields: { summary: `Title ${key}` }, properties: { headcount: { people, sources: { idea: 0, closed_requests: closed, linked_requests: linked } } } });
+  const reader = (issues, extra = {}) => ({ search: async () => ({ issues, truncated: false }), count: async () => { throw new Error('not needed'); }, ...extra });
+  it('ranks by people, then requests, then key', async () => {
+    const issues = [counted('HC-2', 5, 1), counted('HC-10', 5, 1), counted('HC-3', 9), counted('HC-4', 5, 2, 1)];
+    const { rows, total } = await topIdeas({ jira: reader(issues), project: 'HC' });
     expect(rows.map((r) => r.key)).toEqual(['HC-3', 'HC-4', 'HC-2', 'HC-10']);
     expect(total).toBe(4);
     expect(rows[1]).toEqual({ key: 'HC-4', title: 'Title HC-4', people: 5, requests: 3 });
   });
-  it('limits rows to 1..25, defaulting to 10 for anything that is not a number', () => {
-    const records = Array.from({ length: 40 }, (_, i) => rec(`HC-${i + 1}`, i + 1));
-    const n = (limit) => rankTop({ records, titleOf, project: 'HC', limit }).rows.length;
-    expect([n(undefined), n('abc'), n(0), n(-3), n(3), n('7'), n(500), n(2.9)]).toEqual([10, 10, 10, 10, 3, 7, 25, 2]);
+  it('limits rows to 1..25, defaulting to 10 for anything that is not a number', async () => {
+    const jira = reader(Array.from({ length: 40 }, (_, i) => counted(`HC-${i + 1}`, i + 1)));
+    const seen = [];
+    for (const limit of [undefined, 'abc', 0, -3, 3, '7', 500, 2.9]) seen.push((await topIdeas({ jira, project: 'HC', limit })).rows.length);
+    expect(seen).toEqual([10, 10, 10, 10, 3, 7, 25, 2]);
   });
-  it('skips broken records and says nothing for a project with none', () => {
-    expect(rankTop({ records: [null, {}, { idea: 'HC-1' }, { idea: 'HC-2', people: 'x' }], titleOf, project: 'HC' })).toEqual({ total: 0, rows: [] });
+  it('skips broken counts and is empty for a project with none', async () => {
+    const issues = [{ key: 'HC-1', fields: { summary: 'a' } }, { key: 'HC-2', fields: { summary: 'b' }, properties: { headcount: { people: 'x' } } }];
+    expect(await topIdeas({ jira: reader(issues), project: 'HC' })).toEqual({ total: 0, rows: [] });
+  });
+  it('reads one page of a big backlog and takes the total from Jira', async () => {
+    const jira = reader(Array.from({ length: 100 }, (_, i) => counted(`HC-${i + 1}`, 500 - i)), { count: async () => 4321 });
+    const all = jira.search; jira.search = async (q) => { expect(q.limit).toBe(100); return { ...(await all(q)), truncated: true }; };
+    expect(await topIdeas({ jira, project: 'HC' })).toMatchObject({ total: 4321 });
   });
 });
 
@@ -99,7 +108,7 @@ describe('the macro and the admin page through the engine', () => {
   it('lists the counted ideas of the project with their titles, from any page', async () => {
     const t = await ready();
     const r = await t.engine.resolvers.topDemand({ limit: '2' }, {});
-    expect(r).toMatchObject({ ok: true, project: 'HC', mode: 'sample' });
+    expect(r).toMatchObject({ ok: true, project: 'HC' });
     expect(r.rows).toHaveLength(2);
     expect(r.rows[0].people).toBeGreaterThanOrEqual(r.rows[1].people);
     expect(r.rows[0].title).toEqual(expect.any(String));
@@ -108,12 +117,27 @@ describe('the macro and the admin page through the engine', () => {
   it('accepts the project in lower case and says when nothing is counted there', async () => {
     const t = await ready();
     expect(await t.engine.resolvers.topDemand({ project: 'hc' }, {})).toMatchObject({ ok: true, project: 'HC' });
-    expect(await t.engine.resolvers.topDemand({ project: 'NOPE' }, {})).toMatchObject({ ok: false, code: 'H004' });
+    expect(await t.engine.resolvers.topDemand({ project: 'NOPE' }, {})).toMatchObject({ ok: false, code: 'unread-project' });
+    expect(await t.engine.resolvers.topDemand({ project: 'HC" OR key = "X-1' }, {})).toMatchObject({ ok: false, code: 'unread-project' });
   });
   it('says what to do when Headcount has never been set up', async () => {
     const snapshot = tinySnapshot();
     const t = harness({ snapshot, vectors: tinyVectors(snapshot), embedder: fakeEmbedder });
-    expect(await t.engine.resolvers.topDemand({}, {})).toMatchObject({ ok: false, code: 'H004' });
+    expect(await t.engine.resolvers.topDemand({}, {})).toMatchObject({ ok: false, code: 'not-counted' });
+  });
+  it('draws the same table in Confluence, where the app has its own empty storage', async () => {
+    const t = await ready();
+    const here = await t.engine.resolvers.topDemand({ project: 'HC' }, {});
+    expect(here.rows.length).toBeGreaterThan(0);
+    const confluence = createEngine({ jira: t.jira, store: createMemoryStore(), queue: t.queue, embedder: async () => fakeEmbedder, snapshot: tinySnapshot(), vectors: tinyVectors(tinySnapshot()) });
+    expect(await confluence.resolvers.topDemand({ project: 'HC' }, {})).toEqual(here);
+    expect(await confluence.resolvers.topDemand({}, {})).toEqual(here);
+  });
+  it('names the projects to choose from when more than one is counted', async () => {
+    const t = await ready();
+    const other = t.fake.addIssue('ZZ', { summary: 'Another idea', issuetype: 'Task' });
+    other.props.headcount = { people: 1, sources: {} };
+    expect(await t.engine.resolvers.topDemand({}, {})).toMatchObject({ ok: false, code: 'which-project', projects: ['HC', 'ZZ'] });
   });
   it('gives the admin the projects, the graph state and the JQL, and the project Settings the same JQL', async () => {
     const t = await ready();

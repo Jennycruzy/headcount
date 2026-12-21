@@ -23,7 +23,7 @@ const { howCounted, whichIdea: findIdea, repeatIdeas: findRepeats, demandShift: 
 const { matchRequest, requestEmbeddingText } = require('../matcher/matcher');
 const { packVector } = require('../matcher/vectors');
 
-const { DEMAND_JQL, rankTop } = require('./field');
+const { DEMAND_JQL, countedProjects, topIdeas } = require('./field');
 
 const REQUEST_LABEL = 'headcount-request';
 
@@ -531,17 +531,22 @@ function createEngine(deps) {
   /** The top ideas by people for a project: the table the macro draws. Works from any page, so the project comes in the payload. */
   async function topDemand(payload) {
     return guard(async () => {
-      let p;
-      try { p = await actionProject(payload); } catch (e) {
-        if (e && e.which) return { ok: false, code: 'which-project', message: `Headcount is set up in ${e.which.join(', ')}. Choose the project in the macro settings.`, projects: e.which };
-        throw e;
+      let p = String((payload && payload.project) || '').trim().toUpperCase();
+      // Jira answers 400 to a search that names a project it does not have or will not show.
+      const unread = { ok: false, code: 'unread-project', message: `Headcount can't read ${p || 'your projects'} in Jira. Check the project key in the macro settings, and that Headcount is installed in Jira on this site.` };
+      const read = (promise) => promise.catch((e) => { if (e && [400, 401, 403, 404].includes(e.status)) return null; throw e; });
+      if (p && !/^[A-Z][A-Z0-9_]*$/.test(p)) return unread;
+      if (!p) {
+        const found = await read(countedProjects(jira));
+        if (!found) return unread;
+        if (!found.length) return { ok: false, code: 'not-counted', message: 'Nothing is counted yet. Open Headcount in a Jira project and press Recover.' };
+        if (found.length > 1) return { ok: false, code: 'which-project', message: `Headcount has counts in ${found.join(', ')}. Choose the project in the macro settings.`, projects: found };
+        p = found[0];
       }
-      const settings = (await store.get('settings', `project:${p}`)) || {};
-      const { titleOf } = await titlesOf(p);
-      const records = (await store.list('idea_count')).map((r) => r.value);
-      const top = rankTop({ records, titleOf, project: p, limit: payload && payload.limit });
+      const top = await read(topIdeas({ jira, project: p, limit: payload && payload.limit }));
+      if (!top) return unread;
       if (!top.total) return { ok: false, code: 'not-counted', message: `Nothing is counted in ${p} yet. Open Headcount in the project and press Recover.` };
-      return { ok: true, project: p, mode: settings.mode || null, ...top };
+      return { ok: true, project: p, ...top };
     });
   }
   /** What a Jira admin sees: where Headcount is set up, the graph, the weekly pages and the JQL. */

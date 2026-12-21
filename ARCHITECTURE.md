@@ -9,7 +9,7 @@ Everything runs on Atlassian: Forge functions, Forge key-value storage, the Forg
 | `jira:projectPage` | The Demand Map, Morning queue, Repeat ideas, Self-test, How we know, Settings | `index.handler` (resolver) |
 | `jira:issueContext` | The number and the evidence on an idea's own page | `index.handler`, `index.peopleStatus` |
 | `jira:adminPage` | Site-wide status: graph, weekly pages, JQL help | `index.handler` |
-| `macro` | Top demand table for Confluence | `index.handler` |
+| `macro` | Top demand table for Confluence, read from the counts on the Jira issues (app storage belongs to one installation, so Confluence cannot see what the Jira one stored) | `index.handler` |
 | `jira:entityProperty` | Makes `people` in the `headcount` property searchable as `headcountPeople` | none |
 | `jira:customField` | Read-only People asking number | `index.peopleAsking` |
 | `action` x 8 | `which-idea`, `who-is-asking`, `demand-shift`, `find-repeat-ideas`, `approve-match`, `merge-ideas`, `recover-demand`, `draft-idea` | `index.whichIdea` and the rest |
