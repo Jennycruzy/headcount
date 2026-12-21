@@ -137,7 +137,8 @@ async function undo({ jira, userJira, store, undoId, config = null, now = () => 
   await removeLinks({ jira: userJira, requestKey: u.request, ideaKey: u.idea });
   const current = await store.get('idea_count', u.idea);
   let restored;
-  if (current && JSON.stringify(current) === JSON.stringify(u.after)) {
+  // A count saved before the approval that already holds the request (an earlier try stopped halfway) is not the way back: count again.
+  if (current && !u.before.requests.includes(u.request) && JSON.stringify(current) === JSON.stringify(u.after)) {
     restored = u.before;
   } else {
     const { issues } = await readIssues({ jira, projects: [u.idea.split('-')[0]], config });

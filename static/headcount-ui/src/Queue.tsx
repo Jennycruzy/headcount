@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { call, Card, Job, PublicAnswer, QueueSummary } from './api';
 import { SOURCE } from './model';
-import { CONFIDENCE_WORD, queueKey, scoreNote } from './logic';
+import { CONFIDENCE_WORD, joinCards, queueKey, scoreNote } from './logic';
 import evidence from './generated/evidence-ui.json';
 
 const WORD = CONFIDENCE_WORD;
@@ -19,6 +19,7 @@ export function Queue({ sample, ideaTitle }: { sample: boolean; ideaTitle: (key:
   const [building, setBuilding] = useState(false);
   const [note, setNote] = useState<string | null>(null);
   const input = useRef<HTMLInputElement>(null);
+  const decided = useRef(new Set<string>());
 
   const refresh = useCallback(async () => {
     const r = await call<{ cards: Card[]; summary: QueueSummary; note: string | null }>('queueList');
@@ -34,22 +35,28 @@ export function Queue({ sample, ideaTitle }: { sample: boolean; ideaTitle: (key:
     if (r.ok) setSummary(r.summary);
   }, []);
 
-  const build = useCallback(async () => {
-    setBuilding(true); setError(null);
+  /** Matches the requests that have no card yet. `quietly` is for a queue that already has cards: the new ones join at the end, so the card on screen never changes under a key press. */
+  const build = useCallback(async (quietly = false) => {
+    if (!quietly) { setBuilding(true); setError(null); }
     const r = await call<{ job: Job }>('startQueue');
-    if (!r.ok) { setError(r.message); setBuilding(false); return; }
+    if (!r.ok) { if (!quietly) { setError(r.message); setBuilding(false); } return; }
     let job = r.job;
     for (let n = 0; n < 120 && job.state !== 'done' && job.state !== 'failed'; n++) {
       await new Promise((res) => setTimeout(res, 1200));
       const s = await call<{ job: Job }>('jobStatus', { id: job.id });
       if (s.ok && s.job) job = s.job;
     }
+    if (quietly) {
+      const l = await call<{ cards: Card[]; summary: QueueSummary }>('queueList');
+      if (l.ok) setCards((c) => joinCards(c ?? [], l.cards, decided.current));
+      return;
+    }
     if (job.state === 'failed') setError(job.error?.message ?? 'The queue could not be built. Press Retry.');
     await refresh();
     setBuilding(false);
   }, [refresh]);
 
-  useEffect(() => { refresh().then((c) => { if (c && !c.length) build(); }); }, []); // eslint-disable-line
+  useEffect(() => { refresh().then((c) => { if (c) build(c.length > 0); }); }, []); // eslint-disable-line
 
   const card = cards && cards[0];
   useEffect(() => { setPick(0); setNewIdea(null); }, [card?.request]);
@@ -67,6 +74,7 @@ export function Queue({ sample, ideaTitle }: { sample: boolean; ideaTitle: (key:
     setUndone(null);
     const at = r.answer && !r.answer.matched ? card.proposals.findIndex((p) => p.key === r.answer!.key) + 1 : 0;
     setDone({ second: at || undefined, request: card.request, idea: r.idea, people: r.people, before: r.peopleBefore, undoId: r.undoId, answer: r.answer, open: card.publicStatus === 'open' });
+    decided.current.add(card.request);
     setCards((c) => (c ? c.slice(1) : c));
     void refreshSummary();
   }, [card, pick, busy]);
@@ -96,6 +104,7 @@ export function Queue({ sample, ideaTitle }: { sample: boolean; ideaTitle: (key:
     setBusy(false);
     if (!r.ok) { setError(r.message); return; }
     setDone({ request: card.request, idea: r.idea, people: r.people, before: 0, undoId: '', answer: r.answer, open: card.publicStatus === 'open' });
+    decided.current.add(card.request);
     setCards((c) => (c ? c.slice(1) : c));
     void refreshSummary();
   };
@@ -188,7 +197,7 @@ export function Queue({ sample, ideaTitle }: { sample: boolean; ideaTitle: (key:
             )}
           </div>
         ) : (
-          <div className="card"><h3>The queue is clear.</h3><p className="muted" style={{ margin: '4px 0 12px' }}>Every open request is linked to an idea or marked as not a match. New requests appear here the next time you look for them.</p><button className="btn primary" onClick={build} disabled={building}>{building ? 'Looking…' : 'Look for new requests'}</button></div>
+          <div className="card"><h3>The queue is clear.</h3><p className="muted" style={{ margin: '4px 0 12px' }}>Every open request is linked to an idea or marked as not a match. New requests appear here the next time you look for them.</p><button className="btn primary" onClick={() => build()} disabled={building}>{building ? 'Looking…' : 'Look for new requests'}</button></div>
         )}
       </div>
       <aside className="side card" aria-label="Queue summary">

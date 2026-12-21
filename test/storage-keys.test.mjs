@@ -32,6 +32,22 @@ describe('storage keys', () => {
   });
 });
 
+describe('new requests while the queue has cards', () => {
+  it('join at the end, and a card just decided does not come back', async () => {
+    const { joinCards } = await import('../static/headcount-ui/src/logic.ts');
+    const c = (...k) => k.map((request) => ({ request }));
+    expect(joinCards(c('B', 'A'), c('A', 'C', 'B', 'D'), new Set(['D']))).toEqual(c('B', 'A', 'C'));
+  });
+  it('are matched even though a card is waiting', async () => {
+    const t = await ready(); await t.say(); const undoId = (await t.store.list('undo'))[0].value.id;
+    await t.call('undo', { undoId });
+    expect((await t.call('queueList')).cards).toHaveLength(1);
+    await t.userJira.createIssue(t.project, 'Task', { summary: 'a brand new request', labels: [] });
+    await t.call('startQueue'); await t.queue.idle();
+    expect((await t.call('queueList')).cards.some((x) => x.title === 'a brand new request')).toBe(true);
+  });
+});
+
 describe('a request typed in chat', () => {
   it('is counted, and can be undone', async () => {
     const t = await ready(); const out = await t.say();
@@ -46,6 +62,16 @@ describe('a request typed in chat', () => {
     broken = false;
     expect(await t.say()).toMatchObject({ ok: true, people: t.idea.people.length + 1 });
     expect(t.typed()).toHaveLength(1);
+  });
+  it('goes back to the right count even when the first try stopped after counting', async () => {
+    const t = await ready(); const set = t.store.set; let broken = true;
+    t.store.set = async (entity, id, value) => { if (entity === 'match' && value.state === 'approved' && broken) throw new Error('storage is away'); return set(entity, id, value); };
+    await expect(t.say()).rejects.toThrow('storage is away');
+    broken = false;
+    const out = await t.say();
+    expect(out.people).toBe(t.idea.people.length + 1);
+    expect(await t.call('undo', { undoId: out.undoId })).toMatchObject({ people: t.idea.people.length });
+    expect((await t.store.get('idea_count', t.idea.idea)).requests).toEqual(t.idea.requests);
   });
   it('keeps who typed it where the personal data report finds it', async () => {
     const t = await ready(); await t.say();
