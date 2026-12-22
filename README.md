@@ -2,9 +2,13 @@
 
 **Know how many people really asked for each idea in your Jira backlog, including the ones on requests you already closed.**
 
-> June 2026, on Atlassian's own public tracker. Someone asks for one Jira release that several projects can share: *"This would save me so much time having to create and maintain the versions for 5 teams!"* People have asked for it since 2003. The older request was closed as a repeat with 921 votes on it, and those votes stayed behind. The idea that is still open looks like it has 148 people. It has 261.
+> June 2026, on Atlassian's own public tracker. Someone asks for one Jira release that several projects can share: *"This would save me so much time having to create and maintain the versions for 5 teams!"* People have asked for it since 2003. The older request was closed as a repeat, and everyone on it stopped being counted. The idea that is still open looks like it has 148 people. It has 261.
 
 **That is one press of Recover in Headcount: 148 to 261 people, from #17 to #9 on the list, into the top 10.** It is for the product manager who has to say what gets built next, and who closes repeats every week.
+
+**How it counts.** A person is someone who filed or commented, on the idea or on any request closed into it, and each person counts once. Votes are shown beside the number and never added to it, because Jira does not say who voted.
+
+**What is new.** Sorting by votes misses the people on closed requests. Jira Product Discovery keeps the feedback your team adds to an idea. Headcount starts from the requests you already closed and finds the people on them. Nobody has to type anything in.
 
 ![After Recover, a panel on the Demand Map: 148 to 261 people, from #17 to #9, and the closed request from 2003 that still holds 921 votes](docs/img/recover-result.png)
 
@@ -30,9 +34,7 @@ These are public pages. No account needed.
 |---|---|
 | The open idea, "Ability to pick Version from another Project" | [JRACLOUD-66760](https://jira.atlassian.com/browse/JRACLOUD-66760) |
 | The older request, filed in 2003 and closed as a repeat, with 921 votes on it | [JRACLOUD-2698](https://jira.atlassian.com/browse/JRACLOUD-2698) |
-| A second example: 130 votes shown, 112 more on four closed requests, 29 people in all | [JRACLOUD-87269](https://jira.atlassian.com/browse/JRACLOUD-87269) |
-
-A person who filed or commented on several of these requests counts once. Votes stay a separate number, because the tracker does not say who voted.
+| A second example: 12 people on the idea, 17 more on four closed requests | [JRACLOUD-87269](https://jira.atlassian.com/browse/JRACLOUD-87269) |
 
 ## What you do with it
 
@@ -66,9 +68,12 @@ The same counts are in a Rovo agent, a read-only MCP server, the Teamwork Graph,
 
 ## Measured, not guessed
 
-On all 605 closed requests of the sample, when Headcount said "very likely" it was right 134 of 140 times. It also finds the right idea first more often than keyword search in every test below.
+On all 605 closed requests of the sample, when Headcount said "very likely" it was right 134 of 140 times. Replaying 100 past requests, the right idea was in its top 3 for 85, against 66 for keyword search. It also finds the right idea first more often than keyword search in every test below.
 
 The matcher runs inside the Forge app with no outside service. It was measured on real requests from public trackers, against a plain keyword search over idea titles. The numbers below are written by `npm run evidence` from `evidence/results.json`.
+
+<details>
+<summary><b>Four harder tests on public trackers</b>, up to 1,500 ideas and down to 48% first pick on Apache Spark</summary>
 
 <!-- numbers:start -->
 | Test | Ideas | Requests with an idea | First pick | Top 3 | Keyword search first pick | Right when it says "very likely" |
@@ -80,6 +85,8 @@ The matcher runs inside the Forge app with no outside service. It was measured o
 <!-- numbers:end -->
 
 Two numbers per test, side by side: the first-pick column is the hard number, the "very likely" column is how often the matcher is right when it is most sure (counted over all requests of the test, including those with no idea in the list). Both come from the same run. The full tables, with the requests that had no idea in the list and the split between the requests used for tuning and the ones kept for checking, are in [evidence/RESULTS.md](evidence/RESULTS.md).
+
+</details>
 
 ## Self-test on the sample
 

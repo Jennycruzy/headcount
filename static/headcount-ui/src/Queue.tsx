@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { call, Card, Job, PublicAnswer, QueueSummary } from './api';
 import { SOURCE } from './model';
-import { CONFIDENCE_WORD, joinCards, queueKey, scoreNote } from './logic';
+import { CONFIDENCE_WORD, fitWidth, joinCards, queueKey } from './logic';
 import evidence from './generated/evidence-ui.json';
 
 const WORD = CONFIDENCE_WORD;
@@ -181,10 +181,10 @@ export function Queue({ sample, ideaTitle }: { sample: boolean; ideaTitle: (key:
                 <button key={p.key} className="proposal" aria-pressed={pick === i} onClick={() => setPick(i)}>
                   <span className="n">{i + 1}</span>
                   <span>{sample ? <a href={SOURCE + p.key} onClick={(e) => e.stopPropagation()} target="_blank" rel="noreferrer">{p.key}</a> : <b>{p.key}</b>} {ideaTitle(p.key) || p.title}</span>
-                  <span className="muted num">{p.score.toFixed(2)}</span>
+                  <span className="fit" role="img" aria-label={`Fit ${fitWidth(p.score, evidence.matcher.keywordWeight)} of 100`}><i style={{ width: `${fitWidth(p.score, evidence.matcher.keywordWeight)}%` }} /></span>
                 </button>
               ))}
-              <p className="muted" style={{ fontSize: 12 }}>{scoreNote(evidence.matcher.keywordWeight)}</p>
+              <p className="muted" style={{ fontSize: 12 }}>The bar shows how well each idea fits, by meaning and by shared words.</p>
             </div>
             {newIdea !== null ? (
               <div className="field">
@@ -203,6 +203,19 @@ export function Queue({ sample, ideaTitle }: { sample: boolean; ideaTitle: (key:
           </div>
         ) : (
           <div className="card"><h3>The queue is clear.</h3><p className="muted" style={{ margin: '4px 0 12px' }}>Every open request is linked to an idea or marked as not a match. New requests appear here the next time you look for them.</p><button className="btn primary" onClick={() => build()} disabled={building}>{building ? 'Looking…' : 'Look for new requests'}</button></div>
+        )}
+        {card && cards.length > 1 && (
+          <section className="upnext" aria-label="Up next">
+            <h3>Up next</h3>
+            {cards.slice(1, 6).map((c) => (
+              <button key={c.request} onClick={() => setCards((all) => (all ? [c, ...all.filter((x) => x.request !== c.request)] : all))} disabled={busy}>
+                <span className={`lozenge ${WORD[c.confidence].cls}`}>{WORD[c.confidence].label}</span>
+                <span className="t">{c.title}</span>
+                <span className="t muted">{c.noMatch || !c.proposals[0] ? 'No idea fits yet' : ideaTitle(c.proposals[0].key) || c.proposals[0].title}</span>
+              </button>
+            ))}
+            {cards.length > 6 && <p className="muted">and {cards.length - 6} more</p>}
+          </section>
         )}
       </div>
       <aside className="side card" aria-label="Queue summary">

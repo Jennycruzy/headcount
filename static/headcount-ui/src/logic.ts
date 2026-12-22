@@ -65,6 +65,10 @@ export function queueCounts(cards: { confidence: Confidence }[]) {
 }
 
 /** What the number beside a proposed idea means, with the top of its scale. */
+/** How far a match score fills its bar, 0 to 100. */
+export const fitWidth = (score: number, keywordWeight: number) => Math.round(Math.max(0, Math.min(1, score / (1 + keywordWeight))) * 100);
+/** How a person is shown: by name, or by number when the name is not known (the sample leaves names out). */
+export const personLabel = (name: string | null | undefined, n: number, sample: boolean) => name ?? `${sample ? 'Public user' : 'Jira user'} ${n}`;
 export const scoreNote = (keywordWeight: number) => `The number is the match score, from 0 to ${1 + keywordWeight}: up to 1 for meaning, plus up to ${keywordWeight} for shared words.`;
 
 /** The queue after new requests were matched: the card on screen stays first, the rest follow best first, without any a person has just decided. */

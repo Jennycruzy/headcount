@@ -42,7 +42,7 @@ These four steps need Jira only. The Confluence steps need Confluence on the sam
 ## Other screens
 
 9. **Self-test** tab, press **Run the test**.
-   *Expect:* 100 past requests replayed in the order they were filed, each matched using only the links that existed before it. Headcount first pick 65% against 52% for keyword search, with every miss listed. It only reads.
+   *Expect:* 100 past requests replayed in the order they were filed, each matched using only the links that existed before it. Headcount first pick 65% against 52% for keyword search, and every miss one click away. It only reads.
 10. **Repeat ideas** tab, press Merge on a pair.
     *Expect:* a confirm screen that lists every request that will move and the people before and after. Nothing changes until you confirm; Undo restores it.
 11. **Settings** tab.

@@ -66,9 +66,9 @@ export function SelfTest({ sample, note }: { sample: boolean; note: string | nul
             <p className="muted">When Headcount says very likely it was right {res.byWord['very likely'].right} of {res.byWord['very likely'].n} times.{sample && ` Over all ${evidence.selftest.every.n} closed requests of the sample it was right ${evidence.selftest.every.byWord['very likely'].right} of ${evidence.selftest.every.byWord['very likely'].n} times.`}</p>
             {sample && <p className="sample-tag" style={{ marginTop: 8 }}><span className="lozenge info">Sample</span> Tested on closed requests from jira.atlassian.com that the sample loaded with their links.</p>}
           </div>
-          <div className="group" style={{ marginTop: 24 }}>
-            <h3>{res.misses.length === 1 ? '1 miss' : `${res.misses.length} misses`}</h3>
-            <p className="muted">Where the first pick was not the idea the team linked, all of them. {res.misses.filter((m) => m.inTop3).length} had the right idea in the top 3.</p>
+          <details className="group misses" style={{ marginTop: 24 }}>
+            <summary>See {res.misses.length === 1 ? 'the 1 miss' : `all ${res.misses.length} misses`}, {res.misses.filter((m) => m.inTop3).length} of them with the right idea in the top 3</summary>
+            <p className="muted">Where the first pick was not the idea the team linked.</p>
             <table className="data">
               <thead><tr><th>Request</th><th>Headcount picked</th><th>The team linked</th></tr></thead>
               <tbody>
@@ -82,7 +82,7 @@ export function SelfTest({ sample, note }: { sample: boolean; note: string | nul
               </tbody>
             </table>
             {res.misses.length === 0 && <p className="muted">No misses.</p>}
-          </div>
+          </details>
         </>
       )}
     </div>

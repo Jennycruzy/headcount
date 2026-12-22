@@ -22,7 +22,7 @@ describe('asking Rovo from the card', () => {
   });
   it('never claims the chat is open, and says how to ask when no chat appears', () => {
     expect(SENT).not.toMatch(/chat is open|opened/i);
-    expect(SENT).toMatch(/If no chat appears.*Ask Rovo at the top of Jira.*Headcount agent/);
+    expect(SENT).toMatch(/Headcount agent answers on the right.*ask it yourself.*Ask Rovo at the top of Jira.*pick Headcount/);
     const card = fs.readFileSync(new URL('../static/headcount-ui/src/Decide.tsx', import.meta.url), 'utf8');
     expect(card).not.toContain('Rovo chat is open');
     expect(card).toContain('{asked && (');

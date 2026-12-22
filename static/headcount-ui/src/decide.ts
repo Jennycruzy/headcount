@@ -15,7 +15,7 @@ const within = <T,>(p: Promise<T>, ms: number) => {
 
 export type Asked = { state: 'sent' | 'copy'; why: string };
 /** Jira can accept the call and still show no chat, and it does not say so. The card therefore never claims the chat is open. */
-export const SENT = 'Rovo answers on the right. If no chat appears, click Ask Rovo at the top of Jira, pick the Headcount agent and ask:';
+export const SENT = 'The Headcount agent answers on the right. You can also ask it yourself: click Ask Rovo at the top of Jira, pick Headcount and paste this.';
 /** Asks Jira to open the Headcount agent in Rovo chat. Whatever happens, the question comes back with what to do next. Never throws. */
 export async function askRovo(rovo: RovoBridge, prompt: string, ms = 10000): Promise<Asked> {
   try {

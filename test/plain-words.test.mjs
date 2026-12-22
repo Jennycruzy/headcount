@@ -4,7 +4,7 @@ import { createRequire } from 'node:module';
 const require_ = createRequire(import.meta.url);
 const read = (p) => fs.readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 const json = (p) => JSON.parse(read(p));
-const { scoreNote } = await import('../static/headcount-ui/src/logic.ts');
+const { scoreNote, fitWidth, personLabel } = await import('../static/headcount-ui/src/logic.ts');
 const UI = 'static/headcount-ui/src/';
 // What a person reads: the text of the screens without the names the code uses for its fields.
 const screens = fs.readdirSync(new URL(`../${UI}`, import.meta.url)).filter((f) => f.endsWith('.tsx')).map((f) => [f, read(UI + f).replace(/\b\w+\.(cold|keywordCold|heldOut)\b/g, '')]);
@@ -12,6 +12,14 @@ const screens = fs.readdirSync(new URL(`../${UI}`, import.meta.url)).filter((f) 
 describe('plain words', () => {
   it.each([...screens, ...['README.md', 'JUDGES.md', 'ARCHITECTURE.md', 'evidence/RESULTS.md'].map((f) => [f, read(f)])])('%s has no tester\'s shorthand', (_, text) => {
     expect(text).not.toMatch(/\bcold\b|held-out half|standout line/i);
+  });
+  it('people without a known name are numbered, never shown as a code', () => {
+    expect(personLabel(null, 3, true)).toBe('Public user 3');
+    expect(personLabel(undefined, 3, false)).toBe('Jira user 3');
+    expect(personLabel('Ana', 3, false)).toBe('Ana');
+  });
+  it('a match score fills its bar and never overflows it', () => {
+    expect([fitWidth(1.3, 0.3), fitWidth(0.65, 0.3), fitWidth(-1, 0.3), fitWidth(9, 0.3)]).toEqual([100, 50, 0, 100]);
   });
   it('the note beside a match score gives the top of the scale the matcher uses', () => {
     const w = json('src/matcher/calibration.json').params.keywordWeight;

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { call, Evidence } from './api';
-import { DATA, SOURCE, foundLine, initials, plural } from './model';
+import { DATA, SOURCE, foundLine, plural } from './model';
+import { personLabel } from './logic';
 
 const COLORS = ['#ffd27a', '#6fb8ff', '#ff8f70', '#9fe0b2', '#c5b3ff', '#f2a8d0'];
 const colorOf = (id: string) => COLORS[[...id].reduce((a, c) => a + c.charCodeAt(0), 0) % COLORS.length];
@@ -37,16 +38,16 @@ export function useEvidence(key: string | null, source: string | null) {
 
 const SHOWN = 40;
 
-function PeopleList({ title, note, rows, all, onAll, shown }: { shown: number; title: string; note: string; rows: NonNullable<Evidence['rows']>; all: boolean; onAll: () => void }) {
+function PeopleList({ title, note, rows, all, onAll, shown, sample, from = 0 }: { sample: boolean; from?: number; shown: number; title: string; note: string; rows: NonNullable<Evidence['rows']>; all: boolean; onAll: () => void }) {
   if (!rows.length) return null;
   return (
     <div className="group">
       <h3>{title} <span className="muted num">{rows.length}</span></h3>
       <p className="muted" style={{ marginBottom: 6 }}>{note}</p>
-      {(all ? rows : rows.slice(0, shown)).map((p) => (
+      {(all ? rows : rows.slice(0, shown)).map((p, n) => (
         <div className="person" key={p.id}>
-          <span className="avatar" style={{ ['--c' as string]: colorOf(p.id) }} aria-hidden="true">{p.name ? p.name.slice(0, 2).toUpperCase() : initials(p.id)}</span>
-          <span>{p.name ?? `Person ${p.id.slice(0, 6)}`}
+          <span className="avatar" style={{ ['--c' as string]: colorOf(p.id) }} aria-hidden="true">{p.name ? p.name.slice(0, 2).toUpperCase() : from + n + 1}</span>
+          <span>{personLabel(p.name, from + n + 1, sample)}
             <small>{p.via.slice(0, 2).map((v, i) => <span key={i}>{i ? ' · ' : ''}{v.role} {v.url ? <a href={v.url} target="_blank" rel="noreferrer">{v.request}</a> : v.request}</span>)}{p.via.length > 2 ? ` · and ${p.via.length - 2} more` : ''}</small>
           </span>
         </div>
@@ -78,7 +79,7 @@ export function EvidenceBody({ ev, sample, onUndo, recovered = true, shown = SHO
       <p className="muted" style={{ marginTop: 8 }}>
         {plural(ev.ownPeople ?? 0, 'person', 'people')} filed or commented on the idea itself{recovered && foundN ? `, ${plural(foundN, 'more person', 'more people')} in its requests` : ''}.
         {' '}Votes are kept apart: {plural(ev.votes ?? 0, 'vote', 'votes')} on the idea and {plural(ev.votesNotCounted ?? 0, 'vote', 'votes')} on its requests, which do not say who voted.
-        {sample && <> <span className="lozenge info">Sample</span> People are shown as short ids; each request links to its public source issue.</>}
+        {sample && <> <span className="lozenge info">Sample</span> The sample leaves names out. Each person is numbered, and each request links to its public issue. On your own backlog you see names.</>}
       </p>
       {ev.shipped && <div className="banner success group"><div className="grow"><strong>This idea shipped.</strong>These {ev.people} people are the ones to tell.</div></div>}
       <div className="group">
@@ -97,8 +98,8 @@ export function EvidenceBody({ ev, sample, onUndo, recovered = true, shown = SHO
           </tbody>
         </table>
       </div>
-      <PeopleList shown={shown} title="On the idea" note="Filed the idea or commented on it." rows={onIdea} all={more.idea} onAll={() => setMore({ ...more, idea: true })} />
-      {recovered && <PeopleList shown={shown} title="Found by Recover" note="Filed or commented on a request that was closed into this idea, or that you approved onto it." rows={found} all={more.found} onAll={() => setMore({ ...more, found: true })} />}
+      <PeopleList shown={shown} title="On the idea" note="Filed the idea or commented on it." sample={sample} rows={onIdea} all={more.idea} onAll={() => setMore({ ...more, idea: true })} />
+      {recovered && <PeopleList shown={shown} title="Found by Recover" note="Filed or commented on a request that was closed into this idea, or that you approved onto it." sample={sample} from={onIdea.length} rows={found} all={more.found} onAll={() => setMore({ ...more, found: true })} />}
       <div className="group">
         <h3>Undo history</h3>
         {(ev.undoable ?? []).map((u) => (
