@@ -2,7 +2,7 @@
 
 **Know how many people really asked for each idea in your Jira backlog, including the ones on requests you already closed.**
 
-> June 2026, on Atlassian's own public tracker. Someone asks for one Jira release that several projects can share: *"This would save me so much time having to create and maintain the versions for 5 teams!"* People have asked for it since 2003. The older request was closed as a repeat, and everyone on it stopped being counted. The idea that is still open looks like it has 148 people. It has 261.
+> *"PLEASE. I'M BEGGING YOU ATLASSIAN."* Someone wrote that in March 2022, on Atlassian's own public tracker. In June 2026 someone else asks for one Jira release that several projects can share: *"This would save me so much time having to create and maintain the versions for 5 teams!"* People have asked for it since 2003. The older request was closed as a repeat, and everyone on it stopped being counted. On the idea that is still open, 148 people filed or commented. With the closed requests counted, it is 261.
 
 **That is one press of Recover in Headcount: 148 to 261 people, from #17 to #9 on the list, into the top 10.** It is for the product manager who has to say what gets built next, and who closes repeats every week.
 
