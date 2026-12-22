@@ -4,7 +4,7 @@ A short path first, then a full walk through Headcount from a fresh site. Every 
 
 ## Three minutes
 
-After installing, open **Apps > Headcount** in a Jira project you own.
+[Install Headcount](https://developer.atlassian.com/console/install/88794f4c-36de-4ef1-866b-cafb8afab54c?signature=AYABeGb7O6CD2CD9tS0IjbMbGacAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBJzke4ebCMwiaqY2dnT3boAAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDJFzOQpJ9qS116Ks2QIBEIA738xx7KirbMtVflt0ujrTJVOFUINEL%2BXolatc8GupxH4S%2FNO15w%2BJrta8U3BkHat1JrGVNWEaNveMCu8AB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgEWwuqi6vQRtCuQqAqqtOZzAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMjOZ4rxJfPfV7U0owAgEQgDsrzl8WHLn3cGHAMtW0wPQqnIypOAbjtwDL1glWvQH4VrUXTQ%2BjI%2FaxCZtLM462%2BdEbMgwsdlG1pv4TNAAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEASqMCXEG7Pg%2FDfThEb0IM04AAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAwxl9xp23yMX5XzQ4cCARCAO4dQ3qREKF7TVTTZmmNVoBjON35Ds1J5KrLECNVJolV30TPt4pZI0Y7IEbCgV7QWvYfm%2BU%2FblFOsEslCAgAAAAAMAAAQAAAAAAAAAAAAAAAAAC3bY7%2FxsVUr1ZqMBMxn0Cz%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADKgGxc5RVT7WxwOk5sofFMwecF2lMHbawHKhIcUVj244%2BtOKlbRuA6yEvNIjpw9bbLLG3JcLGkkzpsU9yegkQQjTTI%3D&product=jira&product=confluence), then open the **Headcount** tab at the top of a Jira project you own (look under **More** or **Apps** if the tab row is full).
 
 1. Press **Load sample backlog** and wait about a minute and a half.
 2. Press **Recover**. A panel says 148 to 261 people, from #17 to #9, into the top 10.
@@ -15,13 +15,13 @@ These four steps need Jira only. The Confluence steps need Confluence on the sam
 
 ## Install
 
-1. Use the install link on the Devpost page. Choose a Jira site you can try things in.
-2. Install the app in **Jira**, then connect it to **Confluence** on the same site. It is one app with one store of counts. Jira runs the project page, the Headcount section on each idea, the Rovo agent and the MCP server. Confluence is needed for the weekly page and the Top demand macro.
+1. Open the [install link](https://developer.atlassian.com/console/install/88794f4c-36de-4ef1-866b-cafb8afab54c?signature=AYABeGb7O6CD2CD9tS0IjbMbGacAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBJzke4ebCMwiaqY2dnT3boAAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDJFzOQpJ9qS116Ks2QIBEIA738xx7KirbMtVflt0ujrTJVOFUINEL%2BXolatc8GupxH4S%2FNO15w%2BJrta8U3BkHat1JrGVNWEaNveMCu8AB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgEWwuqi6vQRtCuQqAqqtOZzAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMjOZ4rxJfPfV7U0owAgEQgDsrzl8WHLn3cGHAMtW0wPQqnIypOAbjtwDL1glWvQH4VrUXTQ%2BjI%2FaxCZtLM462%2BdEbMgwsdlG1pv4TNAAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEASqMCXEG7Pg%2FDfThEb0IM04AAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAwxl9xp23yMX5XzQ4cCARCAO4dQ3qREKF7TVTTZmmNVoBjON35Ds1J5KrLECNVJolV30TPt4pZI0Y7IEbCgV7QWvYfm%2BU%2FblFOsEslCAgAAAAAMAAAQAAAAAAAAAAAAAAAAAC3bY7%2FxsVUr1ZqMBMxn0Cz%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADKgGxc5RVT7WxwOk5sofFMwecF2lMHbawHKhIcUVj244%2BtOKlbRuA6yEvNIjpw9bbLLG3JcLGkkzpsU9yegkQQjTTI%3D&product=jira&product=confluence), press **Get app** and choose a Jira site you can try things in. You need to be an admin of that site.
+2. The app goes into **Jira**. If the site has Confluence, tick **Confluence** in the same window, then press **Install**. It is one app with one store of counts. Jira runs the project page, the Headcount section on each idea, the Rovo agent and the MCP server. Confluence is needed for the weekly page and the Top demand macro.
    *Expect:* the install finishes with no permission beyond the ones listed in the README.
 
 ## The Demand Map
 
-3. In Jira, open any software project you own, then **Apps > Headcount** in the project sidebar.
+3. In Jira, open any software project you own, then the **Headcount** tab at the top of the project (or under **More** or **Apps**).
    *Expect:* a first screen with two choices, Load sample backlog and Use my backlog.
 4. Press **Load sample backlog**.
    *Expect:* a progress line while issues are created in the project (about a minute and a half), then a Demand Map: a dark map of lamps, one per idea, with a ranked list on the right. The label SAMPLE shows. Nothing is counted from closed requests yet.
