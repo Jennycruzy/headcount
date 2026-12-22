@@ -80,8 +80,12 @@ These four steps need Jira only. The Confluence steps need Confluence on the sam
 
 ## MCP
 
-21. Point an MCP client at the app's Rovo MCP server and call `which-idea` with a request text.
-    *Expect:* the same top three ideas, the confidence word and the people counts the agent gives. `who-is-asking` and `demand-shift` answer the same way. All three only read.
+The same counts for an AI assistant outside Atlassian, any that accepts a custom MCP connector. A site admin turns it on once.
+
+21. Open `admin.atlassian.com`, then **Apps > Sites > your site > Connected apps > Headcount > Details**. At the bottom, under **Expose tools to MCP-compatible apps**, press **Enable tools**. Do this after Confluence is connected.
+    In your assistant's settings, add a custom connector (a remote MCP server), name it Headcount and give it this address: `https://mcp.atlassian.com/forge/88794f4c-36de-4ef1-866b-cafb8afab54c`. Connect, sign in to Atlassian and choose your site.
+    In a new chat, ask: "Use Headcount: in project <KEY>, how many people ask for <IDEA KEY>?" Use the key of "Ability to pick Version from another Project", the idea that entered the top 10.
+    *Expect:* 261 people, 148 on the idea and 113 more through four closed requests, the same as the page in Jira. All three tools, `which-idea`, `who-is-asking` and `demand-shift`, only read.
 
 ## Admin page
 

@@ -19,7 +19,7 @@ const { commentText } = require('./graph');
 const { preview: previewMerge, merge: runMerge, undoMerge } = require('./merge');
 const { writeWeekly, NO_SPACE } = require('./weekly');
 const { chooseDefaults, normalize: normalizeConfig, quoteJql, smallProject, MIN_IDEAS, MIN_LINKS } = require('./config');
-const { howCounted, whichIdea: findIdea, repeatIdeas: findRepeats, demandShift: shiftOf, splitRequest } = require('./demand');
+const { howCounted, votesNote, whichIdea: findIdea, repeatIdeas: findRepeats, demandShift: shiftOf, splitRequest } = require('./demand');
 const { matchRequest, requestEmbeddingText } = require('../matcher/matcher');
 const { packVector } = require('../matcher/vectors');
 
@@ -438,7 +438,7 @@ function createEngine(deps) {
     return fn(read.store, await getIndex({ store: read.store, snapshot, vectors, project }));
   }
   const askersOf = (key, e) => ({
-    ok: true, counted: true, idea: key, title: e.title, people: e.people, howCounted: howCounted(e), ownPeople: e.ownPeople, foundPeople: e.foundPeople, votesNotCounted: e.votesNotCounted,
+    ok: true, counted: true, idea: key, title: e.title, people: e.people, howCounted: howCounted(e), ownPeople: e.ownPeople, foundPeople: e.foundPeople, votesNotCounted: e.votesNotCounted, votesNote: votesNote(e.votesNotCounted),
     requests: e.requests.slice(0, 10).map((r) => ({ key: r.key, title: r.title, closed: r.closed, people: r.people })), moreRequests: Math.max(0, e.requests.length - 10),
     people_list: e.rows.slice(0, 20).map((r) => ({ who: r.name || r.id, onIdea: r.onIdea, through: r.via.slice(0, 2).map((v) => `${v.role} ${v.request}`) })),
   });
@@ -464,7 +464,7 @@ function createEngine(deps) {
       if (found.store) return askersOf(key, await getEvidence({ jira: reader, store: found.store, ideaKey: key }));
       const own = (found.value.sources && found.value.sources.idea) || 0;
       const n = { people: found.value.people, ownPeople: own, foundPeople: found.value.people - own };
-      return { ok: true, counted: true, idea: key, title: found.title, ...n, howCounted: howCounted(n), votesNotCounted: found.value.votes_unresolved || 0, requests: [], moreRequests: ((found.value.sources || {}).closed_requests || 0) + ((found.value.sources || {}).linked_requests || 0), people_list: [], note: `The requests are listed on ${key} in Jira, in its Headcount section.` };
+      return { ok: true, counted: true, idea: key, title: found.title, ...n, howCounted: howCounted(n), votesNotCounted: found.value.votes_unresolved || 0, votesNote: votesNote(found.value.votes_unresolved || 0), requests: [], moreRequests: ((found.value.sources || {}).closed_requests || 0) + ((found.value.sources || {}).linked_requests || 0), people_list: [], note: `The requests are listed on ${key} in Jira, in its Headcount section.` };
     }),
     demandShift: (payload, context) => act(payload, context, async (project) => {
       const { titleOf } = await titlesOf(project);

@@ -5,7 +5,7 @@ const require = createRequire(import.meta.url);
 const yaml = require('yaml');
 const { tinySnapshot, tinyVectors, fakeEmbedder } = require('./helpers/fixtures.js');
 const { harness } = require('./helpers/harness.js');
-const { howCounted } = require('../src/engine/demand.js');
+const { howCounted, votesNote } = require('../src/engine/demand.js');
 const { createGraph, parseComment } = require('../src/engine/graph.js');
 
 const manifest = yaml.parse(fs.readFileSync(new URL('../manifest.yml', import.meta.url), 'utf8'));
@@ -95,6 +95,9 @@ describe('who-is-asking', () => {
     const r = await t.act('whoIsAsking', { ideaKey: t.bySource('PUB-1').key });
     expect(r.ownPeople + r.foundPeople).toBe(r.people);
     expect(r.howCounted).toBe(howCounted(r));
+    expect(r.votesNote).toBe(votesNote(r.votesNotCounted));
+    expect(votesNote(966)).toMatch(/^966 votes .*not added.*does not say who voted/);
+    expect(votesNote(0)).toBeNull();
     expect(howCounted({ people: 261, ownPeople: 148, foundPeople: 113 })).toBe('261 people in total, each counted once: 148 on the idea itself and 113 more found only through its requests. Someone who asked in several places is in each request\'s own number, so those numbers can add up to more than 113.');
     expect(howCounted({ people: 1, ownPeople: 1, foundPeople: 0 })).toMatch(/^1 person in total/);
   });

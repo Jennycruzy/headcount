@@ -113,4 +113,7 @@ function howCounted({ people, ownPeople, foundPeople }) {
   return `${n(people)} in total, each counted once: ${ownPeople} on the idea itself and ${foundPeople} more found only through its requests. Someone who asked in several places is in each request's own number, so those numbers can add up to more than ${foundPeople}.`;
 }
 
-module.exports = { howCounted, climber, whichIdea, repeatIdeas, demandShift, splitRequest, REPEAT_LINE };
+/** Why votes are never added to people. Said with the number, so nobody adds the two. */
+const votesNote = (votes) => (votes ? `${votes} votes on its requests are kept apart and not added to the people: Jira does not say who voted, so a voter may already be counted.` : null);
+
+module.exports = { howCounted, votesNote, climber, whichIdea, repeatIdeas, demandShift, splitRequest, REPEAT_LINE };
