@@ -17,7 +17,17 @@ const results = read('evidence/results.json');
 const out = path.join(ROOT, 'static/headcount-ui/src/generated');
 fs.mkdirSync(out, { recursive: true });
 
-const { points: pts, clusters } = layoutClusters(snapshot.ideas.map((i) => unpackVector(vectors[i.key].title)), snapshot.ideas.map((i) => i.title));
+// The sample's groups, named by reading the ideas in them. A team's own groups are named by their most telling words.
+const GROUP_NAMES = {
+  'custom · values · hide': 'Fields and forms', 'order · sort · sprint': 'Sorting and sprints', 'kanban · template · board': 'Boards and templates',
+  'comment · email · comments': 'Comments and email', 'group · groups · mentions': 'Groups and mentions', 'export · csv · import': 'Export and import',
+  'sub · default · clone': 'Issue types and versions', 'admins · disable · default': 'Admin and permissions', 'custom · work · desk': 'Issue view and logs',
+};
+const { points: pts, clusters: found } = layoutClusters(snapshot.ideas.map((i) => unpackVector(vectors[i.key].title)), snapshot.ideas.map((i) => i.title));
+const clusters = found.map((c) => {
+  if (!GROUP_NAMES[c.label]) throw new Error(`No name for the group "${c.label}"`);
+  return { ...c, label: GROUP_NAMES[c.label] };
+});
 const ideas = snapshot.ideas.map((i, n) => ({
   k: i.key, t: i.title, x: pts[n].x, y: pts[n].y, c: pts[n].c, status: i.status, created: i.created.slice(0, 10), votes: i.votes,
   own: new Set([i.reporter, ...i.commenters].filter(Boolean)).size,

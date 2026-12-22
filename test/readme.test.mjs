@@ -36,6 +36,11 @@ describe('README', () => {
     expect(readme).not.toMatch(/\b(todo|coming soon|not yet|planned|wip|stretch goal)\b/i);
   });
 
+  it('shows no blank picture', () => {
+    const pictures = [...readme.matchAll(/\]\((docs\/img\/[^)]+)\)/g)].map((m) => m[1]);
+    expect(pictures.length).toBeGreaterThan(5);
+    for (const f of pictures) expect(fs.statSync(new URL(`../${f}`, import.meta.url)).size, f).toBeGreaterThan(20000);
+  });
   it('names the commands that reproduce the numbers', () => {
     for (const c of ['npm test', 'npm run fetch-model', 'npm run evidence', 'npm run selftest-sample']) expect(readme).toContain(c);
   });
@@ -50,13 +55,15 @@ describe('README', () => {
     expect(readme).toContain('npm run selftest-sample');
   });
 
-  it('lists every Rovo action and every permission the manifest declares, and gives the 65% only from the self-test', async () => {
+  it('lists every Rovo action and every permission the manifest declares, and gives the accuracy from the self-test', async () => {
     const yaml = (await import('node:module')).createRequire(import.meta.url)('yaml');
     const manifest = yaml.parse(read('manifest.yml'));
     for (const a of manifest.modules.action) expect(readme).toContain(`\`${a.key}\``);
     for (const scope of manifest.permissions.scopes) expect(readme).toContain(`\`${scope}\``);
     const table = readme.split('## Why it only works on Atlassian')[1].split('## How it works')[0];
-    expect(table).toContain(`First pick ${selftest.replay.firstPick}% against ${selftest.keyword.firstPick}%`);
+    const sure = selftest.every.byWord['very likely'];
+    expect(table).toContain(`right ${sure.right} of ${sure.n} times`);
+    expect(table).not.toMatch(/First pick/);
     expect(table).toContain(`${manifest.modules.action.length === 8 ? 'Eight' : 'WRONG'} Forge actions`);
   });
 });

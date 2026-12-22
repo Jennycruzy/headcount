@@ -6,7 +6,7 @@
 
 **That is one press of Recover in Headcount: 148 to 261 people, from #17 to #9 on the list, into the top 10.** It is for the product manager who has to say what gets built next, and who closes repeats every week.
 
-**How it counts.** A person is someone who filed or commented, on the idea or on any request closed into it, and each person counts once. Votes are shown beside the number and never added to it, because Jira does not say who voted.
+**How it counts.** A person is someone who filed or commented, on the idea or on any request closed into it, and each person counts once. Votes are shown beside the number and never added to it, because Jira does not say who voted. The count says who took part, not who agreed, so every number opens the people and their requests for you to read.
 
 **What is new.** Sorting by votes misses the people on closed requests. Jira Product Discovery keeps the feedback your team adds to an idea. Headcount starts from the requests you already closed and finds the people on them. Nobody has to type anything in.
 
@@ -68,6 +68,8 @@ The same counts are in a Rovo agent, a read-only MCP server, the Teamwork Graph,
 
 ## Measured, not guessed
 
+The count itself is not a guess: Recover follows links your team already made. The matcher only proposes an idea for a new request, and a person approves it.
+
 On all 605 closed requests of the sample, when Headcount said "very likely" it was right 134 of 140 times. Replaying 100 past requests, the right idea was in its top 3 for 85, against 66 for keyword search. It also finds the right idea first more often than keyword search in every test below.
 
 The matcher runs inside the Forge app with no outside service. It was measured on real requests from public trackers, against a plain keyword search over idea titles. The numbers below are written by `npm run evidence` from `evidence/results.json`.
@@ -112,7 +114,7 @@ The same replay over all 605 closed requests of the sample gives the steadier nu
 | Part | What it uses on Atlassian | What it gives you |
 |---|---|---|
 | [Counts](src/engine/counting.js) | Jira issue links, the chains of closed requests, and entity properties on each idea | The people behind an idea, counted from requests that were closed and forgotten, written back onto the idea itself. |
-| [Matcher](src/matcher/) | The model runs inside the Forge function; no request text leaves your site | First pick 65% against 52% for keyword search on the sample, as it would have happened (see the self-test above). |
+| [Matcher](src/matcher/) | The model runs inside the Forge function; no request text leaves your site | A proposed idea for each new request. When it says "very likely" it was right 134 of 140 times. |
 | [Rovo agent](src/engine/demand.js) | Eight Forge actions: `which-idea`, `who-is-asking`, `demand-shift`, `find-repeat-ideas`, `merge-ideas`, `approve-match`, `recover-demand`, `draft-idea` | Ask in chat; the agent quotes the actions' results, and the four that change Jira need your yes. |
 | [MCP server](manifest.yml) | `rovo:mcp` over `which-idea`, `who-is-asking` and `demand-shift` | A developer pastes a customer request in an IDE and gets the idea and its people, without opening Jira. |
 | [Teamwork Graph](src/engine/graph.js) | A graph connector: one conversation per idea, one message per counted request, tied to the Jira issues | Other Atlassian tools can read who asked for what. When the connector is not connected the count is kept and the app says where an admin connects it. |

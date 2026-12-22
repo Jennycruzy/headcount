@@ -98,7 +98,9 @@ describe('who-is-asking', () => {
     expect(r.votesNote).toBe(votesNote(r.votesNotCounted));
     expect(votesNote(966)).toMatch(/^966 votes .*not added.*does not say who voted/);
     expect(votesNote(0)).toBeNull();
-    expect(howCounted({ people: 261, ownPeople: 148, foundPeople: 113 })).toBe('261 people in total, each counted once: 148 on the idea itself and 113 more found only through its requests. Someone who asked in several places is in each request\'s own number, so those numbers can add up to more than 113.');
+    const four = [114, 2, 1, 1].map((people) => ({ people }));
+    expect(howCounted({ people: 261, ownPeople: 148, foundPeople: 113, requests: four })).toBe('261 people in total, each counted once: 148 on the idea itself and 113 more found only through its requests. The requests show 118 people between them; 5 of those are repeats, people who had already asked on the idea or on another request, and are not counted twice.');
+    expect(howCounted({ people: 5, ownPeople: 3, foundPeople: 2, requests: [{ people: 2 }] })).toBe('5 people in total, each counted once: 3 on the idea itself and 2 more found only through its requests.');
     expect(howCounted({ people: 1, ownPeople: 1, foundPeople: 0 })).toMatch(/^1 person in total/);
   });
   it('tells the agent to say that sentence and not to do its own sums', () => {

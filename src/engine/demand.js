@@ -107,10 +107,16 @@ async function demandShift({ store, days = 7, now = () => new Date().toISOString
   };
 }
 
+/** Why the numbers on the requests add up to more than the people found there: said with the real numbers when they do. */
+function overlap(foundPeople, requests) {
+  const sum = requests.reduce((n, r) => n + (r.people || 0), 0);
+  return sum > foundPeople ? ` The requests show ${sum} people between them; ${sum - foundPeople} of those are repeats, people who had already asked on the idea or on another request, and are not counted twice.` : '';
+}
+
 /** The split behind a count, in one sentence, because the numbers on the requests can add up to more than the people found there. */
-function howCounted({ people, ownPeople, foundPeople }) {
+function howCounted({ people, ownPeople, foundPeople, requests = [] }) {
   const n = (x) => `${x} ${x === 1 ? 'person' : 'people'}`;
-  return `${n(people)} in total, each counted once: ${ownPeople} on the idea itself and ${foundPeople} more found only through its requests. Someone who asked in several places is in each request's own number, so those numbers can add up to more than ${foundPeople}.`;
+  return `${n(people)} in total, each counted once: ${ownPeople} on the idea itself and ${foundPeople} more found only through its requests.${overlap(foundPeople, requests)}`;
 }
 
 /** Why votes are never added to people. Said with the number, so nobody adds the two. */

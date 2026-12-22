@@ -127,7 +127,7 @@ function Page({ project, initialTab }: { project: string; initialTab: Tab | null
       <div className="head">
         <div>
           <h1>Headcount</h1>
-          <p>{sampleMode ? <>How many people asked for each idea in {ws.project}. <span className="sample-tag"><span className="lozenge info">Sample</span> 302 real public ideas from jira.atlassian.com.</span></> : `How many people asked for each idea in ${ws.project}.`}</p>
+          <p>{sampleMode ? <>The people behind each idea in {ws.project}, including those on requests already closed. <span className="sample-tag"><span className="lozenge info">Sample</span> 302 real public ideas from jira.atlassian.com.</span></> : `How many people asked for each idea in ${ws.project}.`}</p>
         </div>
       </div>
       {error && <div className="banner error" role="alert"><div className="grow"><strong>{error}</strong></div><button className="btn" onClick={() => { setError(null); refresh(); }}>Retry</button></div>}
