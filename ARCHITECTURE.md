@@ -9,7 +9,7 @@ Everything runs on Atlassian: Forge functions, Forge key-value storage, the Forg
 | `jira:projectPage` | The Demand Map, Morning queue, Repeat ideas, Self-test, How we know, Settings | `index.handler` (resolver) |
 | `jira:issueContext` | The number and the evidence on an idea's own page | `index.handler`, `index.peopleStatus` |
 | `jira:adminPage` | Site-wide status: graph, weekly pages, JQL help | `index.handler` |
-| `macro` | Top demand table for Confluence, read from the counts on the Jira issues (app storage belongs to one installation, so Confluence cannot see what the Jira one stored) | `index.handler` |
+| `macro` | Top demand table for Confluence, read from the counts on the Jira issues | `index.handler` |
 | `jira:entityProperty` | Makes `people` in the `headcount` property searchable as `headcountPeople` | none |
 | `jira:customField` | Read-only People asking number | `index.peopleAsking` |
 | `action` x 8 | `which-idea`, `who-is-asking`, `demand-shift`, `find-repeat-ideas`, `approve-match`, `merge-ideas`, `recover-demand`, `draft-idea` | `index.whichIdea` and the rest |
@@ -31,7 +31,7 @@ Every function is exported from the one file `src/index.js`. The matcher model i
 
 The screens, the Rovo actions and the MCP tools call the same engine functions. There is no second code path.
 
-The agent can also be opened in Confluence, whose installation has storage of its own. There it answers from the counts on the Jira issues and from the ideas' own links (`src/engine/fromjira.js`), and an action that would change something says to do it in Jira.
+Jira is required and Confluence is optional, so both share one installation and one store. If the store has no settings for a project, the agent answers from the counts on the Jira issues and from the ideas' own links (`src/engine/fromjira.js`), and an action that would change something says to do it in Jira.
 
 ## Data flow
 

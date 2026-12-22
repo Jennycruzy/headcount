@@ -383,8 +383,8 @@ function createEngine(deps) {
   const readOnlyNote = (p) => `Headcount can read the counts from here. To count a request, merge ideas or run Recover, ask the Headcount agent in Jira or open Headcount in project ${p}.`;
   const onlyInJira = (p) => ({ ok: false, code: 'open-in-jira', readOnly: true, message: `Nothing was changed. This is done in Jira: open Headcount in project ${p}, or ask the Headcount agent there.` });
   /**
-   * Runs one action: finds the project, turns a thrown code into its sentence. When this installation has not set the project up
-   * (the agent was opened in Confluence, whose storage is its own), `fromJira` answers from the counts on the Jira issues, and an
+   * Runs one action: finds the project, turns a thrown code into its sentence. When the store has no settings for the project
+   * (the app was installed in Confluence on its own, or the project is new to it), `fromJira` answers from the counts on the Jira issues, and an
    * action that changes something is refused, so a second set of counts never starts.
    */
   async function act(payload, context, fn, fromJira = null) {

@@ -141,7 +141,7 @@ The same replay over all 605 closed requests of the sample gives the steadier nu
 
 Checking every screen on a real site, and not only in tests, turned up things worth passing on to anyone who builds on Forge:
 
-- **Storage belongs to one installation.** The same app installed in Jira and in Confluence has two separate stores, so our Confluence table was empty while Jira had 302 counted ideas. The table and the agent now read the counts from the Jira issues when they run in Confluence ([`fromjira.js`](src/engine/fromjira.js)).
+- **One app or two.** Installed separately in Jira and in Confluence, an app has two separate stores: our Confluence table was empty while Jira had 302 counted ideas, and AI tools outside Atlassian could not list its tools. Naming Jira as required and Confluence as optional under `app.compatibility` makes it one installation with one store ([`manifest.yml`](manifest.yml)). The table still reads the counts from the Jira issues, so it is right either way ([`fromjira.js`](src/engine/fromjira.js)).
 - **Storage keys take few characters.** Forge answers `INVALID_KEY` to a key with `>` or `@` in it. An in-memory store in tests takes anything, so ours now refuses the same keys as Forge ([`store.js`](src/engine/store.js), [test](test/storage-keys.test.mjs)).
 - **An agent may ask again when an action fails.** A failed approval was tried twice and made two requests. A second try now finishes the first request.
 - **The macro settings box** is told apart by `extension.macro.isConfiguring`. One screen can serve both the table and its settings.

@@ -16,7 +16,7 @@ These four steps need Jira only. The Confluence steps need Confluence on the sam
 ## Install
 
 1. Use the install link on the Devpost page. Choose a Jira site you can try things in.
-2. Install the app in **Jira** and in **Confluence** on the same site. Jira runs the project page, the Headcount section on each idea, the Rovo agent and the MCP server. Confluence is needed for the weekly page and the Top demand macro.
+2. Install the app in **Jira**, then connect it to **Confluence** on the same site. It is one app with one store of counts. Jira runs the project page, the Headcount section on each idea, the Rovo agent and the MCP server. Confluence is needed for the weekly page and the Top demand macro.
    *Expect:* the install finishes with no permission beyond the ones listed in the README.
 
 ## The Demand Map
@@ -60,7 +60,7 @@ These four steps need Jira only. The Confluence steps need Confluence on the sam
 14. In Settings, type the key of a Confluence space (for example the space you use for notes) and press **Save**, then **Write this week's page now**.
     *Expect:* a page "Demand this week in <project>, week of <Monday>" in that space, with the ideas that entered the top 10 or climbed the most, the requests approved, repeat ideas found, and how many open requests still wait. Pressing the button again brings the same page up to date.
 15. Edit any Confluence page, type `/Top demand` and pick the macro. In the box that opens, enter the Jira project key and press Save.
-    *Expect:* a table of the ten ideas with the most people asking, with their request counts. The Headcount agent answers here too, from the same counts; changes such as approving a request are made from Jira.
+    *Expect:* a table of the ten ideas with the most people asking, with their request counts. The Headcount agent answers here too, from the same counts.
 
 ## Rovo
 

@@ -353,6 +353,11 @@ permissions:
     - read:space:confluence
     - write:page:confluence
 app:
+  compatibility:
+    jira:
+      required: true
+    confluence:
+      required: false
   rovo:
     tag: hcount
     description: "Counts how many people asked for each product idea in Jira"
